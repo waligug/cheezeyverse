@@ -1,0 +1,59 @@
+:root {
+  --sky-0: #f4fbff;
+  --sky-1: #dff3ff;
+  --sky-2: #b9e4fb;
+  --sky-3: #7cc8f0;
+  --sky-4: #3a9fd8;
+  --sky-5: #1b6fa8;
+  --aqua-1: #c9f5ee;
+  --aqua-3: #5fd6c4;
+  --aqua-5: #1a9c8c;
+  --grass-3: #8fd66a;
+  --grass-5: #3f9a2e;
+  --cheddar-1: #fff4d6;
+  --cheddar-3: #ffcf5a;
+  --cheddar: #f5a623;
+  --cheddar-5: #c27a0e;
+  --ink: #12324a;
+  --ink-2: #3d5a70;
+  --ink-3: #6f8799;
+  --white: #ffffff;
+  --good: #2c9a4b;
+  --bad: #d6453d;
+
+  --prep: #5fb0e0;
+  --college: #46b38a;
+  --pro: #f5a623;
+
+  --glass: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 100%);
+  --glass-edge: rgba(255,255,255,.95);
+  --glass-shadow: 0 10px 30px rgba(27,111,168,.18), 0 2px 6px rgba(27,111,168,.12);
+  --gloss: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.15) 48%, rgba(255,255,255,0) 50%);
+  --page-bg: radial-gradient(1200px 600px at 20% -10%, #ffffff 0%, transparent 60%),
+             linear-gradient(180deg, var(--sky-2) 0%, var(--sky-1) 45%, var(--aqua-1) 100%);
+
+  --btn-blue: linear-gradient(180deg, #8fd3ff 0%, #3a9fd8 55%, #2a86c2 100%);
+  --btn-cheddar: linear-gradient(180deg, #ffe08a 0%, #f5a623 55%, #e0901a 100%);
+  --btn-green: linear-gradient(180deg, #b6ec8e 0%, #5cbf3a 55%, #3f9a2e 100%);
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --pixel: "Press Start 2P", ui-monospace, monospace;
+  --num: "Nunito", ui-monospace, monospace;
+
+  --lift: translateY(-2px);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
