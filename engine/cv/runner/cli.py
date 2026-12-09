@@ -7,7 +7,7 @@ import sys
 import time
 
 from .. import config as cfgmod
-from . import adapters, backup, control, publish
+from . import adapters, backup, control, publish, remote
 from .daily import EXIT_BUSY, EXIT_FATAL, EXIT_OK, run_daily
 from .lock import SaveLock
 from .notify import EventLog
@@ -30,10 +30,14 @@ def _parser() -> argparse.ArgumentParser:
                        ("preseason", "sim the preseason in one go (refuses if the calendar disagrees)"),
                        ("status", "print runner state as JSON"), ("resume", "lift the pause"),
                        ("backup", "copy the three saves now"),
+                       ("watch", "poll the admin settings every minute; runs `now` when a run is requested"),
                        ("publish", "push web/data to gh-pages (normally spawned by a run)")):
         q = sub.add_parser(name, help=text)
         if name == "publish":
             q.add_argument("--message")
+        if name == "watch":
+            q.add_argument("--once", action="store_true")
+            q.add_argument("--interval", type=float, default=60.0)
     sub.add_parser("pause", help="stop daily runs until resume").add_argument("reason", nargs="*")
     repair = sub.add_parser("repair", help="set aside an unreadable run journal")
     repair.add_argument("--discard-journal", action="store_true", required=True)
@@ -48,7 +52,7 @@ def main(argv=None, config=None) -> int:
     args = _parser().parse_args(argv)
     config = config or cfgmod.load()
     handler = {"status": _status, "pause": _pause, "resume": _resume, "publish": _publish,
-               "repair": _repair}.get(args.command)
+               "repair": _repair, "watch": _watch}.get(args.command)
     if handler:
         return handler(args, config)
     lock = SaveLock(config.lock_path)
@@ -63,6 +67,9 @@ def main(argv=None, config=None) -> int:
         if control.is_paused(config) and args.command == "daily":
             print("paused; `run.py resume` to lift")
             return EXIT_OK
+        if args.command in ("daily", "now") and remote.paused(config):
+            print("paused from the admin page (sims_paused); nothing was touched")
+            return EXIT_OK
         try:
             svc = build_services(config, lock)
         except adapters.NotConfigured as exc:
@@ -72,6 +79,10 @@ def main(argv=None, config=None) -> int:
                          require_kind="preseason" if args.command == "preseason" else None)
     finally:
         lock.release()
+
+
+def _watch(args, config) -> int:
+    return remote.watch(config, lambda: main(["now"], config), once=args.once, interval=args.interval)
 
 
 def _status(args, config) -> int:

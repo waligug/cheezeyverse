@@ -44,6 +44,15 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
   5, career high in points 2, player of the week 4, challenge easy 3 / medium 6 / hard 10
   (challenge payout is outside the cap). Season awards and playoff wins pay in the offseason sim.
 - No buying ratings. Growth = tree nodes + training focus + choice cards + FBPB3 development.
+- Training (`game/training.json`): each sim a friend's focus earns `per_sim` x level x age x
+  rating multipliers x (1 + node bonus, capped). The focus carries over at full rate (`unset_mult` 1.0),
+  so a player who never picks still grows. Raising a rating past its potential raises the potential.
+- Soft cap: above 100 a rating or potential keeps 35% of each step. Pros 34 and over give back rating
+  each sim (`aging_cap` nodes limit it). Promotion pays prestige points (5% of points spent, 40 max) and
+  opens a 7 day respec window (`respec_until`); respec refunds the non-core nodes of the current level.
+- Sliders: one number per style, -1..+1 normally, -2..+2 once a `slider_range` node opens the second step.
+  A node opens the step on its own side only (+1 opens +2, -1 opens -2). `players.slider_ranges` stores the
+  widest step per style (1 or 2); `cv2_slider_ranges_from_nodes` in `db/engine.sql` recomputes it from owned nodes.
 
 ## FBPB3 player fields (what the engine can read and write)
 
@@ -80,15 +89,15 @@ engine reads them. Nobody duplicates rule numbers in code.
                 "tendencies": {}, "slider_range": {"threes": 1}, "training_bonus": {"shooting": 0.1},
                 "points_per_sim": 0}
   }],
-  "respec_cost": {"college": 40, "pro": 80},
-  "prestige": {"per_points_spent": 0.05, "max": 6}
+  "respec_cost": {"college": 30, "pro": 60},
+  "prestige": {"per_points_spent": 0.05, "max": 40, "gives": "points"}
 }
 ```
 `text` is vague and plain. Exact numbers never shown to players.
 
-`game/training.json`: `{"focuses": [{"id": "shooting", "name": "Shooting", "ratings":
-["3pShot","JumpShot","FtShot"], "per_sim": 0.35}]}` (fractional growth accumulates; whole
-points are written to the save).
+`game/training.json`: focuses (`ratings`, `per_sim`), `level_mult`, `age_mult`, `rating_mult`,
+`bonus_cap`, `unset_mult`; `game/sliders.json` holds slider growth, drift and tendencies. Fractional
+growth accumulates; whole points are written to the save.
 
 `game/creator.json`: avatar part lists (skin, face, hair, hair_color, facial_hair, headwear,
 sleeve, shoes), positions with height ranges in inches, builds with rating nudges.
@@ -99,29 +108,40 @@ sleeve, shoes), positions with height ranges in inches, builds with rating nudge
 
 ## Content pools (`content/`)
 
-- `choice_cards.json`: 200 cards. `{"id","level":["prep",...],"path":null|"shooter",
+- `choice_cards.json`: 200 cards. Paths: shooter, slasher, playmaker, big, stopper. `{"id","level":["prep",...],"path":null|"shooter",
   "when":{"min_sims_in_season":0,"role":"starter|bench|any","context":null},
   "title","body","options":[{"id","label","result","effects":{"points":0,"ratings":{},
   "tendencies":{},"sliders":{},"morale":0,"team_move":false}}],"safe_option":"a"}`
 - `challenges.json`: 150+. `{"id","tier":"easy|medium|hard","text","stat_check":{"stat":"pts",
   "op":">=","value":15,"games":1,"window":"sim"},"positions":null}`
   Stats available: pts reb oreb dreb ast stl blk tov fgm fga tpm tpa ftm fta min, dd, td, wins.
+  `games: "total"` compares the sim's sum to `value`; an integer N needs N separate games that each pass.
+  Only games played (min > 0) count and at least one is needed, so a `<=` check cannot pass on a bench night.
 - `colby.json`: greetings, idle lines, reveal intros.
 - `templates/*.json`: recap, draft_pick, signing, milestone, ping, news. Each entry is a
-  template string with `{name}` style slots, grouped by situation, 25+ per situation.
+  template string with `{name}` style slots, grouped under `situations`, 25+ per situation (recap
+  situations hold `headlines` and `lines`). Team names are "City Nickname". The engine picks the recap
+  situation from the sim's games and posts `news.json` items to `cv2_news`; the bot uses the same
+  situation names (see `bot/EVENTS.md`).
 
 ## Database (Supabase, `db/`)
 
-Tables (all `public`, RLS on): `profiles`, `players` (one active per profile), `player_nodes`,
-`player_week` (training focus, challenge pick, slider values for the next sim), `choice_card_deals`
-(dealt card, answer, resolved), `challenge_results`, `point_ledger`, `sims` (one row per sim
-run: status, started, finished, in-game dates), `settings`, `college_offers`, `draft_picks`,
-`news`.
+Apply order: `schema.sql`, `functions.sql`, `policies.sql`, the seed from `seed_tree.py`, then
+`engine.sql` (all re-runnable). Tables are `cv2_*`: `profiles`, `players` (one live per profile),
+`player_nodes`, `player_week`, `choice_card_deals`, `challenge_offers`, `challenge_results`,
+`point_ledger`, `sims`, `settings`, `college_offers`, `draft_board`, `draft_picks`, `news`, `respecs`.
 
 Trust model: users insert/update only their own `player_week`, buy nodes and answer cards
-through `security definer` RPC functions that validate cost, requirements, exclusions,
-level and balance from `game/tree.json` data seeded into a `tree_nodes` table. Only the
-service role (engine) writes ratings, points and sim results.
+through `security definer` RPC functions that validate from the seeded tree. Only the service role
+(engine) writes ratings, points and sim results.
+
+Engine side (`db/engine.sql`): `cv2_engine_state` and `cv2_run_journal` are key/value tables for the
+engine's universe and run journal (service role only). `cv2_ledger_once` and `cv2_news_once` make ledger
+and news writes idempotent. Settings `sims_paused` and `run_now_requested` are the admin switches;
+`python engine/run.py watch` honours them. `cv2_sims` gets one row per sim, and the next one is scheduled
+at 19:00 the day after a run. The universe (AI players included) lives in the kv table; user-facing rows
+(ratings, level, team, points, offers, deals, results, draft, news) are synced to the typed tables.
+`db/tests/run_engine.py` checks this against real Postgres.
 
 ## Published site data (`web/data/`)
 
@@ -133,7 +153,26 @@ The engine writes JSON after every sim; the site only reads.
 - `home.json`: headlines, top performers, friends' lines from the last sim
 - `draft.json`: big board, combine, signing day and draft results
 - `records.json`: all-time leaders, season records, hall of fame
+- `game/*.json` and `content/*.json`: copies of the rule data, so the site reads them from `data/`
+- `players/<id>.json` also carries a `depth` block (role, depth chart slot, minutes)
 Player ids are stable strings `p_<uuid8>` across leagues.
+
+## Events (engine to bot)
+
+One JSON line per event in `var/events.jsonl`: `{id, type, at, payload}`. Ids are deterministic
+(`<sim>:<type>`), so re-emitting is harmless. Types: sim_started, sim_finished, sim_failed, recap,
+milestone, award, card_dealt, challenge_result, signing_day_start, signing, draft_start, draft_pick,
+draft_end. Payloads are listed in `bot/EVENTS.md`.
+
+## Engine layout
+
+`cv/runner` (daily state machine, journal, lock, publish, events, `watch`), `cv/season` (rules on a
+plain `uni` dict: calendar, tree, training, cards, challenges, offseason), `cv/codec` (save
+read/write), `cv/export` (site JSON), `cv/store` (kv stores and the REST gateway), `cv/adapters`
+(season, store, savewriter, exporter: the defaults in `cv/config.py`, so `daily` needs only paths and
+Supabase keys). Daily sequence: backup, apply pending changes to the saves, sim, save, HTML export,
+record (ingest results, pay points, challenges, cards, offseason when due), export site data, notify
+the bot, publish.
 
 ## Look
 

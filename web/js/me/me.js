@@ -1,0 +1,164 @@
+import { html, mount, errorMessage, loadingMessage } from '../lib/dom.js';
+import { initShell } from '../lib/shell.js';
+import { getJson, loadUniverse } from '../lib/data.js';
+import { initAuth } from '../lib/auth.js';
+import { rpc, signIn } from '../lib/supabase.js';
+import { loadContentFile, loadGameFile } from '../join/data.js';
+import { colbyPix } from '../join/colby.js';
+import { toCanvas } from '../join/pixel.js';
+import { indexTree } from './rules.js';
+import { createDemo } from './demo.js';
+import { confirmSheet, toast } from './ui.js';
+import { headerSection, wireHeader } from './header-ui.js';
+import { freshDraft, weekSection, wireWeek } from './week-ui.js';
+import { cardsSection, collegeSection, respecSection } from './cards-ui.js';
+import { treeSection, wireTree } from './tree-ui.js';
+import { ratingsSection, roleSection } from './ratings-ui.js';
+
+initShell('me.html');
+const app = document.getElementById('app');
+const ctx = { timers: [], treeScroll: {} };
+
+async function loadData(demo) {
+  const game = ['tree', 'training', 'sliders', 'archetypes', 'creator'];
+  const content = demo ? ['colby', 'choice_cards', 'challenges'] : ['colby'];
+  const [g, c, uni] = await Promise.all([
+    Promise.all(game.map(loadGameFile)),
+    Promise.all(content.map(loadContentFile)),
+    loadUniverse(),
+  ]);
+  const data = Object.fromEntries(game.map((k, i) => [k, g[i]]));
+  data.colby = c[0];
+  if (demo) Object.assign(data, { cards: c[1], challenges: c[2], universe: uni.universe });
+  return { data, universe: uni.universe, teams: uni.teams };
+}
+
+async function findPublic(me, demo) {
+  const index = await getJson('players/index.json').catch(() => null);
+  if (!index) return null;
+  const p = me.player;
+  const want = (p.first_name + ' ' + p.last_name).toLowerCase();
+  const hit = p.public_id ? { id: p.public_id }
+    : index.players.find((x) => x.name.toLowerCase() === want) || (demo ? index.players.find((x) => x.friend && x.level === p.level) : null);
+  return hit ? getJson('players/' + hit.id + '.json').catch(() => null) : null;
+}
+
+function signInCard() {
+  mount(app, html`<section class="panel signin-card"><canvas id="colby-big" aria-hidden="true"></canvas>
+    <h1>Your player lives here</h1><p>Sign in with Discord to see him, spend points and set your week.</p>
+    <button type="button" class="btn cheddar" id="go-signin">Sign in with Discord</button></section>`);
+  toCanvas(colbyPix({ mouth: 'open' }), app.querySelector('#colby-big'));
+  app.querySelector('#go-signin').addEventListener('click', signIn);
+}
+
+function render() {
+  ctx.timers.forEach(clearInterval);
+  ctx.timers = [];
+  mount(app, html`
+    ${ctx.mode === 'demo' ? html`<p class="demo-note">Demo mode. Everything you do here is saved in this browser only.</p>` : ''}
+    ${respecSection(ctx)}
+    ${headerSection(ctx)}
+    ${cardsSection(ctx)}
+    ${weekSection(ctx)}
+    ${collegeSection(ctx)}
+    ${treeSection(ctx)}
+    <div class="grid two me-bottom">${ratingsSection(ctx)}${roleSection(ctx)}</div>`);
+  wireHeader(app, ctx);
+  wireWeek(app, ctx, { redraw: redrawWeek, save: saveWeek });
+  wireTree(app, ctx, { buy });
+}
+
+function redrawWeek(from) {
+  const key = from && ['focus', 'challenge', 'style', 'step'].filter((k) => from.dataset[k] != null)
+    .map((k) => `[data-${k}="${from.dataset[k]}"]`).join('');
+  const holder = document.createElement('div');
+  mount(holder, weekSection(ctx));
+  app.querySelector('#week').replaceWith(holder.firstElementChild);
+  wireWeek(app, ctx, { redraw: redrawWeek, save: saveWeek });
+  if (key) app.querySelector('#week ' + key)?.focus({ preventScroll: true });
+}
+
+async function refresh() {
+  ctx.me = await ctx.backend.me();
+  if (!ctx.draft || !ctx.draft.dirty) ctx.draft = freshDraft(ctx.me);
+  render();
+}
+
+async function act(name, args, good) {
+  try {
+    await ctx.backend.call(name, args);
+    if (good) toast(good, 'good');
+    await refresh();
+    return true;
+  } catch (err) {
+    toast(err.message || 'That did not work. Try again in a sec.');
+    return false;
+  }
+}
+
+const buy = (node) => act('cv2_buy_node', { node_id: node.id }, node.name + ' is yours.');
+
+async function saveWeek() {
+  const d = ctx.draft;
+  const btn = app.querySelector('#save-week');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  d.dirty = false;
+  const ok = await act('cv2_set_week', { focus: d.focus, challenge_id: d.challenge, sliders: d.sliders });
+  if (ok) {
+    if (d.focus) localStorage.setItem('cv_last_focus_' + ctx.me.player.id, d.focus);
+    ctx.weekSaved = true;
+    ctx.draft = freshDraft(ctx.me);
+    redrawWeek();
+  } else {
+    d.dirty = true;
+    redrawWeek();
+  }
+}
+
+app.addEventListener('click', async (e) => {
+  const opt = e.target.closest('[data-option]');
+  if (opt) {
+    const card = opt.closest('[data-deal]');
+    card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    opt.classList.add('chosen');
+    return act('cv2_answer_card', { deal_id: Number(card.dataset.deal), option_id: opt.dataset.option });
+  }
+  const offer = e.target.closest('[data-offer]');
+  if (offer) {
+    const yes = await confirmSheet({ title: 'Commit to ' + offer.dataset.team + '?', text: 'The other offers go away. This is where you play next.', yes: 'Commit' });
+    if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
+    return;
+  }
+  if (e.target.closest('[data-respec]')) {
+    const yes = await confirmSheet({ title: 'Reset your skill tree?', text: 'Every skill goes back and you get the points you spent, minus the reset cost. Your path, specialty and signature open up again.', yes: 'Reset it' });
+    if (yes) act('cv2_respec', {}, 'Tree reset. Fresh start.');
+  }
+});
+
+async function boot() {
+  loadingMessage(app, 'Getting your player...');
+  try {
+    const auth = await initAuth();
+    if (auth.error) toast(auth.error.message);
+    if (auth.mode === 'live' && !auth.session) return signInCard();
+    const demo = auth.mode === 'demo';
+    const loaded = await loadData(demo);
+    Object.assign(ctx, loaded, { mode: auth.mode, index: indexTree(loaded.data.tree) });
+    ctx.backend = demo ? createDemo(loaded.data) : { mode: 'live', me: () => rpc('cv2_me'), call: (name, args) => rpc(name, args) };
+    ctx.me = await ctx.backend.me();
+    if (!ctx.me?.player) {
+      mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn cheddar" href="join.html">Make my player</a></section>`);
+      return;
+    }
+    ctx.publicPlayer = await findPublic(ctx.me, demo);
+    ctx.draft = freshDraft(ctx.me);
+    ctx.treeLevel = ctx.me.player.level;
+    render();
+  } catch (err) {
+    console.error(err);
+    errorMessage(app, 'Could not load your player. Try again in a minute.');
+  }
+}
+
+boot();

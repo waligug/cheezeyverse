@@ -20,7 +20,7 @@ def raises(exc, fn, *a):
 
 def main():
     fakes.install_clock()
-    cfg = cfgmod.load(env={}, dotenv=None)
+    cfg = cfgmod.load(env={"CV_SEASON": "off", "CV_STORE": "off", "CV_SAVE_WRITER": "off", "CV_EXPORTER": "off"}, dotenv=None)
     assert cfg.fast_paths is False, "fast paths are off by default"
     assert cfgmod.load(env={"CV_FAST_PATHS": "1"}, dotenv=None).fast_paths is True
 
@@ -53,7 +53,7 @@ def main():
         raise AssertionError
     except adapters.NotConfigured as exc:
         assert "CV_SEASON" in str(exc) and "CV_STORE" in str(exc)
-    loose = cfgmod.load(env={"CV_SEASON": "fakes:FakeSurface"}, dotenv=None)
+    loose = cfgmod.load(env={"CV_SEASON": "fakes:FakeSurface", "CV_STORE": "off", "CV_SAVE_WRITER": "off", "CV_EXPORTER": "off"}, dotenv=None)
     assert adapters.resolve(loose, strict=False)["store"].pending_changes("prep") == []
     try:
         adapters.resolve(cfgmod.load(env={"CV_SEASON": "no_such_module:X"}, dotenv=None), strict=False)

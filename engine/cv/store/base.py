@@ -1,13 +1,6 @@
 from typing import Protocol
 
-TABLES = {
-    "state": "cv2_engine_state",
-    "journal": "cv2_run_journal",
-    "ledger": "cv2_point_ledger",
-    "deals": "cv2_choice_card_deals",
-    "offers": "cv2_college_offers",
-    "picks": "cv2_draft_picks",
-}
+TABLES = {"state": "cv2_engine_state", "journal": "cv2_run_journal"}
 
 
 class Store(Protocol):

@@ -11,7 +11,7 @@ QUIET = dict(sleep=lambda s: None, log=lambda *_: None)
 
 
 def kinds(svc):
-    return [e["kind"] for e in svc.events.read()]
+    return [e["type"] for e in svc.events.read()]
 
 
 def happy_path():
@@ -25,9 +25,10 @@ def happy_path():
     assert svc.store.applied == {k: [f"{k}-a", f"{k}-b"] for k in ("prep", "college", "pro")}
     assert svc.season.recorded == [("s1-regular-01", {"prep": 14, "college": 14, "pro": 14})]
     assert svc.exporter.calls == ["s1-regular-01"] and len(svc.published) == 1
-    assert kinds(svc) == ["run_started", "sim_done"], kinds(svc)
+    assert kinds(svc) == ["sim_started", "sim_finished"], kinds(svc)
     sim_event = svc.events.read()[-1]
-    assert sim_event["channel"] == "results" and sim_event["leagues"]["prep"]["days"] == 14
+    assert sim_event["payload"]["sim_id"] == "s1-regular-01" and sim_event["payload"]["leagues"]["prep"]["days"] == 14
+    assert sim_event["payload"]["duration_s"] >= 0 and sim_event["at"] and sim_event["id"]
     assert not cfg.journal_path.exists()
     assert RunnerState(cfg.state_path).read()["last_success_date"]
     backups = list(cfg.backups_dir.glob("*/CV_Prep/league.dat"))
@@ -60,9 +61,9 @@ def second_failure_records_and_exits_nonzero_then_resumes():
     game = rfakes.FakeGame(cfg, fail={("phase", "CV_College"): 2})
     svc = rfakes.make_services(cfg, game=game)
     assert daily.run_daily(svc, **QUIET) == daily.EXIT_FAILED
-    failed = [e for e in svc.events.read() if e["kind"] == "run_failed"]
-    assert len(failed) == 1 and failed[0]["channel"] == "ops" and failed[0]["resumable"]
-    assert "college" in failed[0]["error"].lower()
+    failed = [e["payload"] for e in svc.events.read() if e["type"] == "sim_failed"]
+    assert len(failed) == 1 and failed[0]["resumable"] and failed[0]["sim_id"] == "s1-regular-01"
+    assert "college" in failed[0]["error"].lower() and failed[0]["step"]
     assert game.count("phase", "CV_College") == 2, "retry once, not forever"
     assert cfg.journal_path.exists() and not svc.season.recorded
     assert RunnerState(cfg.state_path).read()["last_failure"]["step"] == "s1-regular-01"
@@ -157,18 +158,18 @@ def guards():
     cfg.journal_path.write_text("{not json")
     svc = rfakes.make_services(cfg)
     assert daily.run_daily(svc, **QUIET) == daily.EXIT_FATAL
-    assert svc.game.calls == [] and kinds(svc) == ["run_failed"]
+    assert svc.game.calls == [] and kinds(svc) == ["sim_failed"]
 
     cfg = rfakes.make_config()
     svc = rfakes.make_services(cfg, season=rfakes.FakeSeason(kind="offseason"))
     assert daily.run_daily(svc, **QUIET) == 0
     assert svc.season.hooked == ["prep", "college", "pro"], "season code reads the pre-rollover save first"
-    assert svc.game.count("html") == 0 and kinds(svc)[-1] == "offseason_done"
+    assert svc.game.count("html") == 0 and kinds(svc)[-1] == "sim_finished"
 
     cfg = rfakes.make_config()
     svc = rfakes.make_services(cfg, season=rfakes.FakeSeason(kind="preseason", days=0))
     assert daily.run_daily(svc, require_kind="preseason", force=True, **QUIET) == 0
-    assert kinds(svc)[-1] == "preseason_done"
+    assert kinds(svc)[-1] == "sim_finished"
 
 
 def finished_journal_is_cleared_not_rerun():

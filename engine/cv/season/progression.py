@@ -26,13 +26,14 @@ class ProgressionConfig:
     college_max_age: int = 22
     retire_age: int = 33
     offseason_growth_sims: int = 3
+    respec_days: int = 7
     seed: str = "cv"
     tree: dict | None = None
-    focuses: dict = field(default_factory=dict)
-    sliders: dict = field(default_factory=dict)
+    training: dict | None = None
+    sliders: dict | None = None
 
     def fingerprint(self):
-        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "focuses", "sliders")}
+        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "training", "sliders")}
 
 
 def _live(uni, level=None):
@@ -99,12 +100,29 @@ def develop_ai(player, rng):
         player["ratings"][name] = int(clamp(player["ratings"][name] + delta, 10, 110))
 
 
+GAME_DECLINE = {34: 2, 35: 3, 36: 4}
+GAME_DECLINE_LATE = 5
+
+
+def aging_giveback(player, cfg):
+    aging = player.get("aging", 0.0)
+    if not aging or player["level"] != "pro" or player["age"] < 34:
+        return 0
+    decline = GAME_DECLINE.get(player["age"], GAME_DECLINE_LATE)
+    give = int(decline * aging + 0.5)
+    for name in player["ratings"]:
+        player["ratings"][name] = int(clamp(player["ratings"][name] + give, 1, 125))
+    return give
+
+
 def step_growth(uni, cfg):
     season = season_of(uni)
     friends = 0
     for p in _live(uni):
         if p["friend"]:
-            apply_sim_training(p, cfg.focuses, cfg.sliders, sims=cfg.offseason_growth_sims)
+            if cfg.training:
+                apply_sim_training(p, cfg.training, cfg.sliders, sims=cfg.offseason_growth_sims)
+            aging_giveback(p, cfg)
             friends += 1
         else:
             develop_ai(p, rng_for(cfg.seed, "grow", season, p["id"]))

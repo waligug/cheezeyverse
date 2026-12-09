@@ -102,6 +102,7 @@ def main():
             conn.execute((data / "seed.sql").read_text())
         check("schema, functions, policies, seed apply twice", True)
         run_tests(conn, src is fixture)
+        run_admin_tests(conn)
         conn.close()
     finally:
         sh(f"{BIN}/pg_ctl -D {data}/d -m immediate stop")
@@ -312,6 +313,50 @@ def run_tests(conn, fixture):
     conn.execute("reset role")
     conn.execute("set role service_role")
     check("service role can write", conn.execute("update cv2_players set team = 'Hawks' where id = %s returning 1", [p["id"]]).fetchone() is not None)
+    conn.execute("reset role")
+
+
+def run_admin_tests(conn):
+    alice = "00000000-0000-0000-0000-00000000000a"
+    bob = "00000000-0000-0000-0000-00000000000b"
+    as_admin(conn)
+    col = conn.execute("select data_type from information_schema.columns where table_name = 'cv2_profiles' and column_name = 'is_admin'").fetchone()
+    check("profiles have is_admin", col == ("boolean",), str(col))
+    as_user(conn, bob)
+    expect_error(conn, "admin status refused for non-admin", "Only admins", "select public.cv2_admin_status()")
+    expect_error(conn, "admin set refused for non-admin", "Only admins", "select public.cv2_admin_set('sims_paused', 'true'::jsonb)")
+    as_admin(conn)
+    conn.execute("set role anon")
+    try:
+        conn.execute("select public.cv2_admin_status()")
+        check("anon cannot call admin status", False)
+    except psycopg.Error as e:
+        check("anon cannot call admin status", isinstance(e, errors.InsufficientPrivilege), str(e))
+    as_admin(conn)
+    conn.execute("update cv2_profiles set is_admin = true where id = %s", [alice])
+    as_user(conn, alice)
+    st = call(conn, "cv2_admin_status")
+    check("admin status defaults to not paused", st["sims_paused"] is False and st["run_now_requested"] is None and isinstance(st["recent_sims"], list), str(st))
+    st = conn.execute("select public.cv2_admin_set('sims_paused', 'true'::jsonb)").fetchone()[0]
+    check("admin can pause", st["sims_paused"] is True)
+    st = conn.execute("select public.cv2_admin_set('sims_paused', 'false'::jsonb)").fetchone()[0]
+    check("admin can resume", st["sims_paused"] is False)
+    st = conn.execute("select public.cv2_admin_set('run_now_requested', %s)", [psycopg.types.json.Jsonb("2026-12-09T20:00:00Z")]).fetchone()[0]
+    check("admin can request a run", st["run_now_requested"] is not None and st["run_now_requested"].startswith("2026-12-09"), str(st))
+    st = conn.execute("select public.cv2_admin_set('run_now_requested', 'null'::jsonb)").fetchone()[0]
+    check("run request can be cleared", st["run_now_requested"] is None, str(st))
+    expect_error(conn, "admin set refuses unknown key", "cannot change", "select public.cv2_admin_set('respec_cost', '1'::jsonb)")
+    expect_error(conn, "admin set refuses non-boolean pause", "true or false", "select public.cv2_admin_set('sims_paused', '\"yes\"'::jsonb)")
+    expect_error(conn, "admin set refuses bad time", "must be a time", "select public.cv2_admin_set('run_now_requested', '\"soon\"'::jsonb)")
+    as_admin(conn)
+    row = conn.execute("select value from cv2_settings where key = 'sims_paused'").fetchone()
+    check("pause is stored in settings for the engine", row == (False,), str(row))
+    conn.execute("set role anon")
+    try:
+        conn.execute("select is_admin from cv2_profiles")
+        check("anon cannot read is_admin", False)
+    except errors.InsufficientPrivilege:
+        check("anon cannot read is_admin", True)
     conn.execute("reset role")
 
 

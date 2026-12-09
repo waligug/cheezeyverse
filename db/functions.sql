@@ -1,3 +1,5 @@
+alter table public.cv2_profiles add column if not exists is_admin boolean not null default false;
+
 create or replace function public.cv2_discord_name(meta jsonb, fallback text) returns text
 language sql immutable as $fn$
   select coalesce(nullif(btrim(meta ->> 'user_name'), ''), nullif(btrim(meta ->> 'preferred_username'), ''),
@@ -399,5 +401,59 @@ begin
     'ledger', coalesce((select jsonb_agg(to_jsonb(l)) from (select * from public.cv2_point_ledger
         where player_id = pl.id order by id desc limit 20) l), '[]'::jsonb)
   );
+end;
+$fn$;
+
+create or replace function public.cv2_require_admin() returns uuid
+language plpgsql stable security definer set search_path = public as $fn$
+declare uid uuid := public.cv2_uid();
+begin
+  if not exists (select 1 from public.cv2_profiles where id = uid and is_admin) then
+    raise exception 'Only admins can do that.'; end if;
+  return uid;
+end;
+$fn$;
+
+create or replace function public.cv2_admin_status() returns jsonb
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.cv2_require_admin();
+  return jsonb_build_object(
+    'sims_paused', coalesce((public.cv2_setting('sims_paused') #>> '{}')::boolean, false),
+    'run_now_requested', public.cv2_setting('run_now_requested') #>> '{}',
+    'next_sim', (select to_jsonb(s) from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1),
+    'recent_sims', coalesce((select jsonb_agg(to_jsonb(s) order by s.id desc) from
+        (select * from public.cv2_sims order by id desc limit 30) s), '[]'::jsonb));
+end;
+$fn$;
+
+create or replace function public.cv2_admin_set(key text, value jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+#variable_conflict use_column
+declare
+  k text := cv2_admin_set.key;
+  v jsonb := cv2_admin_set.value;
+begin
+  perform public.cv2_require_admin();
+  if k = 'sims_paused' then
+    if v is null or jsonb_typeof(v) <> 'boolean' then raise exception 'sims_paused must be true or false.'; end if;
+  elsif k = 'run_now_requested' then
+    if v is null or jsonb_typeof(v) = 'null' then
+      v := 'null'::jsonb;
+    elsif jsonb_typeof(v) <> 'string' then
+      raise exception 'run_now_requested must be a time.';
+    else
+      begin
+        v := to_jsonb((v #>> '{}')::timestamptz);
+      exception when others then
+        raise exception 'run_now_requested must be a time.';
+      end;
+    end if;
+  else
+    raise exception 'You cannot change %.', coalesce(k, 'that');
+  end if;
+  insert into public.cv2_settings (key, value, updated_at) values (k, v, now())
+  on conflict (key) do update set value = excluded.value, updated_at = now();
+  return public.cv2_admin_status();
 end;
 $fn$;

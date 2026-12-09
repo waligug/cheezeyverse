@@ -40,17 +40,23 @@ def _value(stat, line):
     return 0
 
 
+def played(lines):
+    return [line for line in lines if line.get("min", 1) > 0]
+
+
 def evaluate(challenge, lines):
+    """`games` is "total" (the sim's sum against value) or a number of separate games that must each pass.
+    Only games he played count, and he must have played at least one, so a "<=" check cannot pass by sitting."""
+    lines = played(lines)
     check = challenge["stat_check"]
     compare = OPS[check["op"]]
     target = check["value"]
-    needed = check.get("games", 1)
     stat = check["stat"]
+    needed = check.get("games", 1)
     if not lines:
-        return {"passed": False, "progress": 0, "target": target}
-    if check.get("window", "sim") == "game":
-        hits = sum(1 for line in lines if compare(_value(stat, line), target))
-        return {"passed": hits >= needed, "progress": hits, "target": needed}
-    total = sum(_value(stat, line) for line in lines)
-    enough_games = len(lines) >= needed
-    return {"passed": enough_games and compare(total, target), "progress": total, "target": target}
+        return {"passed": False, "progress": 0, "target": target if needed == "total" else needed}
+    if needed == "total":
+        total = sum(_value(stat, line) for line in lines)
+        return {"passed": bool(compare(total, target)), "progress": total, "target": target}
+    hits = sum(1 for line in lines if compare(_value(stat, line), target))
+    return {"passed": hits >= needed, "progress": hits, "target": needed}

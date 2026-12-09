@@ -14,6 +14,25 @@ def _num(value) -> str:
     return "" if value is None else str(value)
 
 
+def scalars(payload: dict) -> dict:
+    return {k: _num(v) for k, v in payload.items() if isinstance(v, (str, int, float)) and not isinstance(v, bool)}
+
+
+def pick_situation(pick, rnd, rank) -> str:
+    if isinstance(pick, int) and isinstance(rank, int):
+        if pick - rank >= 8:
+            return "slide"
+        if rank - pick >= 8:
+            return "reach"
+    if pick == 1:
+        return "first_overall"
+    if not isinstance(pick, int):
+        return "default"
+    if rnd and rnd >= 2:
+        return "second_round"
+    return "top_five" if pick <= 5 else "lottery" if pick <= 14 else "late_first"
+
+
 class Announcer:
     def __init__(self, cfg: Config, book: TemplateBook, mapping: Mapping, links: Links, queue: DraftQueue):
         self.cfg = cfg
@@ -37,8 +56,8 @@ class Announcer:
         _, did = self.friend(payload)
         if did is None:
             return "", []
-        text = self.book.pick("ping", situation, name=payload.get("name", ""), award=payload.get("award", ""),
-                              team=team_name(payload.get("team")), school=payload.get("school", ""))
+        fields = dict(scalars(payload), team=team_name(payload.get("team")))
+        text = self.book.pick("ping", situation, **fields)
         return f"<@{did}> {text}".strip(), [did]
 
     def on_sim_started(self, p, ev):
@@ -58,13 +77,14 @@ class Announcer:
     def on_recap(self, p, ev):
         friends = p.get("friends") or []
         headline = p.get("headline", "")
-        text = self.book.pick("recap", "friends" if friends else "default", headline=headline,
+        text = self.book.pick("recap", "headline" if headline else "default", headline=headline,
                               day=_num(p.get("day")), season=_num(p.get("season")),
                               name=(friends[0].get("name") if friends else ""))
         fields = []
         if friends:
             fields.append(("Our guys", "\n".join(
                 f"[{f.get('name', '?')}]({self.links.player(f.get('player_id', ''))}) ({team_name(f.get('team'))}): {f.get('line', '')}"
+                + (f"\n{f['blurb']}" if f.get("blurb") else "")
                 for f in friends[:10]), False))
         for lg in (p.get("leagues") or [])[:3]:
             top = "\n".join(f"{t.get('name', '?')} ({team_name(t.get('team'))}): {t.get('line', '')}" for t in (lg.get("top") or [])[:3])
@@ -79,20 +99,17 @@ class Announcer:
 
     def on_milestone(self, p, ev):
         kind = p.get("kind", "default")
-        text = p.get("text") or self.book.pick(
-            "milestone", kind, name=p.get("name", ""), team=team_name(p.get("team")), stat=p.get("stat", ""),
-            value=_num(p.get("value")), text=p.get("text", ""))
+        text = p.get("text") or self.book.pick("milestone", kind, **dict(scalars(p), team=team_name(p.get("team"))))
         pid, _ = self.friend(p)
         body = embed(title=p.get("title") or kind.replace("_", " ").title(), description=text,
                      color=team_color(p.get("team"), CHEDDAR), url=self.links.player(pid) if pid else "",
                      thumbnail=self.links.asset(p.get("avatar")), footer="Milestones")
-        content, ids = self.ping("career_high" if kind == "career_high" else "award" if kind == "award" else "default", p)
+        content, ids = self.ping(kind if kind in ("career_high", "award") else "default", p)
         return [Post("milestones", content, body, ids)]
 
     def on_award(self, p, ev):
         pid, _ = self.friend(p)
-        text = self.book.pick("milestone", "award", name=p.get("name", ""), award=p.get("award", ""),
-                              team=team_name(p.get("team")), season=_num(p.get("season")))
+        text = self.book.pick("milestone", "award", **dict(scalars(p), team=team_name(p.get("team"))))
         body = embed(title=p.get("award", "Award"), description=text, color=team_color(p.get("team")),
                      url=self.links.player(pid) if pid else "", thumbnail=self.links.asset(p.get("avatar")),
                      footer=f"{p.get('league', '')} {p.get('season', '')}".strip())
@@ -100,7 +117,7 @@ class Announcer:
         return [Post("milestones", content, body, ids)]
 
     def on_card_dealt(self, p, ev):
-        content, ids = self.ping("card_dealt", p)
+        content, ids = self.ping("card_waiting", p)
         if not ids:
             return []
         body = embed(title=p.get("title", "A choice card is waiting"), url=self.links.page("me.html"),
@@ -124,9 +141,10 @@ class Announcer:
 
     def on_signing(self, p, ev):
         pid, did = self.friend(p)
-        situation = "friend" if did else "default"
-        text = self.book.pick("signing", situation, name=p.get("name", ""), school=p.get("school", ""),
-                              team=team_name(p.get("team")), pos=p.get("pos", ""))
+        rank = p.get("rank")
+        situation = p.get("situation") or ("top_recruit" if isinstance(rank, int) and rank <= 3 else
+                                           "hometown" if p.get("hometown") else "default")
+        text = self.book.pick("signing", situation, **dict(scalars(p), team=team_name(p.get("team"))))
         content, ids = self.ping("signed", p)
         body = embed(title=f"{p.get('name', '?')} signs with {p.get('school', '?')}" if did else "", description=text,
                      color=team_color(p.get("team"), color_value(p.get('team_color'))), url=self.links.player(pid) if pid else "",
@@ -144,9 +162,8 @@ class Announcer:
         pid, did = self.friend(p)
         team = p.get("team")
         pick = p.get("pick")
-        situation = "friend" if did else "first_overall" if pick == 1 else "default"
-        text = self.book.pick("draft_pick", situation, name=p.get("name", ""), pick=_num(pick), round=_num(p.get("round")),
-                              team=team_name(team), pos=p.get("pos", ""), school=p.get("school", ""), line=p.get("line", ""))
+        situation = pick_situation(pick, p.get("round"), p.get("rank"))
+        text = self.book.pick("draft_pick", situation, **dict(scalars(p), team=team_name(team)))
         color = team_color(team, color_value(p.get('team_color')))
         if did:
             content, ids = self.ping("drafted", p)

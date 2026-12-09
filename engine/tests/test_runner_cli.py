@@ -19,7 +19,7 @@ def run(argv, cfg):
 
 
 def main():
-    cfg = rfakes.make_config()
+    cfg = rfakes.make_config(CV_SEASON="off", CV_STORE="off", CV_SAVE_WRITER="off", CV_EXPORTER="off")
     code, out = run(["status"], cfg)
     state = json.loads(out)
     assert code == 0 and state["paused"] is False and state["journal"] is None
@@ -28,7 +28,7 @@ def main():
     assert json.loads(run(["status"], cfg)[1])["paused"] is True
     code, out = run(["daily"], cfg)
     assert code == 0 and "paused" in out, "a paused daily run exits cleanly and does nothing"
-    assert [e["kind"] for e in EventLog(cfg.events_path).read()] == ["paused"]
+    assert [e["type"] for e in EventLog(cfg.events_path).read()] == ["paused"]
     assert run(["resume"], cfg)[0] == 0 and not cfg.pause_path.exists()
 
     code, out = run(["daily"], cfg)
@@ -45,7 +45,7 @@ def main():
     made = json.loads(out)
     assert set(made) == {"prep", "college", "pro"}
     assert (Path(made["pro"]) / "league.dat").read_text() == "CV_Pro|day0"
-    assert [e["kind"] for e in EventLog(cfg.events_path).read()][-1] == "backup_done"
+    assert [e["type"] for e in EventLog(cfg.events_path).read()][-1] == "backup_done"
 
     cfg.journal_path.parent.mkdir(parents=True, exist_ok=True)
     cfg.journal_path.write_text("garbage")

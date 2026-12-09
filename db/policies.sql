@@ -62,7 +62,7 @@ begin
   for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname in ('cv2_create_player','cv2_buy_node','cv2_set_week','cv2_answer_card',
         'cv2_pick_college','cv2_respec','cv2_me','cv2_ensure_profile','cv2_my_player_ids','cv2_setting','cv2_next_sim_id',
-        'cv2_uid','cv2_int','cv2_level_rank') loop
+        'cv2_uid','cv2_int','cv2_level_rank','cv2_admin_status','cv2_admin_set') loop
     execute format('grant execute on function %s to authenticated', f.sig);
   end loop;
   for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace

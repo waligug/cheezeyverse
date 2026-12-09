@@ -83,7 +83,7 @@ def run_publisher(config: Config, events: EventLog, message: str | None = None) 
                 return 0
             except Exception as exc:
                 if attempt == 2:
-                    events.emit("publish_failed", error=str(exc)[:500])
+                    events.emit("sim_failed", sim_id=None, step="publish", error=str(exc)[:500])
                     return 1
     finally:
         lock.release()

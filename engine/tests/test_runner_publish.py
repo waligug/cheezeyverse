@@ -50,12 +50,12 @@ def main():
 
     events = EventLog(cfg.events_path)
     assert publish.run_publisher(cfg, events, "third") == 0
-    assert events.read()[-1]["kind"] == "publish_done"
+    assert events.read()[-1]["type"] == "publish_done"
 
     broken = dataclasses.replace(cfg, web_data_dir=root / "missing")
     assert publish.run_publisher(broken, events) == 1
     last = events.read()[-1]
-    assert last["kind"] == "publish_failed" and last["channel"] == "ops"
+    assert last["type"] == "sim_failed" and last["payload"]["step"] == "publish"
     print("ok test_runner_publish")
 
 

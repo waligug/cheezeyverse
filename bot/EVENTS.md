@@ -23,15 +23,15 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `sim_started` | ops | `sim_id`, `kind` (regular, playoff, offseason, preseason) |
 | `sim_finished` | ops | `sim_id`, `duration_s` |
 | `sim_failed` | ops, pings commissioner | `sim_id`, `step`, `error` |
-| `recap` | daily | `sim_id`, `season`, `day`, `headline`, `leagues`: `[{key, name, top: [{player_id, name, team, line}]}]`, `friends`: `[{player_id, name, team, line}]` |
-| `milestone` | milestones | `kind` (career_high, record, hall_of_fame, or any), `player_id`, `name`, `team`, `stat`, `value`, optional `text` (replaces the template), `title`, `avatar` |
+| `recap` | daily | `sim_id`, `season`, `day`, `headline`, `situation`, `leagues`: `[{key, name, top: [{player_id, name, team, line}]}]`, `friends`: `[{player_id, name, team, line, blurb}]` |
+| `milestone` | milestones | `kind` (career_high, career_total, record, hall_of_fame, or any), `prev`, `opp`, `player_id`, `name`, `team`, `stat`, `value`, optional `text` (replaces the template), `title`, `avatar` |
 | `award` | milestones | `award`, `player_id`, `name`, `team`, `season`, `league`, `avatar` |
 | `card_dealt` | daily, ping | `player_id`, `name`, `title` |
 | `challenge_result` | daily, ping | `player_id`, `name`, `challenge`, `tier`, `passed`, `points` (only passed ones post) |
 | `signing_day_start` | draft | `season`, `count` |
-| `signing` | draft | `player_id`, `name`, `school`, `team`, `pos`, `team_color`, `avatar` |
+| `signing` | draft | `rank`, `hometown`, `situation`, `player_id`, `name`, `school`, `team`, `pos`, `team_color`, `avatar` |
 | `draft_start` | draft (paced) | `season`, `league`, `picks_total` |
-| `draft_pick` | draft (paced) | `pick`, `round`, `team`, `team_color`, `player_id`, `name`, `pos`, `school`, `line`, `avatar` |
+| `draft_pick` | draft (paced) | `rank` (board rank), `slot`, `pick`, `round`, `team`, `team_color`, `player_id`, `name`, `pos`, `school`, `line`, `avatar` |
 | `draft_end` | draft (paced) | `season` |
 
 `draft_start`, `draft_pick` and `draft_end` go into a queue and post one every
@@ -42,16 +42,18 @@ Card and challenge events for a player with no Discord link are dropped.
 
 ## Template situations the bot asks for
 
-Files in `content/templates/`, each `{"situation": ["text with {placeholders}", ...]}`.
-A template is only used if every placeholder in it has a value. The bot falls back to
-`default`, then to built-in lines.
+Files in `content/templates/*.json`: `{"placeholders": [...], "situations": {name: [lines]}}`. In
+`recap.json` each situation is `{"headlines": [...], "lines": [...]}` and the bot uses the
+engine's `headline`. A template is only used if every placeholder in it has a value; the bot falls
+back to `default`, then to built-in lines. Every scalar payload field is available as a placeholder,
+plus `team` as the full team name ("City Nickname").
 
-- `recap.json`: `friends` (any friend line in the sim), `default`. Slots: headline, day, season, name.
-- `draft_pick.json`: `friend`, `first_overall`, `default`. Slots: name, pick, round, team, pos, school, line.
-- `signing.json`: `friend`, `default`. Slots: name, school, team, pos.
-- `milestone.json`: the milestone `kind` (career_high, record, hall_of_fame) and `award`. Slots: name, team, stat, value, text, award, season.
-- `ping.json`: card_dealt, challenge_done, drafted, signed, award, career_high, default. Slots: name, award, team, school.
-- `news.json`: `default`. Slots: headline.
+- `recap`: `headline` (payload headline), `default`.
+- `draft_pick`: first_overall, top_five, lottery, late_first, second_round, reach, slide (from `pick`, `round`, `rank`).
+- `signing`: payload `situation` (top_recruit, sleeper, hometown, surprise), else top_recruit for `rank` 3 or better, hometown when `hometown` is set.
+- `milestone`: payload `kind` (career_high, record, career_total, hall_of_fame) and `award`.
+- `ping`: card_waiting, challenge_done, drafted, signed, award.
+- `news.json` is posted by the engine into the site news feed, not by the bot.
 
 ## State
 

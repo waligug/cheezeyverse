@@ -48,9 +48,9 @@ def exercise(store):
     store.put("state", "a", {"n": 1})
     store.put("state", "a", {"n": 2})
     assert store.get("state", "a") == {"n": 2}
-    assert store.insert_new("ledger", "s1:p1:sim_pay", {"amount": 10}) is True
-    assert store.insert_new("ledger", "s1:p1:sim_pay", {"amount": 10}) is False
-    assert [r["key"] for r in store.list("ledger")] == ["s1:p1:sim_pay"]
+    assert store.insert_new("journal", "s1:p1:sim_pay", {"amount": 10}) is True
+    assert store.insert_new("journal", "s1:p1:sim_pay", {"amount": 10}) is False
+    assert [r["key"] for r in store.list("journal")] == ["s1:p1:sim_pay"]
     store.delete("state", "a")
     assert store.get("state", "a") is None
 
@@ -77,8 +77,8 @@ def test_ledger_flush_idempotent_across_stores():
         points.post(uni, entries)
         for _ in range(2):
             for entry in uni["ledger"].values():
-                store.insert_new("ledger", entry["key"], entry)
-        assert len(store.list("ledger")) == 1
+                store.insert_new("journal", entry["key"], entry)
+        assert len(store.list("journal")) == 1
         holder = {}
         jr.run_step(holder, "r", "a", {}, lambda w: {"x": 1}, lambda h: store.put("state", "uni", h))
         assert store.get("state", "uni")["journal"]["r"]["a"]["status"] == "done"

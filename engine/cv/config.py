@@ -12,6 +12,20 @@ DEFAULT_GAME_DIR = r"C:\Program Files (x86)\GDS\Fast Break Pro Basketball 3"
 DEFAULT_DOCS = r"C:\Users\Public\Documents\GDS\Fast Break Pro Basketball 3"
 
 
+DEFAULT_ADAPTERS = {
+    "season": "cv.adapters.season:SeasonAdapter",
+    "store": "cv.adapters.store:EngineStore",
+    "save_writer": "cv.adapters.savewriter:CodecSaveWriter",
+    "exporter": "cv.adapters.exporter:SiteExporter",
+}
+
+
+def _adapter(value, name):
+    if value in ("off", "none", "-"):
+        return ""
+    return value or DEFAULT_ADAPTERS[name]
+
+
 def read_dotenv(path: Path) -> dict[str, str]:
     values = {}
     try:
@@ -52,6 +66,11 @@ class Config:
     timezone: str = "America/Chicago"
     run_hour: int = 19
     days_per_sim: int = 14
+    preseason_days: int = 28
+    regular_days: int = 168
+    playoff_days: int = 14
+    offseason_days: int = 14
+    rehearsed_depth: bool = False
     leagues: tuple[League, ...] = tuple(League(k, s) for k, s in DEFAULT_LEAGUES)
     html_export: bool = True
     fast_paths: bool = False
@@ -124,6 +143,11 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
         timezone=get("CV_TZ") or "America/Chicago",
         run_hour=int(get("CV_RUN_HOUR") or 19),
         days_per_sim=int(get("CV_DAYS_PER_SIM") or 14),
+        preseason_days=int(get("CV_PRESEASON_DAYS") or 28),
+        regular_days=int(get("CV_REGULAR_DAYS") or 168),
+        playoff_days=int(get("CV_PLAYOFF_DAYS") or 14),
+        offseason_days=int(get("CV_OFFSEASON_DAYS") or 14),
+        rehearsed_depth=_flag(get("CV_REHEARSED_DEPTH"), False),
         leagues=leagues,
         html_export=_flag(get("CV_HTML_EXPORT"), True),
         fast_paths=_flag(get("CV_FAST_PATHS"), False),
@@ -132,6 +156,5 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
         publish=_flag(get("CV_PUBLISH"), True),
         backups_keep=int(get("CV_BACKUPS_KEEP") or 14),
         retry_wait_seconds=float(get("CV_RETRY_WAIT") or 30),
-        adapters={name: get(f"CV_{name.upper()}") or "" for name in
-                  ("season", "store", "save_writer", "exporter")},
+        adapters={name: _adapter(get(f"CV_{name.upper()}"), name) for name in DEFAULT_ADAPTERS},
     )

@@ -53,6 +53,17 @@ def test_grouped_and_missing_situation_uses_default():
     assert b.pick("draft_pick", "first_overall", name="A") == "d A"
 
 
+def test_real_content_situations():
+    real = Path(__file__).resolve().parents[2] / "content" / "templates"
+    store = Store(Path(tempfile.mkdtemp()) / "s.json")
+    b = TemplateBook(real, store, random.Random(3))
+    got = b.pick("draft_pick", "first_overall", name="Ana", team="Wheel City", school="Brie U", pick="1", pos="PG", round="1")
+    assert "Ana" in got or "Wheel City" in got
+    assert b.pick("ping", "card_waiting", name="Ana") != "Ana"
+    assert "{" not in b.pick("recap", "blowout_win", team="A", opp="B", score="90-50", name="Ana")
+    assert "{" not in b.pick("milestone", "career_high", name="Ana", value="40", stat="points", prev="30", opp="B")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

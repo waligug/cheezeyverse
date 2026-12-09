@@ -1,10 +1,9 @@
-"""The runner never calls Discord. It appends events to a JSONL file; the bot tails it.
+"""The runner never calls Discord. It appends events to a JSONL file; the bot tails it (bot/EVENTS.md).
 
-One JSON object per line: {"id": "e<ns>", "ts": iso, "kind": ..., "channel": "results"|"ops", ...}.
-`id` strictly increases within a machine, so the bot stores the last id it posted. Lines under
-PIPE_BUF are appended atomically, so the background publisher may emit too. Kinds used:
-run_started, sim_done, preseason_done, playoffs_done, offseason_done (results);
-run_failed, run_repaired, publish_failed, backup_done, paused (ops).
+One JSON object per line: {"id", "type", "at", "payload"}. Ids that are not given are "e<ns>", strictly
+increasing on one machine, and a line is one write under PIPE_BUF so the background publisher may emit
+too. Ids built from the sim (for example "s1-regular-03:recap") make a re-emit after a crash harmless,
+because the bot skips ids it has handled.
 """
 from __future__ import annotations
 
@@ -14,18 +13,16 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-OPS_KINDS = {"run_failed", "run_repaired", "publish_failed", "backup_done", "paused", "run_started"}
-
 
 class EventLog:
     def __init__(self, path: Path):
         self.path = Path(path)
         self._last_ns = 0
 
-    def emit(self, kind: str, **payload) -> dict:
+    def emit(self, type: str, _id: str | None = None, **payload) -> dict:
         self._last_ns = max(time.time_ns(), self._last_ns + 1)
-        event = {"id": f"e{self._last_ns}", "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                 "kind": kind, "channel": "ops" if kind in OPS_KINDS else "results", **payload}
+        event = {"id": _id or f"e{self._last_ns}", "type": type,
+                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "payload": payload}
         line = json.dumps(event, separators=(",", ":"), default=str) + "\n"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
@@ -35,12 +32,12 @@ class EventLog:
             os.close(fd)
         return event
 
-    def read(self, after_id: str | None = None) -> list[dict]:
+    def read(self) -> list[dict]:
         try:
             lines = self.path.read_text(encoding="utf-8").splitlines()
         except FileNotFoundError:
             return []
-        events = [json.loads(line) for line in lines if line.strip()]
-        if after_id is None:
-            return events
-        return [e for e in events if int(e["id"][1:]) > int(after_id[1:])]
+        return [json.loads(line) for line in lines if line.strip()]
+
+    def ids(self) -> set[str]:
+        return {event["id"] for event in self.read()}

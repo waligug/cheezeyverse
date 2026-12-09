@@ -13,22 +13,27 @@ SLOT = re.compile(r"\{(\w+)\}")
 BUILTIN = {
     "recap": {
         "default": ["Sim {day} is in the books. {headline}", "Another day, another sim. {headline}"],
+        "headline": ["{headline}"],
     },
     "draft_pick": {
         "default": ["Pick {pick}: {team} take {name}.", "With pick {pick}, {team} select {name}."],
+        "first_overall": ["With the first pick, {team} select {name}."],
     },
     "signing": {
         "default": ["{name} signs with {school}.", "{name} is headed to {school}."],
+        "top_recruit": ["{name} signs with {school}. The biggest fish in the class."],
     },
     "milestone": {
         "default": ["{name} just did something worth a post. {text}"],
         "career_high": ["{name} set a career high: {value} {stat}."],
         "record": ["{name} now holds a record: {value} {stat}."],
+        "career_total": ["{name} has {value} {stat}."],
+        "award": ["{name} wins {award}."],
         "hall_of_fame": ["{name} is going into the Hall of Fame."],
     },
     "ping": {
         "default": ["{name}, check the site."],
-        "card_dealt": ["{name}, a choice card is waiting for you."],
+        "card_waiting": ["{name}, a choice card is waiting for you."],
         "challenge_done": ["{name}, your challenge is done."],
         "drafted": ["{name}, you got drafted."],
         "signed": ["{name}, you signed."],
@@ -60,7 +65,14 @@ class TemplateBook:
             except (OSError, ValueError):
                 raw = {}
             if isinstance(raw, dict):
+                for sub, items in (raw.get("situations") or {}).items():
+                    if isinstance(items, dict):
+                        items = items.get("headlines")
+                    if isinstance(items, list):
+                        pools[sub] = [v for v in items if isinstance(v, str)]
                 for key, value in raw.items():
+                    if key in ("situations", "placeholders"):
+                        continue
                     if isinstance(value, list):
                         pools[key] = [v for v in value if isinstance(v, str)]
                     elif isinstance(value, dict):

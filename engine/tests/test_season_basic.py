@@ -56,24 +56,32 @@ def test_deal_offers():
         recent = {c for h in history[-10:] for c in h}
         assert not recent & set(offers) or n >= 4
         history.append(offers)
-    assert "big" in deal_offers(CHALLENGES, {"id": "p2", "pos": "C"}, "x", [], seed="a") or True
     seen = {o for n in range(40) for o in deal_offers(CHALLENGES, {"id": "p2", "pos": "C"}, f"z{n}", [])}
     assert "big" in seen
 
 
 def test_evaluate():
-    sim_check = {"id": "c", "tier": "easy", "stat_check": {"stat": "pts", "op": ">=", "value": 30, "games": 2, "window": "sim"}}
-    lines = [{"pts": 12}, {"pts": 20}]
-    assert evaluate(sim_check, lines)["passed"]
-    assert not evaluate(sim_check, [{"pts": 40}])["passed"]
-    game_check = {"stat_check": {"stat": "pts", "op": ">=", "value": 15, "games": 2, "window": "game"}}
-    assert evaluate(game_check, [{"pts": 15}, {"pts": 9}, {"pts": 22}])["passed"]
-    assert not evaluate(game_check, [{"pts": 15}, {"pts": 9}])["passed"]
-    dd = {"stat_check": {"stat": "dd", "op": ">=", "value": 1}}
+    total = {"stat_check": {"stat": "pts", "op": ">=", "value": 30, "games": "total", "window": "sim"}}
+    assert evaluate(total, [{"pts": 12}, {"pts": 20}])["passed"]
+    assert not evaluate(total, [{"pts": 12}, {"pts": 10}])["passed"]
+    each = {"stat_check": {"stat": "pts", "op": ">=", "value": 15, "games": 2, "window": "sim"}}
+    assert evaluate(each, [{"pts": 15}, {"pts": 9}, {"pts": 22}])["passed"]
+    assert not evaluate(each, [{"pts": 15}, {"pts": 9}])["passed"]
+    assert not evaluate(each, [{"pts": 40}])["passed"]
+    dd = {"stat_check": {"stat": "dd", "op": ">=", "value": 1, "games": 1}}
     assert evaluate(dd, [{"pts": 10, "reb": 10}])["passed"]
-    wins = {"stat_check": {"stat": "wins", "op": ">=", "value": 2}}
+    wins = {"stat_check": {"stat": "wins", "op": ">=", "value": 2, "games": "total"}}
     assert evaluate(wins, [{"win": True}, {"win": True}, {"win": False}])["passed"]
     assert not evaluate(dd, [])["passed"]
+
+
+def test_at_most_checks_need_a_game_played():
+    careful = {"stat_check": {"stat": "tov", "op": "<=", "value": 2, "games": "total", "window": "sim"}}
+    assert not evaluate(careful, [])["passed"], "no games, no pass"
+    assert not evaluate(careful, [{"min": 0, "tov": 0}])["passed"], "a bench seat with no minutes is not a game"
+    assert evaluate(careful, [{"min": 0, "tov": 9}, {"min": 20, "tov": 1}])["passed"], "only played games count"
+    three = {"stat_check": {"stat": "tov", "op": "<=", "value": 0, "games": 3, "window": "sim"}}
+    assert not evaluate(three, [{"min": 20, "tov": 0}, {"min": 0, "tov": 0}, {"min": 15, "tov": 0}])["passed"]
 
 
 def test_calendar_flow():

@@ -76,6 +76,9 @@ class Journal:
     def step(self) -> Step:
         return Step.from_json(self.data["step"])
 
+    def started_epoch(self) -> float:
+        return datetime.fromisoformat(self.data["started_at"]).timestamp()
+
     def save(self) -> None:
         write_atomic(self.path, self.data)
 

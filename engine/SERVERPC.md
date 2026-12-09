@@ -22,10 +22,11 @@ Put them in `C:\claude\cheezeyverse\.env` (gitignored). Real environment variabl
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `CV_SEASON` | season adapter, `module:attr` | required |
-| `CV_STORE` | store adapter (pending player changes) | required |
-| `CV_SAVE_WRITER` | codec `SaveWriter` | required |
-| `CV_EXPORTER` | site data exporter | required |
+| `CV_SUPABASE_URL` | project URL | required |
+| `CV_SUPABASE_SERVICE_KEY` | service role key (never the anon key) | required |
+| `CV_SEASON`, `CV_STORE`, `CV_SAVE_WRITER`, `CV_EXPORTER` | adapters as `module:attr`; `off` disables one | `cv.adapters.*` (set) |
+| `CV_REHEARSED_DEPTH` | `1` allows depth chart writes on the 20 team pro save once rehearsed | 0 |
+| `CV_PRESEASON_DAYS`, `CV_REGULAR_DAYS`, `CV_PLAYOFF_DAYS`, `CV_OFFSEASON_DAYS` | calendar length; must match the real FBPB3 schedule | see `cv/config.py` |
 | `CV_DATA_DIR` | journal, lock, backups, events | `<repo>\var` |
 | `CV_DOCS_DIR` | FBPB3 documents folder holding `leaguedata` | `C:\Users\Public\Documents\GDS\Fast Break Pro Basketball 3` |
 | `CV_GAME_DIR` | folder with `FBPB3.exe` | `C:\Program Files (x86)\GDS\Fast Break Pro Basketball 3` |
@@ -71,6 +72,7 @@ python engine\run.py now         run a step now, even if today already ran
 python engine\run.py preseason   sim the preseason in one go (refuses if the calendar says otherwise)
 python engine\run.py backup      copy the three saves into var\backups
 python engine\run.py pause       stop daily runs      (resume lifts it)
+python engine\run.py watch       poll the admin page switches (sims_paused, run_now_requested); --once for one check
 python engine\run.py publish     push web\data to gh-pages
 python engine\run.py repair --discard-journal    only if status says the journal is corrupt
 ```
@@ -80,6 +82,8 @@ run holds the save lock.
 
 If a run dies, run `daily` again. It reads `var\run_journal.json`, restores any league whose save was
 cut off, and carries on. It never re-sims a league whose save is already recorded.
+
+The first run builds the universe from the three saves and writes it to Supabase (`cv2_engine_state`). Apply `db\engine.sql` first (see `db\README.md`).
 
 The Discord bot reads `var\events.jsonl` (one JSON event per line, see `cv/runner/notify.py`).
 

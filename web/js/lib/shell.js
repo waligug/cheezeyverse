@@ -29,8 +29,10 @@ export function initShell(active) {
   header.className = 'site-head';
   mount(header, html`
     <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">Cheezeyverse <small>a basketball universe</small></a>
-    <nav class="nav" aria-label="Main">${links}</nav>`);
+    <nav class="nav" aria-label="Main">${links}</nav>
+    <div class="auth-slot" id="auth-slot"></div>`);
   document.body.prepend(header);
+  import('./auth.js').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
   const foot = document.createElement('footer');
   foot.className = 'site-foot';
   foot.textContent = 'Cheezeyverse. Made for friends. Every player is made up.';

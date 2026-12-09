@@ -1,3 +1,6 @@
+from datetime import datetime, timedelta, timezone
+
+from . import points
 from .generate import overall
 from .seats import league_teams
 from .tree import prestige_gain
@@ -54,15 +57,25 @@ def make_college_offers(uni, cfg, seats):
 
 def promote(uni, player, new_level, tid, cfg):
     old = player["level"]
+    season = uni["calendar"]["season"]
     if player["friend"] and cfg.tree is not None and old in ("prep", "college"):
         claimed = player.setdefault("prestige_claimed", [])
         if old not in claimed:
             claimed.append(old)
-            prestige_gain(player, cfg.tree, old)
+            gain = prestige_gain(player, cfg.tree, old)
+            if gain:
+                points.post(uni, [points.make_entry(f"offseason-{season}", player["id"], f"prestige:{old}", gain)])
+    if player["friend"]:
+        player["respec_until"] = respec_deadline(uni, cfg)
     player["history"].append({"season": uni["calendar"]["season"], "event": "moved",
                               "from": old, "to": new_level, "team": tid})
     player["class_year"] = 1
     player["moved_season"] = uni["calendar"]["season"]
+
+
+def respec_deadline(uni, cfg):
+    now = datetime.fromisoformat(uni["now"]) if uni.get("now") else datetime(2000, 1, 1, tzinfo=timezone.utc)
+    return (now + timedelta(days=cfg.respec_days)).isoformat(timespec="seconds")
 
 
 def friend_destination(uni, player, cfg, seats, rng):
@@ -71,7 +84,7 @@ def friend_destination(uni, player, cfg, seats, rng):
     pick = offer.get("pick") if offer else None
     ordered = ([pick] if pick in options else []) + [t for t in options if t != pick]
     for tid in ordered:
-        if seats.friends_on(tid) < cfg.roster_cap - cfg.spare_target:
+        if seats.friends_on(tid) < cfg.spare_target:
             return tid
     teams = league_teams(uni, "college")
     return max(teams, key=lambda t: (fit_score(player, t, uni, seats, rng), t))

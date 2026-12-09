@@ -1,8 +1,10 @@
 from .base import Store, TABLES
 from .json_store import JsonStore
+from .gateway import MemoryGateway, RestGateway
+from .rest import HttpRest
 from .supabase_store import SupabaseStore
 
-__all__ = ["Store", "TABLES", "JsonStore", "SupabaseStore", "open_store"]
+__all__ = ["Store", "TABLES", "JsonStore", "SupabaseStore", "MemoryGateway", "RestGateway", "HttpRest", "open_store"]
 
 
 def open_store(kind=None, **kwargs):

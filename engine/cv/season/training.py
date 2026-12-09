@@ -1,113 +1,149 @@
-import math
-
 from .constants import POTENTIAL_OF, RATING_MAX
 from .util import clamp, ensure
 
-LEVEL_MOD = {"prep": 1.2, "college": 1.0, "pro": 0.8}
-AGE_MOD = ((17, 1.2), (20, 1.1), (24, 1.0), (28, 0.8), (32, 0.5), (999, 0.2))
-ABOVE_POTENTIAL_FACTOR = 0.25
-TENDENCY_STEP = 3
-BASE_REACH = 1
-MAX_REACH = 2
+DRIFT_FLOOR = 25
+BASE_OPEN = 1
+FULL_OPEN = 2
 
 
-def age_mod(age, table=AGE_MOD):
-    for limit, mod in table:
-        if age <= limit:
-            return mod
-    return table[-1][1]
+def load_training(raw):
+    return {
+        "focuses": {f["id"]: f for f in raw["focuses"]},
+        "level_mult": raw.get("level_mult", {}),
+        "age_mult": [(a["max_age"], a["mult"]) for a in raw.get("age_mult", [])],
+        "rating_mult": [(r["below"], r["mult"]) for r in raw.get("rating_mult", [])],
+        "bonus_cap": raw.get("bonus_cap", 0.5),
+        "unset_mult": raw.get("unset_mult", 1.0),
+    }
 
 
 def load_sliders(raw):
-    """Accepts styles as list or dict. Per style: tendency_targets {rating: [5 values] | {"-2".."2": v}},
-    growth_bias {rating: bias per step}."""
-    styles = raw.get("styles", raw)
-    if isinstance(styles, list):
-        styles = {s["id"]: s for s in styles}
-    out = {}
-    for sid, style in styles.items():
-        if not isinstance(style, dict):
-            continue
-        targets = {}
-        for name, spec in (style.get("tendency_targets") or style.get("tendencies") or {}).items():
-            if isinstance(spec, list):
-                spec = {str(step): value for step, value in zip(range(-2, 3), spec)}
-            targets[name] = {int(k): v for k, v in spec.items()}
-        out[sid] = {"targets": targets, "growth_bias": style.get("growth_bias", {})}
-    return out
+    styles = {s["id"]: {"plus": s.get("plus", {}), "minus": s.get("minus", {})} for s in raw["sliders"]}
+    return {"styles": styles, "drift_floor": raw.get("drift_floor", DRIFT_FLOOR)}
+
+
+
+
+def age_mult(rules, age):
+    for limit, mult in rules["age_mult"]:
+        if age <= limit:
+            return mult
+    return rules["age_mult"][-1][1] if rules["age_mult"] else 1.0
+
+
+def rating_mult(rules, rating):
+    for limit, mult in rules["rating_mult"]:
+        if rating < limit:
+            return mult
+    return rules["rating_mult"][-1][1] if rules["rating_mult"] else 1.0
+
+
+def slider_open(player):
+    return player.get("slider_open") or {}
 
 
 def slider_value(player, style):
-    reach = player.get("slider_reach", {}).get(style, BASE_REACH)
-    reach = clamp(reach, 0, MAX_REACH)
-    value = player.get("sliders", {}).get(style, 0)
-    return int(clamp(value, -reach, reach))
+    open_steps = slider_open(player).get(style, {})
+    low = -open_steps.get("minus", BASE_OPEN)
+    high = open_steps.get("plus", BASE_OPEN)
+    return int(clamp(player.get("sliders", {}).get(style, 0), low, high))
 
 
-def growth_multiplier(player, sliders, rating):
-    total = 0.0
-    for style, spec in sliders.items():
-        total += spec["growth_bias"].get(rating, 0.0) * slider_value(player, style)
-    return clamp(1.0 + total, 0.25, 2.0)
-
-
-def resolve_focus(player, week_focus=None):
-    focus = week_focus or player.get("week", {}).get("focus") or player.get("last_focus")
+def resolve_focus(player, rules=None):
+    chosen = player.get("week", {}).get("focus")
+    focus = chosen or player.get("last_focus")
+    player["focus_confirmed"] = bool(chosen)
     if focus:
         player["last_focus"] = focus
     return focus
 
 
-def rating_gain(player, rating, per_sim, sliders, level_mod=LEVEL_MOD, age_table=AGE_MOD):
-    pot_name = POTENTIAL_OF.get(rating)
-    gain = per_sim * level_mod.get(player["level"], 1.0) * age_mod(player.get("age", 20), age_table)
-    gain *= growth_multiplier(player, sliders, rating)
-    if pot_name and player["ratings"].get(rating, 0) >= player.get("potentials", {}).get(pot_name, 999):
-        gain *= ABOVE_POTENTIAL_FACTOR
-    return gain
+def focus_bonus(player, rules, focus_id):
+    owned = player.get("training_bonus", {})
+    return clamp(owned.get(focus_id, 0.0) + owned.get("all", 0.0), 0.0, rules["bonus_cap"])
 
 
-def apply_focus(player, focuses, sliders, sims=1, level_mod=LEVEL_MOD, age_table=AGE_MOD):
-    focus_id = resolve_focus(player)
-    gained = {}
-    if not focus_id or focus_id not in focuses:
-        return gained
-    focus = focuses[focus_id]
-    bonus = 1.0 + player.get("training_bonus", {}).get(focus_id, 0.0)
+def _credit(player, rating, amount, floor=1):
     accum = ensure(player, "accum", {})
+    accum[rating] = accum.get(rating, 0.0) + amount
+    whole = int(accum[rating])
+    before = player["ratings"].get(rating, 0)
+    if not whole or (whole < 0 and before <= floor):
+        return 0
+    accum[rating] -= whole
+    after = int(clamp(before + whole, floor if whole < 0 else 1, RATING_MAX))
+    player["ratings"][rating] = after
+    raise_potential(player, rating)
+    return after - before
+
+
+def raise_potential(player, rating):
+    name = POTENTIAL_OF.get(rating)
+    pots = player.get("potentials")
+    if name and pots is not None and player["ratings"][rating] > pots.get(name, 0):
+        pots[name] = player["ratings"][rating]
+
+
+def apply_focus(player, rules, sims=1):
+    focus_id = resolve_focus(player)
+    focus = rules["focuses"].get(focus_id)
+    if not focus:
+        return {}
+    gained = {}
+    scale = 1.0 if player.get("focus_confirmed") else rules["unset_mult"]
+    level = rules["level_mult"].get(player["level"], 1.0)
+    age = age_mult(rules, player.get("age", 20))
+    bonus = 1.0 + focus_bonus(player, rules, focus_id)
     for rating in focus["ratings"]:
-        accum[rating] = accum.get(rating, 0.0) + sims * bonus * rating_gain(
-            player, rating, focus["per_sim"], sliders, level_mod, age_table)
-        whole = math.floor(accum[rating] + 1e-9)
-        if whole >= 1:
-            accum[rating] -= whole
-            before = player["ratings"].get(rating, 0)
-            player["ratings"][rating] = int(clamp(before + whole, 1, RATING_MAX))
-            gained[rating] = player["ratings"][rating] - before
+        step = focus["per_sim"] * level * age * rating_mult(rules, player["ratings"].get(rating, 50)) * bonus
+        change = _credit(player, rating, sims * scale * step)
+        if change:
+            gained[rating] = change
     return gained
 
 
-def apply_tendencies(player, sliders):
+def apply_sliders(player, rules, sliders, sims=1):
     moved = {}
-    tendencies = ensure(player, "tendencies", {})
-    names = {n for spec in sliders.values() for n in spec["targets"]}
-    for name in sorted(names):
-        targets = []
-        for style, spec in sliders.items():
-            step = slider_value(player, style)
-            if step != 0 and name in spec["targets"] and step in spec["targets"][name]:
-                targets.append(spec["targets"][name][step])
-        if not targets:
+    for style, spec in sliders["styles"].items():
+        step = slider_value(player, style)
+        if not step:
             continue
-        goal = sum(targets) / len(targets)
-        current = tendencies.get(name, 50)
-        change = clamp(goal - current, -TENDENCY_STEP, TENDENCY_STEP)
-        if change:
-            tendencies[name] = round(current + change, 2)
-            moved[name] = tendencies[name]
-    return moved
+        side = spec["plus"] if step > 0 else spec["minus"]
+        for rating, per_step in side.get("growth", {}).items():
+            gain = sims * per_step * abs(step) * rating_mult(rules, player["ratings"].get(rating, 50))
+            moved[rating] = moved.get(rating, 0) + _credit(player, rating, gain)
+        for rating, per_step in side.get("drift", {}).items():
+            if player["ratings"].get(rating, 0) <= sliders["drift_floor"]:
+                continue
+            loss = sims * per_step * abs(step) * rating_mult(rules, player["ratings"].get(rating, 50))
+            moved[rating] = moved.get(rating, 0) + _credit(player, rating, loss, sliders["drift_floor"])
+    return {k: v for k, v in moved.items() if v}
 
 
-def apply_sim_training(player, focuses, sliders, sims=1, **mods):
-    gained = apply_focus(player, focuses, sliders, sims, **mods)
+def apply_tendencies(player, sliders):
+    base = ensure(player, "base_tendencies", {})
+    tendencies = ensure(player, "tendencies", {})
+    names = set(base)
+    for spec in sliders["styles"].values():
+        for side in ("plus", "minus"):
+            names |= set(spec[side].get("tendencies", {}))
+    changed = {}
+    for name in sorted(names):
+        total = base.get(name, tendencies.get(name, 50))
+        for style, spec in sliders["styles"].items():
+            step = slider_value(player, style)
+            if step:
+                side = spec["plus"] if step > 0 else spec["minus"]
+                total += side.get("tendencies", {}).get(name, 0) * abs(step)
+        total = int(clamp(round(total), 0, 100))
+        if tendencies.get(name) != total:
+            tendencies[name] = total
+            changed[name] = total
+    return changed
+
+
+def apply_sim_training(player, rules, sliders, sims=1):
+    gained = apply_focus(player, rules, sims)
+    for rating, change in apply_sliders(player, rules, sliders, sims).items():
+        gained[rating] = gained.get(rating, 0) + change
     return {"ratings": gained, "tendencies": apply_tendencies(player, sliders)}

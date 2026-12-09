@@ -8,7 +8,7 @@ from pathlib import Path
 CARDS_PATH = Path(__file__).with_name("choice_cards.json")
 EXPECTED_COUNT = 200
 LEVELS = {"prep", "college", "pro"}
-PATHS = {"shooter", "slasher", "floor_general", "big", "two_way"}
+PATHS = {"shooter", "slasher", "playmaker", "big", "stopper"}
 ROLES = {"starter", "bench", "any"}
 RATINGS = {"InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness",
            "PostDefense", "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping",

@@ -13,8 +13,7 @@ from .control import RunnerState, today_string
 from .journal import Journal, JournalCorrupt, league_plan
 from .protocols import LeagueResult
 
-EVENT_FOR_KIND = {"preseason": "preseason_done", "regular": "sim_done",
-                  "playoffs": "playoffs_done", "offseason": "offseason_done"}
+SIM_KIND = {"playoffs": "playoff"}
 EXIT_OK, EXIT_FAILED, EXIT_FATAL, EXIT_BUSY = 0, 1, 2, 3
 NO_RETRY = (NotConfigured, SeasonBoundary, WrongLeague, JournalCorrupt)
 
@@ -146,8 +145,8 @@ class Execution:
             svc.exporter.export(step, results, self.cfg.web_data_dir)
             j.done("exported")
         if not j.is_done("notified"):
-            svc.events.emit(EVENT_FOR_KIND.get(step.kind, "sim_done"), step=step.key, phase=step.kind,
-                            label=step.label, days=step.days,
+            svc.events.emit("sim_finished", f"{step.key}:finished", sim_id=step.key, kind=SIM_KIND.get(step.kind, step.kind),
+                            duration_s=round(time.time() - j.started_epoch()), label=step.label, days=step.days,
                             leagues={k: {"days": r.days_simmed, "seconds": r.seconds}
                                      for k, r in results.items()})
             j.done("notified")
@@ -166,7 +165,8 @@ def run_daily(svc: Services, force: bool = False, require_kind: str | None = Non
     try:
         journal = Journal.load(cfg.journal_path)
     except JournalCorrupt as exc:
-        svc.events.emit("run_failed", error=f"the run journal is unreadable ({exc}); "
+        svc.events.emit("sim_failed", sim_id=None, step="journal", resumable=False,
+                        error=f"the run journal is unreadable ({exc}); "
                         "check the saves, then run: run.py repair --discard-journal")
         log(f"journal unreadable: {exc}")
         return EXIT_FATAL
@@ -195,7 +195,7 @@ def run_daily(svc: Services, force: bool = False, require_kind: str | None = Non
             return EXIT_FATAL
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         journal = Journal.create(cfg.journal_path, step, f"{stamp}-{step.key}")
-        svc.events.emit("run_started", step=step.key, phase=step.kind)
+        svc.events.emit("sim_started", f"{step.key}:started", sim_id=step.key, kind=SIM_KIND.get(step.kind, step.kind))
     for attempt in (1, 2):
         try:
             Execution(svc, journal, log).run()
@@ -212,7 +212,7 @@ def run_daily(svc: Services, force: bool = False, require_kind: str | None = Non
             sleep(cfg.retry_wait_seconds)
             continue
         state.update(last_success_date=today, last_success_step=journal.data["step"]["key"],
-                     last_failure=None)
+                     last_success_at=datetime.now(timezone.utc).isoformat(timespec="seconds"), last_failure=None)
         journal.clear()
         return EXIT_OK
     return EXIT_FAILED
@@ -222,7 +222,17 @@ def _fail(svc, state, journal, exc, today, log) -> int:
     key = journal.data["step"]["key"] if journal else None
     error = f"{type(exc).__name__}: {exc}"[:500]
     log(f"run failed: {error}")
-    svc.events.emit("run_failed", step=key, error=error,
+    svc.events.emit("sim_failed", sim_id=key, step=_failed_stage(journal), error=error,
                     resumable=journal is not None, attempts=journal.data["attempts"] if journal else 0)
     state.update(last_failure={"date": today, "step": key, "error": error})
     return EXIT_FATAL if isinstance(exc, (Fatal, *NO_RETRY)) else EXIT_FAILED
+
+
+def _failed_stage(journal) -> str:
+    if journal is None:
+        return "planning"
+    for scope in [journal.data["run"], *journal.data["leagues"].values()]:
+        for stage, entry in scope.items():
+            if entry.get("state") == "started":
+                return stage
+    return "run"

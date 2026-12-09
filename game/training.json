@@ -11,7 +11,7 @@
     {"id": "athleticism", "name": "Athleticism", "blurb": "Speed, bounce and lungs.", "ratings": ["Quickness", "Jumping", "Stamina"], "per_sim": 0.26}
   ],
   "default_focus": "keep_last",
-  "unset_mult": 0.5,
+  "unset_mult": 1.0,
   "level_mult": {"prep": 1.2, "college": 1.1, "pro": 1.0},
   "age_mult": [
     {"max_age": 27, "mult": 1.0},
@@ -30,7 +30,7 @@
   "bonus_cap": 0.5,
   "rules": [
     "growth = per_sim * level_mult * age_mult * rating_mult(current rating) * (1 + sum of owned training_bonus for this focus and for 'all', capped at bonus_cap)",
-    "if the player did not confirm a focus for this sim, the last focus is kept at unset_mult",
+    "if the player did not confirm a focus for this sim, the last focus carries over at full rate (unset_mult 1.0); focus_confirmed only records whether he set it",
     "fractions accumulate per player per rating; whole points are written to the save after each sim",
     "when a rating would pass its potential, the potential is raised to match, so the game never pulls it back down",
     "slider growth and drift (game/sliders.json) go through the same accumulator and the same rating_mult"

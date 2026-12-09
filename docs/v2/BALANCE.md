@@ -47,9 +47,11 @@ Pay is the spec's: 10 a sim plus capped bonuses, so 150 to 190 a season.
    only counts `keep` (0.35). `pALL` style nodes simply list all 12 potentials.
 3. **Training:** each sim, the focus's `per_sim` (0.26 for three-rating focuses, 0.36 for two) x
    level mult x age mult x rating mult x (1 + owned `training_bonus` for that focus plus `all`,
-   capped at 0.5). If the player did not confirm a focus for that sim, the last one runs at half
-   rate (`unset_mult`). Fractions accumulate; whole points get written.
-4. **Sliders:** default range -1..+1. A `slider_range` of +1 opens +2, -1 opens -2. Each step moves
+   capped at 0.5). If the player did not confirm a focus for that sim, the last one carries over at the full
+   rate (`unset_mult` is 1.0, the owner's call: "if you don't update it, it just repeats last week's").
+   The engine keeps a `focus_confirmed` flag per sim. Fractions accumulate; whole points get written.
+4. **Sliders:** default range -1..+1. A `slider_range` of +1 opens +2, -1 opens -2 (the engine tracks each side; the db stores the
+   widest open step per style as a validation bound and a trigger recomputes it from owned nodes). Each step moves
    tendencies (3pUsage, Fouling) off the creator base, and adds per sim growth on some ratings and
    drift (a small loss) on others, through the same accumulator. Drift stops at 25. The losses are
    about the size of the gains, so a slider is a choice about where your points go, not free stats.
@@ -67,6 +69,8 @@ Pay is the spec's: 10 a sim plus capped bonuses, so 150 to 190 a season.
 - Rank = mean of the best 8 of 15 skill ratings, compared with the AI players in
   `fixtures/exports/cv-pro-aged.csv` (pro #1 95, #3 91, #10 83, #50 62) and `cv-prep-young.csv`.
   College is the halfway point of the two, an estimate.
+- Casual play in the model below assumed the old half rate for unconfirmed focus; with full carry-over
+  casual players grow somewhat faster than the table shows.
 - Strategies: **focused** (13.5 a sim, right path for his sheet, best value node first, training
   on his weakest key ratings, sliders pushed toward his ratings), **scattered** (same pay, random
   path, random nodes, random focus, no sliders), **casual** (10.7 a sim, logs in half the sims,
@@ -100,5 +104,5 @@ Pay is the spec's: 10 a sim plus capped bonuses, so 150 to 190 a season.
 - Ratings above 100 happen for focused players (best rating around 108 at 29). The soft cap keeps
   that from running away. Lower `potential_soft_cap.keep` if it looks silly in game.
 - The knobs, in order of how much they move things: node potentials on path and specialty nodes,
-  training `per_sim`, `unset_mult` (gap between daily and casual players), `potential_soft_cap`,
+  training `per_sim`, `unset_mult` (now 1.0, so no gap between daily and casual players; lower it to bring the gap back), `potential_soft_cap`,
   pay per sim.

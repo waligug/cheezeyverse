@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+import datetime
+import json
+import shutil
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+import psycopg
+from psycopg import sql
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "engine"))
+sys.path.insert(0, str(HERE.parents[1] / "engine" / "tests"))
+
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("db_run", HERE / "run.py")
+run = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(run)
+BIN, DB, PORT, RESULTS, check, start_cluster = run.BIN, run.DB, run.PORT, run.RESULTS, run.check, run.start_cluster
+
+import gateway_contract  # noqa: E402
+from cv.store import HttpRest, RestGateway, SupabaseStore  # noqa: E402
+
+
+class Reply:
+    def __init__(self, body, status=200):
+        self.status_code, self._body = status, body
+        self.text = "null" if body is None else json.dumps(body, default=str)
+
+    def json(self):
+        return json.loads(self.text)
+
+
+def plain(value):
+    if isinstance(value, uuid.UUID):
+        return str(value)
+    if isinstance(value, (datetime.datetime, datetime.date)):
+        return value.isoformat()
+    return value
+
+
+class PgSession:
+    """A tiny PostgREST stand-in: the verbs HttpRest and SupabaseStore send, executed against Postgres."""
+
+    def __init__(self, conn):
+        self.conn = conn
+
+    def request(self, method, url, params=None, json=None, headers=None, timeout=None):
+        path = url.split("/rest/v1/", 1)[1]
+        try:
+            return self.dispatch(method, path, dict(params or {}), json, (headers or {}).get("Prefer", ""))
+        except psycopg.Error as e:
+            return Reply({"message": str(e)}, 400)
+
+    def jsonb_columns(self, table):
+        rows = self.conn.execute("select column_name from information_schema.columns where table_schema = 'public' "
+                                 "and table_name = %s and data_type = 'jsonb'", [table]).fetchall()
+        return {r[0] for r in rows}
+
+    def filters(self, params):
+        parts, args = [], []
+        for col, spec in params.items():
+            if col in ("select", "order", "limit", "on_conflict"):
+                continue
+            if spec.startswith("eq."):
+                parts.append(sql.SQL("{}::text = %s").format(sql.Identifier(col)))
+                args.append(spec[3:])
+            elif spec.startswith("in.("):
+                parts.append(sql.SQL("{}::text = any(%s)").format(sql.Identifier(col)))
+                args.append(spec[4:-1].split(","))
+            elif spec.startswith("like."):
+                parts.append(sql.SQL("{}::text like %s").format(sql.Identifier(col)))
+                args.append(spec[5:].replace("*", "%"))
+            else:
+                raise psycopg.Error("unsupported filter " + spec)
+        where = sql.SQL(" where ") + sql.SQL(" and ").join(parts) if parts else sql.SQL("")
+        return where, args
+
+    def rows(self, query, args):
+        with self.conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(query, args)
+            return [{k: plain(v) for k, v in r.items()} for r in cur.fetchall()] if cur.description else []
+
+    def dispatch(self, method, path, params, body, prefer):
+        if path.startswith("rpc/"):
+            names = list(body or {})
+            call = sql.SQL("select public.{}({}) as r").format(sql.Identifier(path[4:]), sql.SQL(", ").join(
+                sql.SQL("{} => %s").format(sql.Identifier(n)) for n in names))
+            args = [Jsonb(v) if isinstance(v, (dict, list)) else v for v in body.values()]
+            rows = self.rows(call, args)
+            return Reply(rows[0]["r"] if rows else None)
+        table = sql.Identifier(path)
+        where, fargs = self.filters(params)
+        if method == "GET":
+            cols = params.get("select", "*")
+            colsql = sql.SQL("*") if cols == "*" else sql.SQL(", ").join(sql.Identifier(c) for c in cols.split(","))
+            query = sql.SQL("select {} from {}").format(colsql, table) + where
+            if "order" in params:
+                col, _, direction = params["order"].partition(".")
+                query += sql.SQL(" order by {} {}").format(sql.Identifier(col), sql.SQL(direction or "asc"))
+            if "limit" in params:
+                query += sql.SQL(" limit {}").format(sql.Literal(int(params["limit"])))
+            return Reply(self.rows(query, fargs))
+        if method == "DELETE":
+            self.rows(sql.SQL("delete from {}").format(table) + where, fargs)
+            return Reply(None)
+        if method == "PATCH":
+            sets = sql.SQL(", ").join(sql.SQL("{} = %s").format(sql.Identifier(k)) for k in body)
+            js = self.jsonb_columns(path)
+            args = [Jsonb(v) if k in js else v for k, v in body.items()] + fargs
+            return Reply(self.rows(sql.SQL("update {} set {}").format(table, sets) + where + sql.SQL(" returning *"), args))
+        rows = body if isinstance(body, list) else [body]
+        cols = list(rows[0])
+        js = self.jsonb_columns(path)
+        query = sql.SQL("insert into {} ({}) values ({})").format(
+            table, sql.SQL(", ").join(sql.Identifier(c) for c in cols), sql.SQL(", ").join(sql.Placeholder() for _ in cols))
+        if "on_conflict" in params:
+            keys = params["on_conflict"].split(",")
+            target = sql.SQL(", ").join(sql.Identifier(k) for k in keys)
+            rest = [c for c in cols if c not in keys]
+            if "ignore-duplicates" in prefer or not rest:
+                query += sql.SQL(" on conflict ({}) do nothing").format(target)
+            else:
+                query += sql.SQL(" on conflict ({}) do update set {}").format(target, sql.SQL(", ").join(
+                    sql.SQL("{} = excluded.{}").format(sql.Identifier(c), sql.Identifier(c)) for c in rest))
+        query += sql.SQL(" returning *")
+        out = []
+        for r in rows:
+            out += self.rows(query, [Jsonb(r[c]) if c in js else r[c] for c in cols])
+        return Reply(out if "representation" in prefer else None)
+
+
+def main():
+    data, sh = start_cluster()
+    try:
+        conn = psycopg.connect(f"host={data} port={PORT} user=postgres dbname=postgres", autocommit=True)
+        tree = DB.parent / "game" / "tree.json"
+        subprocess.run([sys.executable, str(DB / "seed_tree.py"), str(tree), str(data / "seed.sql")], check=True)
+        conn.execute((HERE / "auth_stub.sql").read_text())
+        for _ in range(2):
+            run.apply(conn, "schema.sql", "functions.sql", "policies.sql")
+            conn.execute((data / "seed.sql").read_text())
+            run.apply(conn, "engine.sql")
+        check("engine.sql applies twice on top of the base files", True)
+        run_tests(conn)
+        conn.close()
+    finally:
+        sh(f"{BIN}/pg_ctl -D {data}/d -m immediate stop")
+        shutil.rmtree(data, ignore_errors=True)
+    print(f"\n{RESULTS['ok']} passed, {RESULTS['fail']} failed")
+    sys.exit(1 if RESULTS["fail"] else 0)
+
+
+def make_player(conn, tag, points=5):
+    uid = str(uuid.uuid4())
+    conn.execute("insert into auth.users (id, email, raw_user_meta_data) values (%s, %s, %s)",
+                 [uid, tag + "@x.com", Jsonb({"user_name": tag})])
+    row = conn.execute(
+        "insert into cv2_players (profile_id, first_name, last_name, jersey, position, height_in, weight, status, points,"
+        " slider_ranges, ratings) values (%s, %s, 'Test', 7, 'SG', 76, 190, 'active', %s, %s, %s) returning id",
+        [uid, tag.title(), points, Jsonb({"threes": 1, "physical": 1, "gamble_defense": 1}), Jsonb({"JumpShot": 50})]).fetchone()
+    return str(row[0])
+
+
+def run_tests(conn):
+    session = PgSession(conn)
+    store = SupabaseStore(url="http://pg", key="svc", session=session)
+    store.put("state", "uni", {"a": 1})
+    store.put("state", "uni", {"a": 2})
+    check("engine state kv upserts", store.get("state", "uni") == {"a": 2})
+    check("journal insert_new is once only", store.insert_new("journal", "k:1", {"x": 1}) and not store.insert_new("journal", "k:1", {"x": 2}))
+    check("journal prefix list", [r["key"] for r in store.list("journal", "k:")] == ["k:1"])
+    store.delete("journal", "k:1")
+    check("kv delete", store.get("journal", "k:1") is None)
+
+    a, b = make_player(conn, "alpha"), make_player(conn, "bravo")
+    gw = RestGateway(HttpRest(url="http://pg", key="svc", session=session))
+    tables = ["cv2_point_ledger", "cv2_challenge_offers", "cv2_challenge_results", "cv2_choice_card_deals",
+              "cv2_college_offers", "cv2_news", "cv2_draft_picks", "cv2_draft_board"]
+
+    def count(table):
+        assert table in tables
+        return conn.execute(f"select count(*) from {table}").fetchone()[0]
+
+    gateway_contract.run(gw, check, count, [a, b])
+    row = conn.execute("select level, team, ratings->>'JumpShot', points from cv2_players where id = %s", [a]).fetchone()
+    check("db row reflects the gateway writes", row == ("college", "Duke", "55", 0), str(row))
+    bal = conn.execute("select balance_after from cv2_point_ledger where player_id = %s order by id", [a]).fetchall()
+    check("ledger balances recorded", [r[0] for r in bal] == [17, 0], str(bal))
+
+    pid = a
+    check("ledger rpc ignores a repeat", conn.execute("select public.cv2_ledger_once(%s, 3, 'x', 'r:1')", [pid]).fetchone()[0] == 3
+          and conn.execute("select public.cv2_ledger_once(%s, 3, 'x', 'r:1')", [pid]).fetchone()[0] is None)
+    check("news rpc reports a repeat", conn.execute("select public.cv2_news_once('k9', 'k', 'h')").fetchone()[0] is True
+          and conn.execute("select public.cv2_news_once('k9', 'k', 'h')").fetchone()[0] is False)
+    try:
+        conn.execute("insert into cv2_point_ledger (player_id, delta, reason, ref, balance_after) values (%s, 1, 'x', 'r:1', 1)", [pid])
+        check("unique ledger index backs the rpc", False)
+    except psycopg.errors.UniqueViolation:
+        check("unique ledger index backs the rpc", True)
+
+    nodes = conn.execute("select id, effects from cv2_tree_nodes where effects ? 'slider_range' order by id").fetchall()
+    neg = next(n for n in nodes if any(v < 0 for v in n[1]["slider_range"].values()))
+    key = next(iter(neg[1]["slider_range"]))
+    pos = next((n for n in nodes if key in n[1]["slider_range"] and all(v > 0 for v in n[1]["slider_range"].values())), None)
+    conn.execute("insert into cv2_player_nodes (player_id, node_id, cost_paid) values (%s, %s, 0)", [b, neg[0]])
+    conn.execute("update cv2_players set slider_ranges = slider_ranges where id = %s", [b])
+    got = conn.execute("select slider_ranges ->> %s from cv2_players where id = %s", [key, b]).fetchone()[0]
+    check("a negative slider node opens the second step", got == "2", str(got))
+    conn.execute("delete from cv2_player_nodes where player_id = %s", [b])
+    conn.execute("update cv2_players set slider_ranges = slider_ranges where id = %s", [b])
+    got = conn.execute("select slider_ranges ->> %s from cv2_players where id = %s", [key, b]).fetchone()[0]
+    check("no node leaves the base range", got == "1", str(got))
+
+    for who in ("anon", "authenticated"):
+        conn.execute(f"set role {who}")
+        try:
+            conn.execute("select * from cv2_engine_state")
+            check(f"{who} cannot read engine state", False)
+        except psycopg.errors.InsufficientPrivilege:
+            check(f"{who} cannot read engine state", True)
+        conn.execute("reset role")
+    conn.execute("set role service_role")
+    check("service role reads engine state", conn.execute("select count(*) from cv2_engine_state").fetchone()[0] == 1)
+    conn.execute("reset role")
+    check("pause settings seeded", conn.execute("select count(*) from cv2_settings where key in ('sims_paused', 'run_now_requested')").fetchone()[0] == 2)
+
+
+if __name__ == "__main__":
+    main()
