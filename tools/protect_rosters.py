@@ -299,7 +299,9 @@ def protect(key, dry_run=False, store_characters=None):
     def _age(pl):
         return ageout.age_of(pl, season)
 
-    free = [p for p in L.players if p.values["Team"] == -1]
+    # A free agent whose id the codec could only infer cannot be signed safely (see
+    # LeagueDat.id_verified); there are always far more free agents than short roster spots.
+    free = [p for p in L.players if p.values["Team"] == -1 and L.id_verified(p)]
     eligible = [p for p in free if cap is None or _age(p) < cap]
     pool = sorted(eligible, key=lambda p: (_age(p), p.name))
     if cap is not None and len(eligible) != len(free):

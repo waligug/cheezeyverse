@@ -29,3 +29,5 @@ universe/feats_sent.tmp
 # Local persisted panel report
 universe/offseason_last_result.json
 universe/offseason_last_result.tmp
+universe/discord_mute.flag
+site/archive/

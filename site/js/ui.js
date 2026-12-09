@@ -151,6 +151,8 @@ const MORE = [
   { href: 'players.html', label: 'Roll call' },
   { href: 'h2h.html', label: 'Head to head' },
   { href: 'cap.html', label: 'The cap' },
+  // Live site only: inside an archive (config.archiveLabel set) this relative link would 404.
+  { href: 'archive/v1/index.html', label: 'v1 archive (2026-2059)', liveOnly: true },
 ];
 
 function icon(path, size = 18) {
@@ -196,7 +198,7 @@ export function renderChrome({ active, onSignIn, onSignOut }) {
       NAV.map((n) => el('a', { href: n.href, 'aria-current': current(n.href) }, icon(n.icon), n.label))),
     el('div', { class: 'cv-nav-more' },
       el('span', { class: 'cv-nav-label' }, 'More'),
-      MORE.map((n) => el('a', { href: n.href, 'aria-current': current(n.href) }, n.label))),
+      MORE.filter((n) => !(n.liveOnly && cfg.archiveLabel)).map((n) => el('a',{ href: n.href, 'aria-current': current(n.href) }, n.label))),
     el('div', { class: 'cv-side-fill' }),
     el('a', { class: 'cv-btn cv-big cv-create', href: 'create.html', 'aria-current': current('create.html') },
       icon(ICONS.plus), 'Create a player'),

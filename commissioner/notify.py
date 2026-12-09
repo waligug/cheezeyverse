@@ -28,6 +28,15 @@ from pathlib import Path
 
 from . import settings as cfg
 
+# A FAST-FORWARD SWITCH. While this file exists every post is dropped unless the caller says
+# force=True - tools/fast_forward.py holds it for a multi-season run and posts one recap a season
+# itself, instead of a week card, a status card and a draft pick at a time for twenty years.
+MUTE_FLAG = Path(__file__).resolve().parents[1] / "universe" / "discord_mute.flag"
+
+
+def muted():
+    return MUTE_FLAG.exists()
+
 TIMEOUT = 8          # a slow webhook must not hold up the pipeline behind it
 MAX_LENGTH = 1900    # Discord rejects a message over 2000 characters outright
 
@@ -47,19 +56,21 @@ def _running_under_tests():
     return any(name.startswith("tests.") or name.startswith("test_") for name in sys.modules)
 
 
-def url(setting="DISCORD_WEBHOOK_URL"):
+def url(setting="DISCORD_WEBHOOK_URL", force=False):
+    if muted() and not force:
+        return ""
     if (_running_under_tests()
             and os.environ.get("CHEEZEYVERSE_ALLOW_TEST_DISCORD") != "1"):
         return ""
     return (cfg.get(setting, "") or "").strip()
 
 
-def post(text, log=print):
+def post(text, log=print, force=False):
     """Send one message. Returns True if Discord took it, False for every other outcome.
 
     Never raises. Never prints the webhook.
     """
-    target = url()
+    target = url(force=True) if force else url()
     if not target:
         return False
     body = str(text).strip()
@@ -67,7 +78,7 @@ def post(text, log=print):
         return False
     if len(body) > MAX_LENGTH:
         body = body[:MAX_LENGTH - 1] + "…"
-    return _send({"content": body}, log)
+    return _send({"content": body}, log, force=force)
 
 
 def post_embed(embed, text=None, log=print):
@@ -83,8 +94,11 @@ def post_embed(embed, text=None, log=print):
     return _send(payload, log)
 
 
-def _send(payload, log=print, setting="DISCORD_WEBHOOK_URL"):
-    target = url() if setting == "DISCORD_WEBHOOK_URL" else url(setting)
+def _send(payload, log=print, setting="DISCORD_WEBHOOK_URL", force=False):
+    if setting == "DISCORD_WEBHOOK_URL":
+        target = url(force=True) if force else url()
+    else:
+        target = url(setting, force=True) if force else url(setting)
     if not target:
         return False
     request = urllib.request.Request(

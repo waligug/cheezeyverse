@@ -765,7 +765,8 @@ def apply(key, season, store=None, save_path=None, dry_run=False, log=print, see
     # the pro league now carries our outgoing college seniors into. `tools/protect_rosters.py`
     # already had this right, selecting `== -1` for the same job; the two disagreed and this was
     # the side that was wrong.
-    pool = sorted((p for p in L.players if p.values["Team"] == -1 and p.name not in keep),
+    pool = sorted((p for p in L.players if p.values["Team"] == -1 and p.name not in keep
+                   and L.id_verified(p)),            # an inferred id cannot go into a roster array
                   key=lambda p: -age_of(p, season))
     taken = {p.name for p in L.players}
     for t in sorted(teams):
@@ -822,7 +823,11 @@ def apply(key, season, store=None, save_path=None, dry_run=False, log=print, see
     if registered or dropped:
         log(f"   {key}: manifest now names {len(registered)} new filler(s), "
             f"{len(dropped)} stale row(s) dropped")
-    if not dry_run and (retired or arrived or rebased):
+    # CAMP CUTS ARE A WRITE TOO. When the pre-rollover pass has already retired the over-age,
+    # the post-rollover pass has nobody to retire and nobody to sign - only the training-camp
+    # extras to cut - and leaving them out of this test threw the cuts away unsaved. The 2040
+    # offseason stopped on it: 20-man college rosters, "age-out did not hold".
+    if not dry_run and (retired or arrived or rebased or camp_cuts or registered or dropped):
         L.save(backup_dir=BACKUPS)
         # AFTER the save, never before: a manifest pointing at a date the save does not have is a
         # slot nobody can claim or refill.

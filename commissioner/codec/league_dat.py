@@ -245,6 +245,7 @@ class LeagueDat:
         are recovered from the team roster arrays: records are written in ascending id order, the teams'
         arrays appear in ascending team-id order, and every player's own Team field says which team he is on.
         Matching those three facts pins each rostered record's id; the rest are interpolated."""
+        self._unverified_ids = set()
         override = getattr(self, "_id_override", None)
         if override and len(override) == len(players):
             for p, pid in zip(players, override):
@@ -324,18 +325,46 @@ class LeagueDat:
             # Not an error. It means this save's records are not in global id order, which is
             # exactly the case the old code could not read at all. Worth knowing it happened.
             self._global_id_order = False
-        taken = set(ids)
+        try:
+            self._assign_unrostered(players, set(ids))
+        except CodecError as first:
+            # THE GREEDY PASS CAN STARVE ITSELF. It walks the file once and an unmarked record
+            # takes the lowest free number between its neighbours - which may be the id the NEXT
+            # record carries. Every record after it is then pushed up one until somebody has
+            # nowhere left: CV_Pro, 2056, "no id left for Jerrell Thomas: the gap between 47 and
+            # 48 is full", after Eddie Mickle (no marker) took Sterling McGinley's 45. The roster
+            # arrays were fine. That stopped every read of the save.
+            #
+            # Only on that failure, so a save that parses today keeps exactly the ids it has:
+            # first every record that carries its own id gets it (bounded by the ROSTERED
+            # neighbours, whose ids are pinned), then the unmarked ones fill what is left. The
+            # ids filled in are recorded as unverified and sign() refuses them - a wrong id on a
+            # free agent is harmless until it is written into a roster array.
+            for p in players:
+                if p.values["Team"] < 1:
+                    p.id = 0
+            self._assign_unrostered_two_pass(players, set(ids), first)
+        self.by_id = {p.id: p for p in players}
+        self._roster_choice = dict(zip(sorted(counts), chosen))
+
+    def _own_ids(self, p, lo, hi, taken):
+        """The (id, id) markers this record carries in (lo, hi) that nobody holds yet."""
+        out = []
+        for o in range(p.S - 60, p.S - 2, 2):
+            a, b = struct.unpack_from("<2h", self.data, o)
+            if a == b and lo < a < hi and a not in taken:
+                out.append(a)
+        return out
+
+    def _assign_unrostered(self, players, taken):
         for i, p in enumerate(players):  # free agents and draft-pool players sit between rostered records
             if p.id:
                 continue
             lo = max((q.id for q in players[:i] if q.id), default=0)
             hi = min((q.id for q in players[i + 1:] if q.id), default=lo + 1000)
             # the record carries its own id as an (id, id) int16 pair shortly before the name
-            found = None
-            for o in range(p.S - 60, p.S - 2, 2):
-                a, b = struct.unpack_from("<2h", self.data, o)
-                if a == b and lo < a < hi and a not in taken:
-                    found = a
+            own = self._own_ids(p, lo, hi, taken)
+            found = own[-1] if own else None
             if found is None:
                 # No free number between its neighbours. That used to raise StopIteration out of
                 # a generator, which says nothing at all about what went wrong.
@@ -346,8 +375,43 @@ class LeagueDat:
                     "arrays are probably not the ones this file actually uses.")
             p.id = found
             taken.add(p.id)
-        self.by_id = {p.id: p for p in players}
-        self._roster_choice = dict(zip(sorted(counts), chosen))
+
+    def _assign_unrostered_two_pass(self, players, taken, first):
+        def pinned(i):
+            lo = max((q.id for q in players[:i] if q.values["Team"] >= 1), default=0)
+            hi = min((q.id for q in players[i + 1:] if q.values["Team"] >= 1), default=lo + 1000)
+            return lo, hi
+
+        for i, p in enumerate(players):
+            if p.id:
+                continue
+            own = self._own_ids(p, *pinned(i), taken)
+            if own:
+                p.id = own[-1]
+                taken.add(p.id)
+        for i, p in enumerate(players):
+            if p.id:
+                continue
+            lo = max((q.id for q in players[:i] if q.id), default=0)
+            hi = min((q.id for q in players[i + 1:] if q.id), default=lo + 1000)
+            found = next((v for v in range(lo + 1, hi) if v not in taken), None)
+            if found is None:
+                plo, phi = pinned(i)
+                found = next((v for v in range(plo + 1, phi) if v not in taken), None)
+            if found is None:
+                raise CodecError(f"{first} (and the two-pass recovery found no id for {p.name} either)")
+            p.id = found
+            taken.add(found)
+            self._unverified_ids.add(found)
+
+    def id_verified(self, pl):
+        """False when this player's id was filled in by the two-pass recovery, not read off him."""
+        return pl.id not in getattr(self, "_unverified_ids", ())
+
+    def _require_verified_id(self, pl):
+        if not self.id_verified(pl):
+            raise CodecError(f"{pl.name}'s id {pl.id} is inferred, not read from his record - "
+                             "refusing to write it into a roster array")
 
     # ---- team structures -------------------------------------------------------------------
     # Membership lives in three places per team (see CONVENTIONS.md): the roster dynamic array in the team
@@ -690,6 +754,7 @@ class LeagueDat:
         self._require_exact_depth("sign a player")
         if pl.values["Team"] >= 1:
             raise CodecError(f"{pl.name} is already on team {pl.values['Team']}")
+        self._require_verified_id(pl)
         info = self.teams()[t]
         lineup = list(struct.unpack_from(f"<{self.LINEUP_SLOTS}h", self.data, info["lineup_at"]))
         blk = info["depth_at"][pl.values["Position"] - 1]
@@ -732,6 +797,7 @@ class LeagueDat:
         for pl, t in assignments:
             if pl.values["Team"] >= 1:
                 raise CodecError(f"{pl.name} is already on team {pl.values['Team']}")
+            self._require_verified_id(pl)
             info = teams[t]
             lineup = list(struct.unpack_from(f"<{self.LINEUP_SLOTS}h", self.data,
                                              info["lineup_at"]))

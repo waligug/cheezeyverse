@@ -239,7 +239,7 @@ class FBPB3:
         sx, sy = r0.left + xy[0], r0.top + xy[1]
         if real:  # VB6 owner-drawn labels/grids only react to real mouse input; posted messages are ignored
             with self._foreground():  # the click lands on whatever window is topmost, so force ours up
-                mouse.click(coords=(sx, sy))
+                self._real_click(sx, sy)
             time.sleep(wait)
             return
         best = None
@@ -260,10 +260,40 @@ class FBPB3:
             # windowless VB6 labels (e.g. the Tools screen) are only hit-tested from real mouse input,
             # so the window has to be genuinely on top for the duration of the click
             with self._foreground():
-                mouse.click(coords=(sx, sy))
+                self._real_click(sx, sy)
         else:
             target.click(coords=(cx, cy))
         time.sleep(wait)
+
+    # A DESKTOP SWITCH MID-CLICK. When a Remote Desktop connection takes the session (or the
+    # session keeper tscons it back to the console) there is an instant with no input desktop,
+    # and pywinauto raises "There is no active desktop required for moving mouse cursor!" from
+    # the mouse MOVE - before any button goes down. On 2026-11-26 that ended a fast-forward
+    # playoff run 39 days in, at the exact second somebody connected over RDP. The click never
+    # happened, so waiting for the desktop to come back and making it again is exactly-once.
+    DESKTOP_WAIT = 120
+    CLICK_ATTEMPTS = 5
+
+    def _real_click(self, sx, sy):
+        import win32gui
+        for attempt in range(self.CLICK_ATTEMPTS):
+            try:
+                mouse.click(coords=(sx, sy))
+                return
+            except RuntimeError as exc:
+                if "no active desktop" not in str(exc) or attempt == self.CLICK_ATTEMPTS - 1:
+                    raise
+            deadline = time.monotonic() + self.DESKTOP_WAIT
+            while time.monotonic() < deadline:
+                time.sleep(3)
+                if win32gui.GetForegroundWindow() != 0 or recover_desktop(timeout=20):
+                    break
+            time.sleep(3)           # let the desktop settle before trying the same click again
+            hwnd = self.main.handle
+            try:
+                win32gui.SetForegroundWindow(hwnd)
+            except Exception:       # noqa: BLE001 - the topmost flag from _foreground still holds
+                pass
 
     @contextmanager
     def _foreground(self):
