@@ -50,8 +50,8 @@ Pay is the spec's: 10 a sim plus capped bonuses, so 150 to 190 a season.
    capped at 0.5). If the player did not confirm a focus for that sim, the last one carries over at the full
    rate (`unset_mult` is 1.0, the owner's call: "if you don't update it, it just repeats last week's").
    The engine keeps a `focus_confirmed` flag per sim. Fractions accumulate; whole points get written.
-4. **Sliders:** default range -1..+1. A `slider_range` of +1 opens +2, -1 opens -2 (the engine tracks each side; the db stores the
-   widest open step per style as a validation bound and a trigger recomputes it from owned nodes). Each step moves
+4. **Sliders:** default range -1..+1. A `slider_range` of +1 opens +2, -1 opens -2 (the engine tracks each side; the db stores `{lo, hi}` per style and
+   `cv2_slider_ranges` recomputes it from owned nodes). Each step moves
    tendencies (3pUsage, Fouling) off the creator base, and adds per sim growth on some ratings and
    drift (a small loss) on others, through the same accumulator. Drift stops at 25. The losses are
    about the size of the gains, so a slider is a choice about where your points go, not free stats.

@@ -166,6 +166,8 @@ def step_reset_records(uni, cfg):
         team["wins"] = team["losses"] = 0
     uni["offers"] = {}
     uni["declares"] = []
+    for p in uni["players"].values():
+        p["declare_early"] = False
     return {}
 
 

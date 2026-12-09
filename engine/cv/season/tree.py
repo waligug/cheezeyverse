@@ -1,5 +1,5 @@
 from .constants import POTENTIAL_OF, RATING_MAX
-from .training import BASE_OPEN, FULL_OPEN, raise_potential
+from .training import BASE_RANGE, WIDE_RANGE, raise_potential
 from .util import clamp, ensure
 
 SOFT_CAP = {"above": 100, "keep": 0.35}
@@ -49,13 +49,14 @@ def _shift(player, effects, sign, tree):
         player["aging"] = round(min(tree["aging_cap"], max(0.0, player.get("aging", 0.0) + sign * effects["aging"])), 6)
 
 
-def recompute_slider_open(player, tree):
-    opened = {}
+def recompute_slider_ranges(player, tree):
+    ranges = {}
     for node_id in player.get("applied_nodes", []):
         for style, delta in tree["nodes"].get(node_id, {}).get("effects", {}).get("slider_range", {}).items():
-            side = opened.setdefault(style, {"plus": BASE_OPEN, "minus": BASE_OPEN})
-            side["plus" if delta > 0 else "minus"] = FULL_OPEN
-    player["slider_open"] = opened
+            span = ranges.setdefault(style, dict(BASE_RANGE))
+            side = "hi" if delta > 0 else "lo"
+            span[side] = WIDE_RANGE[side]
+    player["slider_ranges"] = ranges
 
 
 def apply_pending(player, tree):
@@ -77,7 +78,7 @@ def apply_pending(player, tree):
         applied.append(node_id)
         newly.append(node_id)
     if newly or removed:
-        recompute_slider_open(player, tree)
+        recompute_slider_ranges(player, tree)
     return newly
 
 
@@ -86,12 +87,16 @@ def points_spent(player, tree, level=None):
     return sum(n["cost"] for n in nodes if level is None or n["level"] == level)
 
 
+def is_path_node(node):
+    return node.get("path") != "core" or node.get("kind") in ("path", "specialty", "signature")
+
+
 def respec(player, tree, level):
     fee = tree["respec_cost"].get(level)
     if fee is None:
         raise ValueError(f"no respec at {level}")
     removed = [n for n in player.get("nodes", []) if n in tree["nodes"]
-               and tree["nodes"][n]["level"] == level and tree["nodes"][n].get("path") != "core"]
+               and tree["nodes"][n]["level"] == level and is_path_node(tree["nodes"][n])]
     refund = sum(tree["nodes"][n]["cost"] for n in removed)
     player["nodes"] = [n for n in player["nodes"] if n not in removed]
     apply_pending(player, tree)

@@ -73,7 +73,7 @@ create table if not exists public.cv2_tree_meta (
 
 create table if not exists public.cv2_tree_nodes (
   id text primary key,
-  kind text not null default 'node' check (kind in ('node','signature')),
+  kind text not null default 'node' check (kind in ('node','path','specialty','signature')),
   level text not null check (level in ('prep','college','pro')),
   path text,
   specialty text,
@@ -87,6 +87,9 @@ create table if not exists public.cv2_tree_nodes (
   sort int not null default 0
 );
 
+alter table public.cv2_tree_nodes drop constraint if exists cv2_tree_nodes_kind_check;
+alter table public.cv2_tree_nodes add constraint cv2_tree_nodes_kind_check check (kind in ('node','path','specialty','signature'));
+
 create table if not exists public.cv2_player_nodes (
   player_id uuid not null references public.cv2_players(id) on delete cascade,
   node_id text not null references public.cv2_tree_nodes(id),
@@ -94,6 +97,11 @@ create table if not exists public.cv2_player_nodes (
   bought_at timestamptz not null default now(),
   primary key (player_id, node_id)
 );
+
+alter table public.cv2_players add column if not exists ratings_prev jsonb not null default '{}'::jsonb;
+alter table public.cv2_players add column if not exists public_id text;
+alter table public.cv2_players add column if not exists last_focus text;
+alter table public.cv2_players add column if not exists declare_early boolean not null default false;
 
 create table if not exists public.cv2_challenge_offers (
   sim_id bigint not null references public.cv2_sims(id) on delete cascade,

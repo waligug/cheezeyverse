@@ -87,6 +87,54 @@ def call(conn, fn, *args):
     return conn.execute(f"select public.{fn}({marks})", [psycopg.types.json.Jsonb(a) if isinstance(a, (dict, list)) else a for a in args]).fetchone()[0]
 
 
+def load_nodes(conn):
+    cols = ["id", "kind", "level", "path", "specialty", "cost", "requires", "excludes", "effects", "sort"]
+    rows = conn.execute(f"select {', '.join(cols)} from cv2_tree_nodes where active order by sort, id").fetchall()
+    return {r[0]: dict(zip(cols, r)) for r in rows}
+
+
+def pick_nodes(nodes):
+    plain = [n for n in nodes.values() if n["kind"] != "signature"]
+    pick = {}
+    pick["core"] = min((n for n in plain if n["path"] == "core" and n["level"] == "prep" and not n["requires"]
+                        and "slider_range" not in n["effects"]), key=lambda n: (n["cost"], n["sort"]))
+    pick["path"] = next(n for n in plain if n["level"] == "prep" and n["path"] not in (None, "core") and not n["requires"]
+                        and n["effects"].get("slider_range"))
+    path = pick["path"]["path"]
+    pick["other"] = next(n for n in plain if n["level"] == "prep" and n["path"] not in (None, "core", path) and not n["requires"])
+    pair = next((a, nodes[b]) for a in plain if a["level"] == "prep" and a["path"] == path and a["id"] != pick["path"]["id"]
+                for b in a["excludes"] if b in nodes and nodes[b]["level"] == "prep" and nodes[b]["path"] == path)
+    pick["a"], pick["b"] = pair
+    specs = [n for n in plain if n["level"] == "college" and n["specialty"] and n["path"] == path and n["requires"] == [pick["path"]["id"]]]
+    pick["spec1"] = specs[0]
+    pick["spec2"] = next(n for n in specs if n["specialty"] != specs[0]["specialty"])
+    sigs = [n for n in nodes.values() if n["kind"] == "signature"]
+    pick["sig_path"] = next(n for n in sigs if n["path"] == path)
+    pick["sig_any"] = next(n for n in sigs if n["path"] in ("any", "core"))
+    pick["core_slider"] = next((n for n in plain if n["path"] == "core" and n["level"] == "prep" and "slider_range" in n["effects"]), None)
+    return pick
+
+
+def expected_ranges(nodes, owned):
+    out = {k: {"lo": -1, "hi": 1} for k in ["threes", "attack_rim", "post_up", "pass_first", "crash_boards", "gamble_defense", "physical"]}
+    for nid in owned:
+        for style, step in nodes[nid]["effects"].get("slider_range", {}).items():
+            out[style]["hi" if step > 0 else "lo"] = 2 if step > 0 else -2
+    return out
+
+
+def buy_requires(conn, nodes, node):
+    for req in node["requires"]:
+        if req not in call(conn, "cv2_me")["nodes"]:
+            buy_requires(conn, nodes, nodes[req])
+            call(conn, "cv2_buy_node", req)
+
+
+def buy_chain(conn, nodes, node):
+    buy_requires(conn, nodes, node)
+    return call(conn, "cv2_buy_node", node["id"])
+
+
 def main():
     data, sh = start_cluster()
     try:
@@ -123,7 +171,7 @@ def run_tests(conn, fixture):
 
     as_user(conn, alice)
     p = call(conn, "cv2_create_player", good_payload())
-    check("create_player happy path", p["first_name"] == "Marcus" and p["status"] == "pending" and p["level"] == "prep" and p["slider_ranges"]["threes"] == 1)
+    check("create_player happy path", p["first_name"] == "Marcus" and p["status"] == "pending" and p["level"] == "prep" and p["slider_ranges"]["threes"] == {"lo": -1, "hi": 1})
     check("create_player normalizes sliders", p["sliders"]["threes"] == 1 and p["sliders"]["pass_first"] == 0)
     expect_error(conn, "second player refused", "already have a player", "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(good_payload())])
 
@@ -159,44 +207,61 @@ def run_tests(conn, fixture):
     check("second user can create a player (profile ensured)", pb["jersey"] == 0)
     as_admin(conn)
     conn.execute("select cv2_ledger_add(%s, 50, 'test')", [pb["id"]])
+    nodes = load_nodes(conn)
+    pk = pick_nodes(nodes)
+    path = pk["path"]["path"]
+    style, step = next(iter(pk["path"]["effects"]["slider_range"].items()))
+    wide = 2 if step > 0 else -2
     as_user(conn, bob)
-    expect_error(conn, "requirement not met refused", "earlier skills", "select public.cv2_buy_node('shooter.p.01')")
+    expect_error(conn, "requirement not met refused", "earlier skills", "select public.cv2_buy_node(%s)", [pk["a"]["id"]])
 
     as_admin(conn)
     conn.execute("update cv2_players set status = 'active', team = 'Hawks' where id = %s", [p["id"]])
     expect_buy = lambda name, needle, node: (as_user(conn, alice), expect_error(conn, name, needle, "select public.cv2_buy_node(%s)", [node]))
-    expect_buy("buy with no points refused", "you have 0", "shooter.p.00")
+    expect_buy("buy with no points refused", "you have 0", pk["path"]["id"])
     as_admin(conn)
-    conn.execute("select cv2_ledger_add(%s, 30, 'test', null, null)", [p["id"]])
+    conn.execute("select cv2_ledger_add(%s, 5000, 'test', null, null)", [p["id"]])
     as_user(conn, alice)
-    r = call(conn, "cv2_buy_node", "core.p.01")
-    check("core node buy keeps path empty and charges", r["points"] == 28 and r["path"] is None)
-    r = call(conn, "cv2_buy_node", "shooter.p.00")
-    check("path node sets path and widens slider range", r["path"] == "shooter" and r["slider_ranges"]["threes"] == 2 and r["points"] == 24, str(r))
-    expect_buy("duplicate buy refused", "already own", "shooter.p.00")
-    expect_buy("other path refused", "shooter path", "slasher.p.00")
+    r = call(conn, "cv2_buy_node", pk["core"]["id"])
+    check("core node buy keeps path empty and charges", r["points"] == 5000 - pk["core"]["cost"] and r["path"] is None, str(r))
+    before = r["points"]
+    r = call(conn, "cv2_buy_node", pk["path"]["id"])
+    want = {"lo": -2, "hi": 1} if wide < 0 else {"lo": -1, "hi": 2}
+    check("path node sets path and opens one side of the slider range", r["path"] == path and r["slider_ranges"][style] == want
+          and r["points"] == before - pk["path"]["cost"], str(r))
+    expect_buy("duplicate buy refused", "already own", pk["path"]["id"])
+    expect_buy("other path refused", "cannot be taken" if pk["other"]["id"] in pk["path"]["excludes"] else f"{path} path", pk["other"]["id"])
     expect_buy("unknown node refused", "does not exist", "nope")
-    expect_buy("college node at prep refused", "college level", "shooter.c.sniper")
-    call(conn, "cv2_buy_node", "shooter.p.01")
-    expect_buy("excluded node refused", "cannot be taken", "shooter.p.02")
+    expect_buy("college node at prep refused", "college level", pk["spec1"]["id"])
+    if pk["core_slider"]:
+        buy_chain(conn, nodes, pk["core_slider"])
+    buy_chain(conn, nodes, pk["a"])
+    as_user(conn, alice)
+    buy_requires(conn, nodes, pk["b"])
+    expect_buy("excluded node refused", "cannot be taken", pk["b"]["id"])
     as_admin(conn)
     conn.execute("update cv2_players set level = 'college' where id = %s", [p["id"]])
     as_user(conn, alice)
-    r = call(conn, "cv2_buy_node", "shooter.c.sniper")
-    check("specialty node sets specialty", r["specialty"] == "shooter.sniper" and r["points"] == 12, str(r))
-    expect_buy("second specialty refused", "different specialty", "shooter.c.mover")
-    expect_buy("signature above level refused", "pro level", "sig.deep-range")
+    r = buy_chain(conn, nodes, pk["spec1"])
+    check("specialty node sets specialty", r["specialty"] == pk["spec1"]["specialty"], str(r))
+    needle = "cannot be taken" if pk["spec1"]["id"] in pk["spec2"]["excludes"] or pk["spec2"]["id"] in pk["spec1"]["excludes"] else "different specialty"
+    buy_requires(conn, nodes, pk["spec2"])
+    expect_buy("second specialty refused", needle, pk["spec2"]["id"])
+    expect_buy("signature above level refused", "pro level", pk["sig_path"]["id"])
     as_admin(conn)
     conn.execute("update cv2_players set level = 'pro' where id = %s", [p["id"]])
     as_user(conn, alice)
-    r = call(conn, "cv2_buy_node", "sig.deep-range")
-    check("signature sets signature", r["signature"] == "sig.deep-range")
-    expect_buy("second signature refused", "already picked a signature", "sig.anywhere")
+    r = call(conn, "cv2_buy_node", pk["sig_path"]["id"])
+    check("signature sets signature", r["signature"] == pk["sig_path"]["id"], str(r))
+    expect_buy("second signature refused", "already picked a signature", pk["sig_any"]["id"])
     as_admin(conn)
     conn.execute("update cv2_players set level = 'college' where id = %s", [p["id"]])
     ledger = conn.execute("select count(*), sum(delta) from cv2_point_ledger where player_id = %s", [p["id"]]).fetchone()
     pts = conn.execute("select points from cv2_players where id = %s", [p["id"]]).fetchone()[0]
     check("ledger sums to balance", ledger[1] == pts, f"{ledger} vs {pts}")
+    owned_alice = [r[0] for r in conn.execute("select node_id from cv2_player_nodes where player_id = %s", [p["id"]]).fetchall()]
+    check("player_nodes ranges match the owned nodes", conn.execute("select slider_ranges from cv2_players where id = %s", [p["id"]]).fetchone()[0]
+          == expected_ranges(nodes, owned_alice))
 
     as_user(conn, alice)
     expect_error(conn, "week refused with no sim", "No sim is scheduled", "select public.cv2_set_week('x', null, null)")
@@ -205,14 +270,16 @@ def run_tests(conn, fixture):
     conn.execute("insert into cv2_challenge_offers (sim_id, player_id, challenge_id, tier, text) values (%s, %s, 'ch1', 'easy', 'Score 10')", [sim, p["id"]])
     conn.execute("update cv2_settings set value = '[\"shooting\",\"defense\"]' where key = 'focus_ids'")
     as_user(conn, alice)
-    r = call(conn, "cv2_set_week", "shooting", "ch1", {"threes": 2, "physical": 0})
-    check("set_week happy path", r["training_focus"] == "shooting" and r["sliders"]["threes"] == 2 and r["sliders"]["physical"] == 0, str(r))
+    closed = next(k for k, v in expected_ranges(nodes, owned_alice).items() if v == {"lo": -1, "hi": 1})
+    r = call(conn, "cv2_set_week", "shooting", "ch1", {style: wide, closed: 0})
+    check("set_week happy path", r["training_focus"] == "shooting" and r["sliders"][style] == wide and r["sliders"][closed] == 0, str(r))
     expect_error(conn, "week refuses unknown focus", "training focus", "select public.cv2_set_week('juggling', null, null)")
     expect_error(conn, "week refuses unoffered challenge", "not offered", "select public.cv2_set_week('shooting', 'ch9', null)")
-    expect_error(conn, "week refuses slider past range", "can only go", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({"physical": 2})])
+    expect_error(conn, "week refuses slider past range", "can only go", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({closed: 2})])
+    expect_error(conn, "week refuses the closed side", "can only go", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({style: -wide})])
     expect_error(conn, "week refuses unknown slider", "Unknown slider", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({"foo": 1})])
     r = call(conn, "cv2_set_week", "defense", None, None)
-    check("set_week keeps sliders when none sent", r["sliders"]["threes"] == 1 and r["challenge_id"] is None, str(r))
+    check("set_week keeps sliders when none sent", r["sliders"][style] == good_payload()["sliders"].get(style, 0) and r["challenge_id"] is None, str(r))
     as_admin(conn)
     conn.execute("update cv2_sims set scheduled_at = now() - interval '1 minute' where id = %s", [sim])
     as_user(conn, alice)
@@ -257,17 +324,48 @@ def run_tests(conn, fixture):
     conn.execute("update cv2_players set respec_until = now() + interval '2 days' where id = %s", [p["id"]])
     conn.execute("update cv2_players set level = 'college' where id = %s", [p["id"]])
     before = conn.execute("select points from cv2_players where id = %s", [p["id"]]).fetchone()[0]
-    spent = conn.execute("select sum(cost_paid) from cv2_player_nodes where player_id = %s", [p["id"]]).fetchone()[0]
+    owned_now = [r[0] for r in conn.execute("select node_id from cv2_player_nodes where player_id = %s", [p["id"]]).fetchall()]
+    dropped = [n for n in owned_now if nodes[n]["path"] != "core" or nodes[n]["kind"] != "node"]
+    kept = [n for n in owned_now if n not in dropped]
+    spent = sum(nodes[n]["cost"] for n in dropped)
+    cost = conn.execute("select (value ->> 'college')::int from cv2_settings where key = 'respec_cost'").fetchone()[0]
     as_user(conn, alice)
     r = call(conn, "cv2_respec")
-    cost = 10 if fixture else r["cost"]
-    check("respec refunds nodes and charges cost", r["refunded"] == spent and r["points"] == before + spent - cost, str(r))
+    check("respec refunds path nodes and charges cost", r["refunded"] == spent and r["points"] == before + spent - cost, str(r))
     me = call(conn, "cv2_me")
-    check("respec clears path, nodes, specialty, signature", me["player"]["path"] is None and me["nodes"] == [] and me["player"]["signature"] is None)
-    check("respec resets slider ranges and clamps sliders", me["player"]["slider_ranges"]["threes"] == 1 and me["week"]["sliders"]["threes"] <= 1, str(me["week"]))
+    check("respec keeps core nodes", sorted(me["nodes"]) == sorted(kept) and pk["core"]["id"] in me["nodes"], str(me["nodes"]))
+    check("respec clears path, specialty, signature", me["player"]["path"] is None and me["player"]["specialty"] is None and me["player"]["signature"] is None)
+    check("respec recomputes slider ranges from kept nodes", me["player"]["slider_ranges"] == expected_ranges(nodes, kept), str(me["player"]["slider_ranges"]))
+    check("respec clamps sliders", all(me["player"]["slider_ranges"][k]["lo"] <= v <= me["player"]["slider_ranges"][k]["hi"]
+                                       for k, v in {**me["player"]["sliders"], **me["week"]["sliders"]}.items()), str(me["week"]))
     expect_error(conn, "respec only once per window", "short time", "select public.cv2_respec()")
 
     check("cv2_me returns player and next sim", me["player"]["id"] == p["id"] and me["next_sim"]["id"] == sim and len(me["ledger"]) > 0)
+    check("cv2_me returns last_focus, ratings_prev, public_id", all(k in me["player"] for k in ("last_focus", "ratings_prev", "public_id")), str(list(me["player"])))
+
+    as_admin(conn)
+    conn.execute("update cv2_players set public_id = 'p_abcd1234', last_focus = 'shooting', ratings_prev = %s where id = %s",
+                 [psycopg.types.json.Jsonb({"JumpShot": 49}), p["id"]])
+    as_user(conn, alice)
+    pl = call(conn, "cv2_me")["player"]
+    check("cv2_me carries the engine-filled fields", (pl["public_id"], pl["last_focus"], pl["ratings_prev"]) == ("p_abcd1234", "shooting", {"JumpShot": 49}), str(pl))
+    expect_error(conn, "declare refused outside the window", "not open", "select public.cv2_declare_early(true)")
+    as_admin(conn)
+    conn.execute("update cv2_sims set kind = 'offseason' where id = %s", [sim])
+    as_user(conn, alice)
+    check("declare window flag in cv2_me", call(conn, "cv2_me")["declare_open"] is True)
+    check("declare early works for a college player in the window", call(conn, "cv2_declare_early", True)["declare_early"] is True
+          and call(conn, "cv2_me")["player"]["declare_early"] is True)
+    check("declare early can be taken back", call(conn, "cv2_declare_early", False)["declare_early"] is False)
+    as_user(conn, bob)
+    expect_error(conn, "declare refused for a prep player", "college", "select public.cv2_declare_early(true)")
+    as_admin(conn)
+    conn.execute("update cv2_sims set kind = 'regular' where id = %s", [sim])
+    conn.execute("update cv2_players set level = 'pro' where id = %s", [pb["id"]])
+    conn.execute("select cv2_ledger_add(%s, 1000, 'test')", [pb["id"]])
+    as_user(conn, bob)
+    r = call(conn, "cv2_buy_node", pk["sig_any"]["id"])
+    check("a signature for any path is buyable with no path", r["signature"] == pk["sig_any"]["id"] and r["path"] is None, str(r))
 
     as_user(conn, bob)
     n = conn.execute("select count(*) from cv2_point_ledger where player_id = %s", [p["id"]]).fetchone()[0]

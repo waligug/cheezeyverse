@@ -51,13 +51,20 @@ def sync_from_row(friend, row, week, season_sim_db_id=None):
     friend["sliders"] = {k: int(v) for k, v in sliders.items()}
     friend["week"] = {"focus": focus, "challenge_pick": challenge}
     friend["college_pick"] = row.get("college_pick")
+    friend["declare_early"] = bool(row.get("declare_early"))
     if row.get("status") == "retired" and friend["status"] != "retired":
         friend["status"] = "retired"
     return friend
 
 
+def player_ratings(friend):
+    return {**friend["ratings"], **friend.get("tendencies", {})}
+
+
 def player_update(friend, respec_until=None):
-    update = {"ratings": {**friend["ratings"], **friend.get("tendencies", {})},
+    ratings = player_ratings(friend)
+    update = {"ratings": ratings, "ratings_prev": friend.get("ratings_last") or ratings, "public_id": friend["id"],
+              "last_focus": friend.get("last_focus"), "declare_early": bool(friend.get("declare_early")),
               "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {}))}
     if friend["status"] in ("active", "retired"):
         update["status"] = friend["status"]

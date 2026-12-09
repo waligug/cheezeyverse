@@ -48,7 +48,7 @@ for (let i = 0; i < 4000; i++) {
   ok(values.length === 16 && values.every((v) => Number.isInteger(v) && v >= 20 && v <= 60), 'ratings in 20..60');
   ok(Math.max(...values) <= 60, 'best skill capped');
   values.forEach((v) => { total++; if (v >= 25 && v <= 55) inBand++; });
-  ok(SLIDER_KEYS.every((k) => Number.isInteger(built.sliders[k]) && built.sliders[k] >= -2 && built.sliders[k] <= 2), 'sliders in range');
+  ok(SLIDER_KEYS.every((k) => Number.isInteger(built.sliders[k]) && built.sliders[k] >= -1 && built.sliders[k] <= 1), 'sliders start within one step');
   ok(built.report && built.note, 'report and note picked');
   const payload = buildPayload(profile, { number: 5 }, answers, built);
   ok(payload.archetype === built.archetype.id && payload.answers.q1 && payload.avatar.height_in === profile.height_in, 'payload shape');

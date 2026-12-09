@@ -56,7 +56,7 @@ def test_slider_effects_modifiers_and_potential_raise():
     assert boosted["tendencies"]["3pUsage"] == 36 and boosted["ratings"]["InsideScoring"] < 50
     capped = make_player(week={"focus": "shooting"}, sliders={"threes": 2})
     assert training.slider_value(capped, "threes") == 1
-    capped["slider_open"] = {"threes": {"plus": 2, "minus": 1}}
+    capped["slider_ranges"] = {"threes": {"lo": -1, "hi": 2}}
     assert training.slider_value(capped, "threes") == 2
     capped["sliders"]["threes"] = -2
     assert training.slider_value(capped, "threes") == -1, "a +1 node opens +2 only"
@@ -93,15 +93,15 @@ def test_tree_apply_respec_prestige_soft_cap():
     assert tree.apply_pending(p, TREE) == ["a", "b", "c"]
     assert tree.apply_pending(p, TREE) == []
     assert p["ratings"]["3pShot"] == 52 and p["potentials"]["Pot3pShot"] == 83
-    assert p["slider_open"]["threes"] == {"plus": 2, "minus": 1}
+    assert p["slider_ranges"]["threes"] == {"lo": -1, "hi": 2}
     assert p["points_per_sim"] == 1 and p["aging"] == 0.1 and p["base_tendencies"]["3pUsage"] == 35
     p["nodes"].append("n")
     tree.apply_pending(p, TREE)
-    assert p["slider_open"]["threes"] == {"plus": 2, "minus": 2}
+    assert p["slider_ranges"]["threes"] == {"lo": -2, "hi": 2}
     assert tree.points_spent(p, TREE, "college") == 16
     p["nodes"].remove("n")
     tree.apply_pending(p, TREE)
-    assert p["slider_open"]["threes"]["minus"] == 1
+    assert p["slider_ranges"]["threes"]["lo"] == -1
     assert tree.prestige_gain(p, TREE, "college") == 1
     result = tree.respec(p, TREE, "college")
     assert result["refund"] == 10 and result["fee"] == 40 and result["net"] == -30

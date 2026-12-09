@@ -11,7 +11,7 @@ import { createDemo } from './demo.js';
 import { confirmSheet, toast } from './ui.js';
 import { headerSection, wireHeader } from './header-ui.js';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js';
-import { cardsSection, collegeSection, respecSection } from './cards-ui.js';
+import { cardsSection, collegeSection, declareSection, respecSection } from './cards-ui.js';
 import { treeSection, wireTree } from './tree-ui.js';
 import { ratingsSection, roleSection } from './ratings-ui.js';
 
@@ -57,6 +57,7 @@ function render() {
   mount(app, html`
     ${ctx.mode === 'demo' ? html`<p class="demo-note">Demo mode. Everything you do here is saved in this browser only.</p>` : ''}
     ${respecSection(ctx)}
+    ${declareSection(ctx)}
     ${headerSection(ctx)}
     ${cardsSection(ctx)}
     ${weekSection(ctx)}
@@ -106,7 +107,6 @@ async function saveWeek() {
   d.dirty = false;
   const ok = await act('cv2_set_week', { focus: d.focus, challenge_id: d.challenge, sliders: d.sliders });
   if (ok) {
-    if (d.focus) localStorage.setItem('cv_last_focus_' + ctx.me.player.id, d.focus);
     ctx.weekSaved = true;
     ctx.draft = freshDraft(ctx.me);
     redrawWeek();
@@ -130,8 +130,17 @@ app.addEventListener('click', async (e) => {
     if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
     return;
   }
+  const declare = e.target.closest('[data-declare]');
+  if (declare) {
+    const going = declare.dataset.declare === 'yes';
+    const yes = await confirmSheet(going
+      ? { title: 'Enter the draft early?', text: 'You skip the rest of your college years and go in the draft. Where you land depends on how you played.', yes: 'Enter the draft' }
+      : { title: 'Stay in college?', text: 'You pull out of the draft and play another year.', yes: 'Stay in college' });
+    if (yes) act('cv2_declare_early', { declare_flag: going }, going ? 'You are in the draft.' : 'You are staying put.');
+    return;
+  }
   if (e.target.closest('[data-respec]')) {
-    const yes = await confirmSheet({ title: 'Reset your skill tree?', text: 'Every skill goes back and you get the points you spent, minus the reset cost. Your path, specialty and signature open up again.', yes: 'Reset it' });
+    const yes = await confirmSheet({ title: 'Reset your skill tree?', text: 'Your path, specialty and signature skills go back and you get those points, minus the reset cost. Your core skills stay. Your path, specialty and signature open up again.', yes: 'Reset it' });
     if (yes) act('cv2_respec', {}, 'Tree reset. Fresh start.');
   }
 });

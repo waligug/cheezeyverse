@@ -53,7 +53,5 @@ export function buyError(node, player, owned, index) {
 
 export function sliderRange(player, style) {
   const r = player.slider_ranges?.[style];
-  if (Array.isArray(r)) return [Number(r[0]), Number(r[1])];
-  const n = Number.isFinite(Number(r)) ? Number(r) : 1;
-  return [-n, n];
+  return { lo: Number.isFinite(Number(r?.lo)) ? Number(r.lo) : -1, hi: Number.isFinite(Number(r?.hi)) ? Number(r.hi) : 1 };
 }

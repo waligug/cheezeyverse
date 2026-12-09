@@ -164,7 +164,7 @@ def make_player(conn, tag, points=5):
     row = conn.execute(
         "insert into cv2_players (profile_id, first_name, last_name, jersey, position, height_in, weight, status, points,"
         " slider_ranges, ratings) values (%s, %s, 'Test', 7, 'SG', 76, 190, 'active', %s, %s, %s) returning id",
-        [uid, tag.title(), points, Jsonb({"threes": 1, "physical": 1, "gamble_defense": 1}), Jsonb({"JumpShot": 50})]).fetchone()
+        [uid, tag.title(), points, Jsonb({k: {"lo": -1, "hi": 1} for k in ("threes", "physical", "gamble_defense")}), Jsonb({"JumpShot": 50})]).fetchone()
     return str(row[0])
 
 
@@ -191,6 +191,9 @@ def run_tests(conn):
     gateway_contract.run(gw, check, count, [a, b])
     row = conn.execute("select level, team, ratings->>'JumpShot', points from cv2_players where id = %s", [a]).fetchone()
     check("db row reflects the gateway writes", row == ("college", "Duke", "55", 0), str(row))
+    gw.update_players({a: {"ratings_prev": {"JumpShot": 54}, "public_id": "p_" + a.replace("-", "")[:8], "last_focus": "shooting", "declare_early": False}})
+    row = conn.execute("select ratings_prev->>'JumpShot', public_id, last_focus, declare_early from cv2_players where id = %s", [a]).fetchone()
+    check("engine fills ratings_prev, public_id, last_focus", row == ("54", "p_" + a.replace("-", "")[:8], "shooting", False), str(row))
     bal = conn.execute("select balance_after from cv2_point_ledger where player_id = %s order by id", [a]).fetchall()
     check("ledger balances recorded", [r[0] for r in bal] == [17, 0], str(bal))
 
@@ -208,15 +211,13 @@ def run_tests(conn):
     nodes = conn.execute("select id, effects from cv2_tree_nodes where effects ? 'slider_range' order by id").fetchall()
     neg = next(n for n in nodes if any(v < 0 for v in n[1]["slider_range"].values()))
     key = next(iter(neg[1]["slider_range"]))
-    pos = next((n for n in nodes if key in n[1]["slider_range"] and all(v > 0 for v in n[1]["slider_range"].values())), None)
     conn.execute("insert into cv2_player_nodes (player_id, node_id, cost_paid) values (%s, %s, 0)", [b, neg[0]])
-    conn.execute("update cv2_players set slider_ranges = slider_ranges where id = %s", [b])
-    got = conn.execute("select slider_ranges ->> %s from cv2_players where id = %s", [key, b]).fetchone()[0]
-    check("a negative slider node opens the second step", got == "2", str(got))
+    got = conn.execute("select public.cv2_slider_ranges(%s) -> %s", [b, key]).fetchone()[0]
+    check("a negative slider node opens the low side only", got == {"lo": -2, "hi": 1}, str(got))
     conn.execute("delete from cv2_player_nodes where player_id = %s", [b])
-    conn.execute("update cv2_players set slider_ranges = slider_ranges where id = %s", [b])
-    got = conn.execute("select slider_ranges ->> %s from cv2_players where id = %s", [key, b]).fetchone()[0]
-    check("no node leaves the base range", got == "1", str(got))
+    got = conn.execute("select public.cv2_slider_ranges(%s) -> %s", [b, key]).fetchone()[0]
+    check("no node leaves the base range", got == {"lo": -1, "hi": 1}, str(got))
+    check("the old range trigger is gone", conn.execute("select count(*) from pg_trigger where tgname = 'cv2_slider_ranges_from_nodes'").fetchone()[0] == 0)
 
     for who in ("anon", "authenticated"):
         conn.execute(f"set role {who}")

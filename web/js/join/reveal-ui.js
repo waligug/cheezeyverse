@@ -1,6 +1,6 @@
 import { renderAvatar } from './avatar.js';
 import { renderIcon } from './icons.js';
-import { formatHeight, positionOf } from './build.js';
+import { START_SLIDER_RANGE, formatHeight, positionOf } from './build.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -20,11 +20,11 @@ function ratingRows(creator, ratings) {
 
 function sliderRows(creator, sliders) {
   return creator.sliders.map((s) => {
-    const v = sliders[s.id];
-    const pips = [-2, -1, 0, 1, 2].map((n) => `<i class="${n === v ? 'on' : ''} ${n === 0 ? 'mid' : ''}"></i>`).join('');
+    const v = Math.max(-START_SLIDER_RANGE, Math.min(START_SLIDER_RANGE, sliders[s.id] || 0));
+    const pips = [-START_SLIDER_RANGE, 0, START_SLIDER_RANGE].map((n) => `<i class="${n === v ? 'on' : ''} ${n === 0 ? 'mid' : ''}"></i>`).join('');
     return `<div class="srow">
       <span class="sname">${esc(s.label)}</span>
-      <span class="pips" role="img" aria-label="${esc(s.label)}: ${v > 0 ? '+' : ''}${v} of 2">${pips}</span>
+      <span class="pips" role="img" aria-label="${esc(s.label)}: ${v > 0 ? '+' : ''}${v} of ${START_SLIDER_RANGE}">${pips}</span>
       <span class="sends muted"><small>${esc(s.low)}</small><small>${esc(s.high)}</small></span>
     </div>`;
   }).join('');

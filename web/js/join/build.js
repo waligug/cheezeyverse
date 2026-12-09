@@ -4,6 +4,7 @@ export const RATING_KEYS = [
 ];
 export const SLIDER_KEYS = ['threes', 'attack_rim', 'post_up', 'pass_first', 'crash_boards', 'gamble_defense', 'physical'];
 
+export const START_SLIDER_RANGE = 1;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 export function positionOf(creator, id) {
@@ -54,13 +55,12 @@ export function computeRatings(creator, interview, profile, answers) {
   return Object.fromEntries(RATING_KEYS.map((k) => [k, capRating(raw[k], creator.rating_caps)]));
 }
 
-export function computeSliders(creator, interview, answers) {
-  const { min, max } = creator.slider_range;
+export function computeSliders(interview, answers) {
   const out = Object.fromEntries(SLIDER_KEYS.map((k) => [k, 0]));
   for (const a of chosenAnswers(interview, answers)) {
     for (const [k, v] of Object.entries(a.effects.sliders || {})) if (k in out) out[k] += v;
   }
-  for (const k of SLIDER_KEYS) out[k] = clamp(out[k], min, max);
+  for (const k of SLIDER_KEYS) out[k] = clamp(out[k], -START_SLIDER_RANGE, START_SLIDER_RANGE);
   return out;
 }
 
@@ -109,7 +109,7 @@ export function buildPlayer(data, profile, answers) {
   const position = positionOf(creator, profile.position).id;
   const p = { ...profile, position, height_in: clampHeight(creator, position, profile.height_in) };
   const ratings = computeRatings(creator, interview, p, answers);
-  const sliders = computeSliders(creator, interview, answers);
+  const sliders = computeSliders(interview, answers);
   const tendencies = computeTendencies(creator, position, ratings, sliders);
   const archetype = pickArchetype(archetypes, interview, p, answers);
   const seed = seedFrom(`${p.first_name}|${p.last_name}|${Object.values(answers || {}).join('')}`);

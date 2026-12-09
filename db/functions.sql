@@ -72,6 +72,23 @@ begin
 end;
 $fn$;
 
+create or replace function public.cv2_slider_ranges(pid uuid) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  with cfg as (
+    select (public.cv2_setting('slider_base_range') #>> '{}')::int as base, (public.cv2_setting('slider_max_range') #>> '{}')::int as cap
+  ), eff as (
+    select e.key as style, e.value::numeric as step
+    from public.cv2_player_nodes pn
+    join public.cv2_tree_nodes nd on nd.id = pn.node_id
+    cross join lateral jsonb_each_text(coalesce(nd.effects -> 'slider_range', '{}'::jsonb)) e
+    where pn.player_id = pid
+  )
+  select coalesce(jsonb_object_agg(st.style, jsonb_build_object(
+    'lo', case when exists (select 1 from eff where eff.style = st.style and eff.step < 0) then -cfg.cap else -cfg.base end,
+    'hi', case when exists (select 1 from eff where eff.style = st.style and eff.step > 0) then cfg.cap else cfg.base end)), '{}'::jsonb)
+  from cfg, jsonb_array_elements_text(public.cv2_setting('slider_styles')) as st(style)
+$fn$;
+
 create or replace function public.cv2_ensure_profile() returns public.cv2_profiles
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -159,7 +176,7 @@ begin
       if abs(v) > base then raise exception 'Slider % must be between -% and %.', k, base, base; end if;
     end if;
     out_s := out_s || jsonb_build_object(k, v);
-    out_rng := out_rng || jsonb_build_object(k, base);
+    out_rng := out_rng || jsonb_build_object(k, jsonb_build_object('lo', -base, 'hi', base));
   end loop;
   for k in select jsonb_object_keys(sl) loop
     if not out_s ? k then raise exception 'Unknown slider: %.', k; end if;
@@ -191,8 +208,7 @@ declare
   nd public.cv2_tree_nodes;
   mt public.cv2_tree_meta;
   new_path text; new_spec text; new_sig text;
-  rngs jsonb; k text; inc numeric; cap int := (public.cv2_setting('slider_max_range') #>> '{}')::int;
-  bal int;
+  rngs jsonb; bal int;
 begin
   select * into pl from public.cv2_players where profile_id = uid and status in ('pending','active') for update;
   if not found then raise exception 'You do not have a player yet.'; end if;
@@ -206,7 +222,7 @@ begin
   new_path := pl.path; new_spec := pl.specialty; new_sig := pl.signature;
   if nd.kind = 'signature' then
     if pl.signature is not null then raise exception 'You already picked a signature move.'; end if;
-    if nd.path is not null and nd.path <> 'any' and pl.path is distinct from nd.path then
+    if nd.path is not null and nd.path not in ('any', 'core') and pl.path is distinct from nd.path then
       raise exception '% is only for the % path.', nd.name, nd.path; end if;
     new_sig := nd.id;
   else
@@ -234,12 +250,8 @@ begin
   if nd.cost > pl.points then
     raise exception 'You need % points for % and you have %.', nd.cost, nd.name, pl.points; end if;
 
-  rngs := pl.slider_ranges;
-  for k, inc in select key, value::numeric from jsonb_each_text(coalesce(nd.effects -> 'slider_range', '{}'::jsonb)) loop
-    if rngs ? k then rngs := rngs || jsonb_build_object(k, least(cap, (rngs ->> k)::int + inc::int)); end if;
-  end loop;
-
   insert into public.cv2_player_nodes (player_id, node_id, cost_paid) values (pl.id, nd.id, nd.cost);
+  rngs := public.cv2_slider_ranges(pl.id);
   bal := public.cv2_ledger_add(pl.id, -nd.cost, 'node', nd.id, null);
   update public.cv2_players set path = new_path, specialty = new_spec, signature = new_sig, slider_ranges = rngs
     where id = pl.id;
@@ -259,7 +271,7 @@ declare
   pl public.cv2_players;
   sim public.cv2_sims;
   focuses jsonb := public.cv2_setting('focus_ids');
-  merged jsonb; k text; v numeric; lim numeric;
+  merged jsonb; k text; v numeric; rng jsonb;
 begin
   select * into pl from public.cv2_players where profile_id = uid and status in ('pending','active') for update;
   if not found then raise exception 'You do not have a player yet.'; end if;
@@ -280,8 +292,9 @@ begin
       if not pl.slider_ranges ? k then raise exception 'Unknown slider: %.', k; end if;
       if jsonb_typeof(sl -> k) <> 'number' then raise exception 'Slider % must be a number.', k; end if;
       v := (sl ->> k)::numeric;
-      lim := (pl.slider_ranges ->> k)::numeric;
-      if abs(v) > lim then raise exception 'Slider % can only go from -% to %.', k, lim, lim; end if;
+      rng := pl.slider_ranges -> k;
+      if v < (rng ->> 'lo')::numeric or v > (rng ->> 'hi')::numeric then
+        raise exception 'Slider % can only go from % to %.', k, rng ->> 'lo', rng ->> 'hi'; end if;
       merged := merged || jsonb_build_object(k, v);
     end loop;
   end if;
@@ -346,9 +359,8 @@ language plpgsql security definer set search_path = public as $fn$
 declare
   uid uuid := public.cv2_uid();
   pl public.cv2_players;
-  cost int; refund int; ids text[]; k text; v numeric;
-  base int := (public.cv2_setting('slider_base_range') #>> '{}')::int;
-  rngs jsonb := '{}'::jsonb; sl jsonb := '{}'::jsonb; bal int;
+  cost int; refund int; ids text[]; k text; v numeric; rng jsonb;
+  rngs jsonb; sl jsonb := '{}'::jsonb; bal int;
 begin
   select * into pl from public.cv2_players where profile_id = uid and status in ('pending','active') for update;
   if not found then raise exception 'You do not have a player yet.'; end if;
@@ -356,23 +368,51 @@ begin
     raise exception 'Respec is only open for a short time after you move up a level.'; end if;
   cost := (public.cv2_setting('respec_cost') ->> pl.level)::int;
   if cost is null then raise exception 'There is no respec at the % level.', pl.level; end if;
-  select coalesce(sum(cost_paid), 0), coalesce(array_agg(node_id), '{}') into refund, ids
-    from public.cv2_player_nodes where player_id = pl.id;
+  select coalesce(sum(pn.cost_paid), 0), coalesce(array_agg(pn.node_id), '{}') into refund, ids
+    from public.cv2_player_nodes pn join public.cv2_tree_nodes nd on nd.id = pn.node_id
+    where pn.player_id = pl.id and (nd.path is distinct from 'core' or nd.kind <> 'node');
   if pl.points + refund < cost then
     raise exception 'A respec costs % points. You would have % after the refund.', cost, pl.points + refund; end if;
 
-  delete from public.cv2_player_nodes where player_id = pl.id;
+  delete from public.cv2_player_nodes pn using public.cv2_tree_nodes nd
+    where pn.player_id = pl.id and nd.id = pn.node_id and (nd.path is distinct from 'core' or nd.kind <> 'node');
   if refund > 0 then perform public.cv2_ledger_add(pl.id, refund, 'respec_refund', null, null); end if;
   bal := public.cv2_ledger_add(pl.id, -cost, 'respec_cost', pl.level, null);
+  rngs := public.cv2_slider_ranges(pl.id);
   for k, v in select key, value::numeric from jsonb_each_text(pl.sliders) loop
-    rngs := rngs || jsonb_build_object(k, base);
-    sl := sl || jsonb_build_object(k, greatest(-base, least(base, v)));
+    rng := rngs -> k;
+    sl := sl || jsonb_build_object(k, case when rng is null then v
+      else greatest((rng ->> 'lo')::numeric, least((rng ->> 'hi')::numeric, v)) end);
   end loop;
   update public.cv2_players set path = null, specialty = null, signature = null,
     slider_ranges = rngs, sliders = sl, respec_until = null where id = pl.id;
   update public.cv2_player_week set sliders = sl where player_id = pl.id and sim_id = public.cv2_next_sim_id();
   insert into public.cv2_respecs (player_id, level, cost, refunded, node_ids) values (pl.id, pl.level, cost, refund, ids);
   return jsonb_build_object('points', bal, 'cost', cost, 'refunded', refund);
+end;
+$fn$;
+
+create or replace function public.cv2_declare_window_open() returns boolean
+language sql stable security definer set search_path = public as $fn$
+  select coalesce((select kind = 'offseason' from public.cv2_sims where status = 'scheduled' order by id limit 1), false)
+$fn$;
+
+create or replace function public.cv2_declare_early(declare_flag boolean) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+#variable_conflict use_variable
+declare
+  uid uuid := public.cv2_uid();
+  flag boolean := declare_flag;
+  pl public.cv2_players;
+begin
+  if flag is null then raise exception 'Say yes or no.'; end if;
+  select * into pl from public.cv2_players where profile_id = uid and status in ('pending','active') for update;
+  if not found then raise exception 'You do not have a player yet.'; end if;
+  if pl.level <> 'college' then raise exception 'Only college players can enter the draft early.'; end if;
+  if not public.cv2_declare_window_open() then
+    raise exception 'The draft window is not open right now.'; end if;
+  update public.cv2_players set declare_early = flag where id = pl.id;
+  return jsonb_build_object('declare_early', flag);
 end;
 $fn$;
 
@@ -390,6 +430,7 @@ begin
     'profile', (select to_jsonb(p) from public.cv2_profiles p where p.id = uid),
     'player', to_jsonb(pl),
     'next_sim', to_jsonb(nxt),
+    'declare_open', public.cv2_declare_window_open() and pl.level = 'college' and pl.status in ('pending','active'),
     'nodes', coalesce((select jsonb_agg(node_id) from public.cv2_player_nodes where player_id = pl.id), '[]'::jsonb),
     'week', (select to_jsonb(w) from public.cv2_player_week w where w.player_id = pl.id and w.sim_id = nxt.id),
     'challenge_offers', coalesce((select jsonb_agg(to_jsonb(o)) from public.cv2_challenge_offers o

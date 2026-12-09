@@ -2,8 +2,8 @@ from .constants import POTENTIAL_OF, RATING_MAX
 from .util import clamp, ensure
 
 DRIFT_FLOOR = 25
-BASE_OPEN = 1
-FULL_OPEN = 2
+BASE_RANGE = {"lo": -1, "hi": 1}
+WIDE_RANGE = {"lo": -2, "hi": 2}
 
 
 def load_training(raw):
@@ -38,15 +38,13 @@ def rating_mult(rules, rating):
     return rules["rating_mult"][-1][1] if rules["rating_mult"] else 1.0
 
 
-def slider_open(player):
-    return player.get("slider_open") or {}
+def slider_range(player, style):
+    return (player.get("slider_ranges") or {}).get(style) or BASE_RANGE
 
 
 def slider_value(player, style):
-    open_steps = slider_open(player).get(style, {})
-    low = -open_steps.get("minus", BASE_OPEN)
-    high = open_steps.get("plus", BASE_OPEN)
-    return int(clamp(player.get("sliders", {}).get(style, 0), low, high))
+    span = slider_range(player, style)
+    return int(clamp(player.get("sliders", {}).get(style, 0), span["lo"], span["hi"]))
 
 
 def resolve_focus(player, rules=None):

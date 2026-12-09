@@ -12,7 +12,7 @@ export function weekLocked(me) {
 }
 
 export function carryFocus(me) {
-  return me.player.last_focus || localStorage.getItem('cv_last_focus_' + me.player.id) || null;
+  return me.player.last_focus || null;
 }
 
 export function freshDraft(me) {
@@ -46,7 +46,7 @@ function challengeCards(ctx, locked) {
 
 function sliderRows(ctx, locked) {
   return ctx.data.sliders.sliders.map((s) => {
-    const [lo, hi] = sliderRange(ctx.me.player, s.id);
+    const { lo, hi } = sliderRange(ctx.me.player, s.id);
     const value = Number(ctx.draft.sliders[s.id] || 0);
     const steps = [-2, -1, 0, 1, 2].map((n) => {
       const shut = n < lo || n > hi;

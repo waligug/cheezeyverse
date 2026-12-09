@@ -56,6 +56,7 @@ def pull_friends(hub):
         offer = uni["offers"].get(pid)
         if pick and offer and any(o["team"] == pick for o in offer["options"]):
             offer["pick"] = pick
+    uni["declares"] = sorted(p["id"] for p in friends_of(uni, level="college") if p.get("declare_early"))
     place_new_friends(uni)
     hub.pulled = True
 

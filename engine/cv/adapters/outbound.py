@@ -110,6 +110,7 @@ def push_players(hub):
             if p.get("pushed_state") != stamp:
                 updates[p["db_id"]] = update
                 p["pushed_state"] = stamp
+                p["ratings_last"] = rows.player_ratings(p)
     hub.gateway.update_players(updates)
 
 

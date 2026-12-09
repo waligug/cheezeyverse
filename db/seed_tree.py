@@ -15,7 +15,7 @@ def literal(obj):
 
 
 def build_sql(tree, training=None):
-    nodes = [dict(n, kind="node") for n in tree.get("nodes", [])]
+    nodes = [dict(n, kind=n.get("kind", "node")) for n in tree.get("nodes", [])]
     have = {n["id"] for n in nodes}
     for sig in tree.get("signatures", []):
         if sig["id"] in have:

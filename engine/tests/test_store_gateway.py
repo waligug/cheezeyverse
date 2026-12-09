@@ -34,7 +34,23 @@ def test_rows_mapping():
     assert rows.challenge_result_row(friend, result, "easy", 5)["points"] == 5
 
 
+def test_row_columns_the_site_reads():
+    row = {"id": "12345678-aaaa", "first_name": "Ann", "last_name": "Lee", "position": "PG", "height_in": 70, "weight": 160,
+           "jersey": 3, "ratings": {"JumpShot": 60}, "declare_early": True}
+    friend = rows.friend_from_row(row)
+    rows.sync_from_row(friend, row, None)
+    friend.update(level="college", last_focus="shooting")
+    update = rows.player_update(friend)
+    assert update["public_id"] == "p_12345678" and update["last_focus"] == "shooting"
+    assert update["ratings_prev"] == update["ratings"] and friend["declare_early"] is True
+    friend["ratings_last"] = rows.player_ratings(friend)
+    friend["ratings"]["JumpShot"] = 62
+    update = rows.player_update(friend)
+    assert update["ratings_prev"]["JumpShot"] == 60 and update["ratings"]["JumpShot"] == 62
+
+
 if __name__ == "__main__":
     test_memory_gateway_contract()
     test_rows_mapping()
+    test_row_columns_the_site_reads()
     print("ok test_store_gateway")

@@ -22,19 +22,10 @@ function askToSignIn() {
   });
 }
 
-const BASE_SLIDER_RANGE = 1;
-
-function withinStartRange(payload) {
-  const sliders = Object.fromEntries(Object.entries(payload.sliders || {})
-    .map(([k, v]) => [k, Math.max(-BASE_SLIDER_RANGE, Math.min(BASE_SLIDER_RANGE, Number(v) || 0))]));
-  return { ...payload, sliders };
-}
-
 export async function submitPlayer(draft) {
-  const payload = withinStartRange(draft);
   const cfg = await getConfig();
   if (!cfg) {
-    localStorage.setItem('cv_demo_player', JSON.stringify({ ...payload, saved_at: new Date().toISOString() }));
+    localStorage.setItem('cv_demo_player', JSON.stringify({ ...draft, saved_at: new Date().toISOString() }));
     localStorage.removeItem('cv_demo_state');
     return { mode: 'demo' };
   }
@@ -45,6 +36,6 @@ export async function submitPlayer(draft) {
     throw new Error('Sign in with Discord first');
   }
   await rpc('cv2_ensure_profile');
-  const data = await rpc('cv2_create_player', { payload });
+  const data = await rpc('cv2_create_player', { payload: draft });
   return { mode: 'remote', data };
 }

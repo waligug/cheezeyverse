@@ -51,8 +51,8 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
   each sim (`aging_cap` nodes limit it). Promotion pays prestige points (5% of points spent, 40 max) and
   opens a 7 day respec window (`respec_until`); respec refunds the non-core nodes of the current level.
 - Sliders: one number per style, -1..+1 normally, -2..+2 once a `slider_range` node opens the second step.
-  A node opens the step on its own side only (+1 opens +2, -1 opens -2). `players.slider_ranges` stores the
-  widest step per style (1 or 2); `cv2_slider_ranges_from_nodes` in `db/engine.sql` recomputes it from owned nodes.
+  A node opens the step on its own side only (+1 opens +2, -1 opens -2). `players.slider_ranges` stores `{lo, hi}` per style
+  (default -1/+1); `cv2_slider_ranges` in `db/functions.sql` recomputes it from owned nodes.
 
 ## FBPB3 player fields (what the engine can read and write)
 

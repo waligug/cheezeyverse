@@ -60,3 +60,12 @@ export function respecSection(ctx) {
     <button type="button" class="btn small cheddar" data-respec>Reset my tree</button>
   </section>`;
 }
+
+export function declareSection(ctx) {
+  if (!ctx.me.declare_open) return '';
+  const on = Boolean(ctx.me.player.declare_early);
+  return html`<section class="respec declare" id="declare" role="region" aria-label="Draft">
+    <div><b>Enter the draft early?</b> ${on ? 'You are in. Seniors always go, and you are going with them. You can still change your mind until the offseason sim runs.' : 'The draft window is open. Go now and pro teams look at you, or stay and play another year in college.'}</div>
+    <button type="button" class="btn small ${on ? 'ghost' : 'cheddar'}" data-declare="${on ? 'no' : 'yes'}">${on ? 'Stay in college' : 'Enter the draft'}</button>
+  </section>`;
+}
