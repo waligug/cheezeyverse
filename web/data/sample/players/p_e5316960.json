@@ -1,0 +1,85 @@
+{
+ "id": "p_e5316960",
+ "name": "Owen Sato",
+ "friend": false,
+ "level": "prep",
+ "team": "LIN",
+ "pos": "PG",
+ "height": 77,
+ "weight": 183,
+ "age": 15,
+ "hometown": "Macon, GA",
+ "bio": "Plays PG for the Lincoln Rails. Known for never getting rattled.",
+ "avatar": {
+  "skin": "s5",
+  "face": 4,
+  "hair": 5,
+  "hair_color": "brown",
+  "facial_hair": "none",
+  "headwear": "none",
+  "sleeve": "none",
+  "shoes": 2
+ },
+ "ratings": {
+  "InsideScoring": 45,
+  "JumpShot": 50,
+  "FtShot": 56,
+  "3pShot": 55,
+  "Handling": 57,
+  "Passing": 53,
+  "Quickness": 49,
+  "PostDefense": 59,
+  "PerimeterDefense": 52,
+  "Stealing": 44,
+  "Blocking": 46,
+  "OReb": 51,
+  "DReb": 51,
+  "Jumping": 53,
+  "Strength": 51,
+  "Stamina": 53
+ },
+ "tendencies": {
+  "3pUsage": 66,
+  "Fouling": 52
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "LIN",
+   "gp": 22,
+   "mpg": 27.4,
+   "pts": 12.2,
+   "reb": 4.7,
+   "oreb": 1.4,
+   "dreb": 3.3,
+   "ast": 4.9,
+   "stl": 1.9,
+   "blk": 0.6,
+   "tov": 1.3,
+   "fgm": 3.0,
+   "fga": 6.0,
+   "fg_pct": 0.503,
+   "tpm": 0.5,
+   "tpa": 1.3,
+   "tp_pct": 0.384,
+   "ftm": 1.6,
+   "fta": 2.2,
+   "ft_pct": 0.741
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LIN",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

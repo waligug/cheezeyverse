@@ -1,0 +1,494 @@
+{
+ "season": 2028,
+ "day": 38,
+ "phase": "regular",
+ "next_sim_at": "2026-12-10T03:53:58Z",
+ "leagues": [
+  {
+   "key": "prep",
+   "name": "Prep League",
+   "teams": [
+    {
+     "id": "SAS",
+     "city": "Saskatoon",
+     "nickname": "Berries",
+     "abbrev": "SAS",
+     "color": "#6B2D5C",
+     "division": 1,
+     "arena": "The Berry Patch"
+    },
+    {
+     "id": "WET",
+     "city": "Wetaskiwin",
+     "nickname": "Dealers",
+     "abbrev": "WET",
+     "color": "#C9A227",
+     "division": 1,
+     "arena": "The Lot"
+    },
+    {
+     "id": "PIE",
+     "city": "Pierre",
+     "nickname": "Stones",
+     "abbrev": "PIE",
+     "color": "#5C6672",
+     "division": 1,
+     "arena": "Stonehouse Court"
+    },
+    {
+     "id": "LIN",
+     "city": "Lincoln",
+     "nickname": "Rails",
+     "abbrev": "LIN",
+     "color": "#1B3A2F",
+     "division": 1,
+     "arena": "Railyard Fieldhouse"
+    },
+    {
+     "id": "MTL",
+     "city": "Montreal",
+     "nickname": "Royals",
+     "abbrev": "MTL",
+     "color": "#1F4E9C",
+     "division": 2,
+     "arena": "The Royal Forum"
+    },
+    {
+     "id": "ALB",
+     "city": "Albany",
+     "nickname": "Tulips",
+     "abbrev": "ALB",
+     "color": "#C0397A",
+     "division": 2,
+     "arena": "Tulip Garden"
+    },
+    {
+     "id": "QUA",
+     "city": "Quahog",
+     "nickname": "Clams",
+     "abbrev": "QUA",
+     "color": "#2E8B93",
+     "division": 2,
+     "arena": "The Clam Shell"
+    },
+    {
+     "id": "REN",
+     "city": "Rendville",
+     "nickname": "Miners",
+     "abbrev": "REN",
+     "color": "#3A3A3A",
+     "division": 2,
+     "arena": "Miners Hall"
+    },
+    {
+     "id": "LOU",
+     "city": "Louisville",
+     "nickname": "Sluggers",
+     "abbrev": "LOU",
+     "color": "#8B1E26",
+     "division": 3,
+     "arena": "Slugger Fieldhouse"
+    },
+    {
+     "id": "MEM",
+     "city": "Memphis",
+     "nickname": "Kings",
+     "abbrev": "MEM",
+     "color": "#4B2E83",
+     "division": 3,
+     "arena": "Beale Street Arena"
+    },
+    {
+     "id": "LIT",
+     "city": "Little Rock",
+     "nickname": "Boulders",
+     "abbrev": "LIT",
+     "color": "#7A6A53",
+     "division": 3,
+     "arena": "The Quarry"
+    },
+    {
+     "id": "JAC",
+     "city": "Jackson",
+     "nickname": "Generals",
+     "abbrev": "JAC",
+     "color": "#2F4F4F",
+     "division": 3,
+     "arena": "Generals Armory"
+    },
+    {
+     "id": "DAL",
+     "city": "Dallas",
+     "nickname": "Derricks",
+     "abbrev": "DAL",
+     "color": "#0F5132",
+     "division": 4,
+     "arena": "Derrick Dome"
+    },
+    {
+     "id": "JER",
+     "city": "Jerusalem",
+     "nickname": "Lions",
+     "abbrev": "JER",
+     "color": "#D4A017",
+     "division": 4,
+     "arena": "Lions Gate Arena"
+    },
+    {
+     "id": "ARI",
+     "city": "Ariel",
+     "nickname": "Spirits",
+     "abbrev": "ARI",
+     "color": "#5A8FBF",
+     "division": 4,
+     "arena": "Spirit Hall"
+    },
+    {
+     "id": "FLE",
+     "city": "Fleming",
+     "nickname": "Spies",
+     "abbrev": "FLE",
+     "color": "#1C1C2E",
+     "division": 4,
+     "arena": "The Safehouse"
+    }
+   ]
+  },
+  {
+   "key": "college",
+   "name": "College League",
+   "teams": [
+    {
+     "id": "MJW",
+     "city": "Moose Jaw",
+     "nickname": "Mandibles",
+     "abbrev": "MJW",
+     "color": "#6B3FA0",
+     "division": 1,
+     "arena": "The Jawbone"
+    },
+    {
+     "id": "FLN",
+     "city": "Flin Flon",
+     "nickname": "Prospectors",
+     "abbrev": "FLN",
+     "color": "#C07F00",
+     "division": 1,
+     "arena": "The Claim"
+    },
+    {
+     "id": "OSH",
+     "city": "Oshkosh",
+     "nickname": "Overalls",
+     "abbrev": "OSH",
+     "color": "#1F4E79",
+     "division": 1,
+     "arena": "The Denim Dome"
+    },
+    {
+     "id": "SHB",
+     "city": "Sheboygan",
+     "nickname": "Brats",
+     "abbrev": "SHB",
+     "color": "#B5651D",
+     "division": 1,
+     "arena": "The Casing"
+    },
+    {
+     "id": "HEL",
+     "city": "Hell",
+     "nickname": "Hounds",
+     "abbrev": "HEL",
+     "color": "#8B0000",
+     "division": 2,
+     "arena": "The Furnace"
+    },
+    {
+     "id": "YPS",
+     "city": "Ypsilanti",
+     "nickname": "Towers",
+     "abbrev": "YPS",
+     "color": "#2E4057",
+     "division": 2,
+     "arena": "Tower Hall"
+    },
+    {
+     "id": "KZO",
+     "city": "Kalamazoo",
+     "nickname": "Kazoos",
+     "abbrev": "KZO",
+     "color": "#E0A800",
+     "division": 2,
+     "arena": "The Kazoo Dome"
+    },
+    {
+     "id": "MUN",
+     "city": "Muncie",
+     "nickname": "Munchers",
+     "abbrev": "MUN",
+     "color": "#4F7942",
+     "division": 2,
+     "arena": "The Lunchbox"
+    },
+    {
+     "id": "YAZ",
+     "city": "Yazoo City",
+     "nickname": "Catfish",
+     "abbrev": "YAZ",
+     "color": "#3C6E71",
+     "division": 3,
+     "arena": "The Delta"
+    },
+    {
+     "id": "OPK",
+     "city": "Opelika",
+     "nickname": "Owls",
+     "abbrev": "OPK",
+     "color": "#5A3E85",
+     "division": 3,
+     "arena": "The Roost"
+    },
+    {
+     "id": "OKE",
+     "city": "Okeechobee",
+     "nickname": "Gators",
+     "abbrev": "OKE",
+     "color": "#2F6B3A",
+     "division": 3,
+     "arena": "The Marsh"
+    },
+    {
+     "id": "WKW",
+     "city": "Weeki Wachee",
+     "nickname": "Mermaids",
+     "abbrev": "WKW",
+     "color": "#2E8B93",
+     "division": 3,
+     "arena": "The Spring"
+    },
+    {
+     "id": "WAH",
+     "city": "Wahoo",
+     "nickname": "Wahoos",
+     "abbrev": "WAH",
+     "color": "#C9302C",
+     "division": 4,
+     "arena": "The Hollering Post"
+    },
+    {
+     "id": "CAN",
+     "city": "Cando",
+     "nickname": "Cannons",
+     "abbrev": "CAN",
+     "color": "#5C6672",
+     "division": 4,
+     "arena": "The Battery"
+    },
+    {
+     "id": "POC",
+     "city": "Pocatello",
+     "nickname": "Potatoes",
+     "abbrev": "POC",
+     "color": "#8B6B3D",
+     "division": 4,
+     "arena": "The Root Cellar"
+    },
+    {
+     "id": "WWA",
+     "city": "Walla Walla",
+     "nickname": "Onions",
+     "abbrev": "WWA",
+     "color": "#C9B037",
+     "division": 4,
+     "arena": "The Bulb"
+    }
+   ]
+  },
+  {
+   "key": "pro",
+   "name": "Pro League",
+   "teams": [
+    {
+     "id": "GOU",
+     "city": "Gouda",
+     "nickname": "Wheels",
+     "abbrev": "GOU",
+     "color": "#E0A100",
+     "division": 1,
+     "arena": "The Wheelhouse"
+    },
+    {
+     "id": "EDM",
+     "city": "Edam",
+     "nickname": "Waxheads",
+     "abbrev": "EDM",
+     "color": "#C0392B",
+     "division": 1,
+     "arena": "The Wax Works"
+    },
+    {
+     "id": "CHD",
+     "city": "Cheddar",
+     "nickname": "Caves",
+     "abbrev": "CHD",
+     "color": "#D9901A",
+     "division": 1,
+     "arena": "Cheddar Gorge"
+    },
+    {
+     "id": "STL",
+     "city": "Stilton",
+     "nickname": "Blues",
+     "abbrev": "STL",
+     "color": "#2C5F8A",
+     "division": 1,
+     "arena": "The Blue Room"
+    },
+    {
+     "id": "CHE",
+     "city": "Cheshire",
+     "nickname": "Cats",
+     "abbrev": "CHE",
+     "color": "#7B4FA0",
+     "division": 1,
+     "arena": "The Grin"
+    },
+    {
+     "id": "PAR",
+     "city": "Parma",
+     "nickname": "Hams",
+     "abbrev": "PAR",
+     "color": "#8B1A1A",
+     "division": 2,
+     "arena": "The Curing Room"
+    },
+    {
+     "id": "ASI",
+     "city": "Asiago",
+     "nickname": "Alpines",
+     "abbrev": "ASI",
+     "color": "#3E6B8A",
+     "division": 2,
+     "arena": "The Plateau"
+    },
+    {
+     "id": "GOR",
+     "city": "Gorgonzola",
+     "nickname": "Veins",
+     "abbrev": "GOR",
+     "color": "#4A6FA5",
+     "division": 2,
+     "arena": "The Marbling"
+    },
+    {
+     "id": "ROQ",
+     "city": "Roquefort",
+     "nickname": "Rams",
+     "abbrev": "ROQ",
+     "color": "#5B4B8A",
+     "division": 2,
+     "arena": "The Cellar"
+    },
+    {
+     "id": "MNS",
+     "city": "Muenster",
+     "nickname": "Monks",
+     "abbrev": "MNS",
+     "color": "#6B4423",
+     "division": 2,
+     "arena": "The Abbey"
+    },
+    {
+     "id": "COL",
+     "city": "Colby",
+     "nickname": "Curds",
+     "abbrev": "COL",
+     "color": "#F2B705",
+     "division": 3,
+     "arena": "The Curd Barn"
+    },
+    {
+     "id": "PLY",
+     "city": "Plymouth",
+     "nickname": "Cheesemakers",
+     "abbrev": "PLY",
+     "color": "#B5651D",
+     "division": 3,
+     "arena": "The Exchange"
+    },
+    {
+     "id": "MNR",
+     "city": "Monroe",
+     "nickname": "Swiss",
+     "abbrev": "MNR",
+     "color": "#C9302C",
+     "division": 3,
+     "arena": "The Hole"
+    },
+    {
+     "id": "LCH",
+     "city": "Little Chute",
+     "nickname": "Windmills",
+     "abbrev": "LCH",
+     "color": "#2F6B3A",
+     "division": 3,
+     "arena": "The Millhouse"
+    },
+    {
+     "id": "THP",
+     "city": "Thorp",
+     "nickname": "Threshers",
+     "abbrev": "THP",
+     "color": "#7A6A53",
+     "division": 3,
+     "arena": "The Thresher Floor"
+    },
+    {
+     "id": "MTY",
+     "city": "Monterey",
+     "nickname": "Jacks",
+     "abbrev": "MTY",
+     "color": "#1F6F8B",
+     "division": 4,
+     "arena": "The Cannery"
+    },
+    {
+     "id": "TIL",
+     "city": "Tillamook",
+     "nickname": "Creamers",
+     "abbrev": "TIL",
+     "color": "#E07A00",
+     "division": 4,
+     "arena": "The Creamery"
+    },
+    {
+     "id": "PET",
+     "city": "Petaluma",
+     "nickname": "Leghorns",
+     "abbrev": "PET",
+     "color": "#D4A017",
+     "division": 4,
+     "arena": "The Hatchery"
+    },
+    {
+     "id": "FER",
+     "city": "Ferndale",
+     "nickname": "Ferns",
+     "abbrev": "FER",
+     "color": "#3E7A4E",
+     "division": 4,
+     "arena": "The Grove"
+    },
+    {
+     "id": "SON",
+     "city": "Sonoma",
+     "nickname": "Crush",
+     "abbrev": "SON",
+     "color": "#6B2D5C",
+     "division": 4,
+     "arena": "The Crushpad"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join - Cheezeyverse</title>
+<meta name="description" content="Make your player, sit down with Colby the scout, and find out what kind of hooper you are.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/join.css">
+</head>
+<body>
+<main class="page join" id="join">
+  <div class="join-top">
+    <a class="home-link" href="index.html">&larr; Home</a>
+    <ol class="steps" aria-label="Steps">
+      <li data-step="create"><span>1</span> Make him</li>
+      <li data-step="interview"><span>2</span> Meet Colby</li>
+      <li data-step="reveal"><span>3</span> The verdict</li>
+    </ol>
+  </div>
+  <p class="load-err" id="load-err" role="alert" hidden></p>
+
+  <section id="step-create" class="join-step" aria-labelledby="create-title">
+    <div class="creator">
+      <div class="preview-col">
+        <div class="panel preview-panel">
+          <div class="stage">
+            <div class="spot" aria-hidden="true"></div>
+            <canvas id="preview" class="sprite"></canvas>
+          </div>
+          <div class="tag">
+            <h1 id="create-title" class="tag-name"><span id="tag-name">New kid</span></h1>
+            <p id="tag-line" class="tag-line num"></p>
+            <button type="button" id="randomize" class="btn small ghost dice">Randomize</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="creator-controls"></div>
+        <div class="go-row">
+          <button type="button" id="to-interview" class="btn cheddar big">Next: meet the scout</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="step-interview" class="join-step" hidden aria-label="Interview with Colby">
+    <div class="interview">
+      <div class="scene-col">
+        <div class="panel scene-panel">
+          <div class="bubble" id="bubble" title="Tap to skip">
+            <p id="bubble-text" aria-hidden="true"></p>
+            <span class="sr-only" id="bubble-live" aria-live="polite"></span>
+          </div>
+          <canvas id="scene" class="scene" role="img" aria-label="You sit across a desk from Colby, a kid scout in a giant cheese-yellow cap"></canvas>
+        </div>
+      </div>
+      <div class="panel qa" id="qa"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/join/join.js"></script>
+</body>
+</html>

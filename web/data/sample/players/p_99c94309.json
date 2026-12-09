@@ -1,0 +1,89 @@
+{
+ "id": "p_99c94309",
+ "name": "Dante Becker",
+ "friend": false,
+ "level": "prep",
+ "team": "WET",
+ "pos": "PG",
+ "height": 76,
+ "weight": 180,
+ "age": 16,
+ "hometown": "Macon, GA",
+ "bio": "Plays PG for the Wetaskiwin Dealers. Known for stubborn defense.",
+ "avatar": {
+  "skin": "s5",
+  "face": 2,
+  "hair": 4,
+  "hair_color": "red",
+  "facial_hair": "none",
+  "headwear": "none",
+  "sleeve": "short",
+  "shoes": 3
+ },
+ "ratings": {
+  "InsideScoring": 62,
+  "JumpShot": 50,
+  "FtShot": 50,
+  "3pShot": 56,
+  "Handling": 51,
+  "Passing": 37,
+  "Quickness": 38,
+  "PostDefense": 53,
+  "PerimeterDefense": 45,
+  "Stealing": 51,
+  "Blocking": 60,
+  "OReb": 49,
+  "DReb": 44,
+  "Jumping": 33,
+  "Strength": 52,
+  "Stamina": 44
+ },
+ "tendencies": {
+  "3pUsage": 61,
+  "Fouling": 25
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "WET",
+   "gp": 22,
+   "mpg": 27.2,
+   "pts": 12.0,
+   "reb": 9.6,
+   "oreb": 2.9,
+   "dreb": 6.8,
+   "ast": 5.2,
+   "stl": 1.2,
+   "blk": 0.3,
+   "tov": 2.2,
+   "fgm": 2.8,
+   "fga": 7.0,
+   "fg_pct": 0.408,
+   "tpm": 0.6,
+   "tpa": 1.8,
+   "tp_pct": 0.325,
+   "ftm": 1.7,
+   "fta": 2.2,
+   "ft_pct": 0.777
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  },
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "WET",
+   "from": 2026,
+   "to": 2028
+  }
+ ]
+}

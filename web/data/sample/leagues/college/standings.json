@@ -1,0 +1,183 @@
+{
+ "league": "college",
+ "season": 2028,
+ "day": 38,
+ "teams": [
+  {
+   "team": "WAH",
+   "division": 4,
+   "w": 19,
+   "l": 5,
+   "pct": 0.792,
+   "ppg": 85.0,
+   "opp_ppg": 82.2,
+   "streak": "W1",
+   "last10": "3-7"
+  },
+  {
+   "team": "SHB",
+   "division": 1,
+   "w": 18,
+   "l": 6,
+   "pct": 0.75,
+   "ppg": 76.0,
+   "opp_ppg": 70.9,
+   "streak": "W2",
+   "last10": "8-2"
+  },
+  {
+   "team": "OSH",
+   "division": 1,
+   "w": 17,
+   "l": 7,
+   "pct": 0.708,
+   "ppg": 81.0,
+   "opp_ppg": 83.0,
+   "streak": "L5",
+   "last10": "3-7"
+  },
+  {
+   "team": "MJW",
+   "division": 1,
+   "w": 16,
+   "l": 8,
+   "pct": 0.667,
+   "ppg": 92.0,
+   "opp_ppg": 88.1,
+   "streak": "W4",
+   "last10": "5-5"
+  },
+  {
+   "team": "WWA",
+   "division": 4,
+   "w": 16,
+   "l": 8,
+   "pct": 0.667,
+   "ppg": 85.0,
+   "opp_ppg": 80.1,
+   "streak": "W4",
+   "last10": "6-4"
+  },
+  {
+   "team": "HEL",
+   "division": 2,
+   "w": 15,
+   "l": 9,
+   "pct": 0.625,
+   "ppg": 88.0,
+   "opp_ppg": 85.7,
+   "streak": "L2",
+   "last10": "3-7"
+  },
+  {
+   "team": "KZO",
+   "division": 2,
+   "w": 15,
+   "l": 9,
+   "pct": 0.625,
+   "ppg": 72.0,
+   "opp_ppg": 72.8,
+   "streak": "W1",
+   "last10": "3-7"
+  },
+  {
+   "team": "CAN",
+   "division": 4,
+   "w": 15,
+   "l": 9,
+   "pct": 0.625,
+   "ppg": 82.0,
+   "opp_ppg": 86.0,
+   "streak": "W3",
+   "last10": "3-7"
+  },
+  {
+   "team": "YAZ",
+   "division": 3,
+   "w": 13,
+   "l": 11,
+   "pct": 0.542,
+   "ppg": 93.0,
+   "opp_ppg": 89.1,
+   "streak": "L3",
+   "last10": "5-5"
+  },
+  {
+   "team": "POC",
+   "division": 4,
+   "w": 12,
+   "l": 12,
+   "pct": 0.5,
+   "ppg": 84.0,
+   "opp_ppg": 83.8,
+   "streak": "W4",
+   "last10": "7-3"
+  },
+  {
+   "team": "FLN",
+   "division": 1,
+   "w": 10,
+   "l": 14,
+   "pct": 0.417,
+   "ppg": 76.0,
+   "opp_ppg": 70.4,
+   "streak": "W1",
+   "last10": "4-6"
+  },
+  {
+   "team": "OPK",
+   "division": 3,
+   "w": 10,
+   "l": 14,
+   "pct": 0.417,
+   "ppg": 75.0,
+   "opp_ppg": 75.3,
+   "streak": "W2",
+   "last10": "4-6"
+  },
+  {
+   "team": "MUN",
+   "division": 2,
+   "w": 9,
+   "l": 15,
+   "pct": 0.375,
+   "ppg": 70.0,
+   "opp_ppg": 67.2,
+   "streak": "W3",
+   "last10": "5-5"
+  },
+  {
+   "team": "OKE",
+   "division": 3,
+   "w": 9,
+   "l": 15,
+   "pct": 0.375,
+   "ppg": 94.0,
+   "opp_ppg": 92.6,
+   "streak": "W2",
+   "last10": "8-2"
+  },
+  {
+   "team": "WKW",
+   "division": 3,
+   "w": 8,
+   "l": 16,
+   "pct": 0.333,
+   "ppg": 77.0,
+   "opp_ppg": 80.2,
+   "streak": "L2",
+   "last10": "8-2"
+  },
+  {
+   "team": "YPS",
+   "division": 2,
+   "w": 7,
+   "l": 17,
+   "pct": 0.292,
+   "ppg": 85.0,
+   "opp_ppg": 80.2,
+   "streak": "W4",
+   "last10": "5-5"
+  }
+ ]
+}

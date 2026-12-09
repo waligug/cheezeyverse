@@ -1,0 +1,230 @@
+create extension if not exists pgcrypto;
+
+create table if not exists public.cv2_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  discord_username text,
+  display_name text,
+  avatar_url text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.cv2_sims (
+  id bigint generated always as identity primary key,
+  season int not null default 1,
+  number int not null default 0,
+  kind text not null default 'regular' check (kind in ('preseason','regular','playoff','offseason')),
+  status text not null default 'scheduled' check (status in ('scheduled','running','done','failed')),
+  scheduled_at timestamptz,
+  started_at timestamptz,
+  finished_at timestamptz,
+  day_from date,
+  day_to date,
+  summary jsonb not null default '{}'::jsonb
+);
+create index if not exists cv2_sims_status_idx on public.cv2_sims (status, id);
+
+create table if not exists public.cv2_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.cv2_players (
+  id uuid primary key default gen_random_uuid(),
+  profile_id uuid not null references public.cv2_profiles(id) on delete cascade,
+  first_name text not null,
+  last_name text not null,
+  jersey int not null check (jersey between 0 and 99),
+  position text not null check (position in ('PG','SG','SF','PF','C')),
+  height_in int not null,
+  weight int not null,
+  build text,
+  avatar jsonb not null default '{}'::jsonb,
+  answers jsonb not null default '{}'::jsonb,
+  archetype text,
+  level text not null default 'prep' check (level in ('prep','college','pro')),
+  status text not null default 'pending' check (status in ('pending','active','retired')),
+  team text,
+  game_player_id text,
+  ratings jsonb not null default '{}'::jsonb,
+  sliders jsonb not null default '{}'::jsonb,
+  slider_ranges jsonb not null default '{}'::jsonb,
+  path text,
+  specialty text,
+  signature text,
+  college_pick text,
+  points int not null default 0 check (points >= 0),
+  legacy_bonus int not null default 0,
+  respec_until timestamptz,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists cv2_players_one_live_idx on public.cv2_players (profile_id) where status in ('pending','active');
+create index if not exists cv2_players_team_idx on public.cv2_players (level, team);
+
+create table if not exists public.cv2_tree_meta (
+  kind text not null check (kind in ('path','specialty')),
+  id text not null,
+  path text,
+  name text not null,
+  blurb text,
+  icon text,
+  primary key (kind, id)
+);
+
+create table if not exists public.cv2_tree_nodes (
+  id text primary key,
+  kind text not null default 'node' check (kind in ('node','signature')),
+  level text not null check (level in ('prep','college','pro')),
+  path text,
+  specialty text,
+  name text not null,
+  text text,
+  cost int not null default 0 check (cost >= 0),
+  requires text[] not null default '{}',
+  excludes text[] not null default '{}',
+  effects jsonb not null default '{}'::jsonb,
+  active boolean not null default true,
+  sort int not null default 0
+);
+
+create table if not exists public.cv2_player_nodes (
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  node_id text not null references public.cv2_tree_nodes(id),
+  cost_paid int not null,
+  bought_at timestamptz not null default now(),
+  primary key (player_id, node_id)
+);
+
+create table if not exists public.cv2_challenge_offers (
+  sim_id bigint not null references public.cv2_sims(id) on delete cascade,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  challenge_id text not null,
+  tier text not null check (tier in ('easy','medium','hard')),
+  text text not null,
+  stat_check jsonb not null default '{}'::jsonb,
+  primary key (sim_id, player_id, challenge_id)
+);
+
+create table if not exists public.cv2_player_week (
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  sim_id bigint not null references public.cv2_sims(id) on delete cascade,
+  training_focus text,
+  challenge_id text,
+  sliders jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (player_id, sim_id)
+);
+
+create table if not exists public.cv2_challenge_results (
+  sim_id bigint not null references public.cv2_sims(id) on delete cascade,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  challenge_id text not null,
+  tier text,
+  passed boolean not null,
+  points int not null default 0,
+  detail jsonb not null default '{}'::jsonb,
+  primary key (sim_id, player_id, challenge_id)
+);
+
+create table if not exists public.cv2_choice_card_deals (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  card_id text not null,
+  title text,
+  body text,
+  options jsonb not null,
+  dealt_sim_id bigint references public.cv2_sims(id),
+  deadline_sim_id bigint references public.cv2_sims(id),
+  answer text,
+  answered_at timestamptz,
+  resolved boolean not null default false,
+  resolved_at timestamptz,
+  result jsonb
+);
+create index if not exists cv2_deals_player_idx on public.cv2_choice_card_deals (player_id, resolved);
+
+create table if not exists public.cv2_point_ledger (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  delta int not null,
+  reason text not null,
+  ref text,
+  sim_id bigint references public.cv2_sims(id),
+  balance_after int not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists cv2_ledger_player_idx on public.cv2_point_ledger (player_id, id desc);
+
+create table if not exists public.cv2_college_offers (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  team text not null,
+  sim_id bigint references public.cv2_sims(id),
+  pitch text,
+  details jsonb not null default '{}'::jsonb,
+  status text not null default 'offered' check (status in ('offered','picked','declined','expired')),
+  picked_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists cv2_offers_player_idx on public.cv2_college_offers (player_id, status);
+
+create table if not exists public.cv2_draft_board (
+  id bigint generated always as identity primary key,
+  season int not null,
+  level text not null check (level in ('prep','college')),
+  rank int not null,
+  player_id uuid references public.cv2_players(id) on delete set null,
+  game_player_id text,
+  name text,
+  grade jsonb not null default '{}'::jsonb,
+  unique (season, level, rank)
+);
+
+create table if not exists public.cv2_draft_picks (
+  id bigint generated always as identity primary key,
+  season int not null,
+  level text not null check (level in ('prep','college')),
+  round int not null,
+  pick int not null,
+  team text not null,
+  player_id uuid references public.cv2_players(id) on delete set null,
+  game_player_id text,
+  name text,
+  unique (season, level, round, pick)
+);
+
+create table if not exists public.cv2_news (
+  id bigint generated always as identity primary key,
+  sim_id bigint references public.cv2_sims(id) on delete set null,
+  kind text not null default 'news',
+  headline text not null,
+  body text,
+  player_id uuid references public.cv2_players(id) on delete set null,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists cv2_news_created_idx on public.cv2_news (created_at desc);
+
+create table if not exists public.cv2_respecs (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  level text not null,
+  cost int not null,
+  refunded int not null,
+  node_ids text[] not null,
+  created_at timestamptz not null default now()
+);
+
+insert into public.cv2_settings (key, value) values
+  ('rating_keys', '["InsideScoring","JumpShot","FtShot","3pShot","Handling","Passing","Quickness","PostDefense","PerimeterDefense","Stealing","Blocking","OReb","DReb","Jumping","Strength","Stamina"]'),
+  ('tendency_keys', '["3pUsage","Fouling"]'),
+  ('slider_styles', '["threes","attack_rim","post_up","pass_first","crash_boards","gamble_defense","physical"]'),
+  ('prep_bounds', '{"min":20,"max":80,"total_max":900}'),
+  ('position_heights', '{"PG":[68,78],"SG":[70,80],"SF":[74,82],"PF":[76,84],"C":[79,88]}'),
+  ('weight_range', '[120,320]'),
+  ('slider_base_range', '1'),
+  ('slider_max_range', '2'),
+  ('focus_ids', '[]'),
+  ('respec_cost', '{"college":40,"pro":80}'),
+  ('prestige', '{"per_points_spent":0.05,"max":6}')
+on conflict (key) do nothing;

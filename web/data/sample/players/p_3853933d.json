@@ -1,0 +1,113 @@
+{
+ "id": "p_3853933d",
+ "name": "Isaiah Okafor",
+ "friend": false,
+ "level": "prep",
+ "team": "ALB",
+ "pos": "PF",
+ "height": 80,
+ "weight": 224,
+ "age": 16,
+ "hometown": "Macon, GA",
+ "bio": "Plays PF for the Albany Tulips. Known for never getting rattled.",
+ "avatar": {
+  "skin": "s1",
+  "face": 1,
+  "hair": 1,
+  "hair_color": "brown",
+  "facial_hair": "none",
+  "headwear": "band",
+  "sleeve": "none",
+  "shoes": 3
+ },
+ "ratings": {
+  "InsideScoring": 51,
+  "JumpShot": 58,
+  "FtShot": 44,
+  "3pShot": 57,
+  "Handling": 68,
+  "Passing": 47,
+  "Quickness": 53,
+  "PostDefense": 50,
+  "PerimeterDefense": 65,
+  "Stealing": 54,
+  "Blocking": 60,
+  "OReb": 45,
+  "DReb": 51,
+  "Jumping": 51,
+  "Strength": 36,
+  "Stamina": 64
+ },
+ "tendencies": {
+  "3pUsage": 72,
+  "Fouling": 53
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 21,
+   "mpg": 33.9,
+   "pts": 18.1,
+   "reb": 8.5,
+   "oreb": 2.5,
+   "dreb": 5.9,
+   "ast": 2.4,
+   "stl": 0.4,
+   "blk": 1.8,
+   "tov": 2.0,
+   "fgm": 3.8,
+   "fga": 9.1,
+   "fg_pct": 0.421,
+   "tpm": 1.0,
+   "tpa": 3.1,
+   "tp_pct": 0.318,
+   "ftm": 2.4,
+   "fta": 3.3,
+   "ft_pct": 0.724
+  },
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 21,
+   "mpg": 36.9,
+   "pts": 20.8,
+   "reb": 3.0,
+   "oreb": 0.9,
+   "dreb": 2.1,
+   "ast": 4.5,
+   "stl": 1.4,
+   "blk": 1.7,
+   "tov": 1.5,
+   "fgm": 4.7,
+   "fga": 10.7,
+   "fg_pct": 0.441,
+   "tpm": 0.7,
+   "tpa": 2.3,
+   "tp_pct": 0.313,
+   "ftm": 3.2,
+   "fta": 3.8,
+   "ft_pct": 0.844
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  },
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "ALB",
+   "from": 2027,
+   "to": 2028
+  }
+ ]
+}

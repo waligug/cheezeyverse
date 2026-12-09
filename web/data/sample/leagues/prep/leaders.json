@@ -1,0 +1,276 @@
+{
+ "league": "prep",
+ "season": 2028,
+ "categories": [
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": [
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 28.8
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 28.2
+    },
+    {
+     "player_id": "p_53740902",
+     "name": "Marcus Okafor",
+     "team": "PIE",
+     "value": 26.3
+    },
+    {
+     "player_id": null,
+     "name": "Sam Boone",
+     "team": "MTL",
+     "value": 26.3
+    },
+    {
+     "player_id": null,
+     "name": "Malik Prater",
+     "team": "ALB",
+     "value": 24.3
+    },
+    {
+     "player_id": "p_ece80799",
+     "name": "Malik Okafor",
+     "team": "ALB",
+     "value": 22.2
+    },
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 20.4
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 20.3
+    }
+   ]
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": [
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 12.7
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 12.1
+    },
+    {
+     "player_id": "p_53740902",
+     "name": "Marcus Okafor",
+     "team": "PIE",
+     "value": 11.7
+    },
+    {
+     "player_id": null,
+     "name": "Dante Voss",
+     "team": "REN",
+     "value": 9.3
+    },
+    {
+     "player_id": "p_a4aa07b4",
+     "name": "Micah Prater",
+     "team": "MTL",
+     "value": 8.0
+    },
+    {
+     "player_id": "p_ece80799",
+     "name": "Malik Okafor",
+     "team": "ALB",
+     "value": 8.0
+    },
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 7.8
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 7.2
+    }
+   ]
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": [
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 9.9
+    },
+    {
+     "player_id": null,
+     "name": "Malik Crane",
+     "team": "LIT",
+     "value": 9.6
+    },
+    {
+     "player_id": "p_53740902",
+     "name": "Marcus Okafor",
+     "team": "PIE",
+     "value": 7.1
+    },
+    {
+     "player_id": "p_e5316960",
+     "name": "Owen Sato",
+     "team": "LIN",
+     "value": 7.1
+    },
+    {
+     "player_id": null,
+     "name": "Andre Tran",
+     "team": "WET",
+     "value": 6.4
+    },
+    {
+     "player_id": "p_ece80799",
+     "name": "Malik Okafor",
+     "team": "ALB",
+     "value": 6.0
+    },
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 5.5
+    },
+    {
+     "player_id": null,
+     "name": "Malik Fenn",
+     "team": "PIE",
+     "value": 5.0
+    }
+   ]
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": [
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 2.5
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 2.5
+    },
+    {
+     "player_id": "p_53740902",
+     "name": "Marcus Okafor",
+     "team": "PIE",
+     "value": 2.3
+    },
+    {
+     "player_id": null,
+     "name": "Reggie Lund",
+     "team": "REN",
+     "value": 2.3
+    },
+    {
+     "player_id": "p_a4aa07b4",
+     "name": "Micah Prater",
+     "team": "MTL",
+     "value": 2.2
+    },
+    {
+     "player_id": null,
+     "name": "Devon Tully",
+     "team": "QUA",
+     "value": 1.9
+    },
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 1.7
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": [
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 2.6
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 2.6
+    },
+    {
+     "player_id": "p_53740902",
+     "name": "Marcus Okafor",
+     "team": "PIE",
+     "value": 2.4
+    },
+    {
+     "player_id": "p_e5316960",
+     "name": "Owen Sato",
+     "team": "LIN",
+     "value": 1.9
+    },
+    {
+     "player_id": null,
+     "name": "Ravi Fenn",
+     "team": "LOU",
+     "value": 1.5
+    },
+    {
+     "player_id": null,
+     "name": "Gus Hollis",
+     "team": "LIN",
+     "value": 1.3
+    },
+    {
+     "player_id": "p_3f98e277",
+     "name": "Cheezey Jr",
+     "team": "SAS",
+     "value": 1.3
+    },
+    {
+     "player_id": "p_99c94309",
+     "name": "Dante Becker",
+     "team": "WET",
+     "value": 1.3
+    }
+   ]
+  }
+ ]
+}

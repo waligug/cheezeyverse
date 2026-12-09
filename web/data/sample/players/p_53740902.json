@@ -1,0 +1,80 @@
+{
+ "id": "p_53740902",
+ "name": "Marcus Okafor",
+ "friend": false,
+ "level": "prep",
+ "team": "PIE",
+ "pos": "SF",
+ "height": 79,
+ "weight": 210,
+ "age": 18,
+ "hometown": "Macon, GA",
+ "bio": "Plays SF for the Pierre Stones. Known for hitting threes late.",
+ "avatar": {
+  "skin": "s4",
+  "face": 4,
+  "hair": 4,
+  "hair_color": "gray",
+  "facial_hair": "stubble",
+  "headwear": "band",
+  "sleeve": "none",
+  "shoes": 4
+ },
+ "ratings": {
+  "InsideScoring": 54,
+  "JumpShot": 39,
+  "FtShot": 52,
+  "3pShot": 46,
+  "Handling": 59,
+  "Passing": 61,
+  "Quickness": 54,
+  "PostDefense": 54,
+  "PerimeterDefense": 47,
+  "Stealing": 41,
+  "Blocking": 36,
+  "OReb": 53,
+  "DReb": 54,
+  "Jumping": 49,
+  "Strength": 52,
+  "Stamina": 54
+ },
+ "tendencies": {
+  "3pUsage": 26,
+  "Fouling": 52
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "PIE",
+   "gp": 22,
+   "mpg": 32.8,
+   "pts": 17.1,
+   "reb": 9.0,
+   "oreb": 2.7,
+   "dreb": 6.3,
+   "ast": 1.9,
+   "stl": 0.6,
+   "blk": 1.1,
+   "tov": 3.2,
+   "fgm": 4.8,
+   "fga": 10.0,
+   "fg_pct": 0.479,
+   "tpm": 1.4,
+   "tpa": 4.0,
+   "tp_pct": 0.342,
+   "ftm": 2.5,
+   "fta": 3.1,
+   "ft_pct": 0.815
+  }
+ ],
+ "awards": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "PIE",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

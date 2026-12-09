@@ -1,0 +1,85 @@
+{
+ "id": "p_679a44dd",
+ "name": "Marcus Fenn",
+ "friend": false,
+ "level": "prep",
+ "team": "LIN",
+ "pos": "SF",
+ "height": 77,
+ "weight": 213,
+ "age": 18,
+ "hometown": "Lethbridge, AB",
+ "bio": "Plays SF for the Lincoln Rails. Known for stubborn defense.",
+ "avatar": {
+  "skin": "s1",
+  "face": 2,
+  "hair": 7,
+  "hair_color": "blonde",
+  "facial_hair": "beard",
+  "headwear": "none",
+  "sleeve": "short",
+  "shoes": 5
+ },
+ "ratings": {
+  "InsideScoring": 54,
+  "JumpShot": 58,
+  "FtShot": 60,
+  "3pShot": 52,
+  "Handling": 39,
+  "Passing": 74,
+  "Quickness": 50,
+  "PostDefense": 54,
+  "PerimeterDefense": 56,
+  "Stealing": 47,
+  "Blocking": 55,
+  "OReb": 59,
+  "DReb": 58,
+  "Jumping": 55,
+  "Strength": 48,
+  "Stamina": 46
+ },
+ "tendencies": {
+  "3pUsage": 69,
+  "Fouling": 20
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "LIN",
+   "gp": 25,
+   "mpg": 34.4,
+   "pts": 18.5,
+   "reb": 6.0,
+   "oreb": 1.8,
+   "dreb": 4.2,
+   "ast": 7.8,
+   "stl": 1.4,
+   "blk": 1.4,
+   "tov": 1.1,
+   "fgm": 4.8,
+   "fga": 10.6,
+   "fg_pct": 0.452,
+   "tpm": 0.8,
+   "tpa": 2.3,
+   "tp_pct": 0.36,
+   "ftm": 2.4,
+   "fta": 3.4,
+   "ft_pct": 0.726
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LIN",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

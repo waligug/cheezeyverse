@@ -1,0 +1,133 @@
+{
+ "id": "p_a4aa07b4",
+ "name": "Micah Prater",
+ "friend": false,
+ "level": "prep",
+ "team": "MTL",
+ "pos": "SG",
+ "height": 79,
+ "weight": 193,
+ "age": 15,
+ "hometown": "Macon, GA",
+ "bio": "Plays SG for the Montreal Royals. Known for never getting rattled.",
+ "avatar": {
+  "skin": "s3",
+  "face": 3,
+  "hair": 8,
+  "hair_color": "red",
+  "facial_hair": "beard",
+  "headwear": "none",
+  "sleeve": "none",
+  "shoes": 3
+ },
+ "ratings": {
+  "InsideScoring": 53,
+  "JumpShot": 67,
+  "FtShot": 53,
+  "3pShot": 64,
+  "Handling": 35,
+  "Passing": 56,
+  "Quickness": 69,
+  "PostDefense": 61,
+  "PerimeterDefense": 51,
+  "Stealing": 54,
+  "Blocking": 47,
+  "OReb": 47,
+  "DReb": 45,
+  "Jumping": 47,
+  "Strength": 43,
+  "Stamina": 40
+ },
+ "tendencies": {
+  "3pUsage": 59,
+  "Fouling": 56
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "MTL",
+   "gp": 25,
+   "mpg": 27.0,
+   "pts": 11.8,
+   "reb": 8.5,
+   "oreb": 2.6,
+   "dreb": 6.0,
+   "ast": 1.1,
+   "stl": 1.5,
+   "blk": 1.6,
+   "tov": 2.8,
+   "fgm": 3.2,
+   "fga": 7.0,
+   "fg_pct": 0.461,
+   "tpm": 1.1,
+   "tpa": 3.0,
+   "tp_pct": 0.37,
+   "ftm": 1.6,
+   "fta": 2.1,
+   "ft_pct": 0.764
+  },
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "MTL",
+   "gp": 25,
+   "mpg": 29.0,
+   "pts": 13.7,
+   "reb": 8.7,
+   "oreb": 2.6,
+   "dreb": 6.1,
+   "ast": 4.9,
+   "stl": 1.4,
+   "blk": 1.3,
+   "tov": 2.7,
+   "fgm": 2.8,
+   "fga": 7.0,
+   "fg_pct": 0.404,
+   "tpm": 0.5,
+   "tpa": 1.6,
+   "tp_pct": 0.323,
+   "ftm": 1.7,
+   "fta": 2.5,
+   "ft_pct": 0.671
+  },
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "MTL",
+   "gp": 20,
+   "mpg": 28.5,
+   "pts": 13.2,
+   "reb": 6.2,
+   "oreb": 1.9,
+   "dreb": 4.3,
+   "ast": 6.2,
+   "stl": 1.2,
+   "blk": 1.6,
+   "tov": 3.1,
+   "fgm": 2.9,
+   "fga": 7.2,
+   "fg_pct": 0.408,
+   "tpm": 1.2,
+   "tpa": 3.1,
+   "tp_pct": 0.388,
+   "ftm": 1.6,
+   "fta": 2.4,
+   "ft_pct": 0.668
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "MTL",
+   "from": 2026,
+   "to": 2028
+  }
+ ]
+}

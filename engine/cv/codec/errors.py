@@ -1,0 +1,2 @@
+class CodecError(Exception):
+    pass

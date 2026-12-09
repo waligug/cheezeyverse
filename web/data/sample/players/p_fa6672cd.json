@@ -1,0 +1,85 @@
+{
+ "id": "p_fa6672cd",
+ "name": "Devon Baptiste",
+ "friend": false,
+ "level": "prep",
+ "team": "MTL",
+ "pos": "PG",
+ "height": 77,
+ "weight": 170,
+ "age": 16,
+ "hometown": "Macon, GA",
+ "bio": "Plays PG for the Montreal Royals. Known for hitting threes late.",
+ "avatar": {
+  "skin": "s3",
+  "face": 3,
+  "hair": 2,
+  "hair_color": "red",
+  "facial_hair": "beard",
+  "headwear": "band",
+  "sleeve": "none",
+  "shoes": 3
+ },
+ "ratings": {
+  "InsideScoring": 44,
+  "JumpShot": 61,
+  "FtShot": 47,
+  "3pShot": 46,
+  "Handling": 58,
+  "Passing": 57,
+  "Quickness": 33,
+  "PostDefense": 52,
+  "PerimeterDefense": 47,
+  "Stealing": 55,
+  "Blocking": 64,
+  "OReb": 47,
+  "DReb": 39,
+  "Jumping": 60,
+  "Strength": 44,
+  "Stamina": 56
+ },
+ "tendencies": {
+  "3pUsage": 27,
+  "Fouling": 41
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "MTL",
+   "gp": 26,
+   "mpg": 35.2,
+   "pts": 19.3,
+   "reb": 9.4,
+   "oreb": 2.8,
+   "dreb": 6.6,
+   "ast": 1.5,
+   "stl": 0.5,
+   "blk": 1.5,
+   "tov": 1.7,
+   "fgm": 5.3,
+   "fga": 10.2,
+   "fg_pct": 0.519,
+   "tpm": 1.5,
+   "tpa": 4.6,
+   "tp_pct": 0.326,
+   "ftm": 2.9,
+   "fta": 3.5,
+   "ft_pct": 0.833
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "MTL",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

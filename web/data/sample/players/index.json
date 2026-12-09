@@ -1,0 +1,726 @@
+{
+ "players": [
+  {
+   "id": "p_3f98e277",
+   "name": "Cheezey Jr",
+   "team": "SAS",
+   "level": "prep",
+   "pos": "SG",
+   "friend": true,
+   "avatar": {
+    "skin": "s5",
+    "face": 1,
+    "hair": 8,
+    "hair_color": "black",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 2
+   },
+   "line": "32 pts, 8 reb, 4 ast"
+  },
+  {
+   "id": "p_65dc9f50",
+   "name": "Big Dave Mercer",
+   "team": "SAS",
+   "level": "prep",
+   "pos": "PF",
+   "friend": true,
+   "avatar": {
+    "skin": "s1",
+    "face": 2,
+    "hair": 2,
+    "hair_color": "brown",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "33 pts, 11 reb, 8 ast"
+  },
+  {
+   "id": "p_99c94309",
+   "name": "Dante Becker",
+   "team": "WET",
+   "level": "prep",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 2,
+    "hair": 4,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 3
+   },
+   "line": "28 pts, 5 reb, 8 ast"
+  },
+  {
+   "id": "p_bb2313f5",
+   "name": "Theo Crane",
+   "team": "WET",
+   "level": "prep",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s2",
+    "face": 1,
+    "hair": 5,
+    "hair_color": "brown",
+    "facial_hair": "stubble",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 5
+   },
+   "line": "17 pts, 3 reb, 8 ast"
+  },
+  {
+   "id": "p_53740902",
+   "name": "Marcus Okafor",
+   "team": "PIE",
+   "level": "prep",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 4,
+    "hair": 4,
+    "hair_color": "gray",
+    "facial_hair": "stubble",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 4
+   },
+   "line": "20 pts, 9 reb, 0 ast"
+  },
+  {
+   "id": "p_231b3e14",
+   "name": "Lamar Dunmore",
+   "team": "PIE",
+   "level": "prep",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 4,
+    "hair": 6,
+    "hair_color": "black",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 4
+   },
+   "line": "14 pts, 13 reb, 2 ast"
+  },
+  {
+   "id": "p_e5316960",
+   "name": "Owen Sato",
+   "team": "LIN",
+   "level": "prep",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 4,
+    "hair": 5,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 2
+   },
+   "line": "23 pts, 4 reb, 8 ast"
+  },
+  {
+   "id": "p_679a44dd",
+   "name": "Marcus Fenn",
+   "team": "LIN",
+   "level": "prep",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 2,
+    "hair": 7,
+    "hair_color": "blonde",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 5
+   },
+   "line": "8 pts, 5 reb, 1 ast"
+  },
+  {
+   "id": "p_a4aa07b4",
+   "name": "Micah Prater",
+   "team": "MTL",
+   "level": "prep",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s3",
+    "face": 3,
+    "hair": 8,
+    "hair_color": "red",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "10 pts, 1 reb, 7 ast"
+  },
+  {
+   "id": "p_fa6672cd",
+   "name": "Devon Baptiste",
+   "team": "MTL",
+   "level": "prep",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s3",
+    "face": 3,
+    "hair": 2,
+    "hair_color": "red",
+    "facial_hair": "beard",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "6 pts, 6 reb, 5 ast"
+  },
+  {
+   "id": "p_ece80799",
+   "name": "Malik Okafor",
+   "team": "ALB",
+   "level": "prep",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 2,
+    "hair": 3,
+    "hair_color": "black",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "short",
+    "shoes": 5
+   },
+   "line": "14 pts, 12 reb, 11 ast"
+  },
+  {
+   "id": "p_3853933d",
+   "name": "Isaiah Okafor",
+   "team": "ALB",
+   "level": "prep",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 1,
+    "hair": 1,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "33 pts, 8 reb, 7 ast"
+  },
+  {
+   "id": "p_f662222e",
+   "name": "Nina Okonkwo",
+   "team": "MJW",
+   "level": "college",
+   "pos": "SG",
+   "friend": true,
+   "avatar": {
+    "skin": "s2",
+    "face": 4,
+    "hair": 1,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 1
+   },
+   "line": "17 pts, 9 reb, 7 ast"
+  },
+  {
+   "id": "p_41cbcc3a",
+   "name": "Tobias Quill",
+   "team": "MJW",
+   "level": "college",
+   "pos": "SG",
+   "friend": true,
+   "avatar": {
+    "skin": "s2",
+    "face": 2,
+    "hair": 2,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 4
+   },
+   "line": "11 pts, 4 reb, 3 ast"
+  },
+  {
+   "id": "p_e200d218",
+   "name": "Lamar Baptiste",
+   "team": "FLN",
+   "level": "college",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 1,
+    "hair": 3,
+    "hair_color": "brown",
+    "facial_hair": "beard",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 4
+   },
+   "line": "30 pts, 13 reb, 3 ast"
+  },
+  {
+   "id": "p_2ed6d460",
+   "name": "Marcus Sato",
+   "team": "FLN",
+   "level": "college",
+   "pos": "C",
+   "friend": false,
+   "avatar": {
+    "skin": "s3",
+    "face": 4,
+    "hair": 2,
+    "hair_color": "blonde",
+    "facial_hair": "beard",
+    "headwear": "band",
+    "sleeve": "short",
+    "shoes": 3
+   },
+   "line": "11 pts, 11 reb, 4 ast"
+  },
+  {
+   "id": "p_60307b75",
+   "name": "Tyrese Marsh",
+   "team": "OSH",
+   "level": "college",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 4,
+    "hair": 1,
+    "hair_color": "red",
+    "facial_hair": "beard",
+    "headwear": "band",
+    "sleeve": "short",
+    "shoes": 1
+   },
+   "line": "25 pts, 11 reb, 8 ast"
+  },
+  {
+   "id": "p_bde3a6e4",
+   "name": "Ravi Crane",
+   "team": "OSH",
+   "level": "college",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 1,
+    "hair": 3,
+    "hair_color": "black",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 3
+   },
+   "line": "18 pts, 2 reb, 3 ast"
+  },
+  {
+   "id": "p_6c7be37e",
+   "name": "Quinn Prater",
+   "team": "SHB",
+   "level": "college",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 3,
+    "hair": 4,
+    "hair_color": "brown",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 5
+   },
+   "line": "17 pts, 10 reb, 5 ast"
+  },
+  {
+   "id": "p_310afae0",
+   "name": "Quinn Sato",
+   "team": "SHB",
+   "level": "college",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 4,
+    "hair": 7,
+    "hair_color": "blonde",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "9 pts, 12 reb, 9 ast"
+  },
+  {
+   "id": "p_bdd104d7",
+   "name": "Theo Prater",
+   "team": "HEL",
+   "level": "college",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 1,
+    "hair": 5,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 4
+   },
+   "line": "34 pts, 9 reb, 10 ast"
+  },
+  {
+   "id": "p_8ea4dc66",
+   "name": "Isaiah Prater",
+   "team": "HEL",
+   "level": "college",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 2,
+    "hair": 2,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 1
+   },
+   "line": "27 pts, 1 reb, 8 ast"
+  },
+  {
+   "id": "p_5e6e383a",
+   "name": "Lamar Becker",
+   "team": "YPS",
+   "level": "college",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s3",
+    "face": 3,
+    "hair": 5,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "24 pts, 7 reb, 3 ast"
+  },
+  {
+   "id": "p_d54ea035",
+   "name": "Reggie Baptiste",
+   "team": "YPS",
+   "level": "college",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 4,
+    "hair": 3,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 2
+   },
+   "line": "26 pts, 7 reb, 1 ast"
+  },
+  {
+   "id": "p_2c10514f",
+   "name": "Marcy Delgado",
+   "team": "GOU",
+   "level": "pro",
+   "pos": "PG",
+   "friend": true,
+   "avatar": {
+    "skin": "s2",
+    "face": 3,
+    "hair": 4,
+    "hair_color": "black",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "short",
+    "shoes": 1
+   },
+   "line": "8 pts, 2 reb, 9 ast"
+  },
+  {
+   "id": "p_84b9bda5",
+   "name": "Caleb Duarte",
+   "team": "GOU",
+   "level": "pro",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s2",
+    "face": 1,
+    "hair": 1,
+    "hair_color": "gray",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 5
+   },
+   "line": "9 pts, 5 reb, 1 ast"
+  },
+  {
+   "id": "p_88a92e3c",
+   "name": "Tyrese Sato",
+   "team": "EDM",
+   "level": "pro",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 2,
+    "hair": 4,
+    "hair_color": "red",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 5
+   },
+   "line": "27 pts, 6 reb, 7 ast"
+  },
+  {
+   "id": "p_e62ee61c",
+   "name": "Reggie Duarte",
+   "team": "EDM",
+   "level": "pro",
+   "pos": "C",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 3,
+    "hair": 6,
+    "hair_color": "brown",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 1
+   },
+   "line": "18 pts, 11 reb, 1 ast"
+  },
+  {
+   "id": "p_57675f82",
+   "name": "Sam Hollis",
+   "team": "CHD",
+   "level": "pro",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 4,
+    "hair": 4,
+    "hair_color": "blonde",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 4
+   },
+   "line": "28 pts, 1 reb, 3 ast"
+  },
+  {
+   "id": "p_ee2227bb",
+   "name": "Quinn Crane",
+   "team": "CHD",
+   "level": "pro",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 4,
+    "hair": 4,
+    "hair_color": "brown",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 5
+   },
+   "line": "26 pts, 2 reb, 2 ast"
+  },
+  {
+   "id": "p_daf6c342",
+   "name": "Micah Rowe",
+   "team": "STL",
+   "level": "pro",
+   "pos": "C",
+   "friend": false,
+   "avatar": {
+    "skin": "s2",
+    "face": 4,
+    "hair": 1,
+    "hair_color": "gray",
+    "facial_hair": "beard",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 4
+   },
+   "line": "17 pts, 2 reb, 5 ast"
+  },
+  {
+   "id": "p_1c444d36",
+   "name": "Tyrese Duarte",
+   "team": "STL",
+   "level": "pro",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s4",
+    "face": 1,
+    "hair": 8,
+    "hair_color": "blonde",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 5
+   },
+   "line": "8 pts, 4 reb, 9 ast"
+  },
+  {
+   "id": "p_05e80be4",
+   "name": "Nico Okafor",
+   "team": "CHE",
+   "level": "pro",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s1",
+    "face": 2,
+    "hair": 7,
+    "hair_color": "red",
+    "facial_hair": "beard",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 1
+   },
+   "line": "20 pts, 4 reb, 5 ast"
+  },
+  {
+   "id": "p_407e6767",
+   "name": "Eli Tran",
+   "team": "CHE",
+   "level": "pro",
+   "pos": "PG",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 3,
+    "hair": 7,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "none",
+    "shoes": 1
+   },
+   "line": "19 pts, 7 reb, 2 ast"
+  },
+  {
+   "id": "p_d7d29ac4",
+   "name": "Rudy Boone",
+   "team": "PAR",
+   "level": "pro",
+   "pos": "C",
+   "friend": false,
+   "avatar": {
+    "skin": "s2",
+    "face": 4,
+    "hair": 1,
+    "hair_color": "blonde",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 1
+   },
+   "line": "19 pts, 8 reb, 2 ast"
+  },
+  {
+   "id": "p_170da6a5",
+   "name": "Dante Quill",
+   "team": "PAR",
+   "level": "pro",
+   "pos": "SG",
+   "friend": false,
+   "avatar": {
+    "skin": "s3",
+    "face": 3,
+    "hair": 2,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 2
+   },
+   "line": "26 pts, 9 reb, 8 ast"
+  },
+  {
+   "id": "p_942b6eb2",
+   "name": "Quinn Quill",
+   "team": "ASI",
+   "level": "pro",
+   "pos": "SF",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 3,
+    "hair": 2,
+    "hair_color": "gray",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 3
+   },
+   "line": "12 pts, 4 reb, 3 ast"
+  },
+  {
+   "id": "p_c95fbbf0",
+   "name": "Owen Kimball",
+   "team": "ASI",
+   "level": "pro",
+   "pos": "PF",
+   "friend": false,
+   "avatar": {
+    "skin": "s5",
+    "face": 4,
+    "hair": 8,
+    "hair_color": "blonde",
+    "facial_hair": "none",
+    "headwear": "band",
+    "sleeve": "short",
+    "shoes": 1
+   },
+   "line": "18 pts, 9 reb, 10 ast"
+  }
+ ]
+}

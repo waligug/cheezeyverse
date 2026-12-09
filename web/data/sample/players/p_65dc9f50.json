@@ -1,0 +1,89 @@
+{
+ "id": "p_65dc9f50",
+ "name": "Big Dave Mercer",
+ "friend": true,
+ "level": "prep",
+ "team": "SAS",
+ "pos": "PF",
+ "height": 82,
+ "weight": 224,
+ "age": 18,
+ "hometown": "Ames, IA",
+ "bio": "Plays PF for the Saskatoon Berries. Known for never getting rattled.",
+ "avatar": {
+  "skin": "s1",
+  "face": 2,
+  "hair": 2,
+  "hair_color": "brown",
+  "facial_hair": "beard",
+  "headwear": "none",
+  "sleeve": "none",
+  "shoes": 3
+ },
+ "ratings": {
+  "InsideScoring": 54,
+  "JumpShot": 57,
+  "FtShot": 53,
+  "3pShot": 62,
+  "Handling": 46,
+  "Passing": 48,
+  "Quickness": 61,
+  "PostDefense": 52,
+  "PerimeterDefense": 44,
+  "Stealing": 60,
+  "Blocking": 65,
+  "OReb": 47,
+  "DReb": 39,
+  "Jumping": 50,
+  "Strength": 50,
+  "Stamina": 49
+ },
+ "tendencies": {
+  "3pUsage": 77,
+  "Fouling": 69
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "SAS",
+   "gp": 23,
+   "mpg": 34.1,
+   "pts": 18.3,
+   "reb": 5.3,
+   "oreb": 1.6,
+   "dreb": 3.7,
+   "ast": 3.5,
+   "stl": 1.8,
+   "blk": 1.9,
+   "tov": 1.4,
+   "fgm": 5.0,
+   "fga": 9.8,
+   "fg_pct": 0.506,
+   "tpm": 1.5,
+   "tpa": 4.0,
+   "tp_pct": 0.384,
+   "ftm": 2.3,
+   "fta": 3.3,
+   "ft_pct": 0.706
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "All-Prep Second Team"
+  },
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "SAS",
+   "from": 2027,
+   "to": 2028
+  }
+ ]
+}

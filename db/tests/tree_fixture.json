@@ -1,0 +1,32 @@
+{
+  "paths": [
+    {"id": "shooter", "name": "Shooter", "blurb": "Bombs away.", "icon": "shooter"},
+    {"id": "slasher", "name": "Slasher", "blurb": "Straight at the rim.", "icon": "slasher"}
+  ],
+  "specialties": [
+    {"id": "shooter.sniper", "path": "shooter", "name": "Sniper", "blurb": "Deep and deadly."},
+    {"id": "shooter.mover", "path": "shooter", "name": "Mover", "blurb": "Never stands still."}
+  ],
+  "signatures": [
+    {"id": "sig.deep-range", "name": "Deep Range", "blurb": "Logo threes.", "path": "shooter"},
+    {"id": "sig.anywhere", "name": "Bag of Tricks", "blurb": "Whatever works.", "path": "any"}
+  ],
+  "nodes": [
+    {"id": "core.p.01", "level": "prep", "path": "core", "specialty": null, "name": "Gym Rat", "text": "You show up early.",
+     "cost": 2, "requires": [], "excludes": [], "effects": {"ratings": {"Stamina": 1}}},
+    {"id": "shooter.p.00", "level": "prep", "path": "shooter", "specialty": null, "name": "Soft Touch", "text": "Smoother jumper.",
+     "cost": 4, "requires": [], "excludes": [], "effects": {"ratings": {"JumpShot": 1}, "slider_range": {"threes": 1}}},
+    {"id": "shooter.p.01", "level": "prep", "path": "shooter", "specialty": null, "name": "Quick Release", "text": "Gets it up faster.",
+     "cost": 4, "requires": ["shooter.p.00"], "excludes": ["shooter.p.02"], "effects": {}},
+    {"id": "shooter.p.02", "level": "prep", "path": "shooter", "specialty": null, "name": "Set Feet", "text": "Waits for the pass.",
+     "cost": 4, "requires": ["shooter.p.00"], "excludes": ["shooter.p.01"], "effects": {}},
+    {"id": "slasher.p.00", "level": "prep", "path": "slasher", "specialty": null, "name": "First Step", "text": "Gets by people.",
+     "cost": 4, "requires": [], "excludes": [], "effects": {}},
+    {"id": "shooter.c.sniper", "level": "college", "path": "shooter", "specialty": "shooter.sniper", "name": "Eyes Closed", "text": "Cannot miss.",
+     "cost": 8, "requires": ["shooter.p.00"], "excludes": [], "effects": {}},
+    {"id": "shooter.c.mover", "level": "college", "path": "shooter", "specialty": "shooter.mover", "name": "Off Ball", "text": "Always cutting.",
+     "cost": 8, "requires": ["shooter.p.00"], "excludes": [], "effects": {}}
+  ],
+  "respec_cost": {"college": 10, "pro": 20},
+  "prestige": {"per_points_spent": 0.05, "max": 6}
+}

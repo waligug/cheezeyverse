@@ -1,0 +1,80 @@
+{
+ "id": "p_ece80799",
+ "name": "Malik Okafor",
+ "friend": false,
+ "level": "prep",
+ "team": "ALB",
+ "pos": "PF",
+ "height": 81,
+ "weight": 236,
+ "age": 16,
+ "hometown": "Duluth, MN",
+ "bio": "Plays PF for the Albany Tulips. Known for never getting rattled.",
+ "avatar": {
+  "skin": "s1",
+  "face": 2,
+  "hair": 3,
+  "hair_color": "black",
+  "facial_hair": "none",
+  "headwear": "band",
+  "sleeve": "short",
+  "shoes": 5
+ },
+ "ratings": {
+  "InsideScoring": 52,
+  "JumpShot": 42,
+  "FtShot": 60,
+  "3pShot": 43,
+  "Handling": 53,
+  "Passing": 55,
+  "Quickness": 60,
+  "PostDefense": 48,
+  "PerimeterDefense": 48,
+  "Stealing": 48,
+  "Blocking": 59,
+  "OReb": 44,
+  "DReb": 61,
+  "Jumping": 46,
+  "Strength": 56,
+  "Stamina": 60
+ },
+ "tendencies": {
+  "3pUsage": 38,
+  "Fouling": 39
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 26,
+   "mpg": 32.3,
+   "pts": 16.6,
+   "reb": 4.5,
+   "oreb": 1.4,
+   "dreb": 3.2,
+   "ast": 6.4,
+   "stl": 1.7,
+   "blk": 0.9,
+   "tov": 1.1,
+   "fgm": 4.4,
+   "fga": 9.2,
+   "fg_pct": 0.476,
+   "tpm": 0.9,
+   "tpa": 2.2,
+   "tp_pct": 0.397,
+   "ftm": 2.2,
+   "fta": 3.0,
+   "ft_pct": 0.737
+  }
+ ],
+ "awards": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "ALB",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

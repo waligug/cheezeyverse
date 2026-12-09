@@ -1,0 +1,116 @@
+{
+  "parts": {
+    "skin": [
+      {"id": "s1", "label": "Porcelain"}, {"id": "s2", "label": "Peach"}, {"id": "s3", "label": "Sand"},
+      {"id": "s4", "label": "Honey"}, {"id": "s5", "label": "Caramel"}, {"id": "s6", "label": "Bronze"},
+      {"id": "s7", "label": "Cocoa"}, {"id": "s8", "label": "Espresso"}
+    ],
+    "face": [
+      {"id": "chill", "label": "Chill"}, {"id": "smile", "label": "Smiley"}, {"id": "grin", "label": "Big grin"},
+      {"id": "focused", "label": "Locked in"}, {"id": "sleepy", "label": "Sleepy"}, {"id": "wide", "label": "Shook"},
+      {"id": "smirk", "label": "Smirk"}, {"id": "freckles", "label": "Freckles"}
+    ],
+    "hair": [
+      {"id": "bald", "label": "Clean dome"}, {"id": "buzz", "label": "Buzz"}, {"id": "short", "label": "Short"},
+      {"id": "fade", "label": "Fade"}, {"id": "flattop", "label": "Flat top"}, {"id": "afro", "label": "Big fro"},
+      {"id": "puff", "label": "Puff"}, {"id": "spiky", "label": "Spikes"}, {"id": "mohawk", "label": "Mohawk"},
+      {"id": "cornrows", "label": "Cornrows"}, {"id": "locs", "label": "Locs"}, {"id": "long", "label": "Long"},
+      {"id": "bun", "label": "Top knot"}, {"id": "twists", "label": "Twists"}, {"id": "swoop", "label": "Swoop"},
+      {"id": "curly", "label": "Curls"}
+    ],
+    "hair_color": [
+      {"id": "black", "label": "Black"}, {"id": "espresso", "label": "Dark brown"}, {"id": "brown", "label": "Brown"},
+      {"id": "auburn", "label": "Auburn"}, {"id": "ginger", "label": "Ginger"}, {"id": "blond", "label": "Blond"},
+      {"id": "platinum", "label": "Platinum"}, {"id": "gray", "label": "Gray"}, {"id": "sky", "label": "Dyed blue"},
+      {"id": "cheddar", "label": "Cheddar"}, {"id": "pink", "label": "Pink"}, {"id": "mint", "label": "Mint"}
+    ],
+    "facial_hair": [
+      {"id": "none", "label": "None"}, {"id": "stubble", "label": "Stubble"}, {"id": "mustache", "label": "Stache"},
+      {"id": "goatee", "label": "Goatee"}, {"id": "chinstrap", "label": "Chin strap"}, {"id": "beard", "label": "Full beard"},
+      {"id": "soulpatch", "label": "Soul patch"}
+    ],
+    "headwear": [
+      {"id": "none", "label": "Nothing"}, {"id": "band-white", "label": "White band"}, {"id": "band-black", "label": "Black band"},
+      {"id": "band-red", "label": "Red band"}, {"id": "band-sky", "label": "Blue band"}, {"id": "band-cheddar", "label": "Cheddar band"},
+      {"id": "goggles", "label": "Goggles"}
+    ],
+    "sleeve": [
+      {"id": "none", "label": "No sleeve"}, {"id": "left", "label": "Left arm"}, {"id": "right", "label": "Right arm"}
+    ],
+    "sleeve_color": [
+      {"id": "white", "label": "White"}, {"id": "black", "label": "Black"}, {"id": "cheddar", "label": "Cheddar"},
+      {"id": "sky", "label": "Blue"}, {"id": "red", "label": "Red"}, {"id": "navy", "label": "Navy"}
+    ],
+    "shoes": [
+      {"id": "white", "label": "White"}, {"id": "black", "label": "Black"}, {"id": "red", "label": "Red"},
+      {"id": "sky", "label": "Blue"}, {"id": "cheddar", "label": "Cheddar"}, {"id": "green", "label": "Green"},
+      {"id": "purple", "label": "Purple"}, {"id": "pink", "label": "Pink"}
+    ],
+    "jersey_color": [
+      {"id": "sky", "label": "Blue"}, {"id": "cheddar", "label": "Cheddar"}, {"id": "navy", "label": "Navy"},
+      {"id": "red", "label": "Red"}, {"id": "green", "label": "Green"}, {"id": "purple", "label": "Purple"},
+      {"id": "white", "label": "White"}, {"id": "black", "label": "Black"}
+    ]
+  },
+  "positions": [
+    {"id": "PG", "name": "Point Guard", "min": 66, "max": 75, "default": 70},
+    {"id": "SG", "name": "Shooting Guard", "min": 68, "max": 77, "default": 72},
+    {"id": "SF", "name": "Small Forward", "min": 71, "max": 80, "default": 75},
+    {"id": "PF", "name": "Power Forward", "min": 73, "max": 82, "default": 78},
+    {"id": "C", "name": "Center", "min": 75, "max": 86, "default": 80}
+  ],
+  "builds": [
+    {"id": "lean", "name": "Lean", "blurb": "Quick and light. Gets pushed around a bit.",
+     "ratings": {"Quickness": 4, "Stamina": 3, "Handling": 2, "PerimeterDefense": 1, "Strength": -5, "PostDefense": -2, "InsideScoring": -1}},
+    {"id": "athletic", "name": "Athletic", "blurb": "Springy. Jumps out of the gym.",
+     "ratings": {"Jumping": 4, "Quickness": 2, "PerimeterDefense": 1, "Stamina": 1, "Strength": 1}},
+    {"id": "strong", "name": "Strong", "blurb": "Built like a fridge. Moves like one too, sometimes.",
+     "ratings": {"Strength": 7, "PostDefense": 3, "InsideScoring": 2, "OReb": 2, "DReb": 1, "Quickness": -3, "Stamina": -1, "Jumping": -1}}
+  ],
+  "height_per_inch": {
+    "OReb": 0.7, "DReb": 0.7, "Blocking": 0.8, "PostDefense": 0.4, "Strength": 0.3,
+    "Quickness": -0.7, "Handling": -0.4, "PerimeterDefense": -0.2, "Stealing": -0.2
+  },
+  "baselines": {
+    "PG": {"InsideScoring": 28, "JumpShot": 34, "FtShot": 36, "3pShot": 33, "Handling": 40, "Passing": 40, "Quickness": 40, "PostDefense": 24, "PerimeterDefense": 34, "Stealing": 36, "Blocking": 20, "OReb": 22, "DReb": 26, "Jumping": 32, "Strength": 26, "Stamina": 38},
+    "SG": {"InsideScoring": 31, "JumpShot": 38, "FtShot": 37, "3pShot": 36, "Handling": 35, "Passing": 32, "Quickness": 38, "PostDefense": 26, "PerimeterDefense": 35, "Stealing": 34, "Blocking": 22, "OReb": 24, "DReb": 28, "Jumping": 34, "Strength": 28, "Stamina": 37},
+    "SF": {"InsideScoring": 34, "JumpShot": 35, "FtShot": 34, "3pShot": 31, "Handling": 32, "Passing": 31, "Quickness": 35, "PostDefense": 31, "PerimeterDefense": 35, "Stealing": 32, "Blocking": 28, "OReb": 30, "DReb": 33, "Jumping": 36, "Strength": 33, "Stamina": 36},
+    "PF": {"InsideScoring": 37, "JumpShot": 31, "FtShot": 31, "3pShot": 26, "Handling": 27, "Passing": 28, "Quickness": 31, "PostDefense": 36, "PerimeterDefense": 30, "Stealing": 28, "Blocking": 34, "OReb": 36, "DReb": 38, "Jumping": 35, "Strength": 38, "Stamina": 34},
+    "C": {"InsideScoring": 39, "JumpShot": 27, "FtShot": 28, "3pShot": 20, "Handling": 23, "Passing": 26, "Quickness": 27, "PostDefense": 39, "PerimeterDefense": 26, "Stealing": 25, "Blocking": 39, "OReb": 39, "DReb": 41, "Jumping": 34, "Strength": 41, "Stamina": 33}
+  },
+  "rating_caps": {"min": 20, "soft": 52, "soft_rate": 0.6, "max": 60},
+  "tendencies": {
+    "3pUsage": {"base": {"PG": 30, "SG": 34, "SF": 26, "PF": 16, "C": 8}, "per_slider": {"threes": 7}, "per_rating": {"3pShot": 0.5}, "pivot": 35, "min": 2, "max": 60},
+    "Fouling": {"base": {"PG": 30, "SG": 30, "SF": 32, "PF": 35, "C": 38}, "per_slider": {"physical": 6, "gamble_defense": 4}, "per_rating": {}, "pivot": 0, "min": 10, "max": 60}
+  },
+  "ratings": [
+    {"id": "InsideScoring", "label": "Inside", "group": "Scoring"},
+    {"id": "JumpShot", "label": "Jumper", "group": "Scoring"},
+    {"id": "3pShot", "label": "Three", "group": "Scoring"},
+    {"id": "FtShot", "label": "Free throw", "group": "Scoring"},
+    {"id": "Handling", "label": "Handles", "group": "Playmaking"},
+    {"id": "Passing", "label": "Passing", "group": "Playmaking"},
+    {"id": "PerimeterDefense", "label": "Perimeter D", "group": "Defense"},
+    {"id": "PostDefense", "label": "Post D", "group": "Defense"},
+    {"id": "Stealing", "label": "Steals", "group": "Defense"},
+    {"id": "Blocking", "label": "Blocks", "group": "Defense"},
+    {"id": "OReb", "label": "Off. boards", "group": "Boards"},
+    {"id": "DReb", "label": "Def. boards", "group": "Boards"},
+    {"id": "Quickness", "label": "Quickness", "group": "Body"},
+    {"id": "Jumping", "label": "Hops", "group": "Body"},
+    {"id": "Strength", "label": "Strength", "group": "Body"},
+    {"id": "Stamina", "label": "Stamina", "group": "Body"}
+  ],
+  "sliders": [
+    {"id": "threes", "label": "Threes", "low": "Rarely", "high": "Lets it fly"},
+    {"id": "attack_rim", "label": "Attack the rim", "low": "Stays outside", "high": "Goes right at you"},
+    {"id": "post_up", "label": "Post up", "low": "Never", "high": "Lives on the block"},
+    {"id": "pass_first", "label": "Pass first", "low": "Shooter's mind", "high": "Feeds everybody"},
+    {"id": "crash_boards", "label": "Crash boards", "low": "Gets back", "high": "Chases every miss"},
+    {"id": "gamble_defense", "label": "Gamble on D", "low": "Stays home", "high": "Jumps everything"},
+    {"id": "physical", "label": "Physical", "low": "Finesse", "high": "Bumps everybody"}
+  ],
+  "slider_range": {"min": -2, "max": 2},
+  "jersey": {"min": 0, "max": 99},
+  "name_max": 16
+}

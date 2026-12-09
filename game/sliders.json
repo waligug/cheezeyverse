@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "default_range": [-1, 1],
+  "max_range": [-2, 2],
+  "drift_floor": 25,
+  "rules": [
+    "a player sets each slider to a whole step inside his open range; nodes with slider_range open one more step on that side (positive opens +2, negative opens -2)",
+    "tendencies: the save gets base tendency + step * per-step value, clamped 0..100; base is the value from the creator",
+    "growth and drift are per sim, per step away from zero, using the side the slider is on; they go through the training accumulator and its rating_mult",
+    "drift never takes a rating below drift_floor"
+  ],
+  "sliders": [
+    {"id": "threes", "name": "Threes", "low": "Paint only", "high": "Let it fly",
+     "steps": {"-2": "You basically never shoot threes.", "-1": "Threes only when you are wide open.", "0": "You take what the defense gives you.", "1": "You look for your three.", "2": "If you are past half court, it is a good shot."},
+     "plus": {"tendencies": {"3pUsage": 6}, "growth": {"3pShot": 0.04, "JumpShot": 0.02}, "drift": {"InsideScoring": -0.035}},
+     "minus": {"tendencies": {"3pUsage": -6}, "growth": {"InsideScoring": 0.04, "Strength": 0.02}, "drift": {"3pShot": -0.035}}},
+    {"id": "attack_rim", "name": "Attack the rim", "low": "Settle", "high": "Downhill",
+     "steps": {"-2": "You never put your head down and drive.", "-1": "You drive when the lane is wide open.", "0": "You mix it up.", "1": "You look for the lane first.", "2": "Every touch is a drive."},
+     "plus": {"tendencies": {"3pUsage": -3, "Fouling": 2}, "growth": {"InsideScoring": 0.03, "Jumping": 0.02, "FtShot": 0.01}, "drift": {"JumpShot": -0.03, "Stamina": -0.01}},
+     "minus": {"tendencies": {"3pUsage": 3}, "growth": {"JumpShot": 0.04, "FtShot": 0.01}, "drift": {"InsideScoring": -0.035}}},
+    {"id": "post_up", "name": "Post up", "low": "Face up", "high": "Back to the basket",
+     "steps": {"-2": "You never play with your back to the basket.", "-1": "You face up most of the time.", "0": "Some post, some face up.", "1": "You call for it on the block.", "2": "You live on the block."},
+     "plus": {"tendencies": {"3pUsage": -3}, "growth": {"InsideScoring": 0.025, "Strength": 0.025}, "drift": {"Quickness": -0.035}},
+     "minus": {"tendencies": {"3pUsage": 2}, "growth": {"Handling": 0.025, "Quickness": 0.025}, "drift": {"Strength": -0.035}}},
+    {"id": "pass_first", "name": "Pass first", "low": "Shoot first", "high": "Pass first",
+     "steps": {"-2": "If you touch it, you shoot it.", "-1": "You look for your own shot first.", "0": "You make the right play.", "1": "You look for teammates first.", "2": "You would rather get the assist than the bucket."},
+     "plus": {"tendencies": {}, "growth": {"Passing": 0.04, "Handling": 0.015}, "drift": {"JumpShot": -0.02, "InsideScoring": -0.02}},
+     "minus": {"tendencies": {}, "growth": {"JumpShot": 0.025, "InsideScoring": 0.025}, "drift": {"Passing": -0.04}}},
+    {"id": "crash_boards", "name": "Crash the boards", "low": "Leak out", "high": "Crash",
+     "steps": {"-2": "You run the second the shot goes up.", "-1": "You get back on defense first.", "0": "You crash when it makes sense.", "1": "You go after misses.", "2": "Every shot, you are in there fighting."},
+     "plus": {"tendencies": {}, "growth": {"OReb": 0.035, "DReb": 0.02}, "drift": {"Stamina": -0.015, "PerimeterDefense": -0.02}},
+     "minus": {"tendencies": {}, "growth": {"Quickness": 0.02, "PerimeterDefense": 0.02}, "drift": {"OReb": -0.03, "DReb": -0.01}}},
+    {"id": "gamble_defense", "name": "Gamble on D", "low": "Stay home", "high": "Gamble",
+     "steps": {"-2": "You never leave your man.", "-1": "You stay solid and take few chances.", "0": "You jump a lane now and then.", "1": "You hunt steals and blocks.", "2": "You go for everything."},
+     "plus": {"tendencies": {"Fouling": 5}, "growth": {"Stealing": 0.03, "Blocking": 0.02}, "drift": {"PerimeterDefense": -0.025, "PostDefense": -0.01}},
+     "minus": {"tendencies": {"Fouling": -5}, "growth": {"PerimeterDefense": 0.025, "PostDefense": 0.02}, "drift": {"Stealing": -0.035}}},
+    {"id": "physical", "name": "Physical", "low": "Finesse", "high": "Physical",
+     "steps": {"-2": "Pure finesse. You avoid contact.", "-1": "You stay light on your feet.", "0": "Balanced.", "1": "You like a little contact.", "2": "You hit everybody, every possession."},
+     "plus": {"tendencies": {"Fouling": 4}, "growth": {"Strength": 0.03, "PostDefense": 0.02}, "drift": {"Quickness": -0.035}},
+     "minus": {"tendencies": {"Fouling": -4}, "growth": {"Quickness": 0.03, "PerimeterDefense": 0.015}, "drift": {"Strength": -0.035}}}
+  ]
+}

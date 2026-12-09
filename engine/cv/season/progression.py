@@ -1,0 +1,215 @@
+from dataclasses import dataclass, field
+
+from . import draft as draft_mod
+from .constants import LEAGUE_YEARS
+from . import journal as jr
+from . import placement
+from .generate import new_player, overall
+from .seats import Seats, season_of
+from .training import apply_sim_training
+from .util import clamp, rng_for, stable_hash
+
+
+class OffseasonError(Exception):
+    pass
+
+
+@dataclass
+class ProgressionConfig:
+    roster_cap: int = 15
+    spare_target: int = 3
+    min_roster: int = 10
+    draft_rounds: int = 2
+    lottery_top: int = 0
+    early_declare_frac: float = 0.1
+    prep_max_age: int = 17
+    college_max_age: int = 22
+    retire_age: int = 33
+    offseason_growth_sims: int = 3
+    seed: str = "cv"
+    tree: dict | None = None
+    focuses: dict = field(default_factory=dict)
+    sliders: dict = field(default_factory=dict)
+
+    def fingerprint(self):
+        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "focuses", "sliders")}
+
+
+def _live(uni, level=None):
+    return sorted((p for p in uni["players"].values()
+                   if p["status"] == "active" and (level is None or p["level"] == level)),
+                  key=lambda p: p["id"])
+
+
+def step_pro_retirements(uni, cfg):
+    seats = Seats(uni, cfg)
+    retired = []
+    for p in _live(uni, "pro"):
+        if p["friend"]:
+            continue
+        chance = clamp((p["age"] - cfg.retire_age) * 0.2 + (55 - overall(p)) * 0.01, 0, 0.95)
+        if p["age"] >= 40 or rng_for(cfg.seed, "retire", season_of(uni), p["id"]).random() < chance:
+            seats.release(p, "retired")
+            retired.append(p["id"])
+    return {"retired": retired}
+
+
+def step_college_offers(uni, cfg):
+    return {"made": placement.make_college_offers(uni, cfg, Seats(uni, cfg))}
+
+
+def step_declare(uni, cfg):
+    return {"declared": len(draft_mod.declare(uni, cfg))}
+
+
+def step_draft(uni, cfg):
+    seats = Seats(uni, cfg)
+    log, remaining, _ = draft_mod.run_draft(uni, cfg, seats)
+    cleared = draft_mod.clear_undrafted(uni, cfg, seats, remaining)
+    return {"picks": len(log), **{k: len(v) for k, v in cleared.items()}}
+
+
+def step_place_prep(uni, cfg):
+    out = placement.place_prep_grads(uni, cfg, Seats(uni, cfg))
+    return {"placed": len(out["placed"]), "ai_unplaced": len(out["ai_unplaced"])}
+
+
+def step_age_up(uni, cfg):
+    season = season_of(uni)
+    for p in uni["players"].values():
+        if p["status"] in ("retired", "ended"):
+            continue
+        p["age"] += 1
+        if p.get("moved_season") != season and p["status"] == "active":
+            p["class_year"] += 1
+    return {}
+
+
+def develop_ai(player, rng):
+    age = player["age"]
+    for name in player["ratings"]:
+        if age <= 21:
+            delta = rng.randint(0, 3)
+        elif age <= 28:
+            delta = rng.randint(0, 1)
+        elif age <= 31:
+            delta = rng.randint(-1, 0)
+        else:
+            delta = -rng.randint(0, 2)
+        player["ratings"][name] = int(clamp(player["ratings"][name] + delta, 10, 110))
+
+
+def step_growth(uni, cfg):
+    season = season_of(uni)
+    friends = 0
+    for p in _live(uni):
+        if p["friend"]:
+            apply_sim_training(p, cfg.focuses, cfg.sliders, sims=cfg.offseason_growth_sims)
+            friends += 1
+        else:
+            develop_ai(p, rng_for(cfg.seed, "grow", season, p["id"]))
+    return {"friends": friends}
+
+
+def _fill_from_pool(uni, cfg, seats, tid, rng, target):
+    level = uni["teams"][tid]["league"]
+    pool = sorted((p for p in uni["players"].values() if p["status"] == "fa" and level == "pro"),
+                  key=lambda p: (-overall(p), p["id"]))
+    added = 0
+    while seats.count(tid) < target:
+        if pool:
+            seats.place(pool.pop(0), tid)
+        else:
+            age = {"prep": 14, "college": 18, "pro": 22}[level]
+            p = new_player(rng, level, age, 1, quality=rng.gauss(0, 3))
+            uni["players"][p["id"]] = p
+            seats.place(p, tid)
+        added += 1
+    return added
+
+
+def step_balance(uni, cfg):
+    seats = Seats(uni, cfg)
+    season = season_of(uni)
+    trimmed = added = 0
+    for tid in sorted(uni["teams"]):
+        while seats.count(tid) > cfg.roster_cap - cfg.spare_target:
+            seats.trim_to_spare(tid)
+            trimmed += 1
+        rng = rng_for(cfg.seed, "refill", season, tid)
+        level = uni["teams"][tid]["league"]
+        target = cfg.roster_cap - cfg.spare_target if level == "prep" else cfg.min_roster
+        added += _fill_from_pool(uni, cfg, seats, tid, rng, target)
+    return {"trimmed": trimmed, "added": added}
+
+
+def step_reset_records(uni, cfg):
+    for team in uni["teams"].values():
+        team["wins"] = team["losses"] = 0
+    uni["offers"] = {}
+    uni["declares"] = []
+    return {}
+
+
+def verify(uni, cfg):
+    problems = []
+    seats = Seats(uni, cfg)
+    for tid, roster in seats.rosters.items():
+        if len(roster) > cfg.roster_cap - cfg.spare_target:
+            problems.append(f"{tid} has {cfg.roster_cap - len(roster)} spare seats")
+    for p in uni["players"].values():
+        if not p["friend"]:
+            continue
+        team = uni["teams"].get(p.get("team"))
+        if p["status"] != "active" or team is None:
+            problems.append(f"friend {p['id']} unplaced (status {p['status']})")
+        elif team["league"] != p["level"]:
+            problems.append(f"friend {p['id']} level {p['level']} on {team['league']} team")
+        elif p["class_year"] > LEAGUE_YEARS[p["level"]]:
+            problems.append(f"friend {p['id']} class year {p['class_year']} past {p['level']}")
+    if problems:
+        raise OffseasonError("; ".join(problems))
+    return {"ok": True, "teams": len(seats.rosters)}
+
+
+def step_verify(uni, cfg):
+    result = verify(uni, cfg)
+    uni["offseason_done"] = season_of(uni)
+    return result
+
+
+STEPS = (
+    ("pro_retirements", step_pro_retirements),
+    ("college_offers", step_college_offers),
+    ("draft_declare", step_declare),
+    ("draft", step_draft),
+    ("place_prep_grads", step_place_prep),
+    ("age_up", step_age_up),
+    ("growth", step_growth),
+    ("balance_rosters", step_balance),
+    ("reset_records", step_reset_records),
+    ("verify", step_verify),
+)
+STEP_NAMES = tuple(name for name, _ in STEPS)
+
+
+def run_offseason(uni, cfg, save, stop_before=None):
+    season = season_of(uni)
+    if uni.get("offseason_done") == season:
+        return {"ok": True, "skipped": True}
+    if uni["calendar"]["phase"] != "offseason":
+        raise OffseasonError(f"calendar is in {uni['calendar']['phase']}, not offseason")
+    run_id = f"offseason:{season}"
+    base_inputs = {"season": season, "cfg": cfg.fingerprint(), "declares": sorted(uni.get("declares", []))}
+    for name, fn in STEPS:
+        if name == stop_before:
+            return {"ok": False, "stopped_before": name}
+        inputs = dict(base_inputs, step=name)
+        jr.run_step(uni, run_id, name, inputs, lambda work, fn=fn: fn(work, cfg), save)
+    return {"ok": True, "journal": uni["journal"][run_id]}
+
+
+def prepare_offers(uni, cfg, save):
+    run_id = f"offers:{season_of(uni)}"
+    inputs = {"season": season_of(uni), "step": "college_offers"}
+    return jr.run_step(uni, run_id, "college_offers", inputs, lambda w: step_college_offers(w, cfg), save)

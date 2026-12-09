@@ -1,0 +1,344 @@
+{
+  "greetings": [
+    "Hi! I'm Colby. I'm the scout. Yes, really. Sit down, {first}, this'll be quick. Eight questions.",
+    "{first}! Okay. Hi. I'm Colby, head scout. Also the only scout. Eight questions, no wrong answers. Some funny ones though.",
+    "Whoa, you're {first}? I've heard nothing about you. That's good. Means you're a secret. Eight questions, let's go.",
+    "Welcome to my office! It's a closet, but it's MY closet. I'm Colby. Eight questions, {first}. Ready?",
+    "Hey {first}! My mom said I can do one more interview before dinner. You're it. Eight questions."
+  ],
+  "next_lines": [
+    "Okay, next one.", "Next question. This one's good.", "Okay okay. Next.", "Moving on. I'm so focused right now.",
+    "Got it. Next one.", "Writing that down. Next question."
+  ],
+  "questions": [
+    {
+      "id": "q1", "topic": "Scoring",
+      "prompt": "First the big one. How do you usually get your buckets?",
+      "answers": [
+        {"id": "a", "label": "Deep threes", "icon": "three",
+         "effects": {"ratings": {"3pShot": 6, "JumpShot": 2}, "sliders": {"threes": 1}, "archetypes": {"sniper": 3, "stretch_big": 2, "microwave": 1}},
+         "replies": [
+           "From WAY out there? I'm writing 'range' and underlining it three times.",
+           "A shooter! My mom says no screaming indoors. I'm screaming on the inside.",
+           "Threes are worth more than twos. I checked. You're basically doing math out there.",
+           "Do you hold the follow through like a goose neck? Please say yes. Don't answer. I know it's yes.",
+           "Every team needs a guy the defense is scared to leave open. That's you now. I decided."
+         ]},
+        {"id": "b", "label": "Get to the rim", "icon": "bolt",
+         "effects": {"ratings": {"InsideScoring": 5, "Quickness": 2, "Jumping": 1}, "sliders": {"attack_rim": 1}, "archetypes": {"slasher": 3, "microwave": 1, "hustle": 1}},
+         "replies": [
+           "Straight to the hoop. No sightseeing. I respect it.",
+           "Layups are the best shot in basketball and nobody can tell me different.",
+           "So you just run at tall people on purpose? That's brave. That's so brave.",
+           "I drew a little arrow pointing at the rim. That's your whole scouting report. Kidding. Kind of."
+         ]},
+        {"id": "c", "label": "Back 'em down", "icon": "muscle",
+         "effects": {"ratings": {"InsideScoring": 4, "Strength": 3, "PostDefense": 1}, "sliders": {"post_up": 1, "physical": 1}, "archetypes": {"post": 3, "glass_cleaner": 1}},
+         "replies": [
+           "Back to the basket! Old school! My grandpa is going to love you.",
+           "Bump, bump, spin, layup. I can see it. I'm doing the spin under the desk right now.",
+           "Nobody posts up anymore, so nobody knows how to guard it. Sneaky. I like sneaky.",
+           "You're going to be so annoying to guard. That's a compliment. Biggest one I have."
+         ]},
+        {"id": "d", "label": "Pull-up jumper", "icon": "pullup",
+         "effects": {"ratings": {"JumpShot": 5, "Handling": 2}, "sliders": {}, "archetypes": {"midrange": 3, "microwave": 1}},
+         "replies": [
+           "The midrange! Everybody forgot about it except you and me. We're the last two.",
+           "Two dribbles, stop, splash. That's my favorite shot ever. We're friends now. Sorry, it's decided.",
+           "Pull-up guys are scary because you never know when it's coming. I wrote 'scary.' Good scary.",
+           "Elbow jumper? Bank or no bank? Doesn't matter. Both count. I asked a ref once."
+         ]}
+      ]
+    },
+    {
+      "id": "q2", "topic": "Defense",
+      "prompt": "The other team has the ball. What are you doing?",
+      "answers": [
+        {"id": "a", "label": "Lock up their best guy", "icon": "lock",
+         "effects": {"ratings": {"PerimeterDefense": 6, "Quickness": 1}, "sliders": {"gamble_defense": -1}, "archetypes": {"lockdown": 3, "swiss_army": 2}},
+         "replies": [
+           "You WANT the best guy? Most people hide. Gold star. A real one, I have stickers.",
+           "Stay in front, hands up, no fouls. I can feel coaches loving you from here.",
+           "Their best guy is going to have a really bad night and he doesn't even know it yet.",
+           "Defense wins championships. My dad says it every game. Now I get to say it to someone."
+         ]},
+        {"id": "b", "label": "Jump the passing lanes", "icon": "steal",
+         "effects": {"ratings": {"Stealing": 6, "Quickness": 1}, "sliders": {"gamble_defense": 1}, "archetypes": {"pickpocket": 3, "hustle": 1}},
+         "replies": [
+           "A thief! A basketball thief! The only kind of stealing you're allowed to do.",
+           "Steal, run, layup. Easiest two points in the world. Why doesn't everybody do that?",
+           "Sometimes you'll guess wrong and give up a layup. That's fine. That's the fun part.",
+           "I'm writing 'sticky hands.' Is that weird? It's staying."
+         ]},
+        {"id": "c", "label": "Protect the rim", "icon": "block",
+         "effects": {"ratings": {"Blocking": 6, "PostDefense": 2}, "sliders": {}, "archetypes": {"rim_protector": 3, "glass_cleaner": 1}},
+         "replies": [
+           "Swat! Get that weak stuff out of here! Sorry. I got excited. I'm fine.",
+           "Blocking shots is the coolest thing in sports. I'm not even going to argue about it.",
+           "Guys will see you in the paint and just pass it back out. That counts as a win too.",
+           "If you block one into the crowd, point at me. I'll be front row. I'll bring a sign."
+         ]},
+        {"id": "d", "label": "Honestly? Resting", "icon": "zzz",
+         "effects": {"ratings": {"InsideScoring": 2, "JumpShot": 2, "Stamina": -2, "PerimeterDefense": -2}, "sliders": {"gamble_defense": 1}, "archetypes": {"microwave": 3}},
+         "replies": [
+           "Ha! At least you're honest. I'm writing 'honest' instead of the other word.",
+           "Resting on D so you can cook on offense? That's a strategy. A bad one. But a strategy.",
+           "Your coach is going to yell. Like, a lot. I'll get you earplugs.",
+           "I respect a guy who knows who he is. You're a buckets guy. Defense is just a rumor."
+         ]}
+      ]
+    },
+    {
+      "id": "q3", "topic": "Crunch time",
+      "prompt": "Down one, ten seconds left. What happens?",
+      "answers": [
+        {"id": "a", "label": "Give me the ball", "icon": "crown",
+         "effects": {"ratings": {"JumpShot": 3, "Handling": 3, "FtShot": 1}, "sliders": {}, "archetypes": {"microwave": 2, "midrange": 2, "slasher": 1}},
+         "replies": [
+           "You want the last shot. I knew it the second you sat down. I didn't, but now I do.",
+           "Clear out, everybody! He's got it! I'm doing the arm wave thing.",
+           "Some people hide when it's close. You walk toward it. That's rare. Like, holographic card rare.",
+           "If you hit a buzzer beater I'm running on the court. They'll have to carry me off."
+         ]},
+        {"id": "b", "label": "Find the open guy", "icon": "pass",
+         "effects": {"ratings": {"Passing": 6, "Handling": 1}, "sliders": {"pass_first": 1}, "archetypes": {"floor_general": 3, "swiss_army": 1}},
+         "replies": [
+           "The right play! Ugh, I love the right play. Nobody ever makes the right play.",
+           "Defense jumps you, you kick it out, splash, everybody hugs. You get the assist. Beautiful.",
+           "That's what the smart ones do. I read about it in a book. A real one with pages.",
+           "Your teammates are going to love you. Like, bring-you-snacks love you."
+         ]},
+        {"id": "c", "label": "Crash for the putback", "icon": "board",
+         "effects": {"ratings": {"OReb": 6, "Jumping": 1}, "sliders": {"crash_boards": 1}, "archetypes": {"glass_cleaner": 3, "hustle": 2}},
+         "replies": [
+           "The miss IS the plan. That's genius. That's evil genius.",
+           "Everybody watches the shot. You watch where it's going to bounce. Sneaky!",
+           "A putback at the buzzer is the best ending. Better than a three. Don't tell the shooters.",
+           "Writing 'goes and gets it.' Underlined. With a little drawing of a ball. It's a good drawing."
+         ]},
+        {"id": "d", "label": "Draw the foul", "icon": "whistle",
+         "effects": {"ratings": {"FtShot": 5, "Strength": 1, "InsideScoring": 1}, "sliders": {"physical": 1, "attack_rim": 1}, "archetypes": {"slasher": 2, "post": 1, "microwave": 1}},
+         "replies": [
+           "Go to the line and ice it? Cold. Freezer cold. Back of the freezer cold.",
+           "Get hit, make both, walk away like nothing happened. Scariest thing you can do.",
+           "Refs can't ignore you if you keep running into people. That's science.",
+           "Do you have a free throw routine? Get one. Spin it, three dribbles, breathe. Free advice."
+         ]}
+      ]
+    },
+    {
+      "id": "q4", "topic": "Shoot or pass",
+      "prompt": "You're open, and so is your teammate. What do you do?",
+      "answers": [
+        {"id": "a", "label": "Shoot it. Obviously.", "icon": "shoot",
+         "effects": {"ratings": {"JumpShot": 3, "3pShot": 2}, "sliders": {"pass_first": -1, "threes": 1}, "archetypes": {"microwave": 3, "sniper": 1}},
+         "replies": [
+           "No hesitation. Ball goes up. I wrote 'confident.' Then I wrote 'maybe too confident.' Then I erased it.",
+           "If you're open, shoot it. If you're not open, also shoot it? Got it. Noted.",
+           "Your teammate might get a little mad. He'll get over it when it goes in.",
+           "Shooters shoot. That's the rule. I didn't make it up. I would have though."
+         ]},
+        {"id": "b", "label": "Pass. Always.", "icon": "gift",
+         "effects": {"ratings": {"Passing": 5}, "sliders": {"pass_first": 2}, "archetypes": {"floor_general": 3}},
+         "replies": [
+           "An assist guy! Do you know how rare you are? You're basically a unicorn.",
+           "You'd rather set up a bucket than score one? Whoever raised you did a great job.",
+           "Two points for him, an assist for you, and a whole lot of respect from me.",
+           "Passers make everybody better. That's not my opinion. I looked it up."
+         ]},
+        {"id": "c", "label": "Whoever's more open", "icon": "eye",
+         "effects": {"ratings": {"Passing": 2, "JumpShot": 2, "Handling": 1}, "sliders": {}, "archetypes": {"swiss_army": 2, "floor_general": 1, "midrange": 1}},
+         "replies": [
+           "Read the defense and take what they give you. I'm writing 'high IQ.' In capitals.",
+           "That's the right answer. I'm not supposed to say that. Forget I said that.",
+           "Do you see the game in slow motion? I bet you see it in slow motion.",
+           "Coaches are going to trust you so fast. Trust is huge. It's like the whole thing."
+         ]},
+        {"id": "d", "label": "Pump fake first", "icon": "fake",
+         "effects": {"ratings": {"Handling": 3, "FtShot": 2, "JumpShot": 1}, "sliders": {}, "archetypes": {"midrange": 2, "slasher": 1}},
+         "replies": [
+           "The pump fake! The most disrespectful move in basketball! I love it so much.",
+           "Make 'em jump, then do whatever you want. That's the cheat code.",
+           "Somebody is going to fly right past you into the third row. I want a seat in the third row.",
+           "Pump fake, side step, they're confused, you're happy. Perfect basketball."
+         ]}
+      ]
+    },
+    {
+      "id": "q5", "topic": "Motor",
+      "prompt": "Fourth quarter. Everybody's tired. What about you?",
+      "answers": [
+        {"id": "a", "label": "Dive on every loose ball", "icon": "sweat",
+         "effects": {"ratings": {"Stamina": 3, "OReb": 2, "Strength": 1}, "sliders": {"physical": 1, "crash_boards": 1}, "archetypes": {"hustle": 3, "glass_cleaner": 1}},
+         "replies": [
+           "Floor burns! You're going to have SO many floor burns. Badge of honor.",
+           "Loose ball guys win the games nobody can explain afterwards. That's you.",
+           "My knees hurt just hearing that. In a good way. I think.",
+           "I wrote 'hustle' and then I wrote it again because once wasn't enough."
+         ]},
+        {"id": "b", "label": "Run the floor", "icon": "sneaker",
+         "effects": {"ratings": {"Quickness": 3, "Stamina": 3}, "sliders": {"attack_rim": 1}, "archetypes": {"slasher": 2, "hustle": 1}},
+         "replies": [
+           "Running when everybody's tired is just free layups. Free!",
+           "You must have the best lungs on earth. Can I see them? No. That's gross. Forget it.",
+           "Track star energy. The other team is going to hate the fourth quarter.",
+           "Beat everybody down the floor and wave for the ball. Simple. I love simple."
+         ]},
+        {"id": "c", "label": "Save it for crunch time", "icon": "battery",
+         "effects": {"ratings": {"FtShot": 2, "JumpShot": 2, "Stamina": -1}, "sliders": {}, "archetypes": {"microwave": 1, "midrange": 1, "sniper": 1}},
+         "replies": [
+           "Battery saver mode. Like my tablet. It works! Mostly.",
+           "Coast, coast, coast, then BOOM. Very dramatic. I respect drama.",
+           "As long as you show up at the end, I won't tell anyone. Except this clipboard.",
+           "Smart. Nobody remembers the first quarter anyway. I don't even watch it."
+         ]},
+        {"id": "d", "label": "Talk. Loud. All game.", "icon": "megaphone",
+         "effects": {"ratings": {"PerimeterDefense": 2, "Passing": 2, "Stamina": 1}, "sliders": {}, "archetypes": {"floor_general": 1, "lockdown": 1, "swiss_army": 1, "hustle": 1}},
+         "replies": [
+           "A talker! Calling screens! Telling people where to go! You're a coach with legs.",
+           "Loud teams win. I don't know why. They just do.",
+           "I also talk a lot. People say it's a lot. You'll fit right in here.",
+           "Defense is easier when somebody yells SCREEN LEFT. Be that guy. You already are that guy."
+         ]}
+      ]
+    },
+    {
+      "id": "q6", "topic": "Role model",
+      "prompt": "Whose game do you copy in the driveway?",
+      "answers": [
+        {"id": "a", "label": "The old school big", "icon": "house",
+         "effects": {"ratings": {"InsideScoring": 2, "PostDefense": 2, "DReb": 2, "Strength": 1}, "sliders": {"post_up": 1}, "archetypes": {"post": 2, "rim_protector": 1, "glass_cleaner": 1}},
+         "replies": [
+           "Hook shots! Drop steps! Elbows a little bit out! The classics never die.",
+           "Those guys were so strong you couldn't move them with a truck. Be the truck.",
+           "Paint guys never miss layups because they're basically standing next to the rim. Smart.",
+           "Old school is still cool. Cool never dies. That's from a shirt I have."
+         ]},
+        {"id": "b", "label": "The skinny shooter", "icon": "target",
+         "effects": {"ratings": {"3pShot": 3, "JumpShot": 2, "FtShot": 2}, "sliders": {"threes": 1}, "archetypes": {"sniper": 3, "stretch_big": 1}},
+         "replies": [
+           "The skinny shooter! Everyone thinks he's not scary until it's 15 to 2.",
+           "Those guys never miss in practice. Then they treat the game like practice. Easy. Not easy.",
+           "Pure form. I can tell you shoot in the driveway until your parents turn the lights off.",
+           "They don't even watch the ball go in. They just turn around. I want to see that."
+         ]},
+        {"id": "c", "label": "The crafty little point guard", "icon": "brain",
+         "effects": {"ratings": {"Passing": 3, "Handling": 3}, "sliders": {"pass_first": 1}, "archetypes": {"floor_general": 3, "pickpocket": 2}},
+         "replies": [
+           "No-look passes! Behind the back! I have chills. Actual chills.",
+           "Always the smallest guy out there and always the smartest. Love it.",
+           "Sees everything. Like a hawk. A basketball hawk. That's going in the report.",
+           "Crafty is my favorite word for a basketball player. You're crafty now. It's official."
+         ]},
+        {"id": "d", "label": "The do-it-all wing", "icon": "star",
+         "effects": {"ratings": {"PerimeterDefense": 2, "JumpShot": 1, "DReb": 1, "Passing": 1, "Handling": 1}, "sliders": {}, "archetypes": {"swiss_army": 3, "lockdown": 1}},
+         "replies": [
+           "Do-it-all guys are your favorite player's favorite player.",
+           "Guards one through five? That's like getting an A in every class. Even gym. Wait, this is gym.",
+           "A little bit of everything is way more useful than people think. Trust the clipboard.",
+           "If the coach doesn't know where to put you, that's good. It means everywhere."
+         ]}
+      ]
+    },
+    {
+      "id": "q7", "topic": "Pressure",
+      "prompt": "Rival school, packed gym, everyone's yelling at you. Then what?",
+      "answers": [
+        {"id": "a", "label": "Ice in my veins", "icon": "ice",
+         "effects": {"ratings": {"FtShot": 3, "JumpShot": 2}, "sliders": {}, "archetypes": {"sniper": 1, "midrange": 1, "microwave": 1}},
+         "replies": [
+           "Cold blooded. Not like a lizard. Like a closer. I wrote it down so it's true now.",
+           "They yell louder, you shoot better. That's the dream setup.",
+           "Does your heart even speed up? Mine did just hearing about it.",
+           "Shush the crowd. Not with your finger. With your jumper. Way cooler."
+         ]},
+        {"id": "b", "label": "I feed off it", "icon": "flame",
+         "effects": {"ratings": {"InsideScoring": 2, "Jumping": 2, "Strength": 1}, "sliders": {"physical": 1}, "archetypes": {"slasher": 2, "hustle": 1, "microwave": 1}},
+         "replies": [
+           "The louder they get, the madder you get? Oh no. Oh no for them.",
+           "You're like a video game guy who gets a power-up from booing. Incredible.",
+           "They're going to regret making that sign. Whatever the sign is.",
+           "Energy guy! You flex after an and-one, don't you. It's okay. I would too."
+         ]},
+        {"id": "c", "label": "Tune it all out", "icon": "headphones",
+         "effects": {"ratings": {"Handling": 2, "Passing": 1, "PerimeterDefense": 1}, "sliders": {"gamble_defense": -1}, "archetypes": {"lockdown": 1, "floor_general": 1, "swiss_army": 1}},
+         "replies": [
+           "In your own world. Calm. Like a monk. A basketball monk.",
+           "Nothing gets to you? That's a superpower. Do you have other ones? You can tell me.",
+           "Some guys get rattled. You don't even hear it. Writing 'unbothered.'",
+           "No reaction is the most annoying thing you can do to a crowd. Perfect."
+         ]},
+        {"id": "d", "label": "Nervous, but I go hard", "icon": "heart",
+         "effects": {"ratings": {"Stamina": 2, "OReb": 1, "DReb": 1, "PerimeterDefense": 1}, "sliders": {"crash_boards": 1}, "archetypes": {"hustle": 2, "glass_cleaner": 1}},
+         "replies": [
+           "Everybody gets nervous. The good ones play hard anyway. That's literally the whole thing.",
+           "Honest AND tough. I'm drawing a little heart on the report. Don't tell anyone.",
+           "Butterflies mean you care. I have them right now and I'm just holding a clipboard.",
+           "Nervous is just excited with a stomach ache. You'll be fine."
+         ]}
+      ]
+    },
+    {
+      "id": "q8", "topic": "Legacy",
+      "prompt": "Twenty years from now, what do people say about you?",
+      "answers": [
+        {"id": "a", "label": "Best shooter ever", "icon": "trophy",
+         "effects": {"ratings": {"3pShot": 3, "JumpShot": 2}, "sliders": {"threes": 1}, "archetypes": {"sniper": 3, "stretch_big": 1}},
+         "replies": [
+           "Ever? Like EVER ever? Big goals. I love big goals.",
+           "Some kid in a driveway is going to pretend to be you. Weird to think about. Cool though.",
+           "I'm writing that down with today's date. When it happens, I called it.",
+           "Best shooter ever. That's a shirt. I'm making the shirt."
+         ]},
+        {"id": "b", "label": "Nobody scored on him", "icon": "shield",
+         "effects": {"ratings": {"PerimeterDefense": 2, "PostDefense": 2, "Blocking": 1, "Stealing": 1}, "sliders": {}, "archetypes": {"lockdown": 2, "rim_protector": 2, "pickpocket": 1}},
+         "replies": [
+           "A defense legacy! The coolest kind. Ask any coach. Actually don't, they talk forever.",
+           "Imagine being so good at defense it's the first thing people say about you. Wow.",
+           "Twenty years and nobody scored? Okay, you can give up like one bucket. Maybe two.",
+           "Defense guys get the most respect from other players. That's the secret nobody tells you."
+         ]},
+        {"id": "c", "label": "He made everyone better", "icon": "team",
+         "effects": {"ratings": {"Passing": 3, "PerimeterDefense": 1}, "sliders": {"pass_first": 1}, "archetypes": {"floor_general": 2, "swiss_army": 2}},
+         "replies": [
+           "Okay, that one got me. I'm not crying. It's dusty in here.",
+           "Every great team has one of those, and they never get enough credit. I'll give you credit.",
+           "Teammates who make you better are the best teammates. Science again.",
+           "That's a captain answer. I'm putting a little C next to your name."
+         ]},
+        {"id": "d", "label": "Most posters ever", "icon": "dunk",
+         "effects": {"ratings": {"Jumping": 4, "InsideScoring": 2}, "sliders": {"attack_rim": 1}, "archetypes": {"slasher": 2, "rim_protector": 1, "hustle": 1}},
+         "replies": [
+           "POSTERS! Somebody's grandkids are going to see a picture of their grandpa getting dunked on.",
+           "You dunk on someone, I'm buying the poster. Two. One for my wall, one for backup.",
+           "Can you even dunk yet? Wait, don't answer. Answer on the court.",
+           "Most fun answer anyone has ever given me. And I've done like nine of these."
+         ]}
+      ]
+    }
+  ],
+  "reveal": {
+    "intro": [
+      "Okay okay okay. I did the math. Twice. Look at this.",
+      "Done! My hand hurts. Worth it. Ready? Don't be ready. Here.",
+      "I know exactly what you are. I knew at question three. Look!",
+      "Drumroll please. On the desk. Yeah, like that. Okay, look.",
+      "This is my favorite part. I'm flipping it. Here it comes."
+    ],
+    "by_archetype": {
+      "sniper": ["Put a hand in his face. It won't help, but it's polite.", "If he's warming up, don't stand under the net. It just keeps coming through."],
+      "slasher": ["Somebody please tell the rim he's coming.", "I'd say slow down, but please don't."],
+      "post": ["He's going to rent out the paint and never pay.", "Backing people down is a love language."],
+      "midrange": ["Elbow, pull up, cash. I could watch it all day.", "The midrange called. It said thank you."],
+      "floor_general": ["Everyone eats when he has the ball.", "Smartest guy in the gym. Second smartest is me."],
+      "lockdown": ["Their best scorer just got a stomach ache and doesn't know why.", "Stick to him like cheese on a pizza."],
+      "pickpocket": ["Hold onto your wallet. And the ball.", "The ball just keeps ending up in his hands. Weird."],
+      "rim_protector": ["Shots go up, shots come back down. Faster.", "Drive on him and you'll be eating leather."],
+      "glass_cleaner": ["Every miss is a gift. He opens all of them.", "Rebounds are free possessions and he's the cashier."],
+      "hustle": ["Bring knee pads. Bring two pairs.", "Never stops running. I'm tired just watching."],
+      "microwave": ["Two makes and he's shooting from the parking lot.", "He has never once seen a shot he didn't like."],
+      "swiss_army": ["Good at everything. Holes included.", "Put him anywhere. He'll figure it out."],
+      "stretch_big": ["Tall AND shoots threes? The other center is going to cry.", "Big guy, small guy's jumper. Rude."]
+    }
+  }
+}

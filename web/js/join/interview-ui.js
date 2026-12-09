@@ -1,0 +1,123 @@
+import { createScene } from './scene.js';
+import { createTyper } from './typer.js';
+import { renderIcon } from './icons.js';
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+export function mountInterview(root, data, state, { onFinish, onSave }) {
+  const { interview } = data;
+  const $ = (sel) => root.querySelector(sel);
+  const bubbleText = $('#bubble-text');
+  const live = $('#bubble-live');
+  const typer = createTyper(bubbleText);
+  const scene = createScene($('#scene'), { ...state.avatar, height_in: state.profile.height_in, build: state.profile.build });
+  const qa = $('#qa');
+  let index = 0;
+  let locked = false;
+
+  function say(text, mood = 'talk', after) {
+    live.textContent = text;
+    scene.setMood(mood === 'talk' ? 'idle' : mood);
+    scene.setTalking(true);
+    typer.type(text, () => {
+      scene.setTalking(false);
+      if (mood === 'excited') setTimeout(() => scene.setMood('idle'), 900);
+      after?.();
+    });
+  }
+
+  function dots() {
+    return interview.questions.map((q, i) => {
+      const cls = i === index ? 'now' : state.answers[q.id] ? 'done' : '';
+      return `<span class="pdot ${cls}" aria-hidden="true"></span>`;
+    }).join('');
+  }
+
+  function renderQuestion() {
+    const q = interview.questions[index];
+    const picked = state.answers[q.id];
+    qa.innerHTML = `
+      <div class="qa-head">
+        <button type="button" class="btn small ghost back" ${index === 0 ? 'disabled' : ''}>Back</button>
+        <div class="dots" role="img" aria-label="Question ${index + 1} of ${interview.questions.length}">${dots()}</div>
+        <span class="qnum num">${index + 1}/${interview.questions.length}</span>
+      </div>
+      <p class="topic">${esc(q.topic)}</p>
+      <h2 class="prompt">${esc(q.prompt)}</h2>
+      <div class="answers">
+        ${q.answers.map((a, i) => `
+          <button type="button" class="answer" data-answer="${a.id}" aria-pressed="${picked === a.id}" style="--i:${i}">
+            <span class="orb"><canvas data-icon="${a.icon}"></canvas></span>
+            <span class="answer-label">${esc(a.label)}</span>
+          </button>`).join('')}
+      </div>
+      <div class="qa-foot">
+        <button type="button" class="btn cheddar next" ${picked ? '' : 'hidden'}>${index === interview.questions.length - 1 ? 'See my report' : 'Next question'}</button>
+      </div>`;
+    qa.querySelectorAll('canvas[data-icon]').forEach((c) => renderIcon(c, c.dataset.icon));
+    locked = false;
+  }
+
+  function ask(intro) {
+    renderQuestion();
+    const q = interview.questions[index];
+    say(intro ? `${intro} ${q.prompt}` : q.prompt);
+  }
+
+  function choose(id) {
+    if (locked) return;
+    const q = interview.questions[index];
+    const answer = q.answers.find((a) => a.id === id);
+    locked = true;
+    state.answers[q.id] = id;
+    onSave();
+    qa.querySelectorAll('.answer').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.answer === id));
+      b.disabled = b.dataset.answer !== id;
+    });
+    qa.querySelector('.dots').innerHTML = dots();
+    scene.resetMarks();
+    scene.setMood('scribble');
+    typer.type('...', null);
+    live.textContent = '';
+    setTimeout(() => {
+      say(pick(answer.replies), 'excited', () => {
+        const next = qa.querySelector('.next');
+        next.hidden = false;
+        next.focus({ preventScroll: true });
+      });
+    }, 650);
+  }
+
+  qa.addEventListener('click', (e) => {
+    const ans = e.target.closest('.answer');
+    if (ans && !ans.disabled) return choose(ans.dataset.answer);
+    if (e.target.closest('.back')) {
+      if (index === 0) return;
+      index -= 1;
+      return ask('Changed your mind? Sure.');
+    }
+    if (e.target.closest('.next')) {
+      typer.skip();
+      if (index === interview.questions.length - 1) return onFinish(scene, say);
+      index += 1;
+      ask(Math.random() < 0.45 ? pick(interview.next_lines) : '');
+    }
+  });
+  $('#bubble').addEventListener('click', () => typer.skip());
+
+  return {
+    start(fromIndex = 0) {
+      index = fromIndex;
+      renderQuestion();
+      if (fromIndex === 0) {
+        const hi = pick(interview.greetings).replaceAll('{first}', state.profile.first_name);
+        say(hi, 'excited', () => setTimeout(() => ask(), 500));
+      } else ask();
+    },
+    scene,
+    say,
+    destroy() { scene.destroy(); },
+  };
+}

@@ -29,3 +29,8 @@ universe/feats_sent.tmp
 # Local persisted panel report
 universe/offseason_last_result.json
 universe/offseason_last_result.tmp
+var/
+__pycache__/
+*.pyc
+bot/.env
+engine/.env

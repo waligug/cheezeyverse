@@ -1,0 +1,406 @@
+{
+ "league": "college",
+ "season": 2028,
+ "games": [
+  {
+   "id": "g_college_36_0",
+   "day": 36,
+   "home": "WWA",
+   "away": "WKW",
+   "status": "final",
+   "home_score": 97,
+   "away_score": 65,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_1",
+   "day": 36,
+   "home": "OKE",
+   "away": "HEL",
+   "status": "final",
+   "home_score": 66,
+   "away_score": 94,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_2",
+   "day": 36,
+   "home": "YAZ",
+   "away": "WAH",
+   "status": "final",
+   "home_score": 76,
+   "away_score": 92,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_3",
+   "day": 36,
+   "home": "OSH",
+   "away": "OPK",
+   "status": "final",
+   "home_score": 75,
+   "away_score": 98,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_4",
+   "day": 36,
+   "home": "CAN",
+   "away": "FLN",
+   "status": "final",
+   "home_score": 101,
+   "away_score": 86,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_5",
+   "day": 36,
+   "home": "MJW",
+   "away": "MUN",
+   "status": "final",
+   "home_score": 69,
+   "away_score": 65,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_6",
+   "day": 36,
+   "home": "KZO",
+   "away": "SHB",
+   "status": "final",
+   "home_score": 89,
+   "away_score": 95,
+   "has_box": false
+  },
+  {
+   "id": "g_college_36_7",
+   "day": 36,
+   "home": "POC",
+   "away": "YPS",
+   "status": "final",
+   "home_score": 65,
+   "away_score": 77,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_0",
+   "day": 37,
+   "home": "WAH",
+   "away": "OSH",
+   "status": "final",
+   "home_score": 68,
+   "away_score": 75,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_1",
+   "day": 37,
+   "home": "POC",
+   "away": "MJW",
+   "status": "final",
+   "home_score": 79,
+   "away_score": 104,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_2",
+   "day": 37,
+   "home": "OPK",
+   "away": "KZO",
+   "status": "final",
+   "home_score": 85,
+   "away_score": 66,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_3",
+   "day": 37,
+   "home": "WKW",
+   "away": "HEL",
+   "status": "final",
+   "home_score": 69,
+   "away_score": 92,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_4",
+   "day": 37,
+   "home": "MUN",
+   "away": "OKE",
+   "status": "final",
+   "home_score": 92,
+   "away_score": 78,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_5",
+   "day": 37,
+   "home": "FLN",
+   "away": "SHB",
+   "status": "final",
+   "home_score": 73,
+   "away_score": 94,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_6",
+   "day": 37,
+   "home": "WWA",
+   "away": "CAN",
+   "status": "final",
+   "home_score": 62,
+   "away_score": 102,
+   "has_box": false
+  },
+  {
+   "id": "g_college_37_7",
+   "day": 37,
+   "home": "YAZ",
+   "away": "YPS",
+   "status": "final",
+   "home_score": 103,
+   "away_score": 94,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_0",
+   "day": 38,
+   "home": "MJW",
+   "away": "FLN",
+   "status": "final",
+   "home_score": 82,
+   "away_score": 64,
+   "has_box": true
+  },
+  {
+   "id": "g_college_38_1",
+   "day": 38,
+   "home": "OPK",
+   "away": "KZO",
+   "status": "final",
+   "home_score": 85,
+   "away_score": 104,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_2",
+   "day": 38,
+   "home": "WAH",
+   "away": "OSH",
+   "status": "final",
+   "home_score": 103,
+   "away_score": 73,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_3",
+   "day": 38,
+   "home": "HEL",
+   "away": "YPS",
+   "status": "final",
+   "home_score": 76,
+   "away_score": 63,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_4",
+   "day": 38,
+   "home": "CAN",
+   "away": "SHB",
+   "status": "final",
+   "home_score": 100,
+   "away_score": 91,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_5",
+   "day": 38,
+   "home": "YAZ",
+   "away": "WWA",
+   "status": "final",
+   "home_score": 67,
+   "away_score": 90,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_6",
+   "day": 38,
+   "home": "WKW",
+   "away": "POC",
+   "status": "final",
+   "home_score": 75,
+   "away_score": 64,
+   "has_box": false
+  },
+  {
+   "id": "g_college_38_7",
+   "day": 38,
+   "home": "MUN",
+   "away": "OKE",
+   "status": "final",
+   "home_score": 80,
+   "away_score": 90,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_0",
+   "day": 39,
+   "home": "KZO",
+   "away": "OSH",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_1",
+   "day": 39,
+   "home": "WAH",
+   "away": "OKE",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_2",
+   "day": 39,
+   "home": "MUN",
+   "away": "MJW",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_3",
+   "day": 39,
+   "home": "YAZ",
+   "away": "FLN",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_4",
+   "day": 39,
+   "home": "POC",
+   "away": "OPK",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_5",
+   "day": 39,
+   "home": "YPS",
+   "away": "WKW",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_6",
+   "day": 39,
+   "home": "WWA",
+   "away": "SHB",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_39_7",
+   "day": 39,
+   "home": "CAN",
+   "away": "HEL",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_0",
+   "day": 40,
+   "home": "MJW",
+   "away": "WAH",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_1",
+   "day": 40,
+   "home": "HEL",
+   "away": "OSH",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_2",
+   "day": 40,
+   "home": "POC",
+   "away": "OKE",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_3",
+   "day": 40,
+   "home": "KZO",
+   "away": "WKW",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_4",
+   "day": 40,
+   "home": "OPK",
+   "away": "SHB",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_5",
+   "day": 40,
+   "home": "CAN",
+   "away": "YAZ",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_6",
+   "day": 40,
+   "home": "YPS",
+   "away": "WWA",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  },
+  {
+   "id": "g_college_40_7",
+   "day": 40,
+   "home": "FLN",
+   "away": "MUN",
+   "status": "scheduled",
+   "home_score": null,
+   "away_score": null,
+   "has_box": false
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+from .notable import efficiency
+
+RATING_KEYS = ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness", "PostDefense",
+               "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping", "Strength", "Stamina"]
+GRADE_TO_RATING = {"ins": "InsideScoring", "jps": "JumpShot", "fts": "FtShot", "3ps": "3pShot", "hnd": "Handling",
+                   "pas": "Passing", "orb": "OReb", "drb": "DReb", "psd": "PostDefense", "prd": "PerimeterDefense",
+                   "stl": "Stealing", "blk": "Blocking", "qkn": "Quickness", "jmp": "Jumping", "str": "Strength",
+                   "sta": "Stamina"}
+
+
+def pct(made, tried):
+    return round(made / tried, 3) if tried else 0.0
+
+
+def per_game(total, games):
+    return round(total / games, 1) if games else 0.0
+
+
+def season_row(ctx, team_id, stats):
+    games = stats.get("gp", 0)
+    row = {"season": ctx.season, "level": ctx.key, "team": team_id, "gp": games, "gs": stats.get("gs", 0),
+           "mpg": stats.get("mpg", 0.0), "pts": stats.get("pts", 0.0), "reb": stats.get("reb", 0.0),
+           "oreb": stats.get("oreb", 0.0), "dreb": round(stats.get("reb", 0.0) - stats.get("oreb", 0.0), 1),
+           "ast": stats.get("ast", 0.0), "stl": stats.get("stl", 0.0), "blk": stats.get("blk", 0.0),
+           "tov": stats.get("tov", 0.0), "pf": stats.get("pf", 0.0)}
+    for made, tried, prefix in (("fgm", "fga", "fg"), ("tpm", "tpa", "tp"), ("ftm", "fta", "ft")):
+        row[made], row[tried] = per_game(stats.get(made, 0), games), per_game(stats.get(tried, 0), games)
+        row[f"{prefix}_pct"] = pct(stats.get(made, 0), stats.get(tried, 0))
+    for key in ("per", "ts", "usage", "ewa"):
+        if key in stats:
+            row[key] = stats[key]
+    return row
+
+
+def career_totals(stats):
+    games = stats.get("gp", 0)
+    points = 2 * stats.get("fgm", 0) + stats.get("tpm", 0) + stats.get("ftm", 0)  # FGM includes threes
+    return {"gp": games, "gs": stats.get("gs", 0), "pts_total": points,
+            "reb_total": round(stats.get("reb", 0.0) * games), "ast_total": round(stats.get("ast", 0.0) * games),
+            "stl_total": round(stats.get("stl", 0.0) * games), "blk_total": round(stats.get("blk", 0.0) * games),
+            "pts": stats.get("pts", 0.0), "reb": stats.get("reb", 0.0), "ast": stats.get("ast", 0.0),
+            "fg_pct": pct(stats.get("fgm", 0), stats.get("fga", 0)), "tp_pct": pct(stats.get("tpm", 0), stats.get("tpa", 0)),
+            "ft_pct": pct(stats.get("ftm", 0), stats.get("fta", 0)), "totals_are_estimates": True}
+
+
+def stat_line(stats):
+    if not stats.get("gp"):
+        return "no games yet"
+    return f'{stats["pts"]:.1f} pts, {stats["reb"]:.1f} reb, {stats["ast"]:.1f} ast'
+
+
+def player_awards(ctx, fbpb_id):
+    out = [{"season": ctx.season, "name": a["award"]} for a in ctx.source.season_awards
+           if a["fbpb_id"] == fbpb_id and a["group"] != "staff"]
+    for weekly in ctx.source.weekly_awards:
+        out += [{"season": ctx.season, "name": weekly["award"], "date": r["date"].isoformat()}
+                for r in weekly["rows"] if r["fbpb_id"] == fbpb_id]
+    return out
+
+
+def ratings_for(ctx, fbpb_id, player):
+    codec = ctx.codec_players.get(int(fbpb_id)) if fbpb_id.isdigit() else None
+    if codec:
+        r = codec["ratings"]
+        return ({k: r[k] for k in RATING_KEYS}, {"3pUsage": r["3pUsage"], "Fouling": r["Fouling"]},
+                codec["potentials"], "numbers")
+    shown = {GRADE_TO_RATING[k]: v for k, v in player["grades"].items() if k in GRADE_TO_RATING}
+    if shown and all(str(v).isdigit() for v in shown.values()):
+        return {k: int(v) for k, v in shown.items()}, {}, {}, "numbers"
+    return {}, {}, {}, "grades"
+
+
+def grades_of(player, rating_kind):
+    if rating_kind != "grades":
+        return {}
+    return {"current": {GRADE_TO_RATING[k]: v for k, v in player["grades"].items() if k in GRADE_TO_RATING},
+            "potential": player["pot_grades"]}
+
+
+def path_history(seasons):
+    path = []
+    for row in sorted(seasons, key=lambda s: s["season"]):
+        if path and path[-1]["level"] == row["level"] and path[-1]["team"] == row["team"]:
+            path[-1]["to"] = row["season"]
+        else:
+            path.append({"level": row["level"], "team": row["team"], "from": row["season"], "to": row["season"]})
+    return path
+
+
+def merge_previous(new, old, season):
+    """Carry what earlier exports knew: other seasons' stat rows and awards, avatar and bio when this one has none."""
+    if not old:
+        return new
+    current = {(s["season"], s["level"]) for s in new["seasons"]}
+    kept = [s for s in old.get("seasons", []) if (s["season"], s["level"]) not in current]
+    new["seasons"] = sorted(kept + new["seasons"], key=lambda s: (s["season"], s["level"]))
+    new["awards"] = [a for a in old.get("awards", []) if a["season"] != season] + new["awards"]
+    for key in ("avatar", "bio"):
+        if new.get(key) is None and old.get(key) is not None:
+            new[key] = old[key]
+    new["path"] = path_history(new["seasons"])
+    return new
+
+
+def build_player(ctx, fbpb_id, previous=None):
+    player, roster, team = ctx.players[fbpb_id]
+    pid = ctx.player_id(fbpb_id, player["name"])
+    friend = ctx.friend_info(fbpb_id)
+    ratings, tendencies, potentials, rating_kind = ratings_for(ctx, fbpb_id, player)
+    codec = ctx.codec_players.get(int(fbpb_id)) if fbpb_id.isdigit() else None
+    seasons = [season_row(ctx, team["id"], player["season"])] if player["season"].get("gp") else []
+    out = {"id": pid, "name": player["name"], "friend": friend is not None, "level": ctx.key, "team": team["id"],
+           "pos": player["pos"], "number": player["number"], "height": player["height"], "weight": player["weight"],
+           "age": player["age"], "exp": player["exp"], "college": player["college"], "hometown": player["hometown"],
+           "bio": (friend or {}).get("bio"), "avatar": (friend or {}).get("avatar"),
+           "ratings": ratings, "ratings_kind": rating_kind, "grades": grades_of(player, rating_kind), "tendencies": tendencies, "potentials": potentials,
+           "contract": player["contract"], "current": season_row(ctx, team["id"], player["season"]),
+           "career": career_totals(player["career"]), "seasons": seasons, "awards": player_awards(ctx, fbpb_id),
+           "reasons": ctx.notable.get(fbpb_id, []), "ref": {"league": ctx.key, "fbpb_id": fbpb_id}}
+    if codec:
+        out["dob"] = codec["dob"]
+        out["rating_history"] = [{"season": r["season"], "height": r["height"], "weight": r["weight"]}
+                                 for r in codec["archive"]]
+    out["path"] = path_history(out["seasons"])
+    return merge_previous(out, previous, ctx.season)
+
+
+def index_entry(player):
+    return {"id": player["id"], "name": player["name"], "team": player["team"], "level": player["level"],
+            "pos": player["pos"], "friend": player["friend"], "avatar": player["avatar"],
+            "line": stat_line(player["current"])}
+
+
+def build_roster_lines(ctx):
+    teams = []
+    for ref, roster in sorted(ctx.source.rosters.items(), key=lambda kv: int(kv[0])):
+        team = ctx.team(roster["team_name"], ref)
+        lines = []
+        for p in roster["players"]:
+            pid = ctx.player_id(p["fbpb_id"], p["name"])
+            score = efficiency(p["season"])
+            lines.append({"player_id": pid, "name": p["name"], "pos": p["pos"], "number": p["number"], "age": p["age"],
+                          "height": p["height"], "weight": p["weight"], "exp": p["exp"], "gp": p["season"].get("gp", 0),
+                          "gs": p["season"].get("gs", 0), "line": stat_line(p["season"]),
+                          "eff": round(score, 1) if score is not None else None, "has_page": pid is not None})
+        teams.append({"team": team["id"], "name": roster["team_name"], "w": roster["w"], "l": roster["l"], "players": lines})
+    return {"league": ctx.key, "season": ctx.season, "teams": teams}

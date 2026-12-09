@@ -1,0 +1,276 @@
+{
+ "league": "pro",
+ "season": 2028,
+ "categories": [
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": [
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 28.5
+    },
+    {
+     "player_id": "p_88a92e3c",
+     "name": "Tyrese Sato",
+     "team": "EDM",
+     "value": 26.2
+    },
+    {
+     "player_id": null,
+     "name": "Caleb Rowe",
+     "team": "MNR",
+     "value": 25.5
+    },
+    {
+     "player_id": null,
+     "name": "Colin Fenn",
+     "team": "EDM",
+     "value": 23.2
+    },
+    {
+     "player_id": "p_05e80be4",
+     "name": "Nico Okafor",
+     "team": "CHE",
+     "value": 22.4
+    },
+    {
+     "player_id": "p_d7d29ac4",
+     "name": "Rudy Boone",
+     "team": "PAR",
+     "value": 19.6
+    },
+    {
+     "player_id": "p_942b6eb2",
+     "name": "Quinn Quill",
+     "team": "ASI",
+     "value": 19.3
+    },
+    {
+     "player_id": null,
+     "name": "Marcus Tran",
+     "team": "THP",
+     "value": 18.6
+    }
+   ]
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": [
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 12.7
+    },
+    {
+     "player_id": "p_88a92e3c",
+     "name": "Tyrese Sato",
+     "team": "EDM",
+     "value": 12.3
+    },
+    {
+     "player_id": null,
+     "name": "Colin Pratt",
+     "team": "PAR",
+     "value": 12.0
+    },
+    {
+     "player_id": "p_daf6c342",
+     "name": "Micah Rowe",
+     "team": "STL",
+     "value": 10.9
+    },
+    {
+     "player_id": null,
+     "name": "Rudy Marsh",
+     "team": "ROQ",
+     "value": 10.7
+    },
+    {
+     "player_id": "p_d7d29ac4",
+     "name": "Rudy Boone",
+     "team": "PAR",
+     "value": 10.6
+    },
+    {
+     "player_id": "p_942b6eb2",
+     "name": "Quinn Quill",
+     "team": "ASI",
+     "value": 8.7
+    },
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 7.5
+    }
+   ]
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": [
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 11.0
+    },
+    {
+     "player_id": "p_88a92e3c",
+     "name": "Tyrese Sato",
+     "team": "EDM",
+     "value": 11.0
+    },
+    {
+     "player_id": "p_57675f82",
+     "name": "Sam Hollis",
+     "team": "CHD",
+     "value": 10.8
+    },
+    {
+     "player_id": "p_daf6c342",
+     "name": "Micah Rowe",
+     "team": "STL",
+     "value": 8.7
+    },
+    {
+     "player_id": "p_05e80be4",
+     "name": "Nico Okafor",
+     "team": "CHE",
+     "value": 7.3
+    },
+    {
+     "player_id": "p_d7d29ac4",
+     "name": "Rudy Boone",
+     "team": "PAR",
+     "value": 6.8
+    },
+    {
+     "player_id": "p_942b6eb2",
+     "name": "Quinn Quill",
+     "team": "ASI",
+     "value": 6.3
+    },
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 5.4
+    }
+   ]
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": [
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 2.5
+    },
+    {
+     "player_id": null,
+     "name": "Quinn Rowe",
+     "team": "STL",
+     "value": 2.5
+    },
+    {
+     "player_id": "p_57675f82",
+     "name": "Sam Hollis",
+     "team": "CHD",
+     "value": 2.5
+    },
+    {
+     "player_id": null,
+     "name": "Quinn Pratt",
+     "team": "PAR",
+     "value": 2.0
+    },
+    {
+     "player_id": "p_05e80be4",
+     "name": "Nico Okafor",
+     "team": "CHE",
+     "value": 1.8
+    },
+    {
+     "player_id": "p_d7d29ac4",
+     "name": "Rudy Boone",
+     "team": "PAR",
+     "value": 1.7
+    },
+    {
+     "player_id": "p_942b6eb2",
+     "name": "Quinn Quill",
+     "team": "ASI",
+     "value": 1.6
+    },
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": [
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 3.0
+    },
+    {
+     "player_id": null,
+     "name": "Gus Crane",
+     "team": "PLY",
+     "value": 2.7
+    },
+    {
+     "player_id": "p_57675f82",
+     "name": "Sam Hollis",
+     "team": "CHD",
+     "value": 2.3
+    },
+    {
+     "player_id": null,
+     "name": "Owen Ames",
+     "team": "ASI",
+     "value": 2.1
+    },
+    {
+     "player_id": "p_05e80be4",
+     "name": "Nico Okafor",
+     "team": "CHE",
+     "value": 1.8
+    },
+    {
+     "player_id": null,
+     "name": "Owen Tran",
+     "team": "SON",
+     "value": 1.8
+    },
+    {
+     "player_id": "p_942b6eb2",
+     "name": "Quinn Quill",
+     "team": "ASI",
+     "value": 1.7
+    },
+    {
+     "player_id": "p_2c10514f",
+     "name": "Marcy Delgado",
+     "team": "GOU",
+     "value": 1.5
+    }
+   ]
+  }
+ ]
+}

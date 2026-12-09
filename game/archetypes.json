@@ -1,0 +1,134 @@
+{
+  "archetypes": [
+    {
+      "id": "sniper", "name": "Splash Merchant", "icon": "target",
+      "blurb": "Shoots it from anywhere and expects it to go in.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -3}, "builds": {"lean": 1}},
+      "reports": [
+        "Pure shooter. Gets his feet set fast and lets it go before the defense shows up. Leave him open once and you will not do it again.",
+        "Range for days. Not the biggest or the fastest, but the ball goes in a lot, and that tends to matter.",
+        "Lives behind the arc. Needs to keep working on the rest of his game, but the jumper is already real."
+      ]
+    },
+    {
+      "id": "slasher", "name": "Downhill Express", "icon": "bolt",
+      "blurb": "Gets to the rim. Every time. On purpose.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -2}, "builds": {"athletic": 2}},
+      "reports": [
+        "Attacks the basket like it owes him money. Gets to the line a lot and doesn't mind contact.",
+        "First step is a problem for defenders. The jumper is a work in progress, so for now he just goes right at you.",
+        "All gas. Finishes through bumps and keeps the defense backing up. Will make some wild decisions and some great ones."
+      ]
+    },
+    {
+      "id": "post", "name": "Paint Landlord", "icon": "house",
+      "blurb": "The paint is his house. You are just visiting.",
+      "fit": {"positions": {"PG": -4, "SG": -3, "SF": 0, "PF": 2, "C": 3}, "builds": {"strong": 2}},
+      "reports": [
+        "Old school low post game. Wants the ball on the block and knows what to do with it. Hard to move.",
+        "Backs guys down, turns, scores. Not flashy. Doesn't need to be.",
+        "Big body, soft touch around the rim. If he gets deep position, it's two points and maybe a foul."
+      ]
+    },
+    {
+      "id": "midrange", "name": "Elbow Wizard", "icon": "pullup",
+      "blurb": "Two dribbles, pull up, splash. Every time.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {}},
+      "reports": [
+        "Lives in the midrange. Stops on a dime and rises up. Defenders know it's coming and still can't stop it.",
+        "Crafty scorer with a smooth pull-up. Not the fastest kid out there, but he gets to his spot.",
+        "Every team needs a guy who can get a decent shot when the play breaks down. That's him."
+      ]
+    },
+    {
+      "id": "floor_general", "name": "Court Professor", "icon": "brain",
+      "blurb": "Sees the play before it happens. Kind of spooky.",
+      "fit": {"positions": {"PG": 3, "SG": 1, "SF": 0, "PF": -1, "C": -2}, "builds": {"lean": 1}},
+      "reports": [
+        "Pass-first guard who actually likes passing. Makes the easy play and sometimes the hard one.",
+        "Runs the offense like he's been doing it for years. Keeps everybody happy and fed.",
+        "Great feel. Knows where everyone is supposed to be, and tells them, loudly."
+      ]
+    },
+    {
+      "id": "lockdown", "name": "The Padlock", "icon": "lock",
+      "blurb": "Their best player is having a bad night.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -2}, "builds": {"athletic": 1}},
+      "reports": [
+        "Defense first, second and third. Stays in front, plays without fouling and never stops moving his feet.",
+        "Takes the other team's best scorer personally. Offense will come. The defense is already here.",
+        "Annoying to play against in the best way. Coaches trust him on day one."
+      ]
+    },
+    {
+      "id": "pickpocket", "name": "Pocket Picker", "icon": "steal",
+      "blurb": "If you hold the ball loose, it's his now.",
+      "fit": {"positions": {"PG": 2, "SG": 2, "SF": 1, "PF": -1, "C": -3}, "builds": {"lean": 1, "athletic": 1}},
+      "reports": [
+        "Quick hands and a gambler's brain. Jumps passing lanes and turns steals into layups.",
+        "Will get burned sometimes going for the steal. Will also swing a couple of games with it.",
+        "Always looking for the ball. Guards hate dribbling near him."
+      ]
+    },
+    {
+      "id": "rim_protector", "name": "No Fly Zone", "icon": "block",
+      "blurb": "Shots near the rim go back where they came from.",
+      "fit": {"positions": {"PG": -4, "SG": -3, "SF": -1, "PF": 2, "C": 3}, "builds": {"athletic": 1, "strong": 1}},
+      "reports": [
+        "Shot blocker. Changes shots even when he doesn't block them. Guards think twice before driving.",
+        "Protects the paint and cleans up mistakes. The offense is raw, but nobody minds yet.",
+        "Long, active and always in the way. Opponents start shooting floaters out of fear."
+      ]
+    },
+    {
+      "id": "glass_cleaner", "name": "Rebound Vacuum", "icon": "board",
+      "blurb": "Missed shots belong to him. All of them.",
+      "fit": {"positions": {"PG": -3, "SG": -2, "SF": 0, "PF": 2, "C": 2}, "builds": {"strong": 1}},
+      "reports": [
+        "Goes after every rebound like it's the last one on earth. Second chance points machine.",
+        "Not pretty, very useful. Boxes out, grabs it, and gives it to a guard.",
+        "Every miss is a chance for him. Coaches love a kid who does the dirty work."
+      ]
+    },
+    {
+      "id": "hustle", "name": "Floor Burn Kid", "icon": "sweat",
+      "blurb": "Dives for everything. Has the scabs to prove it.",
+      "fit": {"positions": {"PG": 0, "SG": 0, "SF": 1, "PF": 1, "C": 0}, "builds": {"athletic": 1}},
+      "reports": [
+        "Pure energy. Dives on loose balls, takes charges, runs the floor. Every team needs one.",
+        "Skills are still catching up to the motor, but the motor never stops.",
+        "The kind of player who wins games nobody can explain afterwards. Plays hard every single minute."
+      ]
+    },
+    {
+      "id": "microwave", "name": "Heat Check Hero", "icon": "flame",
+      "blurb": "Two makes in a row and he's shooting from the parking lot.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": -1, "C": -3}, "builds": {}},
+      "reports": [
+        "Pure bucket getter. Can score in bunches and wants the ball when it matters.",
+        "Confident to a fault. Will take a bad shot and then make it, which only makes it worse.",
+        "Instant offense. Defense is optional in his mind, and coaches will have opinions about that."
+      ]
+    },
+    {
+      "id": "swiss_army", "name": "Swiss Army Wing", "icon": "star",
+      "blurb": "Does a bit of everything. Holes included.",
+      "fit": {"positions": {"PG": 0, "SG": 1, "SF": 3, "PF": 1, "C": -2}, "builds": {"athletic": 1}},
+      "reports": [
+        "Does a little of everything. Guards multiple spots, makes the right pass, hits the open shot.",
+        "Not the best at any one thing yet, but solid at most things. That's rarer than it sounds.",
+        "Glue guy with real upside. Coaches can put him anywhere and he figures it out."
+      ]
+    },
+    {
+      "id": "stretch_big", "name": "Pick-and-Pop Tart", "icon": "three",
+      "blurb": "A big who shoots threes. Centers hate this.",
+      "fit": {"positions": {"PG": -5, "SG": -4, "SF": 0, "PF": 3, "C": 3}, "builds": {}},
+      "reports": [
+        "Big who can shoot. Pulls the other center out of the paint and opens everything up.",
+        "Sets the screen, pops out, lets it fly. Bigs who have to guard him are not happy.",
+        "Size plus range is a rare mix. Needs to get tougher inside, but the shot is legit."
+      ]
+    }
+  ]
+}

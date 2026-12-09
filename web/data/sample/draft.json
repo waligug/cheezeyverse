@@ -1,0 +1,652 @@
+{
+ "season": 2028,
+ "status": "open",
+ "big_board": [
+  {
+   "rank": 1,
+   "player_id": null,
+   "name": "Nico Sato",
+   "pos": "PG",
+   "height": 76,
+   "from": "HEL",
+   "grade": "B",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 2,
+   "player_id": null,
+   "name": "Malik Whitlock",
+   "pos": "SG",
+   "height": 79,
+   "from": "MJW",
+   "grade": "A",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 3,
+   "player_id": null,
+   "name": "Lamar Okafor",
+   "pos": "SG",
+   "height": 77,
+   "from": "WAH",
+   "grade": "A-",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 4,
+   "player_id": null,
+   "name": "Hank Fenn",
+   "pos": "PG",
+   "height": 77,
+   "from": "WKW",
+   "grade": "B-",
+   "note": "Big body, soft touch."
+  },
+  {
+   "rank": 5,
+   "player_id": null,
+   "name": "Isaiah Boone",
+   "pos": "PG",
+   "height": 74,
+   "from": "WKW",
+   "grade": "B+",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 6,
+   "player_id": "p_41cbcc3a",
+   "name": "Tobias Quill",
+   "pos": "SG",
+   "height": 76,
+   "from": "YPS",
+   "grade": "A-",
+   "note": "Big body, soft touch."
+  },
+  {
+   "rank": 7,
+   "player_id": null,
+   "name": "Micah Boone",
+   "pos": "C",
+   "height": 82,
+   "from": "SHB",
+   "grade": "B-",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 8,
+   "player_id": null,
+   "name": "Nico Boone",
+   "pos": "PG",
+   "height": 73,
+   "from": "OPK",
+   "grade": "B-",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 9,
+   "player_id": null,
+   "name": "Colin Prater",
+   "pos": "PF",
+   "height": 83,
+   "from": "SHB",
+   "grade": "B-",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 10,
+   "player_id": null,
+   "name": "Devon Voss",
+   "pos": "SF",
+   "height": 80,
+   "from": "POC",
+   "grade": "B-",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 11,
+   "player_id": null,
+   "name": "Quinn Tully",
+   "pos": "PG",
+   "height": 77,
+   "from": "FLN",
+   "grade": "A-",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 12,
+   "player_id": null,
+   "name": "Hank Baptiste",
+   "pos": "SF",
+   "height": 78,
+   "from": "MUN",
+   "grade": "A",
+   "note": "Big body, soft touch."
+  },
+  {
+   "rank": 13,
+   "player_id": null,
+   "name": "Lamar Hollis",
+   "pos": "PG",
+   "height": 74,
+   "from": "MUN",
+   "grade": "A",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 14,
+   "player_id": null,
+   "name": "Quinn Tran",
+   "pos": "SG",
+   "height": 78,
+   "from": "WAH",
+   "grade": "B",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 15,
+   "player_id": null,
+   "name": "Isaiah Dunmore",
+   "pos": "SG",
+   "height": 77,
+   "from": "FLN",
+   "grade": "A-",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 16,
+   "player_id": null,
+   "name": "Tyrese Voss",
+   "pos": "C",
+   "height": 84,
+   "from": "MUN",
+   "grade": "A",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 17,
+   "player_id": null,
+   "name": "Bo Fenn",
+   "pos": "SF",
+   "height": 78,
+   "from": "KZO",
+   "grade": "A",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 18,
+   "player_id": null,
+   "name": "Sam Lund",
+   "pos": "PF",
+   "height": 79,
+   "from": "OKE",
+   "grade": "A",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 19,
+   "player_id": null,
+   "name": "Devon Mills",
+   "pos": "PF",
+   "height": 84,
+   "from": "OSH",
+   "grade": "B",
+   "note": "Needs a jumper."
+  },
+  {
+   "rank": 20,
+   "player_id": null,
+   "name": "Tyrese Ward",
+   "pos": "SF",
+   "height": 77,
+   "from": "POC",
+   "grade": "A-",
+   "note": "Big body, soft touch."
+  }
+ ],
+ "combine": [
+  {
+   "rank": 1,
+   "player_id": null,
+   "name": "Nico Sato",
+   "height": 76,
+   "wingspan": 78,
+   "vertical": 30,
+   "sprint": 3.26,
+   "lane_agility": 11.88,
+   "bench": 7
+  },
+  {
+   "rank": 2,
+   "player_id": null,
+   "name": "Malik Whitlock",
+   "height": 79,
+   "wingspan": 85,
+   "vertical": 34,
+   "sprint": 3.26,
+   "lane_agility": 10.5,
+   "bench": 6
+  },
+  {
+   "rank": 3,
+   "player_id": null,
+   "name": "Lamar Okafor",
+   "height": 77,
+   "wingspan": 81,
+   "vertical": 27,
+   "sprint": 3.59,
+   "lane_agility": 11.52,
+   "bench": 17
+  },
+  {
+   "rank": 4,
+   "player_id": null,
+   "name": "Hank Fenn",
+   "height": 77,
+   "wingspan": 79,
+   "vertical": 39,
+   "sprint": 3.38,
+   "lane_agility": 10.31,
+   "bench": 14
+  },
+  {
+   "rank": 5,
+   "player_id": null,
+   "name": "Isaiah Boone",
+   "height": 74,
+   "wingspan": 75,
+   "vertical": 31,
+   "sprint": 3.03,
+   "lane_agility": 11.14,
+   "bench": 17
+  },
+  {
+   "rank": 6,
+   "player_id": "p_41cbcc3a",
+   "name": "Tobias Quill",
+   "height": 76,
+   "wingspan": 82,
+   "vertical": 29,
+   "sprint": 3.31,
+   "lane_agility": 10.5,
+   "bench": 16
+  },
+  {
+   "rank": 7,
+   "player_id": null,
+   "name": "Micah Boone",
+   "height": 82,
+   "wingspan": 84,
+   "vertical": 32,
+   "sprint": 3.16,
+   "lane_agility": 11.02,
+   "bench": 9
+  },
+  {
+   "rank": 8,
+   "player_id": null,
+   "name": "Nico Boone",
+   "height": 73,
+   "wingspan": 77,
+   "vertical": 26,
+   "sprint": 3.42,
+   "lane_agility": 11.39,
+   "bench": 7
+  },
+  {
+   "rank": 9,
+   "player_id": null,
+   "name": "Colin Prater",
+   "height": 83,
+   "wingspan": 85,
+   "vertical": 32,
+   "sprint": 3.05,
+   "lane_agility": 11.44,
+   "bench": 11
+  },
+  {
+   "rank": 10,
+   "player_id": null,
+   "name": "Devon Voss",
+   "height": 80,
+   "wingspan": 83,
+   "vertical": 29,
+   "sprint": 3.16,
+   "lane_agility": 11.41,
+   "bench": 9
+  },
+  {
+   "rank": 11,
+   "player_id": null,
+   "name": "Quinn Tully",
+   "height": 77,
+   "wingspan": 78,
+   "vertical": 32,
+   "sprint": 3.25,
+   "lane_agility": 11.72,
+   "bench": 7
+  },
+  {
+   "rank": 12,
+   "player_id": null,
+   "name": "Hank Baptiste",
+   "height": 78,
+   "wingspan": 80,
+   "vertical": 27,
+   "sprint": 3.04,
+   "lane_agility": 11.18,
+   "bench": 10
+  },
+  {
+   "rank": 13,
+   "player_id": null,
+   "name": "Lamar Hollis",
+   "height": 74,
+   "wingspan": 80,
+   "vertical": 27,
+   "sprint": 3.23,
+   "lane_agility": 11.42,
+   "bench": 10
+  },
+  {
+   "rank": 14,
+   "player_id": null,
+   "name": "Quinn Tran",
+   "height": 78,
+   "wingspan": 80,
+   "vertical": 27,
+   "sprint": 3.4,
+   "lane_agility": 11.09,
+   "bench": 18
+  },
+  {
+   "rank": 15,
+   "player_id": null,
+   "name": "Isaiah Dunmore",
+   "height": 77,
+   "wingspan": 81,
+   "vertical": 30,
+   "sprint": 3.04,
+   "lane_agility": 11.26,
+   "bench": 20
+  },
+  {
+   "rank": 16,
+   "player_id": null,
+   "name": "Tyrese Voss",
+   "height": 84,
+   "wingspan": 88,
+   "vertical": 28,
+   "sprint": 3.08,
+   "lane_agility": 11.07,
+   "bench": 8
+  },
+  {
+   "rank": 17,
+   "player_id": null,
+   "name": "Bo Fenn",
+   "height": 78,
+   "wingspan": 84,
+   "vertical": 36,
+   "sprint": 3.02,
+   "lane_agility": 10.53,
+   "bench": 17
+  },
+  {
+   "rank": 18,
+   "player_id": null,
+   "name": "Sam Lund",
+   "height": 79,
+   "wingspan": 80,
+   "vertical": 38,
+   "sprint": 3.43,
+   "lane_agility": 11.64,
+   "bench": 7
+  },
+  {
+   "rank": 19,
+   "player_id": null,
+   "name": "Devon Mills",
+   "height": 84,
+   "wingspan": 87,
+   "vertical": 29,
+   "sprint": 3.03,
+   "lane_agility": 11.25,
+   "bench": 17
+  },
+  {
+   "rank": 20,
+   "player_id": null,
+   "name": "Tyrese Ward",
+   "height": 77,
+   "wingspan": 80,
+   "vertical": 31,
+   "sprint": 3.1,
+   "lane_agility": 11.69,
+   "bench": 12
+  }
+ ],
+ "signing_day": [
+  {
+   "name": "Cheezey Jr",
+   "pos": "SG",
+   "from": "ARI",
+   "to": "POC",
+   "player_id": "p_3f98e277"
+  },
+  {
+   "name": "Andre Whitlock",
+   "pos": "SG",
+   "from": "PIE",
+   "to": "CAN",
+   "player_id": null
+  },
+  {
+   "name": "Isaiah Crane",
+   "pos": "SG",
+   "from": "LOU",
+   "to": "SHB",
+   "player_id": null
+  },
+  {
+   "name": "Devon Boone",
+   "pos": "SG",
+   "from": "SAS",
+   "to": "HEL",
+   "player_id": null
+  },
+  {
+   "name": "Devon Kimball",
+   "pos": "C",
+   "from": "LIT",
+   "to": "POC",
+   "player_id": null
+  },
+  {
+   "name": "Ravi Sato",
+   "pos": "C",
+   "from": "QUA",
+   "to": "OPK",
+   "player_id": null
+  },
+  {
+   "name": "Hank Tran",
+   "pos": "PF",
+   "from": "LIT",
+   "to": "HEL",
+   "player_id": null
+  },
+  {
+   "name": "Hank Duarte",
+   "pos": "C",
+   "from": "REN",
+   "to": "YAZ",
+   "player_id": null
+  },
+  {
+   "name": "Sam Fenn",
+   "pos": "SG",
+   "from": "SAS",
+   "to": "CAN",
+   "player_id": null
+  },
+  {
+   "name": "Malik Boone",
+   "pos": "C",
+   "from": "ALB",
+   "to": "FLN",
+   "player_id": null
+  },
+  {
+   "name": "Lamar Kimball",
+   "pos": "SF",
+   "from": "LIN",
+   "to": "POC",
+   "player_id": null
+  },
+  {
+   "name": "Lamar Lund",
+   "pos": "C",
+   "from": "MEM",
+   "to": "OPK",
+   "player_id": null
+  }
+ ],
+ "results": [
+  {
+   "round": 1,
+   "pick": 1,
+   "team": "PET",
+   "name": "Ravi Ward",
+   "pos": "SF",
+   "from": "WKW",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 2,
+   "team": "SON",
+   "name": "Colin Duarte",
+   "pos": "PG",
+   "from": "OKE",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 3,
+   "team": "MNS",
+   "name": "Owen Baptiste",
+   "pos": "PG",
+   "from": "CAN",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 4,
+   "team": "FER",
+   "name": "Eli Fenn",
+   "pos": "SF",
+   "from": "MUN",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 5,
+   "team": "ASI",
+   "name": "Dante Pratt",
+   "pos": "PF",
+   "from": "SHB",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 6,
+   "team": "GOU",
+   "name": "Bo Ward",
+   "pos": "SG",
+   "from": "WWA",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 7,
+   "team": "CHD",
+   "name": "Tyrese Rowe",
+   "pos": "SG",
+   "from": "YAZ",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 8,
+   "team": "LCH",
+   "name": "Rudy Prater",
+   "pos": "SG",
+   "from": "OKE",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 9,
+   "team": "CHE",
+   "name": "Malik Quill",
+   "pos": "SF",
+   "from": "CAN",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 10,
+   "team": "PAR",
+   "name": "Caleb Pratt",
+   "pos": "SG",
+   "from": "YPS",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 11,
+   "team": "GOR",
+   "name": "Nico Hollis",
+   "pos": "SF",
+   "from": "YAZ",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 12,
+   "team": "THP",
+   "name": "Marcus Boone",
+   "pos": "SG",
+   "from": "OKE",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 13,
+   "team": "STL",
+   "name": "Marcus Hollis",
+   "pos": "PG",
+   "from": "CAN",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 14,
+   "team": "TIL",
+   "name": "Malik Tran",
+   "pos": "SG",
+   "from": "WKW",
+   "player_id": null
+  },
+  {
+   "round": 1,
+   "pick": 15,
+   "team": "PLY",
+   "name": "Hank Dunmore",
+   "pos": "PG",
+   "from": "YAZ",
+   "player_id": null
+  }
+ ],
+ "results_season": 2027
+}

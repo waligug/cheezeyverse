@@ -1,0 +1,90 @@
+"""What the runner needs from the other pieces. Other agents write the codec and season code; the
+runner codes against these shapes and loads the real thing lazily (see adapters.py)."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal, Protocol
+
+StepKind = Literal["preseason", "regular", "playoffs", "offseason"]
+
+
+@dataclass(frozen=True)
+class Step:
+    key: str
+    kind: str
+    days: int
+    leagues: tuple[str, ...]
+    days_left: dict = field(default_factory=dict)
+    label: str = ""
+
+    def to_json(self) -> dict:
+        return {"key": self.key, "kind": self.kind, "days": self.days,
+                "leagues": list(self.leagues), "days_left": dict(self.days_left), "label": self.label}
+
+    @classmethod
+    def from_json(cls, data: dict) -> "Step":
+        return cls(data["key"], data["kind"], data["days"], tuple(data["leagues"]),
+                   dict(data.get("days_left") or {}), data.get("label", ""))
+
+
+@dataclass
+class LeagueResult:
+    league: str
+    save_name: str
+    days_simmed: int = 0
+    seconds: float = 0.0
+    html_dir: str | None = None
+    applied_ids: list = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Change:
+    id: str
+    kind: str
+    payload: dict
+
+
+class SeasonAdapter(Protocol):
+    def next_step(self, leagues: tuple[str, ...]) -> Step | None:
+        """What the calendar says to do now, or None when nothing is due."""
+
+    def record_step(self, step: Step, results: dict[str, LeagueResult]) -> None:
+        """Store the outcome (idempotent per step.key) and advance the calendar."""
+
+
+class Store(Protocol):
+    def pending_changes(self, league: str) -> list[Change]:
+        """New players for reserve seats, tree nodes, training, sliders, card effects."""
+
+    def mark_applied(self, league: str, change_ids: list[str]) -> None: ...
+
+
+class SaveWriter(Protocol):
+    def apply(self, save_dir: Path, league: str, changes: list[Change]) -> list[str]:
+        """Write changes into league.dat, verify by reading it back, return the ids applied.
+        Raises if any write cannot be verified. The game must not hold save_dir open for write."""
+
+
+class Exporter(Protocol):
+    def export(self, step: Step, results: dict[str, LeagueResult], out_dir: Path) -> list[Path]:
+        """Write site JSON (universe.json, standings, players...) into out_dir."""
+
+
+class Publisher(Protocol):
+    def publish(self, message: str) -> None: ...
+
+
+class Notifier(Protocol):
+    def emit(self, kind: str, **payload: Any) -> None: ...
+
+
+class GameDriver(Protocol):
+    active: str | None
+
+    def ensure_running(self) -> None: ...
+    def load(self, save_name: str) -> None: ...
+    def run_phase(self, kind: str, days: int = 0, days_left: int | None = None, on_day=None) -> int: ...
+    def save(self) -> Path: ...
+    def export_html(self) -> Path: ...
+    def close(self, force: bool = False) -> None: ...

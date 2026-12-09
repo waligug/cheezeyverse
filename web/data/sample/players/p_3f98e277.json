@@ -1,0 +1,85 @@
+{
+ "id": "p_3f98e277",
+ "name": "Cheezey Jr",
+ "friend": true,
+ "level": "prep",
+ "team": "SAS",
+ "pos": "SG",
+ "height": 74,
+ "weight": 201,
+ "age": 17,
+ "hometown": "Lethbridge, AB",
+ "bio": "Plays SG for the Saskatoon Berries. Known for stubborn defense.",
+ "avatar": {
+  "skin": "s5",
+  "face": 1,
+  "hair": 8,
+  "hair_color": "black",
+  "facial_hair": "none",
+  "headwear": "none",
+  "sleeve": "none",
+  "shoes": 2
+ },
+ "ratings": {
+  "InsideScoring": 55,
+  "JumpShot": 51,
+  "FtShot": 37,
+  "3pShot": 46,
+  "Handling": 55,
+  "Passing": 44,
+  "Quickness": 45,
+  "PostDefense": 60,
+  "PerimeterDefense": 52,
+  "Stealing": 48,
+  "Blocking": 57,
+  "OReb": 55,
+  "DReb": 50,
+  "Jumping": 48,
+  "Strength": 51,
+  "Stamina": 44
+ },
+ "tendencies": {
+  "3pUsage": 56,
+  "Fouling": 63
+ },
+ "seasons": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "SAS",
+   "gp": 24,
+   "mpg": 33.3,
+   "pts": 17.5,
+   "reb": 6.1,
+   "oreb": 1.8,
+   "dreb": 4.3,
+   "ast": 2.2,
+   "stl": 0.9,
+   "blk": 1.9,
+   "tov": 2.1,
+   "fgm": 4.1,
+   "fga": 9.3,
+   "fg_pct": 0.441,
+   "tpm": 1.0,
+   "tpa": 2.9,
+   "tp_pct": 0.353,
+   "ftm": 2.1,
+   "fta": 3.2,
+   "ft_pct": 0.665
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "SAS",
+   "from": 2028,
+   "to": 2028
+  }
+ ]
+}

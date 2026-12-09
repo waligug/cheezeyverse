@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cheezeyverse">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf5a"/>
+      <stop offset="1" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4d6"/>
+      <stop offset="1" stop-color="#ffcf5a"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip"><path d="M6 36 L50 12 Q58 10 58 20 L58 46 Q58 52 52 52 L10 52 Q4 52 6 44 Z"/></clipPath>
+  </defs>
+  <path d="M6 36 L50 12 Q58 10 58 20 L58 46 Q58 52 52 52 L10 52 Q4 52 6 44 Z" fill="url(#front)" stroke="#c27a0e" stroke-width="2" stroke-linejoin="round"/>
+  <g clip-path="url(#clip)">
+    <path d="M6 36 L50 12 Q58 10 58 20 L58 26 L8 40 Z" fill="url(#top)"/>
+    <path d="M6 36 L50 12 Q58 10 58 20 L58 26 L8 40 Z" fill="none" stroke="#c27a0e" stroke-width="1.2" opacity=".5"/>
+    <ellipse cx="22" cy="46" rx="5" ry="4" fill="#c27a0e" opacity=".75"/>
+    <ellipse cx="40" cy="40" rx="7" ry="5.5" fill="#c27a0e" opacity=".75"/>
+    <ellipse cx="50" cy="48" rx="3" ry="2.6" fill="#c27a0e" opacity=".75"/>
+    <ellipse cx="33" cy="32" rx="2.4" ry="2" fill="#c27a0e" opacity=".7"/>
+    <ellipse cx="22" cy="44.8" rx="3" ry="1.6" fill="#ffffff" opacity=".35"/>
+    <ellipse cx="40" cy="38.4" rx="4.4" ry="2" fill="#ffffff" opacity=".35"/>
+    <path d="M4 34 L52 8 L58 10 L58 32 Z" fill="url(#gloss)"/>
+  </g>
+</svg>

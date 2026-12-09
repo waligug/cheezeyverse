@@ -1,0 +1,276 @@
+{
+ "league": "college",
+ "season": 2028,
+ "categories": [
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": [
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 26.0
+    },
+    {
+     "player_id": null,
+     "name": "Micah Kimball",
+     "team": "YAZ",
+     "value": 26.0
+    },
+    {
+     "player_id": "p_60307b75",
+     "name": "Tyrese Marsh",
+     "team": "OSH",
+     "value": 25.6
+    },
+    {
+     "player_id": "p_6c7be37e",
+     "name": "Quinn Prater",
+     "team": "SHB",
+     "value": 25.0
+    },
+    {
+     "player_id": "p_bdd104d7",
+     "name": "Theo Prater",
+     "team": "HEL",
+     "value": 23.9
+    },
+    {
+     "player_id": "p_5e6e383a",
+     "name": "Lamar Becker",
+     "team": "YPS",
+     "value": 21.2
+    },
+    {
+     "player_id": null,
+     "name": "Sam Tully",
+     "team": "OPK",
+     "value": 20.4
+    },
+    {
+     "player_id": "p_e200d218",
+     "name": "Lamar Baptiste",
+     "team": "FLN",
+     "value": 18.3
+    }
+   ]
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": [
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 11.6
+    },
+    {
+     "player_id": "p_e200d218",
+     "name": "Lamar Baptiste",
+     "team": "FLN",
+     "value": 10.1
+    },
+    {
+     "player_id": "p_60307b75",
+     "name": "Tyrese Marsh",
+     "team": "OSH",
+     "value": 9.0
+    },
+    {
+     "player_id": "p_6c7be37e",
+     "name": "Quinn Prater",
+     "team": "SHB",
+     "value": 8.9
+    },
+    {
+     "player_id": null,
+     "name": "Nico Fenn",
+     "team": "WKW",
+     "value": 8.8
+    },
+    {
+     "player_id": "p_5e6e383a",
+     "name": "Lamar Becker",
+     "team": "YPS",
+     "value": 8.8
+    },
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 8.4
+    },
+    {
+     "player_id": "p_e200d218",
+     "name": "Lamar Baptiste",
+     "team": "FLN",
+     "value": 8.1
+    }
+   ]
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": [
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 9.8
+    },
+    {
+     "player_id": null,
+     "name": "Malik Tully",
+     "team": "WKW",
+     "value": 9.0
+    },
+    {
+     "player_id": "p_60307b75",
+     "name": "Tyrese Marsh",
+     "team": "OSH",
+     "value": 8.7
+    },
+    {
+     "player_id": null,
+     "name": "Bo Pratt",
+     "team": "FLN",
+     "value": 8.1
+    },
+    {
+     "player_id": "p_bdd104d7",
+     "name": "Theo Prater",
+     "team": "HEL",
+     "value": 7.7
+    },
+    {
+     "player_id": "p_5e6e383a",
+     "name": "Lamar Becker",
+     "team": "YPS",
+     "value": 7.6
+    },
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 5.4
+    },
+    {
+     "player_id": "p_e200d218",
+     "name": "Lamar Baptiste",
+     "team": "FLN",
+     "value": 5.4
+    }
+   ]
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": [
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 2.6
+    },
+    {
+     "player_id": null,
+     "name": "Devon Becker",
+     "team": "WAH",
+     "value": 2.5
+    },
+    {
+     "player_id": "p_60307b75",
+     "name": "Tyrese Marsh",
+     "team": "OSH",
+     "value": 2.1
+    },
+    {
+     "player_id": null,
+     "name": "Bo Prater",
+     "team": "FLN",
+     "value": 2.0
+    },
+    {
+     "player_id": "p_bdd104d7",
+     "name": "Theo Prater",
+     "team": "HEL",
+     "value": 1.8
+    },
+    {
+     "player_id": null,
+     "name": "Tyrese Tully",
+     "team": "OSH",
+     "value": 1.6
+    },
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 1.5
+    },
+    {
+     "player_id": null,
+     "name": "Eli Baptiste",
+     "team": "YPS",
+     "value": 1.4
+    }
+   ]
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": [
+    {
+     "player_id": "p_f662222e",
+     "name": "Nina Okonkwo",
+     "team": "MJW",
+     "value": 2.9
+    },
+    {
+     "player_id": null,
+     "name": "Bo Lund",
+     "team": "WWA",
+     "value": 2.7
+    },
+    {
+     "player_id": "p_60307b75",
+     "name": "Tyrese Marsh",
+     "team": "OSH",
+     "value": 2.5
+    },
+    {
+     "player_id": "p_6c7be37e",
+     "name": "Quinn Prater",
+     "team": "SHB",
+     "value": 2.2
+    },
+    {
+     "player_id": null,
+     "name": "Gus Lund",
+     "team": "KZO",
+     "value": 2.1
+    },
+    {
+     "player_id": null,
+     "name": "Caleb Ward",
+     "team": "KZO",
+     "value": 1.9
+    },
+    {
+     "player_id": null,
+     "name": "Rudy Dunmore",
+     "team": "OKE",
+     "value": 1.9
+    },
+    {
+     "player_id": null,
+     "name": "Jaylen Voss",
+     "team": "WWA",
+     "value": 1.7
+    }
+   ]
+  }
+ ]
+}

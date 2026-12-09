@@ -1,0 +1,109 @@
+{
+ "id": "p_bb2313f5",
+ "name": "Theo Crane",
+ "friend": false,
+ "level": "prep",
+ "team": "WET",
+ "pos": "PG",
+ "height": 76,
+ "weight": 174,
+ "age": 15,
+ "hometown": "Ames, IA",
+ "bio": "Plays PG for the Wetaskiwin Dealers. Known for stubborn defense.",
+ "avatar": {
+  "skin": "s2",
+  "face": 1,
+  "hair": 5,
+  "hair_color": "brown",
+  "facial_hair": "stubble",
+  "headwear": "band",
+  "sleeve": "none",
+  "shoes": 5
+ },
+ "ratings": {
+  "InsideScoring": 58,
+  "JumpShot": 66,
+  "FtShot": 43,
+  "3pShot": 66,
+  "Handling": 60,
+  "Passing": 50,
+  "Quickness": 34,
+  "PostDefense": 64,
+  "PerimeterDefense": 51,
+  "Stealing": 46,
+  "Blocking": 55,
+  "OReb": 55,
+  "DReb": 65,
+  "Jumping": 42,
+  "Strength": 62,
+  "Stamina": 65
+ },
+ "tendencies": {
+  "3pUsage": 50,
+  "Fouling": 62
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "WET",
+   "gp": 25,
+   "mpg": 35.1,
+   "pts": 19.2,
+   "reb": 9.8,
+   "oreb": 2.9,
+   "dreb": 6.9,
+   "ast": 1.6,
+   "stl": 0.6,
+   "blk": 1.0,
+   "tov": 1.8,
+   "fgm": 4.6,
+   "fga": 10.3,
+   "fg_pct": 0.441,
+   "tpm": 1.5,
+   "tpa": 4.2,
+   "tp_pct": 0.367,
+   "ftm": 2.5,
+   "fta": 3.5,
+   "ft_pct": 0.72
+  },
+  {
+   "season": 2028,
+   "level": "prep",
+   "team": "WET",
+   "gp": 24,
+   "mpg": 36.8,
+   "pts": 20.8,
+   "reb": 7.3,
+   "oreb": 2.2,
+   "dreb": 5.1,
+   "ast": 7.4,
+   "stl": 1.7,
+   "blk": 1.5,
+   "tov": 2.2,
+   "fgm": 5.3,
+   "fga": 11.6,
+   "fg_pct": 0.458,
+   "tpm": 1.6,
+   "tpa": 4.2,
+   "tp_pct": 0.376,
+   "ftm": 2.5,
+   "fta": 3.8,
+   "ft_pct": 0.667
+  }
+ ],
+ "awards": [
+  {
+   "season": 2027,
+   "name": "Player of the Week"
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "WET",
+   "from": 2027,
+   "to": 2028
+  }
+ ]
+}

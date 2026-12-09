@@ -1,0 +1,350 @@
+{
+ "all_time": [
+  {
+   "key": "pts",
+   "label": "Career points",
+   "rows": [
+    {
+     "name": "Gus Fenn",
+     "player_id": null,
+     "value": 4100,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Theo Mills",
+     "player_id": null,
+     "value": 3887,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Owen Kimball",
+     "player_id": "p_c95fbbf0",
+     "value": 3675,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Theo Lund",
+     "player_id": null,
+     "value": 3462,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Andre Lund",
+     "player_id": null,
+     "value": 3250,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Jaylen Ward",
+     "player_id": null,
+     "value": 3037,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Owen Dunmore",
+     "player_id": null,
+     "value": 2825,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Caleb Boone",
+     "player_id": null,
+     "value": 2612,
+     "span": "2023-2028"
+    }
+   ]
+  },
+  {
+   "key": "reb",
+   "label": "Career rebounds",
+   "rows": [
+    {
+     "name": "Marcus Mills",
+     "player_id": null,
+     "value": 2600,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Nico Tran",
+     "player_id": null,
+     "value": 2425,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Micah Whitlock",
+     "player_id": null,
+     "value": 2250,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Quinn Boone",
+     "player_id": null,
+     "value": 2075,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Quinn Mills",
+     "player_id": null,
+     "value": 1900,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Isaiah Kimball",
+     "player_id": null,
+     "value": 1725,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Tyrese Tran",
+     "player_id": null,
+     "value": 1550,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Isaiah Ames",
+     "player_id": null,
+     "value": 1375,
+     "span": "2023-2028"
+    }
+   ]
+  },
+  {
+   "key": "ast",
+   "label": "Career assists",
+   "rows": [
+    {
+     "name": "Dante Dunmore",
+     "player_id": null,
+     "value": 1900,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Dante Fenn",
+     "player_id": null,
+     "value": 1775,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Ravi Mills",
+     "player_id": null,
+     "value": 1650,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Devon Fenn",
+     "player_id": null,
+     "value": 1525,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Gus Dunmore",
+     "player_id": null,
+     "value": 1400,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Isaiah Tran",
+     "player_id": null,
+     "value": 1275,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Gus Kimball",
+     "player_id": null,
+     "value": 1150,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Malik Rowe",
+     "player_id": null,
+     "value": 1025,
+     "span": "2023-2028"
+    }
+   ]
+  },
+  {
+   "key": "stl",
+   "label": "Career steals",
+   "rows": [
+    {
+     "name": "Jaylen Marsh",
+     "player_id": null,
+     "value": 480,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Tyrese Pratt",
+     "player_id": null,
+     "value": 447,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Theo Marsh",
+     "player_id": null,
+     "value": 415,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Ravi Baptiste",
+     "player_id": null,
+     "value": 382,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Isaiah Pratt",
+     "player_id": null,
+     "value": 350,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Quinn Marsh",
+     "player_id": null,
+     "value": 317,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Colin Ames",
+     "player_id": null,
+     "value": 285,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Nico Ames",
+     "player_id": null,
+     "value": 252,
+     "span": "2023-2028"
+    }
+   ]
+  },
+  {
+   "key": "blk",
+   "label": "Career blocks",
+   "rows": [
+    {
+     "name": "Gus Whitlock",
+     "player_id": null,
+     "value": 520,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Theo Quill",
+     "player_id": null,
+     "value": 477,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Isaiah Mills",
+     "player_id": null,
+     "value": 435,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Eli Hollis",
+     "player_id": null,
+     "value": 392,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Eli Ames",
+     "player_id": null,
+     "value": 350,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Andre Dunmore",
+     "player_id": null,
+     "value": 307,
+     "span": "2024-2028"
+    },
+    {
+     "name": "Colin Ward",
+     "player_id": null,
+     "value": 265,
+     "span": "2022-2028"
+    },
+    {
+     "name": "Gus Okafor",
+     "player_id": null,
+     "value": 222,
+     "span": "2023-2028"
+    }
+   ]
+  }
+ ],
+ "season_records": [
+  {
+   "label": "Points in a game",
+   "value": 61,
+   "name": "Reggie Quill",
+   "player_id": null,
+   "season": 2025,
+   "league": "pro"
+  },
+  {
+   "label": "Rebounds in a game",
+   "value": 29,
+   "name": "Micah Tully",
+   "player_id": null,
+   "season": 2026,
+   "league": "college"
+  },
+  {
+   "label": "Assists in a game",
+   "value": 24,
+   "name": "Jaylen Okafor",
+   "player_id": null,
+   "season": 2024,
+   "league": "pro"
+  },
+  {
+   "label": "Points per game, season",
+   "value": 31.4,
+   "name": "Devon Okafor",
+   "player_id": null,
+   "season": 2027,
+   "league": "pro"
+  },
+  {
+   "label": "Steals in a game",
+   "value": 11,
+   "name": "Andre Rowe",
+   "player_id": null,
+   "season": 2025,
+   "league": "prep"
+  },
+  {
+   "label": "Blocks in a game",
+   "value": 14,
+   "name": "Jaylen Baptiste",
+   "player_id": null,
+   "season": 2026,
+   "league": "college"
+  }
+ ],
+ "hall_of_fame": [
+  {
+   "name": "Nico Rowe",
+   "player_id": null,
+   "class": 2026,
+   "blurb": "Three titles and a dunk nobody has matched."
+  },
+  {
+   "name": "Hank Rowe",
+   "player_id": null,
+   "class": 2025,
+   "blurb": "The best passer the pro league has seen."
+  },
+  {
+   "name": "Tyrese Fenn",
+   "player_id": null,
+   "class": 2024,
+   "blurb": "Led the college league in blocks four years running."
+  },
+  {
+   "name": "Hank Ames",
+   "player_id": null,
+   "class": 2023,
+   "blurb": "Never missed a game in eleven seasons."
+  }
+ ]
+}

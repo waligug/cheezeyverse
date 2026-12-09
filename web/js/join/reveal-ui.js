@@ -1,0 +1,107 @@
+import { renderAvatar } from './avatar.js';
+import { renderIcon } from './icons.js';
+import { formatHeight, positionOf } from './build.js';
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function ratingRows(creator, ratings) {
+  const groups = [...new Set(creator.ratings.map((r) => r.group))];
+  return groups.map((g) => `
+    <div class="rgroup">
+      <h4>${esc(g)}</h4>
+      ${creator.ratings.filter((r) => r.group === g).map((r) => {
+        const v = ratings[r.id];
+        const pct = Math.round(((v - 15) / 50) * 100);
+        const tier = v >= 50 ? 'hi' : v >= 38 ? 'mid' : 'lo';
+        return `<div class="rrow"><span>${esc(r.label)}</span><span class="bar ${tier}"><i style="width:${pct}%"></i></span><b class="num">${v}</b></div>`;
+      }).join('')}
+    </div>`).join('');
+}
+
+function sliderRows(creator, sliders) {
+  return creator.sliders.map((s) => {
+    const v = sliders[s.id];
+    const pips = [-2, -1, 0, 1, 2].map((n) => `<i class="${n === v ? 'on' : ''} ${n === 0 ? 'mid' : ''}"></i>`).join('');
+    return `<div class="srow">
+      <span class="sname">${esc(s.label)}</span>
+      <span class="pips" role="img" aria-label="${esc(s.label)}: ${v > 0 ? '+' : ''}${v} of 2">${pips}</span>
+      <span class="sends muted"><small>${esc(s.low)}</small><small>${esc(s.high)}</small></span>
+    </div>`;
+  }).join('');
+}
+
+export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit }) {
+  const { creator } = data;
+  const pos = positionOf(creator, state.profile.position);
+  const build = creator.builds.find((b) => b.id === state.profile.build);
+  qa.innerHTML = `
+    <article class="clipboard" aria-labelledby="arch-name">
+      <div class="clip" aria-hidden="true"></div>
+      <div class="paper">
+        <header class="report-head">
+          <span class="stamp">Scouting report</span>
+          <span class="muted by">by Colby, head scout</span>
+        </header>
+        <div class="who">
+          <canvas id="reveal-bust"></canvas>
+          <div>
+            <h2 class="who-name">${esc(state.profile.first_name)} ${esc(state.profile.last_name)}</h2>
+            <p class="muted">#${state.avatar.number} · ${pos.name} · ${formatHeight(state.profile.height_in)} · ${esc(build?.name || '')}</p>
+          </div>
+        </div>
+        <div class="arch">
+          <span class="orb big"><canvas id="arch-icon"></canvas></span>
+          <div>
+            <p class="arch-kicker">He's a</p>
+            <h3 id="arch-name" class="arch-name">${esc(built.archetype.name)}</h3>
+            <p class="arch-blurb">${esc(built.archetype.blurb)}</p>
+          </div>
+        </div>
+        <p class="report">${esc(built.report)}</p>
+        <p class="note"><b>Colby's note:</b> ${esc(built.note)}</p>
+        <h3 class="sub">Starting ratings</h3>
+        <div class="ratings">${ratingRows(creator, built.ratings)}</div>
+        <h3 class="sub">How he plays</h3>
+        <div class="sliders">${sliderRows(creator, built.sliders)}</div>
+        <p class="fine muted">Ratings grow with games, training and your choices. Nobody starts great. That's the fun.</p>
+        <div class="actions">
+          <button type="button" class="btn cheddar big sign">Sign me up</button>
+          <div class="actions-row">
+            <button type="button" class="btn small ghost redo">Redo interview</button>
+            <button type="button" class="btn small ghost edit">Change my look</button>
+          </div>
+          <p class="save-note" role="status" hidden></p>
+        </div>
+      </div>
+    </article>`;
+  renderAvatar(qa.querySelector('#reveal-bust'), state.avatar, 0, { crop: 'bust' });
+  renderIcon(qa.querySelector('#arch-icon'), built.archetype.icon);
+  const card = qa.querySelector('.clipboard');
+  requestAnimationFrame(() => card.classList.add('flipped'));
+  const note = qa.querySelector('.save-note');
+  const sign = qa.querySelector('.sign');
+
+  sign.addEventListener('click', async () => {
+    sign.disabled = true;
+    sign.textContent = 'Signing...';
+    note.hidden = true;
+    try {
+      const res = await onSubmit();
+      note.className = 'save-note good';
+      note.textContent = res.mode === 'demo'
+        ? 'Saved locally (demo). Only this browser knows about him for now. Taking you to your page...'
+        : 'Signed! Taking you to your page...';
+      note.hidden = false;
+      sign.textContent = 'Signed';
+      setTimeout(() => { location.href = 'me.html'; }, res.mode === 'demo' ? 2200 : 900);
+    } catch (err) {
+      note.className = 'save-note bad';
+      note.textContent = `That didn't go through: ${err.message || err}. Try again in a sec.`;
+      note.hidden = false;
+      sign.disabled = false;
+      sign.textContent = 'Sign me up';
+    }
+  });
+  qa.querySelector('.redo').addEventListener('click', onRedo);
+  qa.querySelector('.edit').addEventListener('click', onEdit);
+}

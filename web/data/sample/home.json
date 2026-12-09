@@ -1,0 +1,108 @@
+{
+ "season": 2028,
+ "day": 38,
+ "ran_at": "2026-12-09T03:53:58Z",
+ "headlines": [
+  {
+   "text": "Theo Prater put up 34 points for the Hounds.",
+   "league": "college"
+  },
+  {
+   "text": "The Caves have won four straight.",
+   "league": "pro"
+  },
+  {
+   "text": "College league is tight at the top. Three teams sit within a game.",
+   "league": "college"
+  },
+  {
+   "text": "Big Dave Mercer is back in the lineup after missing two games.",
+   "league": "prep"
+  },
+  {
+   "text": "Prep league scoring is up from last season.",
+   "league": "prep"
+  }
+ ],
+ "top_performers": [
+  {
+   "player_id": "p_bdd104d7",
+   "name": "Theo Prater",
+   "team": "HEL",
+   "league": "college",
+   "line": "34 pts, 9 reb, 10 ast"
+  },
+  {
+   "player_id": "p_65dc9f50",
+   "name": "Big Dave Mercer",
+   "team": "SAS",
+   "league": "prep",
+   "line": "33 pts, 11 reb, 8 ast"
+  },
+  {
+   "player_id": "p_3853933d",
+   "name": "Isaiah Okafor",
+   "team": "ALB",
+   "league": "prep",
+   "line": "33 pts, 8 reb, 7 ast"
+  },
+  {
+   "player_id": "p_3f98e277",
+   "name": "Cheezey Jr",
+   "team": "SAS",
+   "league": "prep",
+   "line": "32 pts, 8 reb, 4 ast"
+  },
+  {
+   "player_id": "p_e200d218",
+   "name": "Lamar Baptiste",
+   "team": "FLN",
+   "league": "college",
+   "line": "30 pts, 13 reb, 3 ast"
+  },
+  {
+   "player_id": "p_99c94309",
+   "name": "Dante Becker",
+   "team": "WET",
+   "league": "prep",
+   "line": "28 pts, 5 reb, 8 ast"
+  }
+ ],
+ "friends": [
+  {
+   "player_id": "p_3f98e277",
+   "name": "Cheezey Jr",
+   "team": "SAS",
+   "league": "prep",
+   "line": "32 pts, 8 reb, 4 ast"
+  },
+  {
+   "player_id": "p_65dc9f50",
+   "name": "Big Dave Mercer",
+   "team": "SAS",
+   "league": "prep",
+   "line": "33 pts, 11 reb, 8 ast"
+  },
+  {
+   "player_id": "p_f662222e",
+   "name": "Nina Okonkwo",
+   "team": "MJW",
+   "league": "college",
+   "line": "17 pts, 9 reb, 7 ast"
+  },
+  {
+   "player_id": "p_41cbcc3a",
+   "name": "Tobias Quill",
+   "team": "MJW",
+   "league": "college",
+   "line": "11 pts, 4 reb, 3 ast"
+  },
+  {
+   "player_id": "p_2c10514f",
+   "name": "Marcy Delgado",
+   "team": "GOU",
+   "league": "pro",
+   "line": "8 pts, 2 reb, 9 ast"
+  }
+ ]
+}

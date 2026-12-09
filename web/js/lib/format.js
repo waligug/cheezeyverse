@@ -1,0 +1,62 @@
+import { html, raw } from './dom.js';
+
+export const LEVELS = { prep: 'Prep', college: 'College', pro: 'Pro' };
+
+const RATING_LABELS = {
+  InsideScoring: 'Inside scoring', JumpShot: 'Jump shot', FtShot: 'Free throws', '3pShot': 'Three-point shot',
+  Handling: 'Handling', Passing: 'Passing', Quickness: 'Quickness', PostDefense: 'Post defense',
+  PerimeterDefense: 'Perimeter defense', Stealing: 'Stealing', Blocking: 'Blocking', OReb: 'Offensive boards',
+  DReb: 'Defensive boards', Jumping: 'Jumping', Strength: 'Strength', Stamina: 'Stamina',
+  '3pUsage': 'Three-point usage', Fouling: 'Fouling',
+};
+
+export function ratingLabel(key) {
+  return RATING_LABELS[key] || key;
+}
+
+export function oneDecimal(value) {
+  return value == null ? '-' : Number(value).toFixed(1);
+}
+
+export function pct(value) {
+  if (value == null) return '-';
+  return Number(value).toFixed(3).replace(/^0/, '');
+}
+
+export function height(inches) {
+  if (!inches) return '-';
+  return Math.floor(inches / 12) + "'" + (inches % 12) + '"';
+}
+
+export function levelBadge(level) {
+  return html`<span class="badge lv-${level}">${LEVELS[level] || level}</span>`;
+}
+
+export function pixelLevel(level) {
+  return html`<span class="level-badge lv-${level}">${(LEVELS[level] || level).toUpperCase()}</span>`;
+}
+
+export function teamName(teams, id) {
+  const team = teams[id];
+  return team ? team.city + ' ' + team.nickname : id;
+}
+
+export function teamCell(teams, id) {
+  const team = teams[id];
+  if (!team) return raw(id);
+  return html`<span class="team-dot" style="background:${team.color}"></span>${team.city} ${team.nickname}`;
+}
+
+export function playerLink(id, name, friend = false) {
+  const label = friend ? html`${name} <span class="badge friend">Friend</span>` : name;
+  return id ? html`<a href="player.html?id=${encodeURIComponent(id)}">${label}</a>` : label;
+}
+
+export function plural(n, word) {
+  return n + ' ' + word + (n === 1 ? '' : 's');
+}
+
+export function dateTime(iso) {
+  if (!iso) return '-';
+  return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}

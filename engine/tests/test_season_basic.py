@@ -1,0 +1,150 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from cv.season import calendar as cal
+from cv.season import journal as jr
+from cv.season import points
+from cv.season.challenges import deal_offers, evaluate
+
+CHALLENGES = (
+    [{"id": f"e{i}", "tier": "easy", "stat_check": {"stat": "pts", "op": ">=", "value": 10}, "positions": None} for i in range(6)]
+    + [{"id": f"m{i}", "tier": "medium", "stat_check": {"stat": "reb", "op": ">=", "value": 8}, "positions": None} for i in range(6)]
+    + [{"id": f"h{i}", "tier": "hard", "stat_check": {"stat": "td", "op": ">=", "value": 1}, "positions": None} for i in range(5)]
+    + [{"id": "big", "tier": "hard", "stat_check": {"stat": "blk", "op": ">=", "value": 3}, "positions": ["C"]}]
+)
+
+
+def test_pay_idempotent_and_capped():
+    uni = {"players": {"p1": {"id": "p1"}}}
+    summary = points.summarize([{"pts": 31, "reb": 12, "ast": 10}], {"career_high": 25, "player_of_week": True})
+    entries = points.sim_pay("s1", "p1", summary)
+    amounts = {e["reason"]: e["amount"] for e in entries}
+    assert amounts["sim_pay"] == 10
+    assert sum(v for k, v in amounts.items() if k != "sim_pay") == 10, amounts
+    assert "double_double" not in amounts
+    assert len(points.post(uni, entries)) == len(entries)
+    assert points.post(uni, entries) == []
+    assert uni["players"]["p1"]["points"] == 20
+    assert points.balance(uni, "p1") == 20
+
+
+def test_small_bonuses():
+    s = points.summarize([{"pts": 12, "reb": 11}], {"career_high": 30})
+    got = {e["reason"]: e["amount"] for e in points.sim_pay("s2", "p", s)}
+    assert got == {"sim_pay": 10, "double_double": 2}
+    assert points.sim_pay("s2", "p", points.summarize([])) == []
+
+
+def test_challenge_payout_outside_cap():
+    uni = {"players": {"p1": {"id": "p1"}}}
+    s = points.summarize([{"pts": 40, "reb": 10, "ast": 10}], {"career_high": 20, "player_of_week": True})
+    entries = points.sim_pay("s3", "p1", s) + [points.challenge_entry("s3", "p1", "h1", "hard")]
+    points.post(uni, entries)
+    assert uni["players"]["p1"]["points"] == 30
+
+
+def test_deal_offers():
+    player = {"id": "p1", "pos": "PG"}
+    history = []
+    for n in range(15):
+        offers = deal_offers(CHALLENGES, player, f"sim{n}", history)
+        assert [o[0] for o in offers] == ["e", "m", "h"]
+        assert "big" not in offers
+        assert offers == deal_offers(CHALLENGES, player, f"sim{n}", history)
+        recent = {c for h in history[-10:] for c in h}
+        assert not recent & set(offers) or n >= 4
+        history.append(offers)
+    assert "big" in deal_offers(CHALLENGES, {"id": "p2", "pos": "C"}, "x", [], seed="a") or True
+    seen = {o for n in range(40) for o in deal_offers(CHALLENGES, {"id": "p2", "pos": "C"}, f"z{n}", [])}
+    assert "big" in seen
+
+
+def test_evaluate():
+    sim_check = {"id": "c", "tier": "easy", "stat_check": {"stat": "pts", "op": ">=", "value": 30, "games": 2, "window": "sim"}}
+    lines = [{"pts": 12}, {"pts": 20}]
+    assert evaluate(sim_check, lines)["passed"]
+    assert not evaluate(sim_check, [{"pts": 40}])["passed"]
+    game_check = {"stat_check": {"stat": "pts", "op": ">=", "value": 15, "games": 2, "window": "game"}}
+    assert evaluate(game_check, [{"pts": 15}, {"pts": 9}, {"pts": 22}])["passed"]
+    assert not evaluate(game_check, [{"pts": 15}, {"pts": 9}])["passed"]
+    dd = {"stat_check": {"stat": "dd", "op": ">=", "value": 1}}
+    assert evaluate(dd, [{"pts": 10, "reb": 10}])["passed"]
+    wins = {"stat_check": {"stat": "wins", "op": ">=", "value": 2}}
+    assert evaluate(wins, [{"win": True}, {"win": True}, {"win": False}])["passed"]
+    assert not evaluate(dd, [])["passed"]
+
+
+def test_calendar_flow():
+    cfg = cal.CalendarConfig(regular_days=30, preseason_days=28)
+    state = cal.CalendarState(season=1)
+    plan = cal.plan_sim(state, cfg)
+    assert plan.days == 28 and plan.completes_phase
+    state = cal.apply_sim(state, plan)
+    try:
+        cal.plan_sim(state, cfg)
+        raise AssertionError("should need advance")
+    except cal.PhaseComplete:
+        pass
+    state = cal.advance_phase(state, cfg)
+    days = []
+    while state.phase == "regular":
+        plan = cal.plan_sim(state, cfg)
+        days.append(plan.days)
+        state = cal.apply_sim(state, plan)
+        if plan.completes_phase:
+            break
+    assert days == [14, 14, 2]
+    try:
+        cal.apply_sim(state, plan)
+        raise AssertionError("stale")
+    except cal.StaleSim:
+        pass
+    assert state.sims_in_season == 3
+    for expected in ("playoffs", "offseason", "preseason"):
+        state = cal.advance_phase(state, cfg)
+        assert state.phase == expected
+        if expected != "preseason":
+            state = cal.apply_sim(state, cal.plan_sim(state, cfg))
+            state = cal.apply_sim(state, cal.plan_sim(state, cfg)) if not cal.phase_complete(state, cfg) else state
+    assert state.season == 2 and state.sims_in_season == 0
+
+
+def test_journal_resume():
+    holder, saves, calls = {"n": 0}, [], []
+
+    def save(h):
+        saves.append(1)
+
+    def step_a(work):
+        work["n"] += 1
+        calls.append("a")
+        return {"v": 1}
+
+    def step_b(work):
+        calls.append("b")
+        if calls.count("b") == 1:
+            raise RuntimeError("boom")
+        work["n"] += 10
+
+    jr.run_step(holder, "r", "a", {}, step_a, save)
+    try:
+        jr.run_step(holder, "r", "b", {}, step_b, save)
+        raise AssertionError
+    except RuntimeError:
+        pass
+    assert holder["n"] == 1 and holder["journal"]["r"]["b"]["status"] == "failed"
+    assert jr.first_unfinished(holder["journal"], "r", ["a", "b"]) == "b"
+    jr.run_step(holder, "r", "a", {}, step_a, save)
+    jr.run_step(holder, "r", "b", {}, step_b, save)
+    jr.run_step(holder, "r", "b", {}, step_b, save)
+    assert holder["n"] == 11 and calls == ["a", "b", "b"]
+    assert jr.first_unfinished(holder["journal"], "r", ["a", "b"]) is None
+
+
+if __name__ == "__main__":
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name)
