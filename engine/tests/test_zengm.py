@@ -199,6 +199,7 @@ def test_real_runner_if_built():
     assert all(b.get("pog") for b in games) and any(p["line"]["grade"] for b in games for s in b["teams"] for p in s["players"])
     assert list((cfg.save_dir("pro") / "pbp").rglob("*.json.gz")), "play-by-play is kept for replays"
     assert all(t.get("style") for t in world["teams"]) and world["rivals"]
+    assert any(a["award"] == "Slam Dunk Contest Winner" for a in world["season_awards"]), "all-star contests ran"
 
 
 if __name__ == "__main__":

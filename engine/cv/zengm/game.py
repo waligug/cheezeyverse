@@ -187,16 +187,41 @@ class ZenGMGame:
     def sim_day(self, world, day, kind):
         if kind == "playoffs":
             if world["playoffs"] is None and not wd.unplayed(world, "regular"):
-                world["season_awards"] = awards.season_awards(world)
+                world["season_awards"] = awards.season_awards(world) + world.get("contest_awards", [])
                 playoffs.start(world, day)
             playoffs.schedule_day(world, day)
         todays = [g for g in world["schedule"] if g["day"] == day and str(g["gid"]) not in world["results"]]
         if todays:
             self.play(world, todays)
+        if kind == "regular" and day >= world["first_regular"] + (world["first_playoff"] - world["first_regular"]) // 2 \
+                and world.get("allstar") is None and hasattr(self.runner, "contests"):
+            self.all_star(world, day)
         if kind == "regular" and (day - world["first_regular"] + 1) % WEEK == 0:
             pow_ = awards.player_of_week(world, day - WEEK + 1, day)
             if pow_:
                 world["weekly"].append(pow_)
+
+    def all_star(self, world, day):
+        healthy = [(p, sid) for roster in self.rosters(world).values() for p, sid in roster if str(sid) not in world.get("injuries", {})]
+        rated = [(p, sid, sim_ratings(p)) for p, sid in healthy]
+        entrant = lambda p, sid, r: {"pid": sid, "name": p["name"], "tid": world["players"].get(str(sid), {}).get("team", ""), "tp": r["tp"], "dnk": r["dnk"],
+                                     "jmp": r["jmp"], "hgt": r["hgt"]}
+        three = sorted(rated, key=lambda x: (-x[2]["tp"], x[1]))[:4]
+        dunk = sorted(rated, key=lambda x: (-(x[2]["dnk"] + 2 * x[2]["jmp"]), x[1]))[:4]
+        out = self.runner.contests({"season": world["season"], "seed": f"{world['season']}:{world['league']}:allstar",
+                                    "three": [entrant(*x) for x in three], "dunk": [entrant(*x) for x in dunk]})
+        world["allstar"] = {"day": day, **out}
+        won = []
+        for key, award in (("three", "Three-Point Contest Winner"), ("dunk", "Slam Dunk Contest Winner")):
+            contest = out.get(key)
+            if contest and contest.get("winner") is not None:
+                sid = contest["players"][contest["winner"]]["pid"]
+                won.append({"award": award, "group": "contest", "tier": 0, "sid": sid,
+                            "pos": world["players"].get(str(sid), {}).get("pos", "")})
+                world.setdefault("highlights", []).append({"gid": None, "day": day, "kind": "all_star", "sids": [sid],
+                                            "text": f"{contest['players'][contest['winner']]['name']} won the {award.rsplit(' ', 1)[0].lower()}"})
+        world["contest_awards"] = won
+        world["season_awards"] = [a for a in world.get("season_awards", []) if a["group"] != "contest"] + won
 
     def play(self, world, games):
         world.setdefault("injuries", {})

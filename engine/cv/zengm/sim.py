@@ -23,14 +23,18 @@ class NodeRunner:
         self.script = Path(folder) / "dist" / "run.mjs"
         self.node, self.timeout = node, timeout
 
-    def __call__(self, payload):
-        if not self.script.exists():
-            raise SimError(f"the ZenGM runner is not built: {self.script} is missing (run setup.sh in the sim repo)")
-        done = subprocess.run([self.node, str(self.script)], input=json.dumps(payload), capture_output=True, text=True,
+    def __call__(self, payload, script=None):
+        script = script or self.script
+        if not script.exists():
+            raise SimError(f"the ZenGM runner is not built: {script} is missing (run setup.sh in the sim repo)")
+        done = subprocess.run([self.node, str(script)], input=json.dumps(payload), capture_output=True, text=True,
                               timeout=self.timeout)
         if done.returncode != 0:
             raise SimError(f"the ZenGM runner failed ({done.returncode}): {done.stderr.strip()[-800:]}")
         return json.loads(done.stdout)
+
+    def contests(self, payload):
+        return self(payload, self.script.parent / "contests.mjs")
 
 
 LINE_KEYS = {"min": "min", "pts": "pts", "fg": "fgm", "fga": "fga", "tp": "tpm", "tpa": "tpa", "ft": "ftm",

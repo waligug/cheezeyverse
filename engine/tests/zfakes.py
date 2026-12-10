@@ -40,3 +40,10 @@ class FakeRunner:
                 teams[0]["players"][0]["stat"]["fta"] += 1
             out.append({"gid": g["gid"], "day": g["day"], "overtimes": 0, "teams": teams, "clutch": []})
         return out
+
+    def contests(self, payload):
+        out = {}
+        for key in ("three", "dunk"):
+            players = [{"pid": p["pid"], "name": p["name"], "tid": p["tid"]} for p in payload[key]]
+            out[key] = {"players": players, "rounds": [], "winner": 0} if len(players) >= 2 else None
+        return out
