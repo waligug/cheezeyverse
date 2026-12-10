@@ -87,3 +87,9 @@ export function honor(text) {
   const m = /^(.*\S)\s+x(\d+)$/i.exec(String(text));
   return m ? m[2] + 'x ' + m[1] : String(text);
 }
+
+export function money(value) {
+  const n = typeof value === 'number' ? value : Number(String(value ?? '').replace(/[^0-9.]/g, ''));
+  if (!n) return value ? String(value) : '-';
+  return n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(n / 1e3) + 'K';
+}

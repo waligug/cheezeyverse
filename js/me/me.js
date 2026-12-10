@@ -1,5 +1,5 @@
 import { html, mount, errorMessage, loadingMessage } from '../lib/dom.js?v=fe694eb2db';
-import { initShell } from '../lib/shell.js?v=15ce88bb2e';
+import { initShell } from '../lib/shell.js?v=09d1ba01fd';
 import { getJson, loadUniverse } from '../lib/data.js?v=852d1f1cae';
 import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
 import { rpc, signIn } from '../lib/supabase.js?v=ecf5a7fe9a';
@@ -9,11 +9,12 @@ import { toCanvas } from '../join/pixel.js?v=676662ff72';
 import { indexTree } from './rules.js?v=3fe336d4b4';
 import { createDemo } from './demo.js?v=067b79b15f';
 import { confirmSheet, toast } from './ui.js?v=95d373b988';
-import { headerSection, stripSection, wireHeader } from './header-ui.js?v=19113695e1';
+import { headerSection, stripSection, wireHeader } from './header-ui.js?v=c39b8bb620';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js?v=236806e435';
-import { cardsSection, declareSection, respecSection } from './cards-ui.js?v=93c5ab8dc7';
+import { cardsSection, declareSection, respecSection } from './cards-ui.js?v=526821a564';
 import { collegeSection, wireOffers } from './offers-ui.js?v=09d3a10f73';
-import { loadSpot, spotSection } from './spot-ui.js?v=a30739ebf3';
+import { contractSection } from './contracts-ui.js?v=c217b85e5c';
+import { loadSpot, spotSection } from './spot-ui.js?v=cbecbdecc2';
 import { treeSection, wireTree } from './tree-ui.js?v=d9400f9734';
 import { ratingsSection } from './ratings-ui.js?v=f8ad0e92dc';
 
@@ -67,6 +68,7 @@ function render() {
     ${cardsSection(ctx)}
     ${weekSection(ctx)}
     ${collegeSection(ctx)}
+    ${contractSection(ctx)}
     ${treeSection(ctx)}
     <div class="grid two me-bottom">${ratingsSection(ctx)}${spotSection(ctx)}</div>`);
   wireHeader(app, ctx);
@@ -134,6 +136,12 @@ app.addEventListener('click', async (e) => {
   if (offer) {
     const yes = await confirmSheet({ title: 'Commit to ' + offer.dataset.team + '?', text: 'The other offers go away for good. This is where you play next year.', yes: 'Yes, commit', no: 'Not yet' });
     if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
+    return;
+  }
+  const deal = e.target.closest('[data-contract]');
+  if (deal) {
+    const yes = await confirmSheet({ title: 'Sign with ' + deal.dataset.team + '?', text: 'You can still switch until free agency runs.', yes: 'Sign it', no: 'Not yet' });
+    if (yes) act('cv2_pick_contract', { offer_id: Number(deal.dataset.contract) }, 'Deal picked. Pen is ready.');
     return;
   }
   const declare = e.target.closest('[data-declare]');

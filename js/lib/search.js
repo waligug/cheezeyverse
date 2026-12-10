@@ -1,6 +1,6 @@
 import { getJson, loadUniverse } from './data.js?v=852d1f1cae';
 import { html, mount, raw } from './dom.js?v=fe694eb2db';
-import { LEVELS, teamHref } from './format.js?v=c6f852f87c';
+import { LEVELS, teamHref } from './format.js?v=33de6c4aba';
 
 const GO = raw('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 

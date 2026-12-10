@@ -491,3 +491,4 @@ a.pl-team::after { content: ""; position: absolute; inset: -6px -2px; }
 .journey .tlink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .journey li:has(.tlink:hover) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lv) 60%, white); }
 .pl-path .tlink { color: var(--ink); }
+.deal-tbl tr.now td { font-weight: 800; background: rgba(232,151,26,.12); }

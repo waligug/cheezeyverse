@@ -1,10 +1,10 @@
 import { html } from '../lib/dom.js?v=fe694eb2db';
-import { height, pixelLevel } from '../lib/format.js?v=c6f852f87c';
+import { height, pixelLevel } from '../lib/format.js?v=33de6c4aba';
 import { startCountdown } from '../lib/countdown.js?v=003059c6aa';
 import { renderAvatar } from '../join/avatar.js?v=761ba1e1e9';
 import { colbyPix } from '../join/colby.js?v=a7a9e50ed3';
 import { toCanvas } from '../join/pixel.js?v=676662ff72';
-import { todoList } from './todo.js?v=9d089faeb8';
+import { todoList } from './todo.js?v=01048344b0';
 import { iconUrl } from './ui.js?v=95d373b988';
 import { scoutCard, scoutTake } from './scout.js?v=23122a93db';
 import { previousRatings } from './ratings-ui.js?v=f8ad0e92dc';

@@ -1,5 +1,5 @@
 import { html, raw } from '../lib/dom.js?v=fe694eb2db';
-import { dateTime } from '../lib/format.js?v=c6f852f87c';
+import { dateTime } from '../lib/format.js?v=33de6c4aba';
 import { iconUrl } from './ui.js?v=95d373b988';
 
 function deadline(deal, me) {

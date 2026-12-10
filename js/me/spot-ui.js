@@ -1,6 +1,6 @@
 import { html } from '../lib/dom.js?v=fe694eb2db';
 import { getJson } from '../lib/data.js?v=852d1f1cae';
-import { oneDecimal } from '../lib/format.js?v=c6f852f87c';
+import { oneDecimal } from '../lib/format.js?v=33de6c4aba';
 import { SKILL_WORD } from './scout.js?v=23122a93db';
 
 const KEYS = {

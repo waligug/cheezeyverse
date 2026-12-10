@@ -1,5 +1,5 @@
 import { html, mount } from '../lib/dom.js?v=fe694eb2db';
-import { rankMark, teamAbbr } from '../lib/format.js?v=c6f852f87c';
+import { rankMark, teamAbbr } from '../lib/format.js?v=33de6c4aba';
 import { decode, gameScore, trueShooting } from './calc.js?v=ecbfbfb59a';
 
 export const LEADER_STATS = [

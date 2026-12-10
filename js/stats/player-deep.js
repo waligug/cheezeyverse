@@ -1,6 +1,6 @@
 import { html, mount, raw, whenNear } from '../lib/dom.js?v=fe694eb2db';
 import { createTable } from '../lib/table.js?v=3dd900454b';
-import { LEVELS, levelBadge, teamAbbr, teamLink } from '../lib/format.js?v=c6f852f87c';
+import { LEVELS, levelBadge, teamAbbr, teamLink } from '../lib/format.js?v=33de6c4aba';
 import { delta } from '../charts/mini.js?v=cc09425040';
 import { gameChart, stackBar } from '../charts/games.js?v=123544be00';
 import { advanced, decode, gameScore, per36, perGame, rolling, seasonAdvanced, splitGroups, sum } from './calc.js?v=ecbfbfb59a';

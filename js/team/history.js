@@ -1,6 +1,6 @@
 import { getJson } from '../lib/data.js?v=852d1f1cae';
 import { html } from '../lib/dom.js?v=fe694eb2db';
-import { LEVELS, honor, oneDecimal, playerLink, teamLink } from '../lib/format.js?v=c6f852f87c';
+import { LEVELS, honor, oneDecimal, playerLink, teamLink } from '../lib/format.js?v=33de6c4aba';
 
 export async function loadHistory(index, teamId) {
   const [draft, records, players] = await Promise.all([

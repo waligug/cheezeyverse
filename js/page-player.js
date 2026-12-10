@@ -1,13 +1,13 @@
 import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=15ce88bb2e';
+import { initShell } from './lib/shell.js?v=09d1ba01fd';
 import { createTable } from './lib/table.js?v=3dd900454b';
-import { height, levelBadge, oneDecimal, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=c6f852f87c';
+import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=33de6c4aba';
 import { mountSprite } from './lib/avatar-slot.js?v=8857675254';
 import { lineChart } from './charts/line.js?v=0742c00362';
 import { delta, meter, sparkline } from './charts/mini.js?v=cc09425040';
-import { deepShell, wireDeep } from './stats/player-deep.js?v=daad526b9a';
-import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js?v=e83849b69f';
+import { deepShell, wireDeep } from './stats/player-deep.js?v=5e88704232';
+import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js?v=cefd8bcfd5';
 
 const app = document.getElementById('app');
 initShell('players.html');
@@ -133,6 +133,15 @@ function shootingHtml(row, career, title, mode, totals) {
     ${career ? html`<p class="split-legend"><span class="key-mark"></span>Career average</p>` : ''}`;
 }
 
+function contractHtml(player, latest) {
+  const rows = (player.contract || []).filter((r) => r && r.salary);
+  if (!rows.length) return '';
+  const now = latest?.season;
+  return html`<section class="panel" aria-labelledby="h-deal"><div class="panel-title"><h2 id="h-deal">Contract</h2><span class="muted">${rows.length} ${rows.length === 1 ? 'year' : 'years'} · ${money(rows.reduce((a, r) => a + (Number(r.salary) || 0), 0))}</span></div>
+    <table class="data deal-tbl"><thead><tr><th scope="col">Season</th><th scope="col" class="num">Salary</th></tr></thead><tbody>${rows.map((r) => html`
+      <tr class="${r.year === now ? 'now' : ''}"><td>${r.year}${r.year === now ? html` <span class="badge">Now</span>` : ''}</td><td class="num">${money(r.salary)}</td></tr>`)}</tbody></table></section>`;
+}
+
 function ratingsHtml(player, snaps) {
   if (player.ratings_kind === 'grades' || !player.ratings || !Object.keys(player.ratings).length) {
     const grades = Object.entries(player.grades?.current || {});
@@ -216,6 +225,7 @@ runPage(app, async () => {
       <div class="stack">
         ${latest ? html`<section class="panel" aria-labelledby="h-shoot" id="shooting"></section>` : ''}
         <section class="panel" aria-labelledby="h-awards"><div class="panel-title"><h2 id="h-awards">Trophy case</h2><span class="muted">${(player.awards || []).length} total</span></div>${trophyCase(player.awards)}</section>
+        ${contractHtml(player, latest)}
       </div>
       <section class="panel" aria-labelledby="h-rate">${ratingsHtml(player, snaps)}</section>
     </div>

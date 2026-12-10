@@ -46,7 +46,7 @@ function backTarget() {
 
 let searchMod = null;
 export function openSearch(text = '') {
-  searchMod ||= import('./search.js?v=e1ebe0ae2a');
+  searchMod ||= import('./search.js?v=6d5b63d500');
   return searchMod.then((m) => m.openSearch(text));
 }
 
