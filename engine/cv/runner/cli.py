@@ -5,6 +5,7 @@ import json
 import shutil
 import sys
 import time
+from pathlib import Path
 
 from .. import config as cfgmod
 from . import adapters, backup, control, publish, remote
@@ -45,6 +46,7 @@ def _parser() -> argparse.ArgumentParser:
         if name == "watch":
             q.add_argument("--once", action="store_true")
             q.add_argument("--interval", type=float, default=60.0)
+            q.add_argument("--log", help="append everything the watcher and its runs print to this file")
     sub.add_parser("pause", help="stop daily runs until resume").add_argument("reason", nargs="*")
     repair = sub.add_parser("repair", help="set aside an unreadable run journal")
     repair.add_argument("--discard-journal", action="store_true", required=True)
@@ -93,6 +95,9 @@ def main(argv=None, config=None) -> int:
 
 
 def _watch(args, config) -> int:
+    if args.log:
+        Path(args.log).parent.mkdir(parents=True, exist_ok=True)
+        sys.stdout = sys.stderr = open(args.log, "a", encoding="utf-8", buffering=1)
     return remote.watch(config, lambda: main(["now"], config), once=args.once, interval=args.interval,
                         daily=lambda: main(["daily"], config))
 
