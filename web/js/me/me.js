@@ -11,9 +11,11 @@ import { createDemo } from './demo.js';
 import { confirmSheet, toast } from './ui.js';
 import { headerSection, stripSection, wireHeader } from './header-ui.js';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js';
-import { cardsSection, collegeSection, declareSection, respecSection } from './cards-ui.js';
+import { cardsSection, declareSection, respecSection } from './cards-ui.js';
+import { collegeSection, wireOffers } from './offers-ui.js';
+import { loadSpot, spotSection } from './spot-ui.js';
 import { treeSection, wireTree } from './tree-ui.js';
-import { ratingsSection, roleSection } from './ratings-ui.js';
+import { ratingsSection } from './ratings-ui.js';
 
 initShell('me.html');
 const app = document.getElementById('app');
@@ -64,10 +66,11 @@ function render() {
     ${weekSection(ctx)}
     ${collegeSection(ctx)}
     ${treeSection(ctx)}
-    <div class="grid two me-bottom">${ratingsSection(ctx)}${roleSection(ctx)}</div>`);
+    <div class="grid two me-bottom">${ratingsSection(ctx)}${spotSection(ctx)}</div>`);
   wireHeader(app, ctx);
   wireWeek(app, ctx, { redraw: redrawWeek, save: saveWeek });
   wireTree(app, ctx, { buy });
+  wireOffers(app);
 }
 
 function redrawWeek(from) {
@@ -127,7 +130,7 @@ app.addEventListener('click', async (e) => {
   }
   const offer = e.target.closest('[data-offer]');
   if (offer) {
-    const yes = await confirmSheet({ title: 'Commit to ' + offer.dataset.team + '?', text: 'The other offers go away. This is where you play next.', yes: 'Commit' });
+    const yes = await confirmSheet({ title: 'Commit to ' + offer.dataset.team + '?', text: 'The other offers go away for good. This is where you play next year.', yes: 'Yes, commit', no: 'Not yet' });
     if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
     return;
   }
@@ -161,7 +164,13 @@ async function boot() {
       mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn cheddar" href="join.html">Make my player</a></section>`);
       return;
     }
-    ctx.publicPlayer = await findPublic(ctx.me, demo);
+    const prep = ctx.me.player.level === 'prep' && (ctx.me.college_offers || []).length;
+    const [pub, spot, college] = await Promise.all([
+      findPublic(ctx.me, demo),
+      loadSpot(ctx).catch(() => null),
+      prep ? getJson('leagues/college/standings.json').catch(() => null) : null,
+    ]);
+    Object.assign(ctx, { publicPlayer: pub, spot, collegeStandings: college });
     ctx.draft = freshDraft(ctx.me);
     ctx.treeLevel = ctx.me.player.level;
     render();

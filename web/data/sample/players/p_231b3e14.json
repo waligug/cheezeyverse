@@ -48,24 +48,24 @@
    "level": "prep",
    "team": "PIE",
    "gp": 21,
-   "mpg": 25.9,
-   "pts": 10.8,
-   "reb": 9.5,
-   "oreb": 2.9,
-   "dreb": 6.7,
-   "ast": 5.5,
+   "mpg": 23.2,
+   "pts": 10.6,
+   "reb": 2.5,
+   "oreb": 0.8,
+   "dreb": 1.7,
+   "ast": 3.1,
    "stl": 1.0,
-   "blk": 0.6,
-   "tov": 1.3,
-   "fgm": 2.6,
-   "fga": 6.0,
-   "fg_pct": 0.426,
-   "tpm": 0.5,
-   "tpa": 1.7,
-   "tp_pct": 0.295,
-   "ftm": 1.6,
-   "fta": 2.0,
-   "ft_pct": 0.805
+   "blk": 0.5,
+   "tov": 1.2,
+   "fgm": 2.7,
+   "fga": 6.2,
+   "fg_pct": 0.434,
+   "tpm": 0.8,
+   "tpa": 2.0,
+   "tp_pct": 0.386,
+   "ftm": 1.4,
+   "fta": 1.8,
+   "ft_pct": 0.784
   },
   {
    "season": 2028,
@@ -99,6 +99,52 @@
    "team": "PIE",
    "from": 2027,
    "to": 2028
+  }
+ ],
+ "rating_history": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "ratings": {
+    "InsideScoring": 41,
+    "JumpShot": 62,
+    "FtShot": 57,
+    "3pShot": 47,
+    "Handling": 46,
+    "Passing": 49,
+    "Quickness": 41,
+    "PostDefense": 58,
+    "PerimeterDefense": 47,
+    "Stealing": 46,
+    "Blocking": 64,
+    "OReb": 47,
+    "DReb": 54,
+    "Jumping": 48,
+    "Strength": 46,
+    "Stamina": 50
+   }
+  },
+  {
+   "season": 2028,
+   "level": "prep",
+   "ratings": {
+    "InsideScoring": 45,
+    "JumpShot": 65,
+    "FtShot": 63,
+    "3pShot": 53,
+    "Handling": 50,
+    "Passing": 52,
+    "Quickness": 45,
+    "PostDefense": 62,
+    "PerimeterDefense": 48,
+    "Stealing": 51,
+    "Blocking": 67,
+    "OReb": 50,
+    "DReb": 56,
+    "Jumping": 51,
+    "Strength": 51,
+    "Stamina": 54
+   }
   }
  ]
 }

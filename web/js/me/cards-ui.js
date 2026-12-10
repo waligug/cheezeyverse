@@ -34,22 +34,6 @@ export function cardsSection(ctx) {
   return html`<section class="cards-wrap" aria-label="Choice cards" id="cards">${cards.map((d) => cardView(d, ctx.me))}</section>`;
 }
 
-export function collegeSection(ctx) {
-  const offers = ctx.me.college_offers || [];
-  if (!offers.length || ctx.me.player.level !== 'prep') return '';
-  const picked = offers.find((o) => o.status === 'picked');
-  const name = (id) => (ctx.teams[id] ? ctx.teams[id].city + ' ' + ctx.teams[id].nickname : id);
-  return html`<section class="panel college" aria-labelledby="h-college" id="college">
-    <div class="panel-title"><h2 id="h-college">College offers</h2><span class="muted">${picked ? 'Decided' : 'Pick one'}</span></div>
-    ${picked ? html`<p class="notice">You're going to <b>${name(picked.team)}</b>. See you on campus.</p>` : html`<p class="muted">Schools want you. Pick where you play next year. This one is for keeps.</p>`}
-    <div class="offer-list">${offers.map((o) => html`<div class="offer ${o.status === 'picked' ? 'picked' : ''}">
-      <span class="offer-dot" style="background:${ctx.teams[o.team]?.color || 'var(--college)'}"></span>
-      <div class="grow"><b>${name(o.team)}</b>${o.pitch ? html`<p>${o.pitch}</p>` : ''}</div>
-      ${picked ? (o.status === 'picked' ? html`<span class="tag">Your pick</span>` : '') : html`<button type="button" class="btn small green" data-offer="${o.id}" data-team="${name(o.team)}">Commit</button>`}
-    </div>`)}</div>
-  </section>`;
-}
-
 export function respecSection(ctx) {
   const until = ctx.me.player.respec_until;
   if (!until || new Date(until) <= new Date()) return '';

@@ -167,6 +167,7 @@ def test_codec_numbers_replace_grades(tmp):
     check(body["ratings_kind"] == "numbers" and body["ratings"]["JumpShot"] == snap["players"][0]["ratings"]["JumpShot"], body["ratings"])
     check(set(body["tendencies"]) == {"3pUsage", "Fouling"} and len(body["potentials"]) == 12, body["tendencies"])
     check([r["season"] for r in body["rating_history"]] == [2028, 2029], body.get("rating_history"))
+    check(set(body["rating_history"][0]["ratings"]) <= set(RATING_NAMES) and "JumpShot" in body["rating_history"][0]["ratings"], body["rating_history"][0])
     check(body["dob"].startswith("3/14/"), body["dob"])
 
 

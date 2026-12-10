@@ -81,5 +81,61 @@
    "from": 2028,
    "to": 2028
   }
+ ],
+ "rating_history": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "ratings": {
+    "InsideScoring": 55,
+    "JumpShot": 51,
+    "FtShot": 37,
+    "3pShot": 46,
+    "Handling": 55,
+    "Passing": 44,
+    "Quickness": 45,
+    "PostDefense": 60,
+    "PerimeterDefense": 52,
+    "Stealing": 48,
+    "Blocking": 57,
+    "OReb": 55,
+    "DReb": 50,
+    "Jumping": 48,
+    "Strength": 51,
+    "Stamina": 44
+   }
+  }
+ ],
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 22,
+  "gp": 24,
+  "team_games": 24,
+  "mpg": 33.3,
+  "minutes_rank": 1
+ },
+ "recent_games": [
+  {
+   "result": "W",
+   "opp": "WET",
+   "day": 38,
+   "line": "28 pts, 5 reb, 3 ast"
+  },
+  {
+   "result": "W",
+   "opp": "LOU",
+   "day": 37,
+   "line": "19 pts, 7 reb, 2 ast"
+  },
+  {
+   "result": "L",
+   "opp": "REN",
+   "day": 36,
+   "line": "11 pts, 4 reb, 1 ast"
+  }
  ]
 }

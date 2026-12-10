@@ -39,3 +39,24 @@ export async function mountAvatar(container, spec, { size = 64, color = '#f5a623
     container.innerHTML = silhouette(spec, color);
   }
 }
+
+export async function mountSprite(container, spec, { size = 64, crop = 'bust', name = '', seed = '', extra = {}, blink = false } = {}) {
+  const module = await loadAvatarModule();
+  if (!module || !module.renderAvatar) return null;
+  const look = { ...(spec || module.randomAvatar(seed || name || 'x')), ...extra };
+  try {
+    const canvas = module.renderAvatar(container, look, size, { crop, label: name || 'Player avatar' });
+    if (blink && crop === 'full' && module.avatarPix && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const tick = () => {
+        module.renderAvatar(container, look, size, { crop, label: name, blink: true });
+        setTimeout(() => module.renderAvatar(container, look, size, { crop, label: name }), 140);
+        setTimeout(tick, 2800 + Math.random() * 2400);
+      };
+      setTimeout(tick, 2200);
+    }
+    return canvas;
+  } catch (error) {
+    container.innerHTML = silhouette(spec, extra.color || '#3a9fd8');
+    return null;
+  }
+}

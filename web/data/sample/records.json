@@ -5,52 +5,64 @@
    "label": "Career points",
    "rows": [
     {
-     "name": "Gus Fenn",
-     "player_id": null,
+     "name": "Nina Okonkwo",
+     "player_id": "p_f662222e",
      "value": 4100,
-     "span": "2022-2028"
+     "span": "2023-2028"
     },
     {
      "name": "Theo Mills",
      "player_id": null,
-     "value": 3887,
+     "value": 3874,
      "span": "2023-2028"
     },
     {
-     "name": "Owen Kimball",
-     "player_id": "p_c95fbbf0",
-     "value": 3675,
-     "span": "2024-2028"
+     "name": "Tyrese Duarte",
+     "player_id": "p_1c444d36",
+     "value": 3649,
+     "span": "2022-2028"
     },
     {
-     "name": "Theo Lund",
-     "player_id": null,
-     "value": 3462,
-     "span": "2022-2028"
+     "name": "Micah Rowe",
+     "player_id": "p_daf6c342",
+     "value": 3423,
+     "span": "2021-2028"
     },
     {
      "name": "Andre Lund",
      "player_id": null,
-     "value": 3250,
+     "value": 3198,
      "span": "2023-2028"
     },
     {
      "name": "Jaylen Ward",
      "player_id": null,
-     "value": 3037,
+     "value": 2972,
      "span": "2024-2028"
     },
     {
      "name": "Owen Dunmore",
      "player_id": null,
-     "value": 2825,
+     "value": 2746,
      "span": "2022-2028"
     },
     {
      "name": "Caleb Boone",
      "player_id": null,
-     "value": 2612,
+     "value": 2521,
      "span": "2023-2028"
+    },
+    {
+     "name": "Jaylen Fenn",
+     "player_id": null,
+     "value": 2296,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Nico Okafor",
+     "player_id": "p_05e80be4",
+     "value": 2070,
+     "span": "2022-2028"
     }
    ]
   },
@@ -67,43 +79,55 @@
     {
      "name": "Nico Tran",
      "player_id": null,
-     "value": 2425,
+     "value": 2457,
      "span": "2023-2028"
     },
     {
      "name": "Micah Whitlock",
      "player_id": null,
-     "value": 2250,
+     "value": 2314,
      "span": "2024-2028"
     },
     {
-     "name": "Quinn Boone",
-     "player_id": null,
-     "value": 2075,
-     "span": "2022-2028"
+     "name": "Tyrese Sato",
+     "player_id": "p_88a92e3c",
+     "value": 2171,
+     "span": "2020-2027"
     },
     {
      "name": "Quinn Mills",
      "player_id": null,
-     "value": 1900,
+     "value": 2028,
      "span": "2023-2028"
     },
     {
-     "name": "Isaiah Kimball",
-     "player_id": null,
-     "value": 1725,
-     "span": "2024-2028"
+     "name": "Micah Rowe",
+     "player_id": "p_daf6c342",
+     "value": 1885,
+     "span": "2021-2028"
     },
     {
-     "name": "Tyrese Tran",
-     "player_id": null,
-     "value": 1550,
-     "span": "2022-2028"
+     "name": "Owen Kimball",
+     "player_id": "p_c95fbbf0",
+     "value": 1741,
+     "span": "2020-2027"
     },
     {
-     "name": "Isaiah Ames",
+     "name": "Reggie Duarte",
+     "player_id": "p_e62ee61c",
+     "value": 1599,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Gus Okafor",
      "player_id": null,
-     "value": 1375,
+     "value": 1456,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Nico Kimball",
+     "player_id": null,
+     "value": 1313,
      "span": "2023-2028"
     }
    ]
@@ -113,51 +137,63 @@
    "label": "Career assists",
    "rows": [
     {
-     "name": "Dante Dunmore",
-     "player_id": null,
+     "name": "Tyrese Sato",
+     "player_id": "p_88a92e3c",
      "value": 1900,
+     "span": "2020-2027"
+    },
+    {
+     "name": "Quinn Crane",
+     "player_id": "p_ee2227bb",
+     "value": 1795,
+     "span": "2020-2027"
+    },
+    {
+     "name": "Nico Okafor",
+     "player_id": "p_05e80be4",
+     "value": 1691,
      "span": "2022-2028"
-    },
-    {
-     "name": "Dante Fenn",
-     "player_id": null,
-     "value": 1775,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Ravi Mills",
-     "player_id": null,
-     "value": 1650,
-     "span": "2024-2028"
     },
     {
      "name": "Devon Fenn",
      "player_id": null,
-     "value": 1525,
+     "value": 1586,
      "span": "2022-2028"
     },
     {
      "name": "Gus Dunmore",
      "player_id": null,
-     "value": 1400,
+     "value": 1482,
      "span": "2023-2028"
     },
     {
-     "name": "Isaiah Tran",
-     "player_id": null,
-     "value": 1275,
-     "span": "2024-2028"
+     "name": "Caleb Duarte",
+     "player_id": "p_84b9bda5",
+     "value": 1377,
+     "span": "2020-2027"
     },
     {
      "name": "Gus Kimball",
      "player_id": null,
-     "value": 1150,
+     "value": 1272,
      "span": "2022-2028"
     },
     {
      "name": "Malik Rowe",
      "player_id": null,
-     "value": 1025,
+     "value": 1168,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Bo Dunmore",
+     "player_id": null,
+     "value": 1064,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Eli Kimball",
+     "player_id": null,
+     "value": 959,
      "span": "2023-2028"
     }
    ]
@@ -173,46 +209,58 @@
      "span": "2022-2028"
     },
     {
-     "name": "Tyrese Pratt",
-     "player_id": null,
-     "value": 447,
-     "span": "2023-2028"
+     "name": "Reggie Duarte",
+     "player_id": "p_e62ee61c",
+     "value": 453,
+     "span": "2020-2026"
     },
     {
-     "name": "Theo Marsh",
-     "player_id": null,
-     "value": 415,
-     "span": "2024-2028"
+     "name": "Lamar Becker",
+     "player_id": "p_5e6e383a",
+     "value": 427,
+     "span": "2023-2028"
     },
     {
      "name": "Ravi Baptiste",
      "player_id": null,
-     "value": 382,
+     "value": 400,
      "span": "2022-2028"
     },
     {
      "name": "Isaiah Pratt",
      "player_id": null,
-     "value": 350,
+     "value": 374,
      "span": "2023-2028"
     },
     {
      "name": "Quinn Marsh",
      "player_id": null,
-     "value": 317,
+     "value": 348,
      "span": "2024-2028"
     },
     {
      "name": "Colin Ames",
      "player_id": null,
-     "value": 285,
+     "value": 321,
      "span": "2022-2028"
     },
     {
-     "name": "Nico Ames",
-     "player_id": null,
-     "value": 252,
+     "name": "Nina Okonkwo",
+     "player_id": "p_f662222e",
+     "value": 295,
      "span": "2023-2028"
+    },
+    {
+     "name": "Theo Okafor",
+     "player_id": null,
+     "value": 268,
+     "span": "2023-2028"
+    },
+    {
+     "name": "Rudy Boone",
+     "player_id": "p_d7d29ac4",
+     "value": 242,
+     "span": "2020-2028"
     }
    ]
   },
@@ -229,44 +277,56 @@
     {
      "name": "Theo Quill",
      "player_id": null,
-     "value": 477,
+     "value": 491,
      "span": "2023-2028"
     },
     {
-     "name": "Isaiah Mills",
-     "player_id": null,
-     "value": 435,
-     "span": "2024-2028"
+     "name": "Quinn Sato",
+     "player_id": "p_310afae0",
+     "value": 462,
+     "span": "2023-2028"
     },
     {
-     "name": "Eli Hollis",
-     "player_id": null,
-     "value": 392,
-     "span": "2022-2028"
+     "name": "Micah Rowe",
+     "player_id": "p_daf6c342",
+     "value": 434,
+     "span": "2021-2028"
     },
     {
      "name": "Eli Ames",
      "player_id": null,
-     "value": 350,
+     "value": 405,
      "span": "2023-2028"
     },
     {
      "name": "Andre Dunmore",
      "player_id": null,
-     "value": 307,
+     "value": 377,
      "span": "2024-2028"
     },
     {
      "name": "Colin Ward",
      "player_id": null,
-     "value": 265,
+     "value": 348,
      "span": "2022-2028"
     },
     {
-     "name": "Gus Okafor",
+     "name": "Owen Kimball",
+     "player_id": "p_c95fbbf0",
+     "value": 319,
+     "span": "2020-2027"
+    },
+    {
+     "name": "Tyrese Boone",
      "player_id": null,
-     "value": 222,
+     "value": 291,
      "span": "2023-2028"
+    },
+    {
+     "name": "Caleb Duarte",
+     "player_id": "p_84b9bda5",
+     "value": 262,
+     "span": "2020-2027"
     }
    ]
   }
@@ -275,8 +335,8 @@
   {
    "label": "Points in a game",
    "value": 61,
-   "name": "Reggie Quill",
-   "player_id": null,
+   "name": "Nico Okafor",
+   "player_id": "p_05e80be4",
    "season": 2025,
    "league": "pro"
   },
@@ -291,8 +351,8 @@
   {
    "label": "Assists in a game",
    "value": 24,
-   "name": "Jaylen Okafor",
-   "player_id": null,
+   "name": "Sam Hollis",
+   "player_id": "p_57675f82",
    "season": 2024,
    "league": "pro"
   },
@@ -307,8 +367,8 @@
   {
    "label": "Steals in a game",
    "value": 11,
-   "name": "Andre Rowe",
-   "player_id": null,
+   "name": "Rudy Boone",
+   "player_id": "p_d7d29ac4",
    "season": 2025,
    "league": "prep"
   },
@@ -326,25 +386,213 @@
    "name": "Nico Rowe",
    "player_id": null,
    "class": 2026,
-   "blurb": "Three titles and a dunk nobody has matched."
+   "blurb": "Three titles and a dunk nobody has matched.",
+   "pos": "SF",
+   "years": "2013-2022",
+   "teams": [
+    "WET",
+    "SHB",
+    "GOU"
+   ],
+   "honors": [
+    "3x Champion",
+    "2x MVP",
+    "6x All-Star"
+   ],
+   "career": {
+    "gp": 504,
+    "pts": 19.4,
+    "reb": 5.2,
+    "ast": 6.9
+   }
   },
   {
-   "name": "Hank Rowe",
-   "player_id": null,
+   "name": "Rudy Boone",
+   "player_id": "p_d7d29ac4",
    "class": 2025,
-   "blurb": "The best passer the pro league has seen."
+   "blurb": "The best passer the pro league has seen.",
+   "pos": "C",
+   "years": "2009-2021",
+   "teams": [
+    "LIN",
+    "OSH",
+    "EDM"
+   ],
+   "honors": [
+    "Assists leader x5",
+    "MVP",
+    "8x All-Star"
+   ],
+   "career": {
+    "gp": 624,
+    "pts": 25.9,
+    "reb": 10.1,
+    "ast": 7.8
+   },
+   "avatar": {
+    "skin": "s2",
+    "face": 4,
+    "hair": 1,
+    "hair_color": "blonde",
+    "facial_hair": "stubble",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 1
+   }
   },
   {
    "name": "Tyrese Fenn",
    "player_id": null,
    "class": 2024,
-   "blurb": "Led the college league in blocks four years running."
+   "blurb": "Led the college league in blocks four years running.",
+   "pos": "C",
+   "years": "2009-2020",
+   "teams": [
+    "MTL",
+    "MJW",
+    "CHD"
+   ],
+   "honors": [
+    "4x Blocks leader",
+    "Defensive POY",
+    "College All-American"
+   ],
+   "career": {
+    "gp": 594,
+    "pts": 25.1,
+    "reb": 8.3,
+    "ast": 2.2
+   }
   },
   {
    "name": "Hank Ames",
    "player_id": null,
    "class": 2023,
-   "blurb": "Never missed a game in eleven seasons."
+   "blurb": "Never missed a game in eleven seasons.",
+   "pos": "SG",
+   "years": "2010-2019",
+   "teams": [
+    "ALB",
+    "FLN",
+    "STL"
+   ],
+   "honors": [
+    "Iron Man award",
+    "5x All-Star",
+    "Champion"
+   ],
+   "career": {
+    "gp": 522,
+    "pts": 20.8,
+    "reb": 10.8,
+    "ast": 5.5
+   }
+  },
+  {
+   "name": "Dante Quill",
+   "player_id": "p_170da6a5",
+   "class": 2022,
+   "blurb": "Owned the glass. Owned the room too.",
+   "pos": "SG",
+   "years": "2009-2018",
+   "teams": [
+    "QUA",
+    "HEL",
+    "PAR"
+   ],
+   "honors": [
+    "Rebounds leader x3",
+    "Champion",
+    "4x All-Star"
+   ],
+   "career": {
+    "gp": 513,
+    "pts": 17.8,
+    "reb": 5.6,
+    "ast": 3.7
+   },
+   "avatar": {
+    "skin": "s3",
+    "face": 3,
+    "hair": 2,
+    "hair_color": "brown",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "short",
+    "shoes": 2
+   }
+  },
+  {
+   "name": "Reggie Sato",
+   "player_id": null,
+   "class": 2021,
+   "blurb": "First prep star to win pro MVP as a rookie.",
+   "pos": "PG",
+   "years": "2007-2017",
+   "teams": [
+    "REN",
+    "YPS",
+    "ASI"
+   ],
+   "honors": [
+    "MVP",
+    "Rookie of the Year",
+    "3x All-Star"
+   ],
+   "career": {
+    "gp": 520,
+    "pts": 26.1,
+    "reb": 4.4,
+    "ast": 4.7
+   }
+  },
+  {
+   "name": "Devon Tully",
+   "player_id": null,
+   "class": 2020,
+   "blurb": "Hit the shot. You know the one.",
+   "pos": "SF",
+   "years": "2006-2016",
+   "teams": [
+    "LOU",
+    "KZO",
+    "GOR"
+   ],
+   "honors": [
+    "Finals MVP",
+    "Champion",
+    "2x All-Star"
+   ],
+   "career": {
+    "gp": 580,
+    "pts": 18.6,
+    "reb": 7.8,
+    "ast": 2.1
+   }
+  },
+  {
+   "name": "Gus Marsh",
+   "player_id": null,
+   "class": 2019,
+   "blurb": "The original big man of the Cheezeyverse.",
+   "pos": "C",
+   "years": "2002-2015",
+   "teams": [
+    "MEM",
+    "MUN",
+    "ROQ"
+   ],
+   "honors": [
+    "Founding class",
+    "2x MVP",
+    "Champion"
+   ],
+   "career": {
+    "gp": 715,
+    "pts": 24.8,
+    "reb": 6.5,
+    "ast": 6.7
+   }
   }
  ]
 }

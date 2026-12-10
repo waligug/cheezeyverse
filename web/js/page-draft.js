@@ -1,46 +1,139 @@
-import { getJson, loadUniverse } from './lib/data.js';
+import { getJson, loadUniverse, param, setParams } from './lib/data.js';
 import { html, mount, runPage } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
-import { height, playerLink, teamName } from './lib/format.js';
+import { height, oneDecimal, ratingLabel, teamName } from './lib/format.js';
+import { mountSprite } from './lib/avatar-slot.js';
+import { meter } from './charts/mini.js';
 
 const app = document.getElementById('app');
 initShell('draft.html');
 
+let teams = {};
+let expandAll = false;
+const abbr = (id) => teams[id]?.abbrev || id;
+const school = (id) => teams[id]?.city || id;
+const pctText = (v) => (v == null ? '-' : (v * 100).toFixed(1) + '%');
+
+function nameOf(r) {
+  return r.player_id ? html`<a href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}</a>` : r.name;
+}
+
+function keyLine(r) {
+  const s = r.stats;
+  return s ? html`<b>${oneDecimal(s.pts)}</b> pts <b>${oneDecimal(s.reb)}</b> reb <b>${oneDecimal(s.ast)}</b> ast` : html`<span class="muted">No stats yet</span>`;
+}
+
+function drawer(r, extra) {
+  const s = r.stats;
+  const c = r.combine;
+  const tiles = (list) => html`<dl class="tiles">${list.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
+  return html`<div class="pr-drawer-inner">
+    ${extra || ''}
+    ${s ? html`<section><h4>Last season</h4>${tiles([['GP', s.gp], ['PTS', oneDecimal(s.pts)], ['REB', oneDecimal(s.reb)], ['AST', oneDecimal(s.ast)], ['FG%', pctText(s.fg_pct)], ['3P%', pctText(s.tp_pct)]])}</section>` : ''}
+    ${c ? html`<section><h4>Combine</h4>${tiles([['Height', height(r.height)], ['Wingspan', height(c.wingspan)], ['Vertical', c.vertical + '"'], ['Sprint', c.sprint + 's'], ['Agility', c.lane_agility + 's'], ['Bench', c.bench + ' reps']])}</section>` : ''}
+    ${r.ratings ? html`<section><h4>Ratings snapshot</h4><ul class="snap">${Object.entries(r.ratings).map(([k, v]) => html`<li><span>${ratingLabel(k)}</span>${meter(v, { label: ratingLabel(k), text: String(v) })}<b>${v}</b></li>`)}</ul></section>` : ''}
+    ${r.blurb || r.note ? html`<section class="scout"><h4>Scout says</h4><p>${r.blurb || r.note}${r.blurb && r.note ? html` <span class="muted">${r.note}</span>` : ''}</p></section>` : ''}
+  </div>`;
+}
+
+function row(r, i, { lead, sub, side, cls = '', style = '', extra = '' }) {
+  const id = 'pr-' + i;
+  return html`<article class="prospect ${cls} ${expandAll ? 'open' : ''}" style="--i:${Math.min(i, 12)};${style}">
+    <div class="pr-head">
+      ${lead}
+      <span class="pr-av" data-av="${i}"></span>
+      <div class="pr-id"><span class="pr-name">${nameOf(r)}</span><span class="pr-sub">${sub}</span></div>
+      <span class="pr-key">${keyLine(r)}</span>
+      ${side || ''}
+      <button type="button" class="pr-toggle" aria-expanded="${expandAll}" aria-controls="${id}"><span class="sr-only">More about ${r.name}</span></button>
+    </div>
+    <div class="pr-drawer" id="${id}" ${expandAll ? '' : 'inert'}>${drawer(r, extra)}</div>
+  </article>`;
+}
+
+function gradeChip(g) {
+  return html`<span class="grade g-${String(g || '').charAt(0)}" title="Scout grade">${g}</span>`;
+}
+
+function stars(n) {
+  return html`<span class="stars" aria-label="${n} star recruit">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+}
+
+const VIEWS = {
+  board: (d) => ({ title: 'Big board', note: 'College players ranked by the scouts.', rows: d.big_board, render: (r, i) => row(r, i, {
+    lead: html`<span class="pr-rank">${r.rank}</span>`, sub: html`${r.pos} <span class="dotsep"></span> ${height(r.height)} <span class="dotsep"></span> ${school(r.from)}`,
+    side: gradeChip(r.grade), cls: 'lv-college' }) }),
+  results: (d) => ({ title: 'Draft results, season ' + d.results_season, note: 'Who went where.', rows: d.results, render: (r, i) => row(r, i, {
+    lead: html`<span class="pr-pick"><small>R${r.round}</small>${r.pick}</span>`, sub: html`${r.pos} <span class="dotsep"></span> to ${teamName(teams, r.team)}`,
+    side: html`<span class="pr-team" style="--c:${teams[r.team]?.color || 'var(--ink-3)'}">${abbr(r.team)}</span>`, cls: 'lv-pro', style: '--tc:' + (teams[r.team]?.color || 'var(--pro)'),
+    extra: html`<p class="pr-route"><span class="badge lv-college">${teamName(teams, r.from)}</span> <span aria-hidden="true">&rarr;</span> <span class="badge lv-pro">${teamName(teams, r.team)}</span></p>` }) }),
+  signing: (d) => ({ title: 'Signing day', note: 'Prep seniors picking their college.', rows: d.signing_day, render: (r, i) => row(r, i, {
+    lead: html`<span class="pr-rank">${i + 1}</span>`, sub: html`${r.pos} <span class="dotsep"></span> ${school(r.from)} to ${teams[r.to]?.city || r.to}`,
+    side: stars(r.stars || 3), cls: 'lv-prep',
+    extra: html`<p class="pr-route"><span class="badge lv-prep">${teamName(teams, r.from)}</span> <span aria-hidden="true">&rarr;</span> <span class="badge lv-college">${teamName(teams, r.to)}</span></p>` }) }),
+};
+
+function showList(view, data, id) {
+  const v = VIEWS[id](data);
+  mount(view, html`<div class="list-head"><h2>${v.title}</h2><span class="muted">${v.note}</span></div>
+    <div class="pr-list">${v.rows.map(v.render)}</div>`);
+  view.querySelectorAll('[data-av]').forEach((node) => {
+    const r = v.rows[Number(node.dataset.av)];
+    mountSprite(node, r.avatar || null, { size: 44, crop: 'bust', seed: r.name, name: r.name });
+  });
+}
+
+function showCombine(view, draft) {
+  mount(view, html`<div class="list-head"><h2>Combine</h2><span class="muted">Measured at the combine. Tap a header to sort.</span></div>
+    <section class="panel flush"><div id="dt"></div></section>`);
+  createTable(document.getElementById('dt'), { caption: 'Combine', rows: draft.combine, sortKey: 'rank', sortDir: 'asc', columns: [
+    { key: 'name', label: 'Prospect', left: true, render: nameOf }, { key: 'height', label: 'Height', render: (r) => height(r.height) },
+    { key: 'wingspan', label: 'Wingspan', render: (r) => height(r.wingspan) }, { key: 'vertical', label: 'Vert (in)' },
+    { key: 'sprint', label: 'Sprint (s)' }, { key: 'lane_agility', label: 'Agility (s)' }, { key: 'bench', label: 'Bench' },
+  ] });
+}
+
+function setOpen(card, open) {
+  card.classList.toggle('open', open);
+  card.querySelector('.pr-toggle').setAttribute('aria-expanded', open);
+  card.querySelector('.pr-drawer').toggleAttribute('inert', !open);
+}
+
 runPage(app, async () => {
-  const [draft, { teams }] = await Promise.all([getJson('draft.json'), loadUniverse()]);
-  const abbr = (id) => teams[id]?.abbrev || id;
+  const [draft, universe] = await Promise.all([getJson('draft.json'), loadUniverse()]);
+  teams = universe.teams;
   mount(app, html`<div class="page-head"><h1>Draft</h1><p>Season ${draft.season}. College players move up to the pros here. Prep seniors sign on signing day.</p></div>
-    <div id="tabs"></div><div id="view" role="tabpanel"></div>`);
+    <div class="draft-bar"><div id="tabs"></div><button type="button" class="btn ghost small" id="expand-all" aria-pressed="false">Expand all</button></div>
+    <div id="view" role="tabpanel"></div>`);
   const view = document.getElementById('view');
-  const name = (r) => playerLink(r.player_id, r.name);
-
-  const tables = {
-    board: { title: 'Big board', rows: draft.big_board, key: 'rank', cols: [
-      { key: 'rank', label: '#', strong: true }, { key: 'name', label: 'Prospect', left: true, render: name },
-      { key: 'pos', label: 'Pos' }, { key: 'height', label: 'Ht', render: (r) => height(r.height) },
-      { key: 'from', label: 'School', render: (r) => abbr(r.from) }, { key: 'grade', label: 'Grade' },
-      { key: 'note', label: 'Scouting note', extra: true, left: true, sortable: false } ] },
-    combine: { title: 'Combine', rows: draft.combine, key: 'rank', cols: [
-      { key: 'name', label: 'Prospect', left: true, render: name }, { key: 'height', label: 'Height', render: (r) => height(r.height) },
-      { key: 'wingspan', label: 'Wingspan', render: (r) => height(r.wingspan) }, { key: 'vertical', label: 'Vert (in)' },
-      { key: 'sprint', label: 'Sprint (s)', extra: true }, { key: 'lane_agility', label: 'Lane agility (s)', extra: true },
-      { key: 'bench', label: 'Bench reps', extra: true } ] },
-    signing: { title: 'Signing day', rows: draft.signing_day, key: null, cols: [
-      { key: 'name', label: 'Player', left: true, render: name }, { key: 'pos', label: 'Pos' },
-      { key: 'from', label: 'Prep team', render: (r) => abbr(r.from) }, { key: 'to', label: 'Signed with', render: (r) => teamName(teams, r.to) } ] },
-    results: { title: 'Draft results, season ' + draft.results_season, rows: draft.results, key: 'pick', dir: 'asc', cols: [
-      { key: 'pick', label: 'Pick', strong: true, render: (r) => r.round + '.' + r.pick }, { key: 'team', label: 'Team', left: true, render: (r) => teamName(teams, r.team) },
-      { key: 'name', label: 'Player', left: true, render: name }, { key: 'pos', label: 'Pos' }, { key: 'from', label: 'From', render: (r) => abbr(r.from) } ] },
+  const toggleAll = document.getElementById('expand-all');
+  let current = 'board';
+  const syncAll = () => {
+    toggleAll.textContent = expandAll ? 'Collapse all' : 'Expand all';
+    toggleAll.setAttribute('aria-pressed', expandAll);
+    toggleAll.hidden = current === 'combine';
   };
-
-  const show = (id) => {
-    const t = tables[id];
-    mount(view, html`<section class="panel flush"><div class="panel-title"><h2>${t.title}</h2></div><div id="dt"></div></section>`);
-    createTable(document.getElementById('dt'), { caption: t.title, rows: t.rows, columns: t.cols, sortKey: t.key, sortDir: t.dir || 'asc' });
+  toggleAll.onclick = () => {
+    expandAll = !expandAll;
+    view.querySelectorAll('.prospect').forEach((card) => setOpen(card, expandAll));
+    syncAll();
   };
+  view.onclick = (e) => {
+    if (e.target.closest('a')) return;
+    const head = e.target.closest('.pr-head');
+    if (!head) return;
+    const card = head.closest('.prospect');
+    setOpen(card, !card.classList.contains('open'));
+  };
+  const start = ['board', 'combine', 'signing', 'results'].includes(param('tab')) ? param('tab') : 'board';
   renderTabs(document.getElementById('tabs'), [
     { id: 'board', label: 'Big board' }, { id: 'combine', label: 'Combine' }, { id: 'signing', label: 'Signing day' }, { id: 'results', label: 'Results' },
-  ], 'board', show, { label: 'Draft sections', panelId: 'view' });
+  ], start, (id) => {
+    current = id;
+    setParams({ tab: id === 'board' ? '' : id });
+    if (id === 'combine') showCombine(view, draft); else showList(view, draft, id);
+    syncAll();
+  }, { label: 'Draft sections', panelId: 'view' });
 });

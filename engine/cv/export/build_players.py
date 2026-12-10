@@ -119,7 +119,8 @@ def build_player(ctx, fbpb_id, previous=None):
            "reasons": ctx.notable.get(fbpb_id, []), "ref": {"league": ctx.key, "fbpb_id": fbpb_id}}
     if codec:
         out["dob"] = codec["dob"]
-        out["rating_history"] = [{"season": r["season"], "height": r["height"], "weight": r["weight"]}
+        out["rating_history"] = [{"season": r["season"], "height": r["height"], "weight": r["weight"],
+                                  "ratings": {k: r["ratings"][k] for k in RATING_KEYS if k in r.get("ratings", {})}}
                                  for r in codec["archive"]]
     out["path"] = path_history(out["seasons"])
     return merge_previous(out, previous, ctx.season)

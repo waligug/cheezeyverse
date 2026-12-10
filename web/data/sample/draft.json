@@ -10,7 +10,35 @@
    "height": 76,
    "from": "HEL",
    "grade": "B",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 78,
+    "vertical": 30,
+    "sprint": 3.26,
+    "lane_agility": 11.88,
+    "bench": 7
+   },
+   "age": 22,
+   "weight": 208,
+   "stats": {
+    "gp": 28,
+    "pts": 17.0,
+    "reb": 6.5,
+    "ast": 3.4,
+    "fg_pct": 0.524,
+    "tp_pct": 0.382
+   },
+   "ratings": {
+    "InsideScoring": 54,
+    "JumpShot": 67,
+    "3pShot": 67,
+    "Handling": 68,
+    "Passing": 64,
+    "PerimeterDefense": 71,
+    "Blocking": 68,
+    "DReb": 54
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "rank": 2,
@@ -20,7 +48,35 @@
    "height": 79,
    "from": "MJW",
    "grade": "A",
-   "note": "Quick hands."
+   "note": "Quick hands.",
+   "combine": {
+    "wingspan": 85,
+    "vertical": 34,
+    "sprint": 3.26,
+    "lane_agility": 10.5,
+    "bench": 6
+   },
+   "age": 22,
+   "weight": 214,
+   "stats": {
+    "gp": 27,
+    "pts": 15.2,
+    "reb": 6.1,
+    "ast": 3.0,
+    "fg_pct": 0.444,
+    "tp_pct": 0.337
+   },
+   "ratings": {
+    "InsideScoring": 76,
+    "JumpShot": 72,
+    "3pShot": 70,
+    "Handling": 79,
+    "Passing": 75,
+    "PerimeterDefense": 72,
+    "Blocking": 73,
+    "DReb": 80
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
   },
   {
    "rank": 3,
@@ -30,7 +86,35 @@
    "height": 77,
    "from": "WAH",
    "grade": "A-",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 81,
+    "vertical": 27,
+    "sprint": 3.59,
+    "lane_agility": 11.52,
+    "bench": 17
+   },
+   "age": 21,
+   "weight": 214,
+   "stats": {
+    "gp": 27,
+    "pts": 21.0,
+    "reb": 7.7,
+    "ast": 2.9,
+    "fg_pct": 0.471,
+    "tp_pct": 0.286
+   },
+   "ratings": {
+    "InsideScoring": 79,
+    "JumpShot": 72,
+    "3pShot": 76,
+    "Handling": 67,
+    "Passing": 73,
+    "PerimeterDefense": 58,
+    "Blocking": 64,
+    "DReb": 57
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
   },
   {
    "rank": 4,
@@ -40,7 +124,35 @@
    "height": 77,
    "from": "WKW",
    "grade": "B-",
-   "note": "Big body, soft touch."
+   "note": "Big body, soft touch.",
+   "combine": {
+    "wingspan": 79,
+    "vertical": 39,
+    "sprint": 3.38,
+    "lane_agility": 10.31,
+    "bench": 14
+   },
+   "age": 22,
+   "weight": 197,
+   "stats": {
+    "gp": 24,
+    "pts": 19.7,
+    "reb": 5.3,
+    "ast": 3.8,
+    "fg_pct": 0.471,
+    "tp_pct": 0.361
+   },
+   "ratings": {
+    "InsideScoring": 52,
+    "JumpShot": 44,
+    "3pShot": 64,
+    "Handling": 56,
+    "Passing": 60,
+    "PerimeterDefense": 50,
+    "Blocking": 65,
+    "DReb": 55
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 5,
@@ -50,7 +162,35 @@
    "height": 74,
    "from": "WKW",
    "grade": "B+",
-   "note": "Runs all day."
+   "note": "Runs all day.",
+   "combine": {
+    "wingspan": 75,
+    "vertical": 31,
+    "sprint": 3.03,
+    "lane_agility": 11.14,
+    "bench": 17
+   },
+   "age": 20,
+   "weight": 217,
+   "stats": {
+    "gp": 28,
+    "pts": 15.0,
+    "reb": 9.3,
+    "ast": 3.0,
+    "fg_pct": 0.461,
+    "tp_pct": 0.386
+   },
+   "ratings": {
+    "InsideScoring": 62,
+    "JumpShot": 67,
+    "3pShot": 73,
+    "Handling": 64,
+    "Passing": 61,
+    "PerimeterDefense": 53,
+    "Blocking": 52,
+    "DReb": 75
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "rank": 6,
@@ -60,7 +200,45 @@
    "height": 76,
    "from": "YPS",
    "grade": "A-",
-   "note": "Big body, soft touch."
+   "note": "Big body, soft touch.",
+   "combine": {
+    "wingspan": 82,
+    "vertical": 29,
+    "sprint": 3.31,
+    "lane_agility": 10.5,
+    "bench": 16
+   },
+   "age": 20,
+   "weight": 197,
+   "stats": {
+    "gp": 20,
+    "pts": 20.7,
+    "reb": 2.8,
+    "ast": 1.5,
+    "fg_pct": 0.458,
+    "tp_pct": 0.299
+   },
+   "ratings": {
+    "InsideScoring": 84,
+    "JumpShot": 58,
+    "3pShot": 64,
+    "Handling": 41,
+    "Passing": 64,
+    "PerimeterDefense": 62,
+    "Blocking": 61,
+    "DReb": 58
+   },
+   "blurb": "Long, rangy defender who can guard three spots. Jumper is a project.",
+   "avatar": {
+    "skin": "s2",
+    "face": 2,
+    "hair": 2,
+    "hair_color": "red",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 4
+   }
   },
   {
    "rank": 7,
@@ -70,7 +248,35 @@
    "height": 82,
    "from": "SHB",
    "grade": "B-",
-   "note": "Quick hands."
+   "note": "Quick hands.",
+   "combine": {
+    "wingspan": 84,
+    "vertical": 32,
+    "sprint": 3.16,
+    "lane_agility": 11.02,
+    "bench": 9
+   },
+   "age": 20,
+   "weight": 215,
+   "stats": {
+    "gp": 28,
+    "pts": 18.5,
+    "reb": 7.5,
+    "ast": 3.0,
+    "fg_pct": 0.461,
+    "tp_pct": 0.304
+   },
+   "ratings": {
+    "InsideScoring": 60,
+    "JumpShot": 58,
+    "3pShot": 62,
+    "Handling": 50,
+    "Passing": 58,
+    "PerimeterDefense": 52,
+    "Blocking": 64,
+    "DReb": 50
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "rank": 8,
@@ -80,7 +286,35 @@
    "height": 73,
    "from": "OPK",
    "grade": "B-",
-   "note": "Runs all day."
+   "note": "Runs all day.",
+   "combine": {
+    "wingspan": 77,
+    "vertical": 26,
+    "sprint": 3.42,
+    "lane_agility": 11.39,
+    "bench": 7
+   },
+   "age": 22,
+   "weight": 204,
+   "stats": {
+    "gp": 22,
+    "pts": 16.2,
+    "reb": 7.5,
+    "ast": 4.0,
+    "fg_pct": 0.543,
+    "tp_pct": 0.343
+   },
+   "ratings": {
+    "InsideScoring": 46,
+    "JumpShot": 56,
+    "3pShot": 58,
+    "Handling": 60,
+    "Passing": 59,
+    "PerimeterDefense": 47,
+    "Blocking": 57,
+    "DReb": 58
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 9,
@@ -90,7 +324,35 @@
    "height": 83,
    "from": "SHB",
    "grade": "B-",
-   "note": "Reads the floor well."
+   "note": "Reads the floor well.",
+   "combine": {
+    "wingspan": 85,
+    "vertical": 32,
+    "sprint": 3.05,
+    "lane_agility": 11.44,
+    "bench": 11
+   },
+   "age": 22,
+   "weight": 225,
+   "stats": {
+    "gp": 30,
+    "pts": 15.4,
+    "reb": 5.5,
+    "ast": 1.9,
+    "fg_pct": 0.546,
+    "tp_pct": 0.301
+   },
+   "ratings": {
+    "InsideScoring": 46,
+    "JumpShot": 66,
+    "3pShot": 65,
+    "Handling": 59,
+    "Passing": 67,
+    "PerimeterDefense": 68,
+    "Blocking": 62,
+    "DReb": 65
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 10,
@@ -100,7 +362,35 @@
    "height": 80,
    "from": "POC",
    "grade": "B-",
-   "note": "Quick hands."
+   "note": "Quick hands.",
+   "combine": {
+    "wingspan": 83,
+    "vertical": 29,
+    "sprint": 3.16,
+    "lane_agility": 11.41,
+    "bench": 9
+   },
+   "age": 20,
+   "weight": 207,
+   "stats": {
+    "gp": 26,
+    "pts": 13.2,
+    "reb": 4.6,
+    "ast": 3.6,
+    "fg_pct": 0.49,
+    "tp_pct": 0.377
+   },
+   "ratings": {
+    "InsideScoring": 64,
+    "JumpShot": 67,
+    "3pShot": 64,
+    "Handling": 52,
+    "Passing": 46,
+    "PerimeterDefense": 61,
+    "Blocking": 51,
+    "DReb": 66
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 11,
@@ -110,7 +400,35 @@
    "height": 77,
    "from": "FLN",
    "grade": "A-",
-   "note": "Reads the floor well."
+   "note": "Reads the floor well.",
+   "combine": {
+    "wingspan": 78,
+    "vertical": 32,
+    "sprint": 3.25,
+    "lane_agility": 11.72,
+    "bench": 7
+   },
+   "age": 21,
+   "weight": 223,
+   "stats": {
+    "gp": 25,
+    "pts": 15.2,
+    "reb": 3.5,
+    "ast": 2.3,
+    "fg_pct": 0.423,
+    "tp_pct": 0.302
+   },
+   "ratings": {
+    "InsideScoring": 60,
+    "JumpShot": 80,
+    "3pShot": 79,
+    "Handling": 73,
+    "Passing": 62,
+    "PerimeterDefense": 59,
+    "Blocking": 75,
+    "DReb": 71
+   },
+   "blurb": "Rim protector with great timing. Free throws are a worry."
   },
   {
    "rank": 12,
@@ -120,7 +438,35 @@
    "height": 78,
    "from": "MUN",
    "grade": "A",
-   "note": "Big body, soft touch."
+   "note": "Big body, soft touch.",
+   "combine": {
+    "wingspan": 80,
+    "vertical": 27,
+    "sprint": 3.04,
+    "lane_agility": 11.18,
+    "bench": 10
+   },
+   "age": 21,
+   "weight": 210,
+   "stats": {
+    "gp": 27,
+    "pts": 21.9,
+    "reb": 7.4,
+    "ast": 6.8,
+    "fg_pct": 0.418,
+    "tp_pct": 0.404
+   },
+   "ratings": {
+    "InsideScoring": 80,
+    "JumpShot": 84,
+    "3pShot": 79,
+    "Handling": 67,
+    "Passing": 80,
+    "PerimeterDefense": 76,
+    "Blocking": 65,
+    "DReb": 63
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "rank": 13,
@@ -130,7 +476,35 @@
    "height": 74,
    "from": "MUN",
    "grade": "A",
-   "note": "Reads the floor well."
+   "note": "Reads the floor well.",
+   "combine": {
+    "wingspan": 80,
+    "vertical": 27,
+    "sprint": 3.23,
+    "lane_agility": 11.42,
+    "bench": 10
+   },
+   "age": 22,
+   "weight": 199,
+   "stats": {
+    "gp": 26,
+    "pts": 13.4,
+    "reb": 3.1,
+    "ast": 1.3,
+    "fg_pct": 0.555,
+    "tp_pct": 0.341
+   },
+   "ratings": {
+    "InsideScoring": 64,
+    "JumpShot": 78,
+    "3pShot": 73,
+    "Handling": 69,
+    "Passing": 79,
+    "PerimeterDefense": 78,
+    "Blocking": 75,
+    "DReb": 70
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "rank": 14,
@@ -140,7 +514,35 @@
    "height": 78,
    "from": "WAH",
    "grade": "B",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 80,
+    "vertical": 27,
+    "sprint": 3.4,
+    "lane_agility": 11.09,
+    "bench": 18
+   },
+   "age": 21,
+   "weight": 217,
+   "stats": {
+    "gp": 24,
+    "pts": 20.9,
+    "reb": 6.5,
+    "ast": 5.8,
+    "fg_pct": 0.426,
+    "tp_pct": 0.305
+   },
+   "ratings": {
+    "InsideScoring": 49,
+    "JumpShot": 57,
+    "3pShot": 61,
+    "Handling": 66,
+    "Passing": 52,
+    "PerimeterDefense": 49,
+    "Blocking": 63,
+    "DReb": 59
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "rank": 15,
@@ -150,7 +552,35 @@
    "height": 77,
    "from": "FLN",
    "grade": "A-",
-   "note": "Quick hands."
+   "note": "Quick hands.",
+   "combine": {
+    "wingspan": 81,
+    "vertical": 30,
+    "sprint": 3.04,
+    "lane_agility": 11.26,
+    "bench": 20
+   },
+   "age": 21,
+   "weight": 213,
+   "stats": {
+    "gp": 22,
+    "pts": 20.5,
+    "reb": 5.8,
+    "ast": 1.9,
+    "fg_pct": 0.513,
+    "tp_pct": 0.375
+   },
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 65,
+    "3pShot": 62,
+    "Handling": 75,
+    "Passing": 71,
+    "PerimeterDefense": 79,
+    "Blocking": 77,
+    "DReb": 72
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 16,
@@ -160,7 +590,35 @@
    "height": 84,
    "from": "MUN",
    "grade": "A",
-   "note": "Runs all day."
+   "note": "Runs all day.",
+   "combine": {
+    "wingspan": 88,
+    "vertical": 28,
+    "sprint": 3.08,
+    "lane_agility": 11.07,
+    "bench": 8
+   },
+   "age": 20,
+   "weight": 213,
+   "stats": {
+    "gp": 22,
+    "pts": 15.5,
+    "reb": 6.4,
+    "ast": 2.4,
+    "fg_pct": 0.505,
+    "tp_pct": 0.318
+   },
+   "ratings": {
+    "InsideScoring": 74,
+    "JumpShot": 71,
+    "3pShot": 80,
+    "Handling": 78,
+    "Passing": 81,
+    "PerimeterDefense": 77,
+    "Blocking": 62,
+    "DReb": 67
+   },
+   "blurb": "Plays bigger than his size. Finishes through contact and never takes a play off."
   },
   {
    "rank": 17,
@@ -170,7 +628,35 @@
    "height": 78,
    "from": "KZO",
    "grade": "A",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 84,
+    "vertical": 36,
+    "sprint": 3.02,
+    "lane_agility": 10.53,
+    "bench": 17
+   },
+   "age": 22,
+   "weight": 197,
+   "stats": {
+    "gp": 29,
+    "pts": 16.7,
+    "reb": 7.4,
+    "ast": 6.5,
+    "fg_pct": 0.542,
+    "tp_pct": 0.342
+   },
+   "ratings": {
+    "InsideScoring": 78,
+    "JumpShot": 75,
+    "3pShot": 83,
+    "Handling": 77,
+    "Passing": 80,
+    "PerimeterDefense": 74,
+    "Blocking": 82,
+    "DReb": 61
+   },
+   "blurb": "Long, rangy defender who can guard three spots. Jumper is a project."
   },
   {
    "rank": 18,
@@ -180,7 +666,35 @@
    "height": 79,
    "from": "OKE",
    "grade": "A",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 80,
+    "vertical": 38,
+    "sprint": 3.43,
+    "lane_agility": 11.64,
+    "bench": 7
+   },
+   "age": 20,
+   "weight": 204,
+   "stats": {
+    "gp": 27,
+    "pts": 13.2,
+    "reb": 3.2,
+    "ast": 6.2,
+    "fg_pct": 0.42,
+    "tp_pct": 0.406
+   },
+   "ratings": {
+    "InsideScoring": 75,
+    "JumpShot": 77,
+    "3pShot": 60,
+    "Handling": 68,
+    "Passing": 73,
+    "PerimeterDefense": 71,
+    "Blocking": 64,
+    "DReb": 61
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "rank": 19,
@@ -190,7 +704,35 @@
    "height": 84,
    "from": "OSH",
    "grade": "B",
-   "note": "Needs a jumper."
+   "note": "Needs a jumper.",
+   "combine": {
+    "wingspan": 87,
+    "vertical": 29,
+    "sprint": 3.03,
+    "lane_agility": 11.25,
+    "bench": 17
+   },
+   "age": 21,
+   "weight": 237,
+   "stats": {
+    "gp": 26,
+    "pts": 17.0,
+    "reb": 8.4,
+    "ast": 3.5,
+    "fg_pct": 0.553,
+    "tp_pct": 0.333
+   },
+   "ratings": {
+    "InsideScoring": 52,
+    "JumpShot": 57,
+    "3pShot": 63,
+    "Handling": 69,
+    "Passing": 61,
+    "PerimeterDefense": 58,
+    "Blocking": 52,
+    "DReb": 64
+   },
+   "blurb": "Long, rangy defender who can guard three spots. Jumper is a project."
   },
   {
    "rank": 20,
@@ -200,7 +742,35 @@
    "height": 77,
    "from": "POC",
    "grade": "A-",
-   "note": "Big body, soft touch."
+   "note": "Big body, soft touch.",
+   "combine": {
+    "wingspan": 80,
+    "vertical": 31,
+    "sprint": 3.1,
+    "lane_agility": 11.69,
+    "bench": 12
+   },
+   "age": 22,
+   "weight": 196,
+   "stats": {
+    "gp": 30,
+    "pts": 16.8,
+    "reb": 5.9,
+    "ast": 5.1,
+    "fg_pct": 0.499,
+    "tp_pct": 0.301
+   },
+   "ratings": {
+    "InsideScoring": 61,
+    "JumpShot": 63,
+    "3pShot": 65,
+    "Handling": 71,
+    "Passing": 65,
+    "PerimeterDefense": 66,
+    "Blocking": 74,
+    "DReb": 73
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   }
  ],
  "combine": [
@@ -431,84 +1001,346 @@
    "pos": "SG",
    "from": "ARI",
    "to": "POC",
-   "player_id": "p_3f98e277"
-  },
-  {
-   "name": "Andre Whitlock",
-   "pos": "SG",
-   "from": "PIE",
-   "to": "CAN",
-   "player_id": null
+   "player_id": "p_3f98e277",
+   "stars": 4,
+   "height": 74,
+   "stats": {
+    "gp": 24,
+    "pts": 17.5,
+    "reb": 6.1,
+    "ast": 2.2,
+    "fg_pct": 0.441,
+    "tp_pct": 0.353
+   },
+   "ratings": {
+    "InsideScoring": 55,
+    "JumpShot": 51,
+    "3pShot": 46,
+    "Handling": 55,
+    "Passing": 44,
+    "PerimeterDefense": 52,
+    "Blocking": 57,
+    "DReb": 50
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength.",
+   "avatar": {
+    "skin": "s5",
+    "face": 1,
+    "hair": 8,
+    "hair_color": "black",
+    "facial_hair": "none",
+    "headwear": "none",
+    "sleeve": "none",
+    "shoes": 2
+   }
   },
   {
    "name": "Isaiah Crane",
    "pos": "SG",
    "from": "LOU",
    "to": "SHB",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 82,
+   "stats": {
+    "gp": 23,
+    "pts": 22.2,
+    "reb": 8.0,
+    "ast": 2.9,
+    "fg_pct": 0.469,
+    "tp_pct": 0.367
+   },
+   "ratings": {
+    "InsideScoring": 63,
+    "JumpShot": 59,
+    "3pShot": 71,
+    "Handling": 71,
+    "Passing": 54,
+    "PerimeterDefense": 77,
+    "Blocking": 58,
+    "DReb": 57
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "name": "Devon Boone",
    "pos": "SG",
    "from": "SAS",
    "to": "HEL",
-   "player_id": null
-  },
-  {
-   "name": "Devon Kimball",
-   "pos": "C",
-   "from": "LIT",
-   "to": "POC",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 78,
+   "stats": {
+    "gp": 22,
+    "pts": 21.4,
+    "reb": 6.1,
+    "ast": 3.6,
+    "fg_pct": 0.449,
+    "tp_pct": 0.356
+   },
+   "ratings": {
+    "InsideScoring": 66,
+    "JumpShot": 54,
+    "3pShot": 71,
+    "Handling": 78,
+    "Passing": 74,
+    "PerimeterDefense": 60,
+    "Blocking": 65,
+    "DReb": 77
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
   },
   {
    "name": "Ravi Sato",
    "pos": "C",
    "from": "QUA",
    "to": "OPK",
-   "player_id": null
-  },
-  {
-   "name": "Hank Tran",
-   "pos": "PF",
-   "from": "LIT",
-   "to": "HEL",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 84,
+   "stats": {
+    "gp": 25,
+    "pts": 18.9,
+    "reb": 8.8,
+    "ast": 3.0,
+    "fg_pct": 0.502,
+    "tp_pct": 0.341
+   },
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 66,
+    "3pShot": 73,
+    "Handling": 57,
+    "Passing": 55,
+    "PerimeterDefense": 67,
+    "Blocking": 69,
+    "DReb": 57
+   },
+   "blurb": "Plays bigger than his size. Finishes through contact and never takes a play off."
   },
   {
    "name": "Hank Duarte",
    "pos": "C",
    "from": "REN",
    "to": "YAZ",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 81,
+   "stats": {
+    "gp": 30,
+    "pts": 23.7,
+    "reb": 9.6,
+    "ast": 6.3,
+    "fg_pct": 0.477,
+    "tp_pct": 0.406
+   },
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 61,
+    "3pShot": 71,
+    "Handling": 67,
+    "Passing": 69,
+    "PerimeterDefense": 55,
+    "Blocking": 78,
+    "DReb": 64
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "name": "Sam Fenn",
    "pos": "SG",
    "from": "SAS",
    "to": "CAN",
-   "player_id": null
-  },
-  {
-   "name": "Malik Boone",
-   "pos": "C",
-   "from": "ALB",
-   "to": "FLN",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 73,
+   "stats": {
+    "gp": 24,
+    "pts": 14.9,
+    "reb": 7.2,
+    "ast": 4.7,
+    "fg_pct": 0.501,
+    "tp_pct": 0.393
+   },
+   "ratings": {
+    "InsideScoring": 76,
+    "JumpShot": 75,
+    "3pShot": 76,
+    "Handling": 57,
+    "Passing": 75,
+    "PerimeterDefense": 65,
+    "Blocking": 57,
+    "DReb": 66
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "name": "Lamar Kimball",
    "pos": "SF",
    "from": "LIN",
    "to": "POC",
-   "player_id": null
+   "player_id": null,
+   "stars": 4,
+   "height": 79,
+   "stats": {
+    "gp": 25,
+    "pts": 16.7,
+    "reb": 3.5,
+    "ast": 5.0,
+    "fg_pct": 0.431,
+    "tp_pct": 0.357
+   },
+   "ratings": {
+    "InsideScoring": 77,
+    "JumpShot": 60,
+    "3pShot": 62,
+    "Handling": 72,
+    "Passing": 75,
+    "PerimeterDefense": 68,
+    "Blocking": 69,
+    "DReb": 72
+   },
+   "blurb": "Rim protector with great timing. Free throws are a worry."
+  },
+  {
+   "name": "Andre Whitlock",
+   "pos": "SG",
+   "from": "PIE",
+   "to": "CAN",
+   "player_id": null,
+   "stars": 3,
+   "height": 78,
+   "stats": {
+    "gp": 30,
+    "pts": 21.9,
+    "reb": 3.0,
+    "ast": 2.6,
+    "fg_pct": 0.497,
+    "tp_pct": 0.354
+   },
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 70,
+    "3pShot": 56,
+    "Handling": 63,
+    "Passing": 66,
+    "PerimeterDefense": 65,
+    "Blocking": 68,
+    "DReb": 50
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
+  },
+  {
+   "name": "Devon Kimball",
+   "pos": "C",
+   "from": "LIT",
+   "to": "POC",
+   "player_id": null,
+   "stars": 3,
+   "height": 82,
+   "stats": {
+    "gp": 30,
+    "pts": 16.5,
+    "reb": 5.6,
+    "ast": 3.2,
+    "fg_pct": 0.498,
+    "tp_pct": 0.288
+   },
+   "ratings": {
+    "InsideScoring": 60,
+    "JumpShot": 71,
+    "3pShot": 61,
+    "Handling": 68,
+    "Passing": 50,
+    "PerimeterDefense": 54,
+    "Blocking": 60,
+    "DReb": 66
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
+  },
+  {
+   "name": "Hank Tran",
+   "pos": "PF",
+   "from": "LIT",
+   "to": "HEL",
+   "player_id": null,
+   "stars": 3,
+   "height": 78,
+   "stats": {
+    "gp": 22,
+    "pts": 12.9,
+    "reb": 8.3,
+    "ast": 4.1,
+    "fg_pct": 0.428,
+    "tp_pct": 0.35
+   },
+   "ratings": {
+    "InsideScoring": 66,
+    "JumpShot": 62,
+    "3pShot": 65,
+    "Handling": 66,
+    "Passing": 74,
+    "PerimeterDefense": 65,
+    "Blocking": 72,
+    "DReb": 56
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
+  },
+  {
+   "name": "Malik Boone",
+   "pos": "C",
+   "from": "ALB",
+   "to": "FLN",
+   "player_id": null,
+   "stars": 3,
+   "height": 74,
+   "stats": {
+    "gp": 28,
+    "pts": 18.9,
+    "reb": 3.1,
+    "ast": 5.8,
+    "fg_pct": 0.473,
+    "tp_pct": 0.407
+   },
+   "ratings": {
+    "InsideScoring": 60,
+    "JumpShot": 62,
+    "3pShot": 64,
+    "Handling": 72,
+    "Passing": 55,
+    "PerimeterDefense": 71,
+    "Blocking": 67,
+    "DReb": 56
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "name": "Lamar Lund",
    "pos": "C",
    "from": "MEM",
    "to": "OPK",
-   "player_id": null
+   "player_id": null,
+   "stars": 3,
+   "height": 72,
+   "stats": {
+    "gp": 27,
+    "pts": 14.4,
+    "reb": 7.0,
+    "ast": 3.6,
+    "fg_pct": 0.547,
+    "tp_pct": 0.369
+   },
+   "ratings": {
+    "InsideScoring": 52,
+    "JumpShot": 68,
+    "3pShot": 63,
+    "Handling": 59,
+    "Passing": 70,
+    "PerimeterDefense": 53,
+    "Blocking": 53,
+    "DReb": 72
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   }
  ],
  "results": [
@@ -519,7 +1351,34 @@
    "name": "Ravi Ward",
    "pos": "SF",
    "from": "WKW",
-   "player_id": null
+   "player_id": null,
+   "height": 84,
+   "stats": {
+    "gp": 26,
+    "pts": 14.1,
+    "reb": 6.0,
+    "ast": 6.2,
+    "fg_pct": 0.506,
+    "tp_pct": 0.325
+   },
+   "ratings": {
+    "InsideScoring": 74,
+    "JumpShot": 56,
+    "3pShot": 65,
+    "Handling": 71,
+    "Passing": 51,
+    "PerimeterDefense": 63,
+    "Blocking": 63,
+    "DReb": 70
+   },
+   "combine": {
+    "wingspan": 89,
+    "vertical": 36,
+    "sprint": 3.11,
+    "lane_agility": 11.7,
+    "bench": 10
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "round": 1,
@@ -528,7 +1387,34 @@
    "name": "Colin Duarte",
    "pos": "PG",
    "from": "OKE",
-   "player_id": null
+   "player_id": null,
+   "height": 79,
+   "stats": {
+    "gp": 23,
+    "pts": 22.0,
+    "reb": 6.4,
+    "ast": 4.1,
+    "fg_pct": 0.46,
+    "tp_pct": 0.37
+   },
+   "ratings": {
+    "InsideScoring": 61,
+    "JumpShot": 51,
+    "3pShot": 60,
+    "Handling": 60,
+    "Passing": 68,
+    "PerimeterDefense": 60,
+    "Blocking": 58,
+    "DReb": 64
+   },
+   "combine": {
+    "wingspan": 80,
+    "vertical": 26,
+    "sprint": 3.37,
+    "lane_agility": 11.18,
+    "bench": 4
+   },
+   "blurb": "Rim protector with great timing. Free throws are a worry."
   },
   {
    "round": 1,
@@ -537,7 +1423,34 @@
    "name": "Owen Baptiste",
    "pos": "PG",
    "from": "CAN",
-   "player_id": null
+   "player_id": null,
+   "height": 80,
+   "stats": {
+    "gp": 22,
+    "pts": 12.7,
+    "reb": 6.6,
+    "ast": 4.4,
+    "fg_pct": 0.439,
+    "tp_pct": 0.283
+   },
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 72,
+    "3pShot": 59,
+    "Handling": 61,
+    "Passing": 54,
+    "PerimeterDefense": 74,
+    "Blocking": 74,
+    "DReb": 57
+   },
+   "combine": {
+    "wingspan": 83,
+    "vertical": 34,
+    "sprint": 3.38,
+    "lane_agility": 11.12,
+    "bench": 3
+   },
+   "blurb": "Rim protector with great timing. Free throws are a worry."
   },
   {
    "round": 1,
@@ -546,7 +1459,34 @@
    "name": "Eli Fenn",
    "pos": "SF",
    "from": "MUN",
-   "player_id": null
+   "player_id": null,
+   "height": 83,
+   "stats": {
+    "gp": 29,
+    "pts": 11.4,
+    "reb": 5.5,
+    "ast": 1.6,
+    "fg_pct": 0.548,
+    "tp_pct": 0.309
+   },
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 59,
+    "3pShot": 60,
+    "Handling": 60,
+    "Passing": 73,
+    "PerimeterDefense": 62,
+    "Blocking": 57,
+    "DReb": 69
+   },
+   "combine": {
+    "wingspan": 83,
+    "vertical": 31,
+    "sprint": 3.2,
+    "lane_agility": 11.17,
+    "bench": 13
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "round": 1,
@@ -555,7 +1495,34 @@
    "name": "Dante Pratt",
    "pos": "PF",
    "from": "SHB",
-   "player_id": null
+   "player_id": null,
+   "height": 77,
+   "stats": {
+    "gp": 25,
+    "pts": 18.5,
+    "reb": 3.7,
+    "ast": 2.4,
+    "fg_pct": 0.491,
+    "tp_pct": 0.375
+   },
+   "ratings": {
+    "InsideScoring": 57,
+    "JumpShot": 56,
+    "3pShot": 67,
+    "Handling": 50,
+    "Passing": 58,
+    "PerimeterDefense": 74,
+    "Blocking": 51,
+    "DReb": 70
+   },
+   "combine": {
+    "wingspan": 82,
+    "vertical": 37,
+    "sprint": 3.1,
+    "lane_agility": 11.95,
+    "bench": 13
+   },
+   "blurb": "Glue guy who does every little thing. Teammates love him."
   },
   {
    "round": 1,
@@ -564,7 +1531,34 @@
    "name": "Bo Ward",
    "pos": "SG",
    "from": "WWA",
-   "player_id": null
+   "player_id": null,
+   "height": 79,
+   "stats": {
+    "gp": 23,
+    "pts": 12.9,
+    "reb": 3.2,
+    "ast": 6.8,
+    "fg_pct": 0.494,
+    "tp_pct": 0.401
+   },
+   "ratings": {
+    "InsideScoring": 57,
+    "JumpShot": 69,
+    "3pShot": 63,
+    "Handling": 59,
+    "Passing": 73,
+    "PerimeterDefense": 58,
+    "Blocking": 56,
+    "DReb": 59
+   },
+   "combine": {
+    "wingspan": 82,
+    "vertical": 30,
+    "sprint": 3.34,
+    "lane_agility": 11.16,
+    "bench": 11
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "round": 1,
@@ -573,7 +1567,34 @@
    "name": "Tyrese Rowe",
    "pos": "SG",
    "from": "YAZ",
-   "player_id": null
+   "player_id": null,
+   "height": 73,
+   "stats": {
+    "gp": 22,
+    "pts": 14.2,
+    "reb": 5.4,
+    "ast": 1.6,
+    "fg_pct": 0.429,
+    "tp_pct": 0.34
+   },
+   "ratings": {
+    "InsideScoring": 56,
+    "JumpShot": 56,
+    "3pShot": 60,
+    "Handling": 72,
+    "Passing": 73,
+    "PerimeterDefense": 53,
+    "Blocking": 51,
+    "DReb": 59
+   },
+   "combine": {
+    "wingspan": 73,
+    "vertical": 30,
+    "sprint": 3.48,
+    "lane_agility": 11.14,
+    "bench": 6
+   },
+   "blurb": "Long, rangy defender who can guard three spots. Jumper is a project."
   },
   {
    "round": 1,
@@ -582,7 +1603,34 @@
    "name": "Rudy Prater",
    "pos": "SG",
    "from": "OKE",
-   "player_id": null
+   "player_id": null,
+   "height": 77,
+   "stats": {
+    "gp": 25,
+    "pts": 18.9,
+    "reb": 4.4,
+    "ast": 1.8,
+    "fg_pct": 0.538,
+    "tp_pct": 0.397
+   },
+   "ratings": {
+    "InsideScoring": 50,
+    "JumpShot": 51,
+    "3pShot": 50,
+    "Handling": 66,
+    "Passing": 56,
+    "PerimeterDefense": 57,
+    "Blocking": 55,
+    "DReb": 65
+   },
+   "combine": {
+    "wingspan": 79,
+    "vertical": 36,
+    "sprint": 3.17,
+    "lane_agility": 12.16,
+    "bench": 5
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "round": 1,
@@ -591,7 +1639,34 @@
    "name": "Malik Quill",
    "pos": "SF",
    "from": "CAN",
-   "player_id": null
+   "player_id": null,
+   "height": 83,
+   "stats": {
+    "gp": 25,
+    "pts": 17.3,
+    "reb": 3.5,
+    "ast": 5.0,
+    "fg_pct": 0.526,
+    "tp_pct": 0.365
+   },
+   "ratings": {
+    "InsideScoring": 67,
+    "JumpShot": 68,
+    "3pShot": 71,
+    "Handling": 61,
+    "Passing": 50,
+    "PerimeterDefense": 66,
+    "Blocking": 53,
+    "DReb": 71
+   },
+   "combine": {
+    "wingspan": 84,
+    "vertical": 28,
+    "sprint": 3.4,
+    "lane_agility": 11.33,
+    "bench": 6
+   },
+   "blurb": "Pure scorer with deep range. Effort on defense comes and goes."
   },
   {
    "round": 1,
@@ -600,7 +1675,34 @@
    "name": "Caleb Pratt",
    "pos": "SG",
    "from": "YPS",
-   "player_id": null
+   "player_id": null,
+   "height": 79,
+   "stats": {
+    "gp": 29,
+    "pts": 11.2,
+    "reb": 8.1,
+    "ast": 5.4,
+    "fg_pct": 0.422,
+    "tp_pct": 0.283
+   },
+   "ratings": {
+    "InsideScoring": 50,
+    "JumpShot": 74,
+    "3pShot": 58,
+    "Handling": 58,
+    "Passing": 60,
+    "PerimeterDefense": 70,
+    "Blocking": 62,
+    "DReb": 59
+   },
+   "combine": {
+    "wingspan": 82,
+    "vertical": 35,
+    "sprint": 3.33,
+    "lane_agility": 12.19,
+    "bench": 6
+   },
+   "blurb": "Rim protector with great timing. Free throws are a worry."
   },
   {
    "round": 1,
@@ -609,7 +1711,34 @@
    "name": "Nico Hollis",
    "pos": "SF",
    "from": "YAZ",
-   "player_id": null
+   "player_id": null,
+   "height": 75,
+   "stats": {
+    "gp": 29,
+    "pts": 21.7,
+    "reb": 9.7,
+    "ast": 6.8,
+    "fg_pct": 0.549,
+    "tp_pct": 0.394
+   },
+   "ratings": {
+    "InsideScoring": 69,
+    "JumpShot": 68,
+    "3pShot": 68,
+    "Handling": 60,
+    "Passing": 50,
+    "PerimeterDefense": 52,
+    "Blocking": 61,
+    "DReb": 68
+   },
+   "combine": {
+    "wingspan": 78,
+    "vertical": 26,
+    "sprint": 3.2,
+    "lane_agility": 11.5,
+    "bench": 10
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "round": 1,
@@ -618,7 +1747,34 @@
    "name": "Marcus Boone",
    "pos": "SG",
    "from": "OKE",
-   "player_id": null
+   "player_id": null,
+   "height": 74,
+   "stats": {
+    "gp": 28,
+    "pts": 18.4,
+    "reb": 9.5,
+    "ast": 4.6,
+    "fg_pct": 0.454,
+    "tp_pct": 0.387
+   },
+   "ratings": {
+    "InsideScoring": 74,
+    "JumpShot": 74,
+    "3pShot": 73,
+    "Handling": 57,
+    "Passing": 55,
+    "PerimeterDefense": 51,
+    "Blocking": 70,
+    "DReb": 51
+   },
+   "combine": {
+    "wingspan": 76,
+    "vertical": 33,
+    "sprint": 3.18,
+    "lane_agility": 10.82,
+    "bench": 16
+   },
+   "blurb": "Plays bigger than his size. Finishes through contact and never takes a play off."
   },
   {
    "round": 1,
@@ -627,7 +1783,34 @@
    "name": "Marcus Hollis",
    "pos": "PG",
    "from": "CAN",
-   "player_id": null
+   "player_id": null,
+   "height": 81,
+   "stats": {
+    "gp": 27,
+    "pts": 20.7,
+    "reb": 9.2,
+    "ast": 2.9,
+    "fg_pct": 0.513,
+    "tp_pct": 0.337
+   },
+   "ratings": {
+    "InsideScoring": 67,
+    "JumpShot": 51,
+    "3pShot": 60,
+    "Handling": 63,
+    "Passing": 60,
+    "PerimeterDefense": 65,
+    "Blocking": 52,
+    "DReb": 57
+   },
+   "combine": {
+    "wingspan": 85,
+    "vertical": 30,
+    "sprint": 3.47,
+    "lane_agility": 10.97,
+    "bench": 3
+   },
+   "blurb": "Smart passer who sees plays a beat early. Needs to add strength."
   },
   {
    "round": 1,
@@ -636,7 +1819,34 @@
    "name": "Malik Tran",
    "pos": "SG",
    "from": "WKW",
-   "player_id": null
+   "player_id": null,
+   "height": 77,
+   "stats": {
+    "gp": 30,
+    "pts": 20.4,
+    "reb": 7.0,
+    "ast": 6.7,
+    "fg_pct": 0.491,
+    "tp_pct": 0.405
+   },
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 71,
+    "3pShot": 71,
+    "Handling": 54,
+    "Passing": 72,
+    "PerimeterDefense": 51,
+    "Blocking": 73,
+    "DReb": 74
+   },
+   "combine": {
+    "wingspan": 82,
+    "vertical": 29,
+    "sprint": 3.12,
+    "lane_agility": 10.83,
+    "bench": 10
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
   },
   {
    "round": 1,
@@ -645,7 +1855,34 @@
    "name": "Hank Dunmore",
    "pos": "PG",
    "from": "YAZ",
-   "player_id": null
+   "player_id": null,
+   "height": 74,
+   "stats": {
+    "gp": 26,
+    "pts": 17.7,
+    "reb": 3.2,
+    "ast": 1.3,
+    "fg_pct": 0.521,
+    "tp_pct": 0.33
+   },
+   "ratings": {
+    "InsideScoring": 54,
+    "JumpShot": 54,
+    "3pShot": 57,
+    "Handling": 69,
+    "Passing": 64,
+    "PerimeterDefense": 70,
+    "Blocking": 56,
+    "DReb": 55
+   },
+   "combine": {
+    "wingspan": 77,
+    "vertical": 29,
+    "sprint": 3.25,
+    "lane_agility": 12.03,
+    "bench": 6
+   },
+   "blurb": "Silky handle and a quick first step. Shot selection still needs work."
   }
  ],
  "results_season": 2027

@@ -47,18 +47,25 @@ function challengeCards(ctx, locked) {
     </button>`)}</div>`;
 }
 
+const POS = (n) => (n + 2) * 25;
+
 function sliderRows(ctx, locked) {
   return ctx.data.sliders.sliders.map((s) => {
     const { lo, hi } = sliderRange(ctx.me.player, s.id);
     const value = Number(ctx.draft.sliders[s.id] || 0);
     const steps = [-2, -1, 0, 1, 2].map((n) => {
       const shut = n < lo || n > hi;
-      return html`<button type="button" class="step ${n === 0 ? 'zero' : ''} ${shut ? 'shut' : ''}" data-style="${s.id}" data-step="${n}"
+      return html`<button type="button" class="step ${n === 0 ? 'zero' : ''} ${shut ? 'shut' : ''}" data-style="${s.id}" data-step="${n}" style="left:${POS(n)}%"
         aria-pressed="${n === value}" aria-label="${s.name} ${n > 0 ? '+' + n : n}${shut ? ', locked' : ''}" ${shut ? raw('title="Unlock this in the skill tree"') : ''} ${locked ? raw('disabled') : ''}>${shut ? raw(LOCK) : ''}</button>`;
     });
+    const a = Math.min(POS(0), POS(value));
+    const b = Math.max(POS(0), POS(value));
     return html`<div class="slider-row">
-      <div class="slider-top"><span class="sname">${s.name}</span><span class="now">${s.steps[String(value)] || ''}</span></div>
-      <div class="track" role="group" aria-label="${s.name}">${steps}</div>
+      <div class="slider-top"><span class="sname">${s.name}</span><span class="now num ${value ? 'on' : ''}">${value > 0 ? '+' + value : value}</span></div>
+      <div class="track" role="group" aria-label="${s.name}">
+        <span class="rail" aria-hidden="true" style="left:${POS(lo)}%;right:${100 - POS(hi)}%"></span>
+        <span class="fill" aria-hidden="true" style="left:${a}%;right:${100 - b}%"></span>${steps}
+      </div>
       <div class="slider-ends"><small>${s.low}</small><small>${s.high}</small></div>
     </div>`;
   });

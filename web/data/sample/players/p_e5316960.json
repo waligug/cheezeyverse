@@ -81,5 +81,29 @@
    "from": 2028,
    "to": 2028
   }
+ ],
+ "rating_history": [
+  {
+   "season": 2028,
+   "level": "prep",
+   "ratings": {
+    "InsideScoring": 45,
+    "JumpShot": 50,
+    "FtShot": 56,
+    "3pShot": 55,
+    "Handling": 57,
+    "Passing": 53,
+    "Quickness": 49,
+    "PostDefense": 59,
+    "PerimeterDefense": 52,
+    "Stealing": 44,
+    "Blocking": 46,
+    "OReb": 51,
+    "DReb": 51,
+    "Jumping": 53,
+    "Strength": 51,
+    "Stamina": 53
+   }
+  }
  ]
 }

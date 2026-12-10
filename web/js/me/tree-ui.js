@@ -29,15 +29,23 @@ function laneTag(lane, player) {
   return '';
 }
 
-function nodeButton(node, st, index, owned) {
+function needsTag(node, st, grid, owned, index) {
+  if (st.state !== 'locked') return '';
+  const miss = grid.outside.get(node.id).filter((id) => !owned.has(id)).map((id) => index.byId.get(id)?.name || id);
+  if (!miss.length) return '';
+  return html`<span class="needs">Needs ${miss[0]}${miss.length > 1 ? ' +' + (miss.length - 1) : ''}</span>`;
+}
+
+function nodeButton(node, st, index, owned, grid, x) {
   const big = BIG_KINDS.has(node.kind);
   const closes = st.state === 'buyable' && closesFor(node, owned, index).length;
-  return html`<button type="button" class="tnode st-${st.state} ${big ? 'big kind-' + node.kind : ''}" data-node="${node.id}"
+  return html`<button type="button" class="tnode st-${st.state} ${big ? 'big kind-' + node.kind : ''}" data-node="${node.id}" style="grid-column:${x * 2 + 1} / span 2"
     aria-label="${node.name}. ${st.reason} ${node.cost} points.">
     <span class="bub"><img src="${iconUrl(nodeIcon(node))}" alt="" width="32" height="32">${BADGE[st.state] ? html`<span class="nb">${raw(BADGE[st.state])}</span>` : ''}</span>
     ${big ? html`<span class="kind-tag">${KIND_LABEL[node.kind]}</span>` : ''}
     <span class="nname">${node.name}</span>
     <span class="ncost ${closes ? 'warn' : ''}">${st.state === 'owned' ? 'Owned' : node.cost + ' pts'}</span>
+    ${needsTag(node, st, grid, owned, index)}
   </button>`;
 }
 
@@ -46,13 +54,14 @@ function boardHtml(ctx, level) {
   const owned = new Set(me.nodes);
   const lanes = levelLayout(index, level);
   ctx.states = new Map();
+  ctx.lanes = lanes;
   const lanesHtml = lanes.map((lane) => html`<section class="lane ${me.player.path === lane.id ? 'mine' : ''} ${me.player.path && lane.id !== 'core' && me.player.path !== lane.id ? 'shut' : ''}" data-lane="${lane.id}" aria-label="${lane.name}">
     <header class="lane-head"><img src="${iconUrl(PATH_ICON[lane.id] || 'star')}" alt="" width="28" height="28"><div><b>${lane.name}</b><small>${lane.blurb}</small></div>${laneTag(lane, me.player)}</header>
-    <div class="lane-body"><svg class="edges" aria-hidden="true"></svg>
-      ${lane.rows.map((row) => html`<div class="trow ${row.depthStart ? 'deeper' : ''}">${row.nodes.map((n) => {
+    <div class="lane-body" style="--cols:${lane.grid.cols * 2}"><svg class="edges" aria-hidden="true"></svg>
+      ${lane.grid.rows.map((row, r) => html`<div class="trow" data-row="${r}">${row.map(({ n, x }) => {
         const st = nodeState(n, me.player, owned, index);
         ctx.states.set(n.id, st);
-        return nodeButton(n, st, index, owned);
+        return nodeButton(n, st, index, owned, lane.grid, x);
       })}</div>`)}
     </div></section>`);
   return html`<p class="tree-banner">${banner(level, me.player)}</p>
@@ -60,30 +69,88 @@ function boardHtml(ctx, level) {
     <div class="board" id="board">${lanesHtml}</div>`;
 }
 
+const R = 8;
+
+function roundPath(pts) {
+  const p = pts.filter((q, i) => i === 0 || q[0] !== pts[i - 1][0] || q[1] !== pts[i - 1][1]);
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 1; i < p.length - 1; i++) {
+    const [ax, ay] = p[i - 1];
+    const [bx, by] = p[i];
+    const [cx, cy] = p[i + 1];
+    const r1 = Math.min(R, Math.hypot(bx - ax, by - ay) / 2);
+    const r2 = Math.min(R, Math.hypot(cx - bx, cy - by) / 2);
+    const u = [Math.sign(bx - ax), Math.sign(by - ay)];
+    const v = [Math.sign(cx - bx), Math.sign(cy - by)];
+    d += ` L${(bx - u[0] * r1).toFixed(1)} ${(by - u[1] * r1).toFixed(1)} Q${bx.toFixed(1)} ${by.toFixed(1)} ${(bx + v[0] * r2).toFixed(1)} ${(by + v[1] * r2).toFixed(1)}`;
+  }
+  const last = p[p.length - 1];
+  return d + ` L${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+}
+
+function route(a, b, grid, X, gap, merge) {
+  const clear = (u) => {
+    for (let r = a.row + 1; r < b.row; r++) if (grid.rows[r].some((c) => Math.abs(c.x - u) < 0.5)) return false;
+    return true;
+  };
+  const off = merge ? 5 : (a.x - (grid.cols - 1) / 2) * 2 - 4;
+  const start = [X(a.x), a.bottom];
+  const end = [X(b.x), b.top];
+  if (a.x === b.x && clear(a.x)) return [start, end];
+  if (b.row === a.row + 1 || clear(a.x)) {
+    const y = gap(b.row - 1) + off;
+    return [start, [X(a.x), y], [X(b.x), y], end];
+  }
+  if (clear(b.x)) {
+    const y = gap(a.row) + off;
+    return [start, [X(a.x), y], [X(b.x), y], end];
+  }
+  let lane = -0.5;
+  for (let u = -0.5; u <= grid.cols - 0.5; u += 0.5) {
+    if (clear(u) && Math.abs(u - a.x) + Math.abs(u - b.x) < Math.abs(lane - a.x) + Math.abs(lane - b.x)) lane = u;
+  }
+  const y1 = gap(a.row) + off;
+  const y2 = gap(b.row - 1) + off;
+  return [start, [X(a.x), y1], [X(lane), y1], [X(lane), y2], [X(b.x), y2], end];
+}
+
 function drawEdges(board, ctx) {
   const owned = new Set(ctx.me.nodes);
-  board.querySelectorAll('.lane-body').forEach((body) => {
+  board.querySelectorAll('.lane').forEach((laneEl) => {
+    const lane = ctx.lanes.find((l) => l.id === laneEl.dataset.lane);
+    const body = laneEl.querySelector('.lane-body');
     const svg = body.querySelector('.edges');
     const base = body.getBoundingClientRect();
+    const cs = getComputedStyle(body);
+    const left = parseFloat(cs.paddingLeft);
+    const colW = (body.clientWidth - left - parseFloat(cs.paddingRight)) / lane.grid.cols;
+    const X = (u) => left + (u + 0.5) * colW;
     const spot = new Map();
+    const tops = [];
+    const bottoms = [];
     body.querySelectorAll('.tnode').forEach((el) => {
-      const r = el.querySelector('.bub').getBoundingClientRect();
+      const bub = el.querySelector('.bub').getBoundingClientRect();
       const whole = el.getBoundingClientRect();
-      spot.set(el.dataset.node, { x: r.left - base.left + r.width / 2, top: r.top - base.top, bottom: whole.bottom - base.top - 2 });
+      const p = lane.grid.place.get(el.dataset.node);
+      const s = { ...p, top: bub.top - base.top - 3, bottom: whole.bottom - base.top + 1 };
+      spot.set(el.dataset.node, s);
+      tops[p.row] = Math.min(tops[p.row] ?? Infinity, s.top);
+      bottoms[p.row] = Math.max(bottoms[p.row] ?? -Infinity, s.bottom);
     });
+    const gap = (r) => (bottoms[r] + tops[r + 1]) / 2;
     const paths = { off: [], next: [], on: [] };
-    for (const [id, to] of spot) {
-      for (const req of ctx.index.byId.get(id).requires) {
-        const from = spot.get(req);
-        if (!from) continue;
-        const st = ctx.states.get(id).state;
-        const cls = owned.has(id) && owned.has(req) ? 'on' : owned.has(req) && (st === 'buyable' || st === 'expensive') ? 'next' : 'off';
-        const mid = (from.bottom + to.top) / 2;
-        paths[cls].push(`<path class="${cls}" d="M${from.x.toFixed(1)} ${from.bottom.toFixed(1)} C${from.x.toFixed(1)} ${mid.toFixed(1)} ${to.x.toFixed(1)} ${mid.toFixed(1)} ${to.x.toFixed(1)} ${to.top.toFixed(1)}"/>`);
-      }
+    const into = new Map();
+    for (const e of lane.grid.edges) into.set(e.to, (into.get(e.to) || 0) + 1);
+    for (const e of lane.grid.edges) {
+      const a = spot.get(e.from);
+      const b = spot.get(e.to);
+      if (!a || !b) continue;
+      const st = ctx.states.get(e.to).state;
+      const cls = owned.has(e.to) && owned.has(e.from) ? 'on' : owned.has(e.from) && (st === 'buyable' || st === 'expensive') ? 'next' : 'off';
+      paths[cls].push(`<path class="${cls}" d="${roundPath(route(a, b, lane.grid, X, gap, into.get(e.to) > 1))}"/>`);
     }
-    svg.setAttribute('width', body.scrollWidth);
-    svg.setAttribute('height', body.scrollHeight);
+    svg.setAttribute('width', body.clientWidth);
+    svg.setAttribute('height', body.clientHeight);
     svg.innerHTML = [...paths.off, ...paths.next, ...paths.on].join('');
   });
 }
