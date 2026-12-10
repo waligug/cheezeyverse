@@ -26,7 +26,8 @@ function allTime(view, records) {
   mount(view, html`<div class="lb-grid">${records.all_time.map((cat, ci) => {
     const top = cat.rows[0]?.value || 1;
     return html`<section class="panel lb" style="--i:${ci}" aria-labelledby="lb-${cat.key}">
-      <div class="panel-title"><h2 id="lb-${cat.key}">${cat.label}</h2><span class="muted">Top ${cat.rows.length}</span></div>
+      <div class="panel-title"><h2 id="lb-${cat.key}">${cat.label}</h2>${cat.rows.length ? html`<span class="muted">Top ${cat.rows.length}</span>` : ''}</div>
+      ${cat.rows.length ? '' : html`<p class="muted">Nobody on the board yet. First full season fills this in.</p>`}
       <ol class="lb-list">${cat.rows.map((r, i) => html`<li class="${i < 3 ? 'medal m' + (i + 1) : ''}">
         <span class="lb-rank">${i + 1}</span>
         ${i < 3 ? html`<span class="lb-av" data-av="${r.player_id || ''}" data-seed="${r.name}" data-name="${r.name}"></span>` : ''}
