@@ -39,12 +39,12 @@ function sheetHtml(ctx, node, st, stage) {
 function actions(st, node, closes, stage) {
   if (st.state === 'owned') return html`<button type="button" class="btn ghost" data-close>Nice</button>`;
   if (st.state !== 'buyable') return html`<button type="button" class="btn" disabled>${STATE_TEXT[st.state]}</button>`;
-  if (stage === 'busy') return html`<button type="button" class="btn green" disabled>Taking it...</button>`;
+  if (stage === 'busy') return html`<button type="button" class="btn go" disabled>Taking it...</button>`;
   if (stage === 'confirm') {
     return html`<p class="ns-sure">This can't be undone unless you respec later. Still want it?</p>
-      <button type="button" class="btn cheddar" data-buy>Yes, take it</button><button type="button" class="btn ghost" data-back>Let me think</button>`;
+      <button type="button" class="btn go" data-buy>Yes, take it</button><button type="button" class="btn ghost" data-back>Let me think</button>`;
   }
-  return html`<button type="button" class="btn green" data-buy="${closes.length ? 'ask' : ''}">Take it for ${node.cost} points</button>`;
+  return html`<button type="button" class="btn go" data-buy="${closes.length ? 'ask' : ''}">Take it for ${node.cost} points</button>`;
 }
 
 export function openNodeSheet(ctx, node, st, buy) {

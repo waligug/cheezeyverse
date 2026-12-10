@@ -1,5 +1,5 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js';
-import { html, mount, runPage } from './lib/dom.js';
+import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { levelBadge, oneDecimal } from './lib/format.js';
@@ -18,7 +18,7 @@ function nameCell(r) {
 
 function paintAvatars(root) {
   root.querySelectorAll('[data-av]').forEach((node) => {
-    mountSprite(node, avatars[node.dataset.av] || null, { size: 64, crop: node.dataset.crop || 'bust', seed: node.dataset.seed || node.dataset.av, name: node.dataset.name || '' });
+    whenNear(node, () => { if (node.isConnected) mountSprite(node, avatars[node.dataset.av] || null, { size: 64, crop: node.dataset.crop || 'bust', seed: node.dataset.seed || node.dataset.av, name: node.dataset.name || '' }); });
   });
 }
 

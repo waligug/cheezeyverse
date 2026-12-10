@@ -10,7 +10,7 @@
 .lc-line { fill: none; stroke: var(--lv); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .lc-bridge { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: .04 .04; opacity: .55; }
 .lc-area { opacity: .9; }
-.lc-dot { fill: var(--white); stroke: var(--lv); stroke-width: 2.5; transition: r .2s var(--spring); }
+.lc-dot { fill: var(--white); stroke: var(--lv); stroke-width: 2.5;  }
 .lc-dot.on { fill: var(--lv); stroke: var(--white); stroke-width: 3; filter: drop-shadow(0 2px 4px rgba(16,58,92,.3)); }
 .lc-cursor { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; opacity: .5; }
 .lc-star { fill: var(--cheddar); stroke: #fff; stroke-width: 1; paint-order: stroke; }
@@ -28,9 +28,9 @@
 .spark polyline { fill: none; stroke: var(--sky-4); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .spark circle { fill: var(--sky-5); }
 
-.meter { position: relative; height: 8px; border-radius: var(--r-pill); background: rgba(18,50,74,.07); box-shadow: inset 0 1px 1px rgba(16,58,92,.08); }
-.meter-fill { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--lv, var(--sky-4)) 70%, white), var(--lv, var(--sky-4))); box-shadow: inset 0 1px 0 rgba(255,255,255,.55); transform-origin: left; animation: meter-in .7s var(--ease) both; }
-.meter-mark { position: absolute; top: -3px; bottom: -3px; left: var(--at); width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--white); }
+.meter { position: relative; height: 12px; border-radius: var(--r-pill); border: 1px solid var(--pane-edge); background: rgba(15,42,66,.06); }
+.meter-fill { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.15) 50%, rgba(0,0,0,0) 51%), var(--lv, var(--sky-4)); transform-origin: left; animation: meter-in .7s var(--ease) both; }
+.meter-mark { position: absolute; top: -4px; bottom: -4px; left: var(--at); width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--white); }
 @keyframes meter-in { from { transform: scaleX(0); } }
 
 .delta { display: inline-flex; align-items: center; gap: 3px; font-size: .74rem; font-weight: 800; white-space: nowrap; }
@@ -39,9 +39,11 @@
 .delta.flat { color: var(--ink-3); font-weight: 700; }
 .delta [aria-hidden] { font-size: .6rem; }
 
-.seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: rgba(255,255,255,.45); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 2px rgba(16,58,92,.08); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 7px; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(222,240,255,.7)); border: 1px solid var(--pane-edge); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .seg::-webkit-scrollbar { display: none; }
-.seg button { flex: none; min-height: 32px; min-width: 42px; padding: 2px 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 800 .76rem var(--font); letter-spacing: .03em; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
-.seg button:hover { color: var(--ink); }
-.seg button[aria-checked="true"] { background: var(--white); color: var(--ink); box-shadow: 0 1px 2px rgba(16,58,92,.12), 0 3px 8px -2px rgba(16,58,92,.14); }
-.seg button:focus-visible { outline: 2px solid var(--sky-4); }
+.seg button { flex: none; min-height: 36px; min-width: 44px; padding: 0 10px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--chrome-ink); font: 800 .84rem var(--font); cursor: pointer; }
+.seg button:hover { background: rgba(255,255,255,.8); border-color: rgba(127,187,230,.6); }
+.seg button[aria-checked="true"] { background: var(--vista-on); color: #06365c; border-color: #2c76b0; box-shadow: inset 0 1px 0 #fff; }
+.seg button:focus-visible { outline: 2px solid #f2b705; }
+#arc-chart:empty { min-height: 190px; }
+#ovr-chart:empty { min-height: 130px; }

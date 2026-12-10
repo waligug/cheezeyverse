@@ -63,7 +63,18 @@ function wireMore(bar) {
   sheet.querySelector('[data-search]').addEventListener('click', () => { set(false); openSearch(); });
 }
 
+const BUBBLES = [[8, 40, 15, -3], [24, 20, 12, -8], [52, 30, 17, -1], [70, 56, 20, -11], [88, 26, 13, -6]];
+
+function addSky() {
+  const sky = document.createElement('div');
+  sky.className = 'sky-bubbles';
+  sky.setAttribute('aria-hidden', 'true');
+  sky.innerHTML = BUBBLES.map(([x, d, t, w]) => `<i style="--x:${x}%;--d:${d}px;--t:${t}s;--w:${w}s"></i>`).join('');
+  document.body.prepend(sky);
+}
+
 export function initShell(active) {
+  addSky();
   const back = backTarget();
   const header = document.createElement('header');
   header.className = 'site-head' + (back ? ' has-back' : '');

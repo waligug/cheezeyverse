@@ -1,9 +1,9 @@
 import { getJson, loadUniverse } from './lib/data.js';
-import { html, mount, raw, runPage } from './lib/dom.js';
+import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell, openSearch } from './lib/shell.js';
 import { startCountdown } from './lib/countdown.js';
 import { renderTabs } from './lib/tabs.js';
-import { LEVELS, levelBadge, oneDecimal, plural } from './lib/format.js';
+import { LEVELS, levelBadge, oneDecimal, plural, rankMark } from './lib/format.js';
 import { mountAvatar } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
@@ -66,7 +66,7 @@ function joinCard() {
     <div class="h-join-art" aria-hidden="true"><img src="img/logo.svg" alt="" width="64" height="64"></div>
     <p class="caption">New here?</p><h2 id="h-you">Get your guy in the league</h2>
     <p class="muted">Build a kid, sit down with Colby the scout, and he suits up in the next sim. Takes about five minutes. Colby talks a lot.</p>
-    <a class="btn cheddar" href="join.html">Make my player</a>
+    <a class="btn go" href="join.html">Make my player</a>
     <a class="h-sub-link" href="me.html">Already have one? Open My Player</a>
   </section>`;
 }
@@ -124,7 +124,7 @@ function performers(home, teams) {
   return html`<section class="panel h-perf rise" ${rise(4)} aria-labelledby="h-perf">
     <div class="panel-title"><h2 id="h-perf">Top performers</h2><span class="muted">Best lines, Day ${home.day}</span></div>
     <ol class="h-perf-grid">${list.map((e, i) => html`<li><a class="h-pcard lv-${e.league}" href="player.html?id=${encodeURIComponent(e.player_id)}">
-      <span class="h-rank">${i + 1}</span><span data-avatar="${e.player_id}"></span>
+      ${rankMark(i + 1, 'h-rank')}<span data-avatar="${e.player_id}"></span>
       <span class="grow"><b class="name">${e.name}</b><span class="stat-line"><i class="h-lv">${LEVELS[e.league]}</i> ${nick(teams, e.team)} · ${restOf(e.line)}</span></span>
       <span class="h-big"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span></a></li>`)}</ol>
   </section>`;
@@ -139,7 +139,7 @@ function leagueCard(league, standings, leaders, teams, friendTeams, i) {
     <div class="panel-title"><h2 id="lg-${league.key}"><span class="lg-dot"></span>${LEVELS[league.key] || league.name}</h2><a href="leagues.html?league=${league.key}">Full table</a></div>
     <table class="h-table"><caption class="sr-only">Top five in ${league.name}</caption>
       <thead><tr><th class="left" scope="col">Team</th><th scope="col">W-L</th><th scope="col">GB</th><th scope="col">Strk</th></tr></thead>
-      <tbody>${rows.map((r, n) => html`<tr class="${friendTeams.has(r.team) ? 'has-friend' : ''}"><td class="left"><span class="tcell"><span class="rk">${n + 1}</span><i class="team-dot" style="background:${teams[r.team]?.color || '#999'}"></i><span class="tn">${teams[r.team] ? teams[r.team].city + ' ' + teams[r.team].nickname : r.team}</span>${friendTeams.has(r.team) ? html`<img class="h-cheese" src="img/logo.svg" width="16" height="16" alt="A friend plays here" title="A friend plays here">` : ''}</span></td>
+      <tbody>${rows.map((r, n) => html`<tr class="${friendTeams.has(r.team) ? 'has-friend' : ''}"><td class="left"><span class="tcell">${rankMark(n + 1, 'rk')}<i class="team-dot" style="background:${teams[r.team]?.color || '#999'}"></i><span class="tn">${teams[r.team] ? teams[r.team].city + ' ' + teams[r.team].nickname : r.team}</span>${friendTeams.has(r.team) ? html`<img class="h-cheese" src="img/logo.svg" width="16" height="16" alt="A friend plays here" title="A friend plays here">` : ''}</span></td>
         <td class="num">${r.w}-${r.l}</td><td class="num muted">${gb(r)}</td><td class="num ${String(r.streak).startsWith('W') ? 'hot' : 'cold'}">${r.streak}</td></tr>`)}</tbody></table>
     ${cats.length ? html`<ul class="h-leaders">${cats.map(([label, r]) => html`<li><span class="caption">${label}</span>${r.player_id ? html`<a href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}</a>` : html`<span class="nl">${r.name}</span>`}<b class="num">${oneDecimal(r.value)}</b></li>`)}</ul>` : ''}
     <a class="h-foot-link" href="leagues.html?league=${league.key}&tab=leaders">All ${LEVELS[league.key] || league.name} leaders ${ARROW}</a>
@@ -161,7 +161,7 @@ function teasers(draft, records) {
   return html`<div class="h-teasers">
     ${board.length ? html`<a class="h-tease h-draft rise" ${rise(9)} href="draft.html">
       <p class="caption">Draft ${draft.season} big board</p><h3>Scouts are drooling over</h3>
-      <ol>${board.map((b) => html`<li><span class="h-rank">${b.rank}</span><b>${b.name}</b><small>${b.pos}</small>${b.grade ? html`<span class="h-grade">${b.grade}</span>` : ''}</li>`)}</ol>
+      <ol>${board.map((b) => html`<li>${rankMark(b.rank, 'h-rank')}<b>${b.name}</b><small>${b.pos}</small>${b.grade ? html`<span class="h-grade">${b.grade}</span>` : ''}</li>`)}</ol>
       <span class="h-go">Full board${draft.signing_day?.length ? ' and ' + plural(draft.signing_day.length, 'signing') : ''} ${ARROW}</span></a>` : ''}
     ${hof ? html`<a class="h-tease h-hof rise" ${rise(10)} href="records.html?tab=hof">
       <p class="caption">Hall of Fame class of ${hof.class}</p><h3>${hof.name}</h3>
@@ -225,7 +225,7 @@ runPage(app, async () => {
     (id) => { grid.dataset.show = id; }, { label: 'League', panelId: 'league-grid' });
   app.querySelectorAll('[data-avatar]').forEach((slot) => {
     const player = byId[slot.dataset.avatar];
-    mountAvatar(slot, player?.avatar, { size: 44, color: teams[player?.team]?.color, name: '' });
+    whenNear(slot, () => mountAvatar(slot, player?.avatar, { size: 44, color: teams[player?.team]?.color, name: '' }));
   });
   if (got) {
     const p = got.me.player;

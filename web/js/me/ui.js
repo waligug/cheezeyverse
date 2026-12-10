@@ -75,7 +75,7 @@ export function openSheet(content, { label = 'Details' } = {}) {
 export function confirmSheet({ title, text, yes = 'Yes', no = 'Never mind' }) {
   return new Promise((resolve) => {
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    const sheet = openSheet(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="sheet-actions"><button type="button" class="btn cheddar" data-yes>${esc(yes)}</button><button type="button" class="btn ghost" data-no>${esc(no)}</button></div>`, { label: title });
+    const sheet = openSheet(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="sheet-actions"><button type="button" class="btn go" data-yes>${esc(yes)}</button><button type="button" class="btn ghost" data-no>${esc(no)}</button></div>`, { label: title });
     let done = false;
     const finish = (v) => { if (!done) { done = true; resolve(v); sheet.close(); } };
     sheet.body.querySelector('[data-yes]').addEventListener('click', () => finish(true));

@@ -155,7 +155,7 @@ export function weekSection(ctx) {
     <h3 class="sub-h">How you play</h3>
     <div class="slider-list">${sliderRows(ctx, locked)}</div>
     <div class="save-row">
-      <button type="button" class="btn cheddar" id="save-week" ${locked ? raw('disabled') : ''}>${locked ? 'Sim is running' : 'Save my week'}</button>
+      <button type="button" class="btn go" id="save-week" ${locked ? raw('disabled') : ''}>${locked ? 'Sim is running' : 'Save my week'}</button>
       <p class="save-msg" id="week-msg" role="status">${locked ? 'You can change things again after the sim.' : ctx.weekSaved ? 'Saved. Locks in at ' + at + '.' : ctx.draft.dirty ? 'Not saved yet.' : ''}</p>
     </div>
   </section>`;

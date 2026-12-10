@@ -1,5 +1,5 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js';
-import { html, mount, runPage } from './lib/dom.js';
+import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { LEVELS, levelBadge, teamName } from './lib/format.js';
 import { mountAvatar } from './lib/avatar-slot.js';
@@ -19,6 +19,7 @@ function card(p, teams) {
 
 runPage(app, async () => {
   const [{ teams }, index] = await Promise.all([loadUniverse(), getJson('players/index.json')]);
+  const byId = new Map(index.players.map((p) => [p.id, p]));
   const all = [...index.players].sort((a, b) => Number(b.friend) - Number(a.friend) || a.name.localeCompare(b.name));
   mount(app, html`
     <div class="page-head"><h1>Players</h1><p>Friends and notable players. Everyone else is in the box scores.</p></div>
@@ -44,10 +45,14 @@ runPage(app, async () => {
     const results = document.getElementById('results');
     mount(results, shown.length ? shown.map((p) => card(p, teams)) : html`<div class="panel empty" style="grid-column:1/-1">Nobody matches. Try fewer letters.</div>`);
     results.querySelectorAll('[data-avatar]').forEach((slot) => {
-      const p = index.players.find((x) => x.id === slot.dataset.avatar);
-      mountAvatar(slot, p.avatar, { size: 48, color: teams[p.team]?.color });
+      const p = byId.get(slot.dataset.avatar);
+      whenNear(slot, () => { if (slot.isConnected) mountAvatar(slot, p.avatar, { size: 48, color: teams[p.team]?.color }); });
     });
   };
-  app.querySelector('form').addEventListener('input', draw);
+  let pending = 0;
+  app.querySelector('form').addEventListener('input', () => {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(draw);
+  });
   draw();
 });

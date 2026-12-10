@@ -50,7 +50,7 @@ async function findPublic(me, demo) {
 function signInCard() {
   mount(app, html`<section class="panel signin-card"><canvas id="colby-big" aria-hidden="true"></canvas>
     <h1>Your player lives here</h1><p>Sign in with Discord to see him, spend points and set your week.</p>
-    <button type="button" class="btn cheddar" id="go-signin">Sign in with Discord</button></section>`);
+    <button type="button" class="btn go" id="go-signin">Sign in with Discord</button></section>`);
   toCanvas(colbyPix({ mouth: 'open' }), app.querySelector('#colby-big'));
   app.querySelector('#go-signin').addEventListener('click', signIn);
 }
@@ -163,7 +163,7 @@ async function boot() {
     ctx.backend = demo ? createDemo(loaded.data) : { mode: 'live', me: () => rpc('cv2_me'), call: (name, args) => rpc(name, args) };
     ctx.me = await ctx.backend.me();
     if (!ctx.me?.player) {
-      mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn cheddar" href="join.html">Make my player</a></section>`);
+      mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn go" href="join.html">Make my player</a></section>`);
       return;
     }
     const prep = ctx.me.player.level === 'prep' && (ctx.me.college_offers || []).length;

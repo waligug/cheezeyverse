@@ -1,4 +1,4 @@
-import { html, mount, raw } from '../lib/dom.js';
+import { html, mount, raw, whenNear } from '../lib/dom.js';
 import { renderTabs } from '../lib/tabs.js';
 import { BIG_KINDS, LEVEL_NAME, LEVEL_RANK, closesFor, nodeState } from './rules.js';
 import { levelLayout } from './tree-layout.js';
@@ -114,29 +114,33 @@ function route(a, b, grid, X, gap, merge) {
   return [start, [X(a.x), y1], [X(lane), y1], [X(lane), y2], [X(b.x), y2], end];
 }
 
+function measureLane(laneEl, ctx) {
+  const lane = ctx.lanes.find((l) => l.id === laneEl.dataset.lane);
+  const body = laneEl.querySelector('.lane-body');
+  const base = body.getBoundingClientRect();
+  const cs = getComputedStyle(body);
+  const left = parseFloat(cs.paddingLeft);
+  const colW = (body.clientWidth - left - parseFloat(cs.paddingRight)) / lane.grid.cols;
+  const spot = new Map();
+  body.querySelectorAll('.tnode').forEach((el) => {
+    const bub = el.querySelector('.bub').getBoundingClientRect();
+    const whole = el.getBoundingClientRect();
+    spot.set(el.dataset.node, { ...lane.grid.place.get(el.dataset.node), top: bub.top - base.top - 3, bottom: whole.bottom - base.top + 1 });
+  });
+  return { lane, body, left, colW, spot, w: body.clientWidth, h: body.clientHeight };
+}
+
 function drawEdges(board, ctx) {
   const owned = new Set(ctx.me.nodes);
-  board.querySelectorAll('.lane').forEach((laneEl) => {
-    const lane = ctx.lanes.find((l) => l.id === laneEl.dataset.lane);
-    const body = laneEl.querySelector('.lane-body');
-    const svg = body.querySelector('.edges');
-    const base = body.getBoundingClientRect();
-    const cs = getComputedStyle(body);
-    const left = parseFloat(cs.paddingLeft);
-    const colW = (body.clientWidth - left - parseFloat(cs.paddingRight)) / lane.grid.cols;
+  const measured = [...board.querySelectorAll('.lane')].map((el) => measureLane(el, ctx));
+  for (const { lane, body, left, colW, spot, w, h } of measured) {
     const X = (u) => left + (u + 0.5) * colW;
-    const spot = new Map();
     const tops = [];
     const bottoms = [];
-    body.querySelectorAll('.tnode').forEach((el) => {
-      const bub = el.querySelector('.bub').getBoundingClientRect();
-      const whole = el.getBoundingClientRect();
-      const p = lane.grid.place.get(el.dataset.node);
-      const s = { ...p, top: bub.top - base.top - 3, bottom: whole.bottom - base.top + 1 };
-      spot.set(el.dataset.node, s);
-      tops[p.row] = Math.min(tops[p.row] ?? Infinity, s.top);
-      bottoms[p.row] = Math.max(bottoms[p.row] ?? -Infinity, s.bottom);
-    });
+    for (const s of spot.values()) {
+      tops[s.row] = Math.min(tops[s.row] ?? Infinity, s.top);
+      bottoms[s.row] = Math.max(bottoms[s.row] ?? -Infinity, s.bottom);
+    }
     const gap = (r) => (bottoms[r] + tops[r + 1]) / 2;
     const paths = { off: [], next: [], on: [] };
     const into = new Map();
@@ -149,10 +153,11 @@ function drawEdges(board, ctx) {
       const cls = owned.has(e.to) && owned.has(e.from) ? 'on' : owned.has(e.from) && (st === 'buyable' || st === 'expensive') ? 'next' : 'off';
       paths[cls].push(`<path class="${cls}" d="${roundPath(route(a, b, lane.grid, X, gap, into.get(e.to) > 1))}"/>`);
     }
-    svg.setAttribute('width', body.clientWidth);
-    svg.setAttribute('height', body.clientHeight);
+    const svg = body.querySelector('.edges');
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
     svg.innerHTML = [...paths.off, ...paths.next, ...paths.on].join('');
-  });
+  }
 }
 
 function trackChips(host, board) {
@@ -204,8 +209,10 @@ export function wireTree(root, ctx, { buy }) {
     });
     board.addEventListener('scroll', () => { ctx.treeScroll = { ...ctx.treeScroll, [level]: board.scrollLeft }; }, { passive: true });
   };
-  renderTabs(root.querySelector('#tree-tabs'), levels.map((l) => ({ id: l, label: LEVEL_NAME[l], className: 'lv-' + l })),
+  const start = () => renderTabs(root.querySelector('#tree-tabs'), levels.map((l) => ({ id: l, label: LEVEL_NAME[l], className: 'lv-' + l })),
     ctx.treeLevel || ctx.me.player.level || 'prep', show, { label: 'Tree level', panelId: 'tree-host', className: 'sub' });
+  if (ctx.treeReady) start();
+  else whenNear(host, () => { ctx.treeReady = true; start(); }, '600px', false);
   host.addEventListener('click', (e) => {
     const jump = e.target.closest('[data-jump]');
     if (jump) {

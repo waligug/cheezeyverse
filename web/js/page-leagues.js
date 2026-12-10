@@ -3,20 +3,20 @@ import { html, mount, raw, runPage } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
-import { LEVELS, oneDecimal, pct, playerLink, teamCell, teamName } from './lib/format.js';
+import { LEVELS, oneDecimal, pct, playerLink, rankMark, teamCell, teamName } from './lib/format.js';
 
 const app = document.getElementById('app');
 initShell('leagues.html');
 
 function standingsView(host, standings, teams) {
   const leader = standings.teams[0];
-  const rows = standings.teams.map((r) => ({
-    ...r, gb: ((leader.w - r.w) + (r.l - leader.l)) / 2, diff: r.ppg - r.opp_ppg,
+  const rows = standings.teams.map((r, i) => ({
+    ...r, place: i + 1, gb: ((leader.w - r.w) + (r.l - leader.l)) / 2, diff: r.ppg - r.opp_ppg,
   }));
   createTable(host, {
     caption: 'Standings', rows, sortKey: 'pct',
     columns: [
-      { key: 'team', label: 'Team', render: (r) => teamCell(teams, r.team), sortValue: (r) => teamName(teams, r.team), strong: true },
+      { key: 'team', label: 'Team', render: (r) => html`${rankMark(r.place)}${teamCell(teams, r.team)}`, sortValue: (r) => teamName(teams, r.team), strong: true },
       { key: 'w', label: 'W' }, { key: 'l', label: 'L' },
       { key: 'pct', label: 'PCT', render: (r) => pct(r.pct) },
       { key: 'gb', label: 'GB', render: (r) => (r.gb ? r.gb.toFixed(1) : '-') },
@@ -57,7 +57,7 @@ function leadersView(host, leaders, teams, friends) {
       caption: cat.label, rows: cat.rows.map((r, i) => ({ ...r, rank: i + 1 })), sortKey: null,
       rowClass: (r) => (friends.has(r.player_id) ? 'mine' : ''),
       columns: [
-        { key: 'name', label: 'Player', render: (r) => html`<span class="rank-n">${r.rank}</span>${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
+        { key: 'name', label: 'Player', render: (r) => html`${rankMark(r.rank)}${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
         { key: 'team', label: 'Team', left: true, render: (r) => teams[r.team]?.abbrev || r.team },
         { key: 'value', label: cat.label.slice(0, 3).toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
       ],

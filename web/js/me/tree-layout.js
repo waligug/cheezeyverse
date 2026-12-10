@@ -87,7 +87,7 @@ function cost(edges, lay) {
   const spans = edges.map((e) => ({ e, a: lay.place.get(e.from), b: lay.place.get(e.to) }));
   const segs = spans.map(({ a, b }) => segments(a, b));
   const byRow = new Map();
-  for (const v of lay.place.values()) byRow.set(v.row, [...(byRow.get(v.row) || []), v.x]);
+  for (const v of lay.place.values()) { if (!byRow.has(v.row)) byRow.set(v.row, []); byRow.get(v.row).push(v.x); }
   const clear = (u, a, b) => { for (let r = a.row + 1; r < b.row; r++) if ((byRow.get(r) || []).some((x) => Math.abs(x - u) < 0.5)) return false; return true; };
   for (const { a, b } of spans) {
     long += b.row - a.row - 1;

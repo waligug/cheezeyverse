@@ -1,5 +1,5 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js';
-import { html, mount, runPage } from './lib/dom.js';
+import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
@@ -81,7 +81,7 @@ function showList(view, data, id) {
     <div class="pr-list">${v.rows.map(v.render)}</div>`);
   view.querySelectorAll('[data-av]').forEach((node) => {
     const r = v.rows[Number(node.dataset.av)];
-    mountSprite(node, r.avatar || null, { size: 44, crop: 'bust', seed: r.name, name: r.name });
+    whenNear(node, () => { if (node.isConnected) mountSprite(node, r.avatar || null, { size: 44, crop: 'bust', seed: r.name, name: r.name }); });
   });
 }
 

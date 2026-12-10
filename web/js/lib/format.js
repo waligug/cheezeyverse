@@ -60,3 +60,11 @@ export function dateTime(iso) {
   if (!iso) return '-';
   return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
+
+export function rankMark(n, cls = 'rank-n') {
+  return n <= 3 ? html`<span class="${cls} orb o${n}" style="--o:26px"><b>${n}</b></span>` : html`<span class="${cls}">${n}</span>`;
+}
+
+export function ovrTier(v) {
+  return v >= 80 ? 'gold' : v >= 70 ? 'silver' : v >= 60 ? 'bronze' : 'plain';
+}

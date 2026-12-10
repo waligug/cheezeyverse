@@ -16,7 +16,7 @@ function controls(status) {
     <div class="admin-actions">
       ${status.sims_paused ? html`<button class="btn small green" type="button" data-act="resume">Resume sims</button>`
         : html`<button class="btn small" type="button" data-act="pause">Pause sims</button>`}
-      <button class="btn small cheddar" type="button" data-act="run">Run now</button>
+      <button class="btn small go" type="button" data-act="run">Run now</button>
     </div>${asked}<p id="msg" class="muted" role="status" style="margin:0"></p>`;
 }
 

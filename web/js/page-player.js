@@ -1,8 +1,8 @@
 import { getJson, loadUniverse, param } from './lib/data.js';
-import { html, mount, raw, runPage } from './lib/dom.js';
+import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { createTable } from './lib/table.js';
-import { height, levelBadge, oneDecimal, pct, pixelLevel, ratingLabel, teamName, LEVELS } from './lib/format.js';
+import { height, levelBadge, oneDecimal, ovrTier, pct, pixelLevel, ratingLabel, teamName, LEVELS } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 import { lineChart } from './charts/line.js';
 import { delta, meter, sparkline } from './charts/mini.js';
@@ -76,6 +76,7 @@ function ratingSnapshots(player, seasons) {
 }
 
 function hero(player, team, teams, latest, career) {
+  const ovr = player.ratings && Object.keys(player.ratings).length ? overall(player.ratings) : null;
   const facts = [
     [player.pos, 'Pos'], [height(player.height), 'Height'], [player.weight ? player.weight + ' lb' : '-', 'Weight'], [player.age ?? '-', 'Age'],
   ];
@@ -90,8 +91,10 @@ function hero(player, team, teams, latest, career) {
       </button>
     </div>
     <div class="pcard-body">
+      <div class="ph-top"><div>
       <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
-      <h1>${player.name}</h1>
+      <h1>${player.name}</h1></div>
+      ${ovr != null ? html`<span class="orb ${ovrTier(ovr)}" role="img" aria-label="Overall ${ovr}"><b>${ovr}</b><small>OVR</small></span>` : ''}</div>
       <p class="ph-team">${teamName(teams, player.team)}</p>
       <ul class="ph-facts">${facts.map(([v, l]) => html`<li><b>${v}</b><span>${l}</span></li>`)}</ul>
       ${player.bio || player.hometown ? html`<p class="ph-bio">${player.bio || ''} ${player.hometown ? html`<span class="muted">From ${player.hometown}.</span>` : ''}</p>` : ''}
@@ -142,7 +145,7 @@ function ratingsHtml(player, snaps) {
   const groupVal = (r, keys) => Math.round(keys.reduce((s, k) => s + (r[k] || 0), 0) / keys.length);
   const all = Object.entries({ ...player.ratings, ...player.tendencies });
   return html`<div class="panel-title"><h2 id="h-rate">Ratings</h2>
-      <span class="ovr"><b>${ovr}</b> OVR ${first ? delta(ovr, overall(first), { digits: 0 }) : ''}</span></div>
+      <span class="ovr"><span class="orb ${ovrTier(ovr)}" aria-hidden="true"><b>${ovr}</b></span><span class="sr-only">${ovr}</span> OVR ${first ? delta(ovr, overall(first), { digits: 0 }) : ''}</span></div>
     ${snaps.length > 1 ? html`<p class="chart-cap">Overall by season</p><div class="lc-wrap small" id="ovr-chart"></div>` : ''}
     <ul class="groups">${GROUPS.map(([label, keys]) => {
       const v = groupVal(now, keys);
@@ -303,14 +306,15 @@ runPage(app, async () => {
     };
   }
   paint();
-  drawChart();
+  const arcBox = document.getElementById('arc-chart');
+  if (arcBox) whenNear(arcBox, () => drawChart(), '200px');
 
   const ovrBox = document.getElementById('ovr-chart');
   if (ovrBox) {
-    lineChart(ovrBox, {
+    whenNear(ovrBox, () => lineChart(ovrBox, {
       points: snaps.map((s) => ({ label: short(s.season), value: overall(s.ratings), level: s.level })),
       format: (v) => String(Math.round(v)), height: 130, floorZero: false, label: 'Overall rating by season',
-    });
+    }), '200px');
   }
 
   details?.addEventListener('toggle', () => {
