@@ -31,6 +31,15 @@ def probe_labels(surface) -> dict[str, str]:
     return {name: surface.button_text(point) for name, point in GRID.items()}
 
 
+def read_label(surface, point, wait: float = 3.0) -> str:
+    deadline = CLOCK.monotonic() + wait
+    label = surface.button_text(point)
+    while not label and CLOCK.monotonic() < deadline:
+        CLOCK.sleep(0.25)
+        label = surface.button_text(point)
+    return label
+
+
 @dataclass
 class ProbeResult:
     name: str
@@ -52,7 +61,7 @@ def probe_click(surface, name: str, timeout: float = simwatch.SIM_TO_PLAYOFFS_LI
     point = GRID.get(name)
     if point is None:
         raise FastPathDisabled(f"unknown probe target {name!r}; known: {sorted(GRID)}")
-    label = surface.button_text(point)
+    label = read_label(surface, point)
     started = CLOCK.monotonic()
     watch, error = simwatch.SimWatch(name), ""
     try:

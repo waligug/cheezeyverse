@@ -65,3 +65,18 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def test_read_label_waits_out_a_blank_first_read():
+    from cv.driver import fast_paths
+    reads = iter(["", "", "SIMPRESEASON"])
+
+    class S:
+        def button_text(self, point):
+            return next(reads)
+
+    assert fast_paths.read_label(S(), (0, 0)) == "SIMPRESEASON"
+
+
+if __name__ == "__main__":
+    test_read_label_waits_out_a_blank_first_read()
