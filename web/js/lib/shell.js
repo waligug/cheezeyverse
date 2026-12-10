@@ -39,6 +39,7 @@ function backTarget() {
   const path = location.pathname.split('/').pop() || 'index.html';
   const q = new URLSearchParams(location.search);
   if (path === 'player.html') return ['players.html', 'Players'];
+  if (path === 'team.html') return ['leagues.html' + (q.get('league') ? '?league=' + q.get('league') : ''), 'Standings'];
   if (path === 'leagues.html' && q.get('game')) return ['leagues.html?league=' + (q.get('league') || '') + '&tab=schedule', 'Schedule'];
   return null;
 }

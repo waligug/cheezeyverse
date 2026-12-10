@@ -254,3 +254,5 @@ input[type="search"]:focus, input[type="text"]:focus, select:focus { outline: no
 @media (max-width: 600px), (pointer: coarse) {
   .btn.small, .seg button, .head-join, select, .field input { min-height: 44px; }
 }
+a.tlink { color: inherit; }
+a.tlink:hover { color: var(--sky-6); }

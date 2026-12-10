@@ -19,10 +19,10 @@
 .game-row b { color: var(--ink); font-weight: 800; }
 .game-list > :nth-child(even) { background: var(--row-alt); }
 .sched-hint { margin: 0 0 var(--s-2); font-size: .85rem; }
-a.game-row:hover { color: var(--ink); text-decoration: none; background: var(--sel); box-shadow: inset 0 0 0 1px var(--sel-edge); }
+.game-row.has-box:hover { background: var(--sel); box-shadow: inset 0 0 0 1px var(--sel-edge); }
 .game-row .sc { font-weight: 800; text-align: right; color: var(--ink-2); }
-a.game-row .sc { color: var(--sky-5); }
-a.game-row .sc::after { content: " \203A"; color: var(--ink-3); }
+.game-row a.sc { display: inline-flex; align-items: center; min-height: 44px; margin: -8px -10px -8px 0; padding: 0 10px; color: var(--sky-5); }
+.game-row a.sc::after { content: "\00a0\203A"; color: var(--ink-3); }
 .game-row .at { color: var(--ink-3); font-weight: 700; }
 .day-label { margin: var(--s-4) 0 4px; }
 .day-label:first-child, .sched-hint + .day-label { margin-top: 0; }
@@ -483,3 +483,11 @@ a.lb-name:hover .go, a.lb-name:focus-visible .go { opacity: 1; transform: none; 
   .draft-bar #expand-all { position: absolute; right: 0; top: calc(100% + var(--s-2)); }
   .draft-bar:has(#expand-all:not([hidden])) + #view > .list-head { min-height: 44px; align-content: center; padding-right: 124px; }
 }
+a.pr-team, a.pl-team { position: relative; }
+a.pr-team:hover, a.pl-team:hover { color: #fff; text-decoration: none; filter: brightness(1.12); }
+a.pr-team::after { content: ""; position: absolute; inset: -8px -6px; }
+a.pl-team::after { content: ""; position: absolute; inset: -6px -2px; }
+.ph-team .tlink { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+.journey .tlink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.journey li:has(.tlink:hover) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lv) 60%, white); }
+.pl-path .tlink { color: var(--ink); }

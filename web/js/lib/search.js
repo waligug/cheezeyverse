@@ -1,6 +1,6 @@
 import { getJson, loadUniverse } from './data.js';
 import { html, mount, raw } from './dom.js';
-import { LEVELS } from './format.js';
+import { LEVELS, teamHref } from './format.js';
 
 const GO = raw('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 
@@ -38,7 +38,7 @@ async function loadItems() {
       hay: p.name + ' ' + (t ? t.city + ' ' + t.nickname + ' ' + t.abbrev : p.team), boost: p.friend ? 0.5 : 0 };
   });
   const teamItems = universe.leagues.flatMap((l) => l.teams.map((t) => ({ kind: 'Team', label: t.city + ' ' + t.nickname,
-    sub: (LEVELS[l.key] || l.name) + ' standings', level: l.key, color: t.color, href: 'leagues.html?league=' + l.key,
+    sub: (LEVELS[l.key] || l.name) + ' team' + (t.arena ? ' · ' + t.arena : ''), level: l.key, color: t.color, href: teamHref(t.id, l.key),
     hay: t.city + ' ' + t.nickname + ' ' + t.abbrev + ' ' + (t.arena || ''), boost: 0 })));
   const pageItems = PAGES.map(([label, href, sub, words]) => ({ kind: 'Page', label, sub, href, hay: label + ' ' + words, boost: 0 }));
   return [...players, ...teamItems, ...pageItems];

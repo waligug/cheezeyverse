@@ -4,7 +4,7 @@ import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
 import { leadersBoard } from './stats/leaders.js';
-import { LEVELS, oneDecimal, pct, playerLink, rankMark, teamCell, teamName } from './lib/format.js';
+import { LEVELS, oneDecimal, pct, playerLink, rankMark, teamAbbr, teamCell, teamLink, teamName } from './lib/format.js';
 
 const app = document.getElementById('app');
 initShell('leagues.html');
@@ -33,12 +33,10 @@ function standingsView(host, standings, teams) {
 function gameRow(game, league, teams) {
   const final = game.status === 'final';
   const won = (side) => final && game[side + '_score'] > game[(side === 'home' ? 'away' : 'home') + '_score'];
-  const side = (s) => (won(s) ? html`<b>${teamName(teams, game[s])}</b>` : teamName(teams, game[s]));
-  const inner = html`<span>${side('away')} <span class="at">at</span> ${side('home')}</span>
-    <span class="sc num">${final ? game.away_score + '-' + game.home_score : ''}</span>`;
-  return game.has_box
-    ? html`<a class="game-row" href="leagues.html?league=${league}&game=${game.id}">${inner}</a>`
-    : html`<div class="game-row">${inner}</div>`;
+  const side = (s) => (won(s) ? html`<b>${teamLink(teams, game[s])}</b>` : teamLink(teams, game[s]));
+  const score = final ? game.away_score + '-' + game.home_score : '';
+  return html`<div class="game-row ${game.has_box ? 'has-box' : ''}"><span>${side('away')} <span class="at">at</span> ${side('home')}</span>
+    ${game.has_box ? html`<a class="sc num" href="leagues.html?league=${league}&game=${game.id}" aria-label="Box score, ${teamName(teams, game.away)} ${game.away_score}, ${teamName(teams, game.home)} ${game.home_score}">${score}</a>` : html`<span class="sc num">${score}</span>`}</div>`;
 }
 
 function scheduleView(host, schedule, league, teams) {
@@ -61,7 +59,7 @@ function leadersView(host, leaders, teams, friends) {
       rowClass: (r) => (friends.has(r.player_id) ? 'mine' : ''),
       columns: [
         { key: 'name', label: 'Player', render: (r) => html`${rankMark(r.rank)}${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
-        { key: 'team', label: 'Team', left: true, render: (r) => teams[r.team]?.abbrev || r.team },
+        { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
         { key: 'value', label: ({ pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'STL', blk: 'BLK', tpm: '3PM', fg_pct: 'FG%' })[cat.key] || cat.key.toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
       ],
     });
@@ -94,7 +92,7 @@ async function boxView(gameId, league, teams) {
     return;
   }
   const homeWon = game.home_score > game.away_score;
-  const quarterRow = (side) => html`<tr><td class="left">${teams[game[side]]?.abbrev}</td>${game.quarters[side].map((q) => html`<td>${q}</td>`)}<td><b>${game[side + '_score']}</b></td></tr>`;
+  const quarterRow = (side) => html`<tr><td class="left">${teamAbbr(teams, game[side])}</td>${game.quarters[side].map((q) => html`<td>${q}</td>`)}<td><b>${game[side + '_score']}</b></td></tr>`;
   mount(app, html`
     <a class="back-link" href="leagues.html?league=${league}&tab=schedule">Back to ${LEVELS[league]} schedule</a>
     <section class="panel" aria-label="Final score">
@@ -107,8 +105,8 @@ async function boxView(gameId, league, teams) {
       <div class="table-wrap quarters"><table class="data"><thead><tr><th class="left">Team</th>${game.quarters.home.map((_, i) => html`<th>${i < 4 ? 'Q' + (i + 1) : 'OT'}</th>`)}<th>T</th></tr></thead>
       <tbody>${quarterRow('away')}${quarterRow('home')}</tbody></table></div>
     </section>
-    <section class="panel flush"><div class="panel-title"><h2>${teamName(teams, game.away)}</h2></div><div id="box-away"></div></section>
-    <section class="panel flush"><div class="panel-title"><h2>${teamName(teams, game.home)}</h2></div><div id="box-home"></div></section>`);
+    <section class="panel flush"><div class="panel-title"><h2>${teamLink(teams, game.away)}</h2></div><div id="box-away"></div></section>
+    <section class="panel flush"><div class="panel-title"><h2>${teamLink(teams, game.home)}</h2></div><div id="box-home"></div></section>`);
   boxTable(document.getElementById('box-away'), game.box.away, teamName(teams, game.away) + ' box score');
   boxTable(document.getElementById('box-home'), game.box.home, teamName(teams, game.home) + ' box score');
 }

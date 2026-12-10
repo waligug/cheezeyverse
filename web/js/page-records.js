@@ -2,7 +2,7 @@ import { getJson, loadUniverse, param, setParams } from './lib/data.js';
 import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
-import { honor, levelBadge, oneDecimal } from './lib/format.js';
+import { honor, levelBadge, oneDecimal, teamHref } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
@@ -58,14 +58,15 @@ function seasonRecords(view, records) {
 function teamDots(list) {
   return (list || []).map((id) => {
     const t = teams[id];
-    return html`<span class="pl-team" style="--c:${t?.color || 'var(--ink-3)'}" title="${t ? t.city + ' ' + t.nickname : id}">${t?.abbrev || id}</span>`;
+    return t ? html`<a class="pl-team" href="${teamHref(id, t.league)}" style="--c:${t.color}" title="${t.city} ${t.nickname}">${t.abbrev}</a>`
+      : html`<span class="pl-team" style="--c:var(--ink-3)">${id}</span>`;
   });
 }
 
 function plaque(m, i) {
   const c = m.career || {};
   const line = [['PTS', c.pts], ['REB', c.reb], ['AST', c.ast]].filter(([, v]) => v != null);
-  const teamNames = (m.teams || []).map((id) => (teams[id] ? teams[id].city + ' ' + teams[id].nickname : id));
+  const teamNames = (m.teams || []).map((id) => (teams[id] ? html`<a class="tlink" href="${teamHref(id, teams[id].league)}" tabindex="-1">${teams[id].city} ${teams[id].nickname}</a>` : id));
   return html`<article class="plaque" style="--i:${i}">
     <div class="plaque-inner">
       <div class="face front">

@@ -1,5 +1,5 @@
 import { html } from './lib/dom.js';
-import { levelBadge, oneDecimal, LEVELS } from './lib/format.js';
+import { levelBadge, oneDecimal, LEVELS, teamAbbr } from './lib/format.js';
 import { iconUrl } from './me/ui.js';
 
 export const COUNT_KEYS = ['mpg', 'pts', 'reb', 'oreb', 'dreb', 'ast', 'stl', 'blk', 'tov', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta'];
@@ -67,7 +67,7 @@ export function bestsHtml(seasons, sel, mode, teams) {
     if (!picked) {
       return html`<li class="best lv-${top.level}"><span class="best-ic"><img src="${iconUrl(b.icon)}" alt="" width="20" height="20"></span>
         <span class="best-label">${b.label}</span><b class="best-val num">${fmt(top[b.key])}</b>
-        <span class="best-when">${top.season} ${levelBadge(top.level)} ${teams[top.team]?.abbrev || top.team || ''}</span></li>`;
+        <span class="best-when">${top.season} ${levelBadge(top.level)} ${top.team ? teamAbbr(teams, top.team) : ''}</span></li>`;
     }
     const v = picked[b.key];
     const rank = pool.filter((r) => r[b.key] > v).length + 1;

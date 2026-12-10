@@ -1,5 +1,5 @@
 import { html, mount } from '../lib/dom.js';
-import { rankMark } from '../lib/format.js';
+import { rankMark, teamAbbr } from '../lib/format.js';
 import { decode, gameScore, trueShooting } from './calc.js';
 
 export const LEADER_STATS = [
@@ -42,7 +42,7 @@ function rowHtml(p, i, def, mode, teams, top) {
   const w = top > 0 ? Math.max(2, (p.value / top) * 100) : 0;
   return html`<li class="${p.friend ? 'is-friend' : ''}">
     ${rankMark(i + 1, 'ldr-rank')}
-    <span class="ldr-who">${name}<span class="ldr-meta">${teams[p.team]?.abbrev || p.team} <span class="dotsep"></span> ${p.pos} <span class="dotsep"></span> ${p.gp} GP${p.friend ? html` <span class="badge friend">Friend</span>` : ''}</span></span>
+    <span class="ldr-who">${name}<span class="ldr-meta">${teamAbbr(teams, p.team)} <span class="dotsep"></span> ${p.pos} <span class="dotsep"></span> ${p.gp} GP${p.friend ? html` <span class="badge friend">Friend</span>` : ''}</span></span>
     <b class="ldr-val">${valueText(def, mode, p.value)}</b>
     <span class="ldr-bar" style="--w:${w.toFixed(1)}%" aria-hidden="true"></span></li>`;
 }

@@ -3,7 +3,7 @@ import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
-import { height, oneDecimal, rankMark, ratingLabel, teamName } from './lib/format.js';
+import { height, oneDecimal, rankMark, ratingLabel, teamHref, teamLink } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 import { meter } from './charts/mini.js';
 
@@ -12,8 +12,8 @@ initShell('draft.html');
 
 let teams = {};
 let expandAll = false;
-const abbr = (id) => teams[id]?.abbrev || id;
-const school = (id) => teams[id]?.city || id;
+const school = (id) => teamLink(teams, id, teams[id]?.city || id);
+const route = (from, to, a, b) => html`<p class="pr-route"><span class="badge lv-${a}">${teamLink(teams, from)}</span> <span aria-hidden="true">&rarr;</span> <span class="badge lv-${b}">${teamLink(teams, to)}</span></p>`;
 const pctText = (v) => (v == null ? '-' : (v * 100).toFixed(1) + '%');
 
 function nameOf(r) {
@@ -66,13 +66,13 @@ const VIEWS = {
     lead: rankMark(r.rank, 'pr-rank'), sub: html`${r.pos} <span class="dotsep"></span> ${height(r.height)} <span class="dotsep"></span> ${school(r.from)}`,
     side: gradeChip(r.grade), cls: 'lv-college' }) }),
   results: (d) => ({ title: 'Draft results, season ' + d.results_season, note: 'Who went where.', rows: d.results, render: (r, i) => row(r, i, {
-    lead: html`<span class="pr-pick"><small>R${r.round}</small>${r.pick}</span>`, sub: html`${r.pos} <span class="dotsep"></span> to ${teamName(teams, r.team)}`,
-    side: html`<span class="pr-team" style="--c:${teams[r.team]?.color || 'var(--ink-3)'}">${abbr(r.team)}</span>`, cls: 'lv-pro', style: '--tc:' + (teams[r.team]?.color || 'var(--pro)'),
-    extra: html`<p class="pr-route"><span class="badge lv-college">${teamName(teams, r.from)}</span> <span aria-hidden="true">&rarr;</span> <span class="badge lv-pro">${teamName(teams, r.team)}</span></p>` }) }),
+    lead: html`<span class="pr-pick"><small>R${r.round}</small>${r.pick}</span>`, sub: html`${r.pos} <span class="dotsep"></span> <span>to ${teamLink(teams, r.team)}</span>`,
+    side: teams[r.team] ? html`<a class="pr-team" href="${teamHref(r.team, teams[r.team].league)}" style="--c:${teams[r.team].color}" aria-label="${teams[r.team].city} ${teams[r.team].nickname} team page">${teams[r.team].abbrev}</a>` : html`<span class="pr-team" style="--c:var(--ink-3)">${r.team}</span>`, cls: 'lv-pro', style: '--tc:' + (teams[r.team]?.color || 'var(--pro)'),
+    extra: route(r.from, r.team, 'college', 'pro') }) }),
   signing: (d) => ({ title: 'Signing day', note: 'Prep seniors picking their college.', rows: d.signing_day, render: (r, i) => row(r, i, {
-    lead: html`<span class="pr-rank">${i + 1}</span>`, sub: html`${r.pos} <span class="dotsep"></span> ${school(r.from)} to ${teams[r.to]?.city || r.to}`,
+    lead: html`<span class="pr-rank">${i + 1}</span>`, sub: html`${r.pos} <span class="dotsep"></span> <span>${school(r.from)} to ${school(r.to)}</span>`,
     side: stars(r.stars || 3), cls: 'lv-prep',
-    extra: html`<p class="pr-route"><span class="badge lv-prep">${teamName(teams, r.from)}</span> <span aria-hidden="true">&rarr;</span> <span class="badge lv-college">${teamName(teams, r.to)}</span></p>` }) }),
+    extra: route(r.from, r.to, 'prep', 'college') }) }),
 };
 
 function showList(view, data, id) {

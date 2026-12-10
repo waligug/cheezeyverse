@@ -41,10 +41,24 @@ export function teamName(teams, id) {
   return team ? team.city + ' ' + team.nickname : id;
 }
 
+export function teamHref(id, league = '') {
+  return 'team.html?team=' + encodeURIComponent(id) + (league ? '&league=' + encodeURIComponent(league) : '');
+}
+
+export function teamLink(teams, id, label = null, cls = 'tlink') {
+  const team = teams[id];
+  if (!team) return label ?? id ?? '';
+  return html`<a class="${cls}" href="${teamHref(id, team.league)}">${label ?? team.city + ' ' + team.nickname}</a>`;
+}
+
+export function teamAbbr(teams, id, cls = 'tlink') {
+  return teamLink(teams, id, teams[id]?.abbrev || id, cls);
+}
+
 export function teamCell(teams, id) {
   const team = teams[id];
   if (!team) return raw(id);
-  return html`<span class="team-dot" style="background:${team.color}"></span>${team.city} ${team.nickname}`;
+  return html`<span class="team-dot" style="background:${team.color}"></span>${teamLink(teams, id)}`;
 }
 
 export function playerLink(id, name, friend = false) {

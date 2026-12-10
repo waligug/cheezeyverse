@@ -1,6 +1,6 @@
 import { html, mount, raw, whenNear } from '../lib/dom.js';
 import { createTable } from '../lib/table.js';
-import { LEVELS, levelBadge } from '../lib/format.js';
+import { LEVELS, levelBadge, teamAbbr, teamLink } from '../lib/format.js';
 import { delta } from '../charts/mini.js';
 import { gameChart, stackBar } from '../charts/games.js';
 import { advanced, decode, gameScore, per36, perGame, rolling, seasonAdvanced, splitGroups, sum } from './calc.js';
@@ -72,7 +72,7 @@ function seasonTable(host, seasons, teams) {
     rowClass: (r) => 'lv-' + r.level,
     columns: [
       { key: 'season', label: 'Season', render: (r) => html`${r.season} ${levelBadge(r.level)}` },
-      { key: 'team', label: 'Team', left: true, render: (r) => teams[r.team]?.abbrev || r.team },
+      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
       { key: 'ts', label: 'TS%', render: (r) => pct1(r.ts) }, { key: 'efg', label: 'eFG%', render: (r) => pct1(r.efg) },
       { key: 'astTo', label: 'AST/TO', render: (r) => two(r.astTo) }, { key: 'gmsc', label: 'GmSc', render: (r) => one(r.gmsc), strong: true },
       { key: 'p36', label: 'PTS/36', render: (r) => one(r.p36) }, { key: 'tpRate', label: '3PA rate', render: (r) => pct1(r.tpRate) },
@@ -135,7 +135,7 @@ function logShell(player, games, teams) {
   if (!games.length) return html`<p class="muted">No box scores yet this season.</p>`;
   const log = player.game_log;
   const highs = Object.entries(player.game_highs || {}).filter(([, h]) => h.season === log.season && h.level === log.level);
-  return html`<p class="adv-sub">${log.season} ${LEVELS[log.level]}${teams[player.team] ? html`<span class="dotsep"></span>${teams[player.team].nickname}` : ''}<span class="dotsep"></span>${games.length} games</p>
+  return html`<p class="adv-sub">${log.season} ${LEVELS[log.level]}${teams[player.team] ? html`<span class="dotsep"></span>${teamLink(teams, player.team, teams[player.team].nickname)}` : ''}<span class="dotsep"></span>${games.length} games</p>
     <div class="log-top"><div class="seg" role="radiogroup" aria-label="Stat to chart" id="log-stat">${LOG_STATS.map((s, i) => html`
       <button type="button" role="radio" aria-checked="${i === 0}" data-k="${s.key}" title="${s.long}">${s.label}</button>`)}</div></div>
     <div class="gc-wrap" id="log-chart"></div>
@@ -150,7 +150,7 @@ function isHigh(player, g, key) {
   return h && h.g === g.g && h.v === g[key];
 }
 
-function logTable(host, player, games, all, league) {
+function logTable(host, player, games, all, league, teams) {
   const shown = all ? [...games].reverse() : games.slice(-10).reverse();
   const cell = (key) => (g) => (isHigh(player, g, key) ? html`<span class="hi" title="Career high">${g[key]}</span>` : g[key]);
   const pair = (m, a) => (g) => g[m] + '-' + g[a];
@@ -159,7 +159,7 @@ function logTable(host, player, games, all, league) {
     rowClass: (g) => (g.ph === 'p' ? 'po' : ''),
     columns: [
       { key: 'day', label: 'Date', sortValue: (g) => g.day, render: (g) => shortDate(g) },
-      { key: 'opp', label: 'Opp', left: true, render: (g) => html`<span class="muted">${g.home ? 'vs' : 'at'}</span> ${g.opp}` },
+      { key: 'opp', label: 'Opp', left: true, render: (g) => html`<span class="muted">${g.home ? 'vs' : 'at'}</span> ${teamAbbr(teams, g.opp)}` },
       { key: 'tm', label: 'Result', left: true, sortValue: (g) => g.tm - g.op, render: (g) => html`<a class="res ${g.tm > g.op ? 'w' : 'l'}" href="leagues.html?league=${league}&game=${g.g}">${g.tm > g.op ? 'W' : 'L'} ${g.tm}-${g.op}</a>` },
       { key: 'min', label: 'MIN' }, { key: 'pts', label: 'PTS', strong: true, render: cell('pts') },
       { key: 'reb', label: 'REB', render: cell('reb') }, { key: 'ast', label: 'AST', render: cell('ast') },
@@ -173,7 +173,7 @@ function logTable(host, player, games, all, league) {
   });
 }
 
-function wireLog(body, player, games) {
+function wireLog(body, player, games, teams) {
   const chartBox = body.querySelector('#log-chart');
   const league = player.game_log.level;
   let stat = LOG_STATS[0];
@@ -197,11 +197,11 @@ function wireLog(body, player, games) {
     draw();
   };
   const tableHost = body.querySelector('#log-table');
-  logTable(tableHost, player, games, all, league);
+  logTable(tableHost, player, games, all, league, teams);
   const more = body.querySelector('#log-more');
   if (more) more.onclick = () => {
     all = !all;
-    logTable(tableHost, player, games, all, league);
+    logTable(tableHost, player, games, all, league, teams);
     more.setAttribute('aria-expanded', all);
     more.textContent = all ? 'Show last 10' : 'Show all ' + games.length + ' games';
   };
@@ -226,7 +226,7 @@ export function wireDeep(root, player, seasons, teams) {
     log: () => {
       const body = root.querySelector('#log-body');
       mount(body, logShell(player, games, teams));
-      if (games.length) wireLog(body, player, games);
+      if (games.length) wireLog(body, player, games, teams);
     },
   };
   for (const id of Object.keys(builders)) {

@@ -3,7 +3,7 @@ import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell, openSearch } from './lib/shell.js';
 import { startCountdown } from './lib/countdown.js';
 import { renderTabs } from './lib/tabs.js';
-import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark } from './lib/format.js';
+import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark, teamLink } from './lib/format.js';
 import { mountAvatar } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
@@ -92,11 +92,9 @@ function youCard(got, index, teams) {
 }
 
 function gameChip(g, teams) {
-  const side = (id, pts, won) => html`<span class="gc-team ${won ? 'won' : ''}"><i class="team-dot" style="background:${teams[id]?.color || '#999'}"></i><span>${abbr(teams, id)}</span><b class="num">${pts}</b></span>`;
-  const inner = html`<span class="gc-lv">${LEVELS[g.league]}</span>${side(g.away, g.away_score, g.away_score > g.home_score)}${side(g.home, g.home_score, g.home_score > g.away_score)}`;
-  return g.has_box
-    ? html`<li><a class="gchip lv-${g.league}" href="leagues.html?league=${g.league}&game=${g.id}" aria-label="${teams[g.away]?.nickname} ${g.away_score}, ${teams[g.home]?.nickname} ${g.home_score}. Box score">${inner}<span class="gc-box">Box</span></a></li>`
-    : html`<li><div class="gchip lv-${g.league}">${inner}</div></li>`;
+  const side = (id, pts, won) => html`<span class="gc-team ${won ? 'won' : ''}"><i class="team-dot" style="background:${teams[id]?.color || '#999'}"></i>${teamLink(teams, id, abbr(teams, id), 'tlink gc-name')}<b class="num">${pts}</b></span>`;
+  const box = g.has_box ? html`<a class="gc-box" href="leagues.html?league=${g.league}&game=${g.id}" aria-label="Box score, ${teams[g.away]?.nickname} ${g.away_score}, ${teams[g.home]?.nickname} ${g.home_score}">Box</a>` : '';
+  return html`<li><div class="gchip lv-${g.league} ${g.has_box ? 'has-box' : ''}"><span class="gc-top"><span class="gc-lv">${LEVELS[g.league]}</span>${box}</span>${side(g.away, g.away_score, g.away_score > g.home_score)}${side(g.home, g.home_score, g.home_score > g.away_score)}</div></li>`;
 }
 
 function scores(games, teams, day) {
@@ -139,7 +137,7 @@ function leagueCard(league, standings, leaders, teams, friendTeams, i) {
     <div class="panel-title"><h2 id="lg-${league.key}"><span class="lg-dot"></span>${LEVELS[league.key] || league.name}</h2><a href="leagues.html?league=${league.key}">Full table</a></div>
     <table class="h-table"><caption class="sr-only">Top five in ${league.name}</caption>
       <thead><tr><th class="left" scope="col">Team</th><th scope="col">W-L</th><th scope="col">GB</th><th scope="col">Strk</th></tr></thead>
-      <tbody>${rows.map((r, n) => html`<tr class="${friendTeams.has(r.team) ? 'has-friend' : ''}"><td class="left"><span class="tcell">${rankMark(n + 1, 'rk')}<i class="team-dot" style="background:${teams[r.team]?.color || '#999'}"></i><span class="tn">${teams[r.team] ? teams[r.team].city + ' ' + teams[r.team].nickname : r.team}</span>${friendTeams.has(r.team) ? html`<img class="h-cheese" src="img/logo.svg" width="16" height="16" alt="A friend plays here" title="A friend plays here">` : ''}</span></td>
+      <tbody>${rows.map((r, n) => html`<tr class="${friendTeams.has(r.team) ? 'has-friend' : ''}"><td class="left"><span class="tcell">${rankMark(n + 1, 'rk')}<i class="team-dot" style="background:${teams[r.team]?.color || '#999'}"></i><span class="tn">${teamLink(teams, r.team)}</span>${friendTeams.has(r.team) ? html`<img class="h-cheese" src="img/logo.svg" width="16" height="16" alt="A friend plays here" title="A friend plays here">` : ''}</span></td>
         <td class="num">${r.w}-${r.l}</td><td class="num muted">${gb(r)}</td><td class="num ${String(r.streak).startsWith('W') ? 'hot' : 'cold'}">${r.streak}</td></tr>`)}</tbody></table>
     ${cats.length ? html`<ul class="h-leaders">${cats.map(([label, r]) => html`<li><span class="caption">${label}</span>${r.player_id ? html`<a href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}</a>` : html`<span class="nl">${r.name}</span>`}<b class="num">${oneDecimal(r.value)}</b></li>`)}</ul>` : ''}
     <a class="h-foot-link" href="leagues.html?league=${league.key}&tab=leaders">All ${LEVELS[league.key] || league.name} leaders ${ARROW}</a>

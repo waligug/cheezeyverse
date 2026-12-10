@@ -65,14 +65,18 @@
 .h-strip:focus-visible { outline-offset: -2px; }
 .h-strip li { flex: none; scroll-snap-align: start; }
 .gchip { position: relative; display: grid; gap: 3px; width: 132px; padding: 8px 12px 9px; border-radius: var(--r-md); background: var(--pane-gloss), var(--pane); border: 1px solid var(--pane-edge); box-shadow: var(--glass-shadow), var(--glass-rim); color: var(--ink); font-size: .88rem; transition: transform .2s var(--spring); }
-a.gchip:hover { color: var(--ink); text-decoration: none; transform: translateY(-2px); border-color: var(--sel-edge); }
+.gchip.has-box:hover { transform: translateY(-2px); border-color: var(--sel-edge); }
 .gc-lv { font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: color-mix(in srgb, var(--lv) 65%, var(--ink)); }
 .gc-team { display: flex; align-items: center; gap: 0; color: var(--ink-3); font-weight: 700; }
 .gc-team .team-dot { width: 8px; height: 8px; }
-.gc-team span { flex: 1; }
+.gc-team .gc-name { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; min-height: 26px; }
+.gc-team .gc-name:hover { text-decoration: underline; }
 .gc-team b { font-family: var(--display); font-size: 1.05rem; line-height: 1.2; }
 .gc-team.won { color: var(--ink); font-weight: 800; }
-.gc-box { position: absolute; top: 7px; right: 10px; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--sky-5); }
+.gc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.gc-box { font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--sky-5); }
+.gc-box::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.gc-box:hover { text-decoration: none; }
 
 .h-mid { display: grid; gap: var(--s-4); margin-bottom: var(--s-5); }
 .h-mid > .panel { margin: 0; }

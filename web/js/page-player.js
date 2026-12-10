@@ -2,7 +2,7 @@ import { getJson, loadUniverse, param } from './lib/data.js';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { createTable } from './lib/table.js';
-import { height, levelBadge, oneDecimal, ovrTier, pct, pixelLevel, ratingLabel, teamName, LEVELS } from './lib/format.js';
+import { height, levelBadge, oneDecimal, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 import { lineChart } from './charts/line.js';
 import { delta, meter, sparkline } from './charts/mini.js';
@@ -51,7 +51,7 @@ function statColumns(teams, mode) {
   const p = (key, label, extra = false) => ({ key, label, extra, render: (r) => pct(r[key]) });
   return [
     { key: 'season', label: 'Season', strong: true, render: (r) => (r.level ? html`${r.season} ${levelBadge(r.level)}` : r.season) },
-    { key: 'team', label: 'Team', left: true, render: (r) => (r.team ? teams[r.team]?.abbrev || r.team : '') },
+    { key: 'team', label: 'Team', left: true, render: (r) => (r.team ? teamAbbr(teams, r.team) : '') },
     { key: 'gp', label: 'GP' }, d('pts', 'PPG'), d('reb', 'RPG'), d('ast', 'APG'), p('fg_pct', 'FG%'),
     d('mpg', 'MPG', true), d('stl', 'SPG', true), d('blk', 'BPG', true), d('tov', 'TO', true),
     d('fgm', 'FGM', true), d('fga', 'FGA', true), p('tp_pct', '3P%', true), d('tpm', '3PM', true), d('tpa', '3PA', true),
@@ -96,11 +96,11 @@ function hero(player, team, teams, latest, career) {
       <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
       <h1>${player.name}</h1></div>
       ${ovr != null ? html`<span class="orb ${ovrTier(ovr)}" role="img" aria-label="Overall ${ovr}"><b>${ovr}</b><small>OVR</small></span>` : ''}</div>
-      <p class="ph-team">${teamName(teams, player.team)}</p>
+      <p class="ph-team">${player.team ? teamLink(teams, player.team) : 'No team yet'}</p>
       <ul class="ph-facts">${facts.map(([v, l]) => html`<li><b>${v}</b><span>${l}</span></li>`)}</ul>
       ${player.bio || player.hometown ? html`<p class="ph-bio">${player.bio || ''} ${player.hometown ? html`<span class="muted">From ${player.hometown}.</span>` : ''}</p>` : ''}
       ${player.path?.length ? html`<ol class="journey" aria-label="Career path">${player.path.map((step) => html`
-        <li class="lv-${step.level}"><b>${LEVELS[step.level]}</b><span>${teams[step.team]?.nickname || step.team}</span><i class="num">${step.from}${step.to !== step.from ? '-' + String(step.to).slice(-2) : ''}</i></li>`)}</ol>` : ''}
+        <li class="lv-${step.level}"><b>${LEVELS[step.level]}</b><span>${teamLink(teams, step.team, teams[step.team]?.nickname || step.team)}</span><i class="num">${step.from}${step.to !== step.from ? '-' + String(step.to).slice(-2) : ''}</i></li>`)}</ol>` : ''}
     </div>
     ${career ? html`<dl class="pcard-back" aria-label="Career averages"><dt class="pb-title">Career</dt>${[['GP', career.gp], ['PTS', oneDecimal(career.pts)], ['REB', oneDecimal(career.reb)], ['AST', oneDecimal(career.ast)]].map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
   </section>`;
@@ -291,7 +291,7 @@ runPage(app, async () => {
           const before = rows[i - 1];
           mount(readout, html`<b class="ro-val">${fmt(metric, state.mode)(row[metric.key])}</b><span class="ro-unit">${unitOf(metric, state.mode)}</span>
             ${delta(row[metric.key], before?.[metric.key], metric.pct ? { scale: 100, suffix: '%' } : { digits: state.mode === 'tot' ? 0 : 1 })}
-            <span class="ro-ctx">${row.season} ${levelBadge(row.level)} ${teams[row.team]?.nickname || row.team || ''}</span>`);
+            <span class="ro-ctx">${row.season} ${levelBadge(row.level)} ${row.team ? teamLink(teams, row.team, teams[row.team]?.nickname || row.team) : ''}</span>`);
           if (state.sel !== i && !(state.sel === 'career' && i === seasons.length - 1)) {
             state.sel = i;
             paint();
