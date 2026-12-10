@@ -1,7 +1,7 @@
 import { html, mount, errorMessage, loadingMessage } from '../lib/dom.js?v=fe694eb2db';
-import { initShell } from '../lib/shell.js?v=ea787556e4';
+import { initShell } from '../lib/shell.js?v=15ce88bb2e';
 import { getJson, loadUniverse } from '../lib/data.js?v=852d1f1cae';
-import { initAuth } from '../lib/auth.js?v=c05ac34a5c';
+import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
 import { rpc, signIn } from '../lib/supabase.js?v=ecf5a7fe9a';
 import { loadContentFile, loadGameFile } from '../join/data.js?v=662bc2f0fb';
 import { colbyPix } from '../join/colby.js?v=a7a9e50ed3';

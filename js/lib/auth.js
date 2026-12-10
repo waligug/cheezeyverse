@@ -5,7 +5,7 @@ const DISCORD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="current
 
 const STYLE = `
 .auth-slot { position: relative; flex: none; display: flex; align-items: center; }
-.auth-slot .btn { min-height: 38px; padding: 4px 14px; font-size: .88rem; white-space: nowrap; }
+.auth-slot .btn { min-height: 38px; padding: 4px 12px; font-size: .88rem; white-space: nowrap; }
 .auth-slot .btn svg { width: 18px; height: 18px; position: relative; }
 .auth-slot .who-pill { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
 .auth-slot img { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--white); position: relative; }
@@ -50,8 +50,9 @@ export async function renderAuth(slot) {
   slot.classList.add('auth-slot');
   const { mode, session } = await initAuth();
   if (mode === 'demo') return;
+  document.documentElement.dataset.auth = session ? 'in' : 'out';
   if (!session) {
-    slot.innerHTML = `<button type="button" class="btn small" data-signin>${DISCORD}<span>Sign in<span class="long"> with Discord</span></span></button>`;
+    slot.innerHTML = `<button type="button" class="btn small" data-signin>${DISCORD}<span>Sign in</span></button>`;
     slot.querySelector('[data-signin]').addEventListener('click', signIn);
     return;
   }

@@ -82,7 +82,7 @@ export function initShell(active) {
   mount(header, html`<div class="head-in">
     ${back ? html`<a class="head-back" href="${back[0]}" data-back aria-label="Back to ${back[1]}">${icon('back')}<span>${back[1]}</span></a>` : ''}
     <a class="brand" href="index.html" aria-label="Cheezeyverse home"><img src="img/logo.svg" alt="" width="36" height="36"><span>Cheezeyverse</span></a>
-    <nav class="nav" aria-label="Main">${MAIN.map(([href, label, ic]) => html`<a href="${href}" ${cur(href, active)}>${icon(ic)}<span>${label}</span></a>`)}</nav>
+    <nav class="nav" aria-label="Main">${MAIN.map(([href, label, ic]) => html`<a href="${href}" title="${label}" ${cur(href, active)}>${icon(ic)}<span>${label}</span></a>`)}</nav>
     <div class="head-actions">
       <button type="button" class="search-btn" data-search aria-label="Search players and teams" aria-keyshortcuts="/">${icon('search')}<span class="sb-text">Search</span><kbd>/</kbd></button>
       <a class="head-join" href="join.html" ${cur('join.html', active)}>Join</a>
@@ -122,5 +122,5 @@ export function initShell(active) {
       openSearch();
     }
   });
-  import('./auth.js?v=c05ac34a5c').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
+  import('./auth.js?v=a1eaae4bca').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
 }

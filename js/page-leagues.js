@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=ea787556e4';
+import { initShell } from './lib/shell.js?v=15ce88bb2e';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { createTable } from './lib/table.js?v=3dd900454b';
 import { leadersBoard } from './stats/leaders.js?v=976a62748e';

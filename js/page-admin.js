@@ -1,8 +1,8 @@
 import { html, mount, runPage } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=ea787556e4';
+import { initShell } from './lib/shell.js?v=15ce88bb2e';
 import { createTable } from './lib/table.js?v=3dd900454b';
 import { dateTime } from './lib/format.js?v=c6f852f87c';
-import { initAuth } from './lib/auth.js?v=c05ac34a5c';
+import { initAuth } from './lib/auth.js?v=a1eaae4bca';
 import { signIn } from './lib/supabase.js?v=ecf5a7fe9a';
 import { fetchAdminStatus, pauseSims, resumeSims, runSimNow } from './lib/api.js?v=f580999086';
 

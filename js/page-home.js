@@ -1,6 +1,6 @@
 import { getJson, hasUniverse, loadUniverse } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell, openSearch } from './lib/shell.js?v=ea787556e4';
+import { initShell, openSearch } from './lib/shell.js?v=15ce88bb2e';
 import { startCountdown } from './lib/countdown.js?v=003059c6aa';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark, teamLink } from './lib/format.js?v=c6f852f87c';
@@ -13,7 +13,7 @@ const ARROW = raw('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path
 
 async function mine() {
   try {
-    const [{ loadMine }, { todoList }, { iconUrl }] = await Promise.all([import('./me/mine.js?v=981417f1d5'), import('./me/todo.js?v=9d089faeb8'), import('./me/ui.js?v=95d373b988')]);
+    const [{ loadMine }, { todoList }, { iconUrl }] = await Promise.all([import('./me/mine.js?v=5574712bad'), import('./me/todo.js?v=9d089faeb8'), import('./me/ui.js?v=95d373b988')]);
     const got = await loadMine();
     return got && { ...got, todos: todoList(got.me, got.index), iconUrl };
   } catch (error) {
@@ -24,7 +24,7 @@ async function mine() {
 
 async function signedIn() {
   try {
-    const { initAuth } = await import('./lib/auth.js?v=c05ac34a5c');
+    const { initAuth } = await import('./lib/auth.js?v=a1eaae4bca');
     return Boolean((await initAuth()).session);
   } catch {
     return false;
