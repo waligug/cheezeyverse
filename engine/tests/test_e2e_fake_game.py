@@ -238,7 +238,7 @@ def test_seasons_end_to_end():
 
 
 def test_leagues_in_different_phases_end_to_end():
-    cfg, hub, gateway, svc, clock = setup(CV_REGULAR_DAYS_PRO="40", CV_REGULAR_DAYS_COLLEGE="30")
+    cfg, hub, gateway, svc, clock = setup(CV_REGULAR_DAYS_PRO="40", CV_REGULAR_DAYS_COLLEGE="30", CV_PLAYOFF_DAYS="14")
     start = hub.uni["calendar"]["season"]
     seen = []
     for _ in range(40):
