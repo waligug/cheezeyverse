@@ -7,6 +7,7 @@ from datetime import datetime
 from ..codec import LeagueDat, POTENTIALS, RATINGS
 from ..season.calendar import CalendarState
 from ..season.constants import POTENTIAL_OF
+from ..season.populate import populate
 from .teams import team_rows
 
 RESERVE_CEILING = 15
@@ -67,9 +68,11 @@ def save_year(config):
     return datetime.now().year
 
 
-def new_universe(config, rows=None):
+def new_universe(config, rows=None, seed="cv"):
+    """FBPB3: read the three saves. ZenGM: start fresh, every team filled with generated players."""
     rows = rows or team_rows(config.repo)
-    year = save_year(config)
+    fresh = getattr(config, "engine", "fbpb3") == "zengm"
+    year = datetime.now().year if fresh else save_year(config)
     uni = {"calendar": CalendarState(season=year).to_dict(), "teams": {}, "players": {}, "slots": {},
            "ledger": {}, "journal": {}, "deals": {}, "offers": {}, "declares": [], "recorded": {}, "last_day": {},
            "db": {"sims": {}}, "outbox": {}, "events": [], "news": [], "awards_seen": [], "sim_no_global": 0}
@@ -77,10 +80,12 @@ def new_universe(config, rows=None):
         for row in rows[league.key]:
             uni["teams"][row["id"]] = team_record(row, league.key)
         path = fbpb3_save(config, league.key)
-        if path.exists():
+        if path.exists() and not fresh:
             read_league(uni, league.key, path, rows, year)
         else:
             uni["slots"][league.key] = {row["id"]: [] for row in rows[league.key]}
+    if fresh:
+        populate(uni, seed)
     return uni
 
 

@@ -28,6 +28,7 @@ def body_from_row(friend, row):
     friend["height_target"] = row.get("height_target")
     friend["growth"] = row.get("growth") or "unknown"
     friend["archetype"], friend["archetype2"] = row.get("archetype"), row.get("archetype2")
+    friend["nationality"] = row.get("nationality") or friend.get("nationality") or "US"
     return friend
 
 

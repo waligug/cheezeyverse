@@ -44,6 +44,22 @@ def career_totals(stats):
             "ft_pct": pct(stats.get("ftm", 0), stats.get("fta", 0)), "totals_are_estimates": True}
 
 
+def career_from_seasons(seasons, career):
+    """Every regular season on the page added up, across Prep, College and Pro. Keeps the league's own line if it
+    knows more games (FBPB3 saves remember seasons from before the site)."""
+    games = sum(r["gp"] for r in seasons)
+    if games <= career.get("gp", 0):
+        return career
+    total = lambda k: sum(r.get(k, 0) * r["gp"] for r in seasons)
+    made = {k: round(total(k)) for k in ("fgm", "fga", "tpm", "tpa", "ftm", "fta")}
+    return {"gp": games, "gs": sum(r.get("gs", 0) for r in seasons), "pts_total": round(total("pts")),
+            "reb_total": round(total("reb")), "ast_total": round(total("ast")), "stl_total": round(total("stl")),
+            "blk_total": round(total("blk")), "pts": round(total("pts") / games, 1), "reb": round(total("reb") / games, 1),
+            "ast": round(total("ast") / games, 1), "fg_pct": pct(made["fgm"], made["fga"]),
+            "tp_pct": pct(made["tpm"], made["tpa"]), "ft_pct": pct(made["ftm"], made["fta"]),
+            "totals_are_estimates": True}
+
+
 def stat_line(stats):
     if not stats.get("gp"):
         return "no games yet"
@@ -124,7 +140,7 @@ def build_player(ctx, fbpb_id, previous=None, log_rows=None):
     seasons = [season_row(ctx, team["id"], player["season"])] if player["season"].get("gp") else []
     out = {"id": pid, "name": player["name"], "friend": friend is not None, "level": ctx.key, "team": team["id"],
            "pos": player["pos"], "number": player["number"], "height": player["height"], "weight": player["weight"],
-           "age": player["age"], "exp": player["exp"], "college": player["college"], "hometown": player["hometown"],
+           "age": player["age"], "exp": player["exp"], "college": player["college"], "hometown": player["hometown"], "nationality": player.get("nationality", ""),
            "bio": (friend or {}).get("bio"), "avatar": (friend or {}).get("avatar"),
            "ratings": ratings, "ratings_kind": rating_kind, "grades": grades_of(player, rating_kind), "tendencies": tendencies, "potentials": potentials,
            "contract": player["contract"], "current": season_row(ctx, team["id"], player["season"]),
@@ -137,7 +153,9 @@ def build_player(ctx, fbpb_id, previous=None, log_rows=None):
                                  for r in codec["archive"]]
     out["path"] = path_history(out["seasons"])
     attach_game_log(out, ctx, log_rows, previous)
-    return merge_previous(out, previous, ctx.season)
+    out = merge_previous(out, previous, ctx.season)
+    out["career"] = career_from_seasons(out["seasons"], out["career"])
+    return out
 
 
 def index_entry(player):

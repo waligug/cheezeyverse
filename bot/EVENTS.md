@@ -27,6 +27,7 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `milestone` | milestones | `kind` (career_high, career_total, record, hall_of_fame, or any), `prev`, `opp`, `player_id`, `name`, `team`, `stat`, `value`, optional `text` (replaces the template), `title`, `avatar` |
 | `award` | milestones | `award`, `player_id`, `name`, `team`, `season`, `league`, `avatar` |
 | `highlight` | milestones, pings a friend for clutch, triple_double, big_night | `kind` (clutch, triple_double, big_night, all_star, marathon), `player_id` (friend or null), `name`, `team`, `opp`, `score` (winner first, "88-86"), `pts`, `reb`, `ast`, `overtimes`, `play` (clutch only, "a game-winning three pointer at the buzzer"), `contest` (all_star only, "three-point contest"), `rivalry`, `text` (plain engine line), `league`, `season`, `day`, `title` |
+| `audit` | ops | `sim_id`, `problems` (up to 20 plain lines: league averages or a stat line outside realistic bands, junk overall ratings, twin names). Sent at most once per sim and once per offseason |
 | `card_dealt` | daily, ping | `player_id`, `name`, `title` |
 | `challenge_result` | daily, ping | `player_id`, `name`, `challenge`, `tier`, `passed`, `points` (only passed ones post) |
 | `signing_day_start` | draft | `season`, `count` |

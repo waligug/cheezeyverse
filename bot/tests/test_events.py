@@ -85,6 +85,9 @@ def test_routing_and_pings():
                              overtimes=3))
     assert posts[0].mention_ids == [] and "Wheel City" in posts[0].embed["description"]
 
+    posts = ann.handle(event("8", "audit", sim_id="s9", problems=["pro teams average 70.0 points"]))
+    assert posts[0].channel == "ops" and "70.0" in posts[0].embed["description"]
+
     assert ann.handle(event("5", "challenge_result", player_id="p_aaaa1111", name="Cheddar Jones", passed=False)) == []
     done = ann.handle(event("6", "challenge_result", player_id="p_aaaa1111", name="Cheddar Jones", passed=True,
                             challenge="Hit 3 threes", tier="easy", points=3))

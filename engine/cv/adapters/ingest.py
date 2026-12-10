@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..season.constants import POTENTIAL_OF
 from ..season.util import identity
+from .feed import last_day
 
 HOT, COLD, MIN_GAMES_FOR_FORM = 1.4, 0.6, 3
 
@@ -61,7 +62,7 @@ def who(friend):
 def ingest(uni, step, feed, results):
     friends = [p for _, p in sorted(uni["players"].items()) if p.get("friend") and p["status"] == "active"]
     sim = {"games": [], "top": {}, "flags": {}, "boxes": {}, "ctx": {}, "standings": {}, "awards": [], "news": [],
-           "champion": {}, "playoff_wins": {}, "weekly": [], "notable": [], "highlights": []}
+           "champion": {}, "playoff_wins": {}, "weekly": [], "notable": [], "highlights": [], "audit": []}
     for league in step.leagues:
         here = {p["id"]: who(p) for p in friends if identity(p) and p["save"]["league"] == league}
         data = feed.read(league, results[league], uni, here)
@@ -69,13 +70,15 @@ def ingest(uni, step, feed, results):
         sim["standings"][league] = data["standings"]
         for tid, row in data["standings"].items():
             uni["teams"][tid].update(wins=row["w"], losses=row["l"], streak=row.get("streak", ""))
-        uni["last_day"][league] = max(uni["last_day"].get(league, 0), data["last_day"])
+        uni["last_day"][league] = max(last_day(uni, league), data["last_day"])
+        uni.setdefault("last_day_season", {})[league] = uni["calendar"]["season"]
         everyone = [(l["pts"], n, l) for n, ls in data["box"].items() for l in ls if l.get("min", 1) > 0]
         sim["top"][league] = [{"name": n, "fid": l.get("fid"), "team": l["team"], "pts": l["pts"], "line": line_text(l)}
                               for _, n, l in sorted(everyone, key=lambda t: -t[0])[:3]]
         sim["notable"] += [dict(l, name=n, league=league) for _, n, l in sorted(everyone, key=lambda t: -t[0])
                            if l["pts"] >= 30 or sum(1 for k in ("pts", "reb", "ast", "stl", "blk") if l.get(k, 0) >= 10) >= 3][:10]
         sim["awards"] += data["awards"]
+        sim["audit"] += [f"{league}: {a}" for a in data.get("audit", [])]
         seat = {(w["fid"], w["team"]): pid for pid, w in here.items()}
         sim["highlights"] += [dict(h, league=league, player_id=seat.get((str(h.get("fbpb_id")), h["team"])))
                               for h in data.get("highlights", [])]

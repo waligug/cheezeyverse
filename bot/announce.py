@@ -120,6 +120,14 @@ class Announcer:
         content, ids = self.ping("award", p)
         return [Post("milestones", content, body, ids)]
 
+    def on_audit(self, p, ev):
+        problems = [str(x) for x in (p.get("problems") or [])][:15]
+        if not problems:
+            return []
+        body = embed(title="Sanity check", description="\n".join(f"- {x}" for x in problems)[:1500], color=RED,
+                     footer=str(p.get("sim_id", "")))
+        return [Post("ops", "The numbers look off after the last sim.", body)]
+
     def on_highlight(self, p, ev):
         kind = p.get("kind", "default")
         fields = dict(scalars(p), team=team_name(p.get("team")), opp=team_name(p.get("opp")) if p.get("opp") else "")

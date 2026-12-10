@@ -143,6 +143,7 @@ def build(world, uni=None):
             roster.append({**who(sid), "number": p.get("number") or 0, "pos": p.get("pos", ""), "age": p.get("age") or 0,
                            "height": p.get("height") or 0, "weight": p.get("weight") or 0, "exp": p.get("exp", 0),
                            "college": "", "hometown": p.get("hometown", ""),
+                           "nationality": p.get("nationality", ""), "uni": p.get("uni", ""),
                            "grades": {c: grade(r.get(k)) for c, k in GRADE_OF.items()},
                            "pot_grades": {c: grade(pots.get(k)) for c, k in POT_OF.items()},
                            "season": per_game(stats[sid]) if sid in stats else {}, "career": per_game(career[uid(sid)]) if uid(sid) in career else {},
@@ -177,7 +178,8 @@ def build(world, uni=None):
         bracket = {"season": po["season"], "rounds": [
             {"name": r["name"], "series": [{x: {"seed": s[x]["seed"], **side(s[x]["team"]), "wins": s[x]["wins"]}
                                             for x in ("a", "b")} for s in r["series"]]} for r in po["rounds"]]}
-    return {"highlights": highlight_rows(world, who, side), "key": world["league"], "title": world["league"].title(), "page_date": game_date(season, max(1, world["day"])),
+    from ..season.audit import stat_audit
+    return {"audit": stat_audit(world), "highlights": highlight_rows(world, who, side), "key": world["league"], "title": world["league"].title(), "page_date": game_date(season, max(1, world["day"])),
             "standings": standings, "playoff_standings": playoff_standings, "games": games, "leaders": leaders,
             "team_leaders": team_leaders, "rosters": rosters, "season_awards": award_rows, "weekly_awards": weekly,
             "champions": champions, "playoffs": bracket, "transactions": [], "boxes": boxes, "season": season}

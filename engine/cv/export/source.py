@@ -33,6 +33,7 @@ class LeagueSource:
     boxes: dict = field(default_factory=dict)
     season: int = 0
     highlights: list = field(default_factory=list)
+    audit: list = field(default_factory=list)
 
 
 def _read(folder, name):
