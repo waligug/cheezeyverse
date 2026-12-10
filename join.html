@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join - Cheezeyverse</title>
+<meta name="description" content="Make your player, sit down with Colby the scout, and find out what kind of hooper you are.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=41abfbe97d">
+<link rel="stylesheet" href="css/base.css?v=8284c6e283">
+<link rel="stylesheet" href="css/components.css?v=a99fb3ce84">
+<link rel="stylesheet" href="css/join.css?v=a7f97f4212">
+<link rel="stylesheet" href="css/join-aero.css?v=c25aa3d97e">
+<link rel="stylesheet" href="css/join-creator.css?v=473713e94b">
+</head>
+<body class="aero">
+<main class="page join" id="join">
+  <div class="join-top">
+    <a class="home-link" href="index.html">&larr; Home</a>
+    <ol class="steps" aria-label="Steps">
+      <li data-step="create"><span>1</span> Make him</li>
+      <li data-step="interview"><span>2</span> Meet Colby</li>
+      <li data-step="reveal"><span>3</span> The verdict</li>
+    </ol>
+  </div>
+  <p class="load-err" id="load-err" role="alert" hidden></p>
+
+  <section id="step-create" class="join-step" aria-labelledby="create-title">
+    <div class="creator">
+      <div class="preview-col">
+        <div class="panel preview-panel">
+          <div class="stage">
+            <div class="spot" aria-hidden="true"></div>
+            <canvas id="preview" class="sprite"></canvas>
+            <div class="pose-ctl">
+              <button type="button" class="pose-btn" data-pose-step="-1" aria-label="Previous pose">&lsaquo;</button>
+              <span id="pose-name" class="pose-name" aria-live="polite"></span>
+              <button type="button" class="pose-btn" data-pose-step="1" aria-label="Next pose">&rsaquo;</button>
+            </div>
+          </div>
+          <div class="tag">
+            <h1 id="create-title" class="tag-name"><span id="tag-name">New kid</span></h1>
+            <p id="tag-line" class="tag-line num"></p>
+            <div class="tag-btns">
+              <button type="button" id="randomize" class="btn small ghost dice">Randomize</button>
+              <button type="button" id="undo" class="btn small ghost" disabled>Undo</button>
+            </div>
+          </div>
+        </div>
+        <div class="tabs-bar" id="creator-tabs" role="tablist" aria-label="Creator sections"></div>
+      </div>
+      <div class="controls">
+        <div id="creator-controls"></div>
+        <div class="go-row">
+          <button type="button" id="to-interview" class="btn cheddar big">Next: meet the scout</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="step-interview" class="join-step" hidden aria-label="Interview with Colby">
+    <div class="interview">
+      <div class="game">
+        <div class="hud" id="hud"></div>
+        <canvas id="scene" class="scene" role="img" aria-label="You sit across a desk from Colby, a kid scout in a giant cheese-yellow cap"></canvas>
+        <div class="dialog">
+          <span class="speaker">Colby</span>
+          <div class="bubble" id="bubble" title="Tap to skip">
+            <p id="bubble-text" aria-hidden="true"></p>
+            <span class="sr-only" id="bubble-live" aria-live="polite"></span>
+          </div>
+          <div class="qa" id="qa"></div>
+        </div>
+      </div>
+      <div class="report" id="report"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/join/join.js?v=eb46a63e07"></script>
+</body>
+</html>

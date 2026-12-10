@@ -1,0 +1,277 @@
+{
+  "parts": {
+    "skin": [
+      {"id": "s1", "label": "Porcelain"}, {"id": "s9", "label": "Ivory"}, {"id": "s10", "label": "Fair"},
+      {"id": "s2", "label": "Peach"}, {"id": "s11", "label": "Light"}, {"id": "s12", "label": "Warm beige"},
+      {"id": "s3", "label": "Sand"}, {"id": "s13", "label": "Golden"}, {"id": "s14", "label": "Olive"},
+      {"id": "s4", "label": "Honey"}, {"id": "s15", "label": "Tan"}, {"id": "s16", "label": "Desert"},
+      {"id": "s5", "label": "Caramel"}, {"id": "s17", "label": "Amber"}, {"id": "s18", "label": "Clay"},
+      {"id": "s6", "label": "Bronze"}, {"id": "s19", "label": "Copper"}, {"id": "s20", "label": "Chestnut"},
+      {"id": "s7", "label": "Cocoa"}, {"id": "s21", "label": "Mahogany"}, {"id": "s22", "label": "Umber"},
+      {"id": "s8", "label": "Espresso"}, {"id": "s23", "label": "Deep"}, {"id": "s24", "label": "Ebony"}
+    ],
+    "face_shape": [
+      {"id": "round", "label": "Round"}, {"id": "oval", "label": "Oval"}, {"id": "square", "label": "Square"},
+      {"id": "long", "label": "Long"}, {"id": "heart", "label": "Heart"}, {"id": "wide", "label": "Wide"},
+      {"id": "chiseled", "label": "Chiseled"}, {"id": "diamond", "label": "Diamond"}
+    ],
+    "eyes": [
+      {"id": "classic", "label": "Classic"}, {"id": "dots", "label": "Dots"}, {"id": "big", "label": "Big"},
+      {"id": "wide", "label": "Shook"}, {"id": "sleepy", "label": "Sleepy"}, {"id": "squint", "label": "Squint"},
+      {"id": "happy", "label": "Happy"}, {"id": "wink", "label": "Wink"}, {"id": "lashes", "label": "Lashes"},
+      {"id": "side", "label": "Side eye"}, {"id": "tired", "label": "Up too late"}, {"id": "glare", "label": "Glare"}
+    ],
+    "eye_color": [
+      {"id": "dark", "label": "Dark"}, {"id": "brown", "label": "Brown"}, {"id": "hazel", "label": "Hazel"},
+      {"id": "amber", "label": "Amber"}, {"id": "green", "label": "Green"}, {"id": "blue", "label": "Blue"},
+      {"id": "ice", "label": "Ice blue"}, {"id": "gray", "label": "Gray"}
+    ],
+    "brows": [
+      {"id": "straight", "label": "Straight"}, {"id": "thick", "label": "Thick"}, {"id": "thin", "label": "Thin"},
+      {"id": "arched", "label": "Arched"}, {"id": "angry", "label": "Mad"}, {"id": "worried", "label": "Worried"},
+      {"id": "raised", "label": "Surprised"}, {"id": "cocky", "label": "Cocky"}, {"id": "unibrow", "label": "Unibrow"},
+      {"id": "cut", "label": "Brow slit"}, {"id": "bushy", "label": "Bushy"}
+    ],
+    "nose": [
+      {"id": "button", "label": "Button"}, {"id": "small", "label": "Small"}, {"id": "wide", "label": "Wide"},
+      {"id": "long", "label": "Long"}, {"id": "round", "label": "Round"}, {"id": "pointy", "label": "Pointy"},
+      {"id": "flat", "label": "Flat"}
+    ],
+    "ears": [
+      {"id": "normal", "label": "Normal"}, {"id": "small", "label": "Small"}, {"id": "big", "label": "Big"},
+      {"id": "round", "label": "Round"}, {"id": "low", "label": "Low"}, {"id": "pointy", "label": "Pointy"}
+    ],
+    "mouth": [
+      {"id": "neutral", "label": "Chill"}, {"id": "smile", "label": "Smile"}, {"id": "grin", "label": "Big grin"},
+      {"id": "laugh", "label": "Cracking up"}, {"id": "smirk", "label": "Smirk"}, {"id": "frown", "label": "Grumpy"},
+      {"id": "ooh", "label": "Ooh"}, {"id": "tongue", "label": "Tongue out"}, {"id": "small", "label": "Small"},
+      {"id": "grit", "label": "Gritted"}, {"id": "guard", "label": "Mouthguard"}, {"id": "gap", "label": "Gap tooth"},
+      {"id": "whistle", "label": "Whistling"}
+    ],
+    "marks": [
+      {"id": "none", "label": "Nothing"}, {"id": "freckles", "label": "Freckles"}, {"id": "blush", "label": "Blush"},
+      {"id": "mole", "label": "Beauty mark"}, {"id": "scar", "label": "Brow scar"},
+      {"id": "cheekscar", "label": "Cheek scar"}, {"id": "eyeblack", "label": "Eye black"},
+      {"id": "strip", "label": "Nose strip"}, {"id": "bandaid", "label": "Bandage"},
+      {"id": "dimples", "label": "Dimples"}, {"id": "paint", "label": "Face paint"}
+    ],
+    "hair": [
+      {"id": "bald", "label": "Clean dome"}, {"id": "shaved", "label": "Fresh shave"}, {"id": "buzz", "label": "Buzz"},
+      {"id": "crew", "label": "Crew cut"}, {"id": "short", "label": "Short"}, {"id": "fade", "label": "Fade"},
+      {"id": "highfade", "label": "High fade"}, {"id": "waves", "label": "Waves"}, {"id": "caesar", "label": "Caesar"},
+      {"id": "flattop", "label": "Flat top"}, {"id": "hightop", "label": "High top"},
+      {"id": "frohawk", "label": "Frohawk"}, {"id": "mohawk", "label": "Mohawk"},
+      {"id": "fauxhawk", "label": "Faux hawk"}, {"id": "spiky", "label": "Spikes"},
+      {"id": "frosted", "label": "Frosted tips"}, {"id": "minifro", "label": "Mini fro"},
+      {"id": "afro", "label": "Big fro"}, {"id": "megafro", "label": "Huge fro"}, {"id": "puff", "label": "Puff"},
+      {"id": "puffs", "label": "Twin puffs"}, {"id": "curly", "label": "Curls"},
+      {"id": "curltop", "label": "Curly top"}, {"id": "sponge", "label": "Sponge twists"},
+      {"id": "twists", "label": "Twists"}, {"id": "cornrows", "label": "Cornrows"},
+      {"id": "zigzag", "label": "Zigzag rows"}, {"id": "braids", "label": "Box braids"},
+      {"id": "shortlocs", "label": "Short locs"}, {"id": "locs", "label": "Locs"},
+      {"id": "locknot", "label": "Loc knot"}, {"id": "curtains", "label": "Curtains"},
+      {"id": "sidepart", "label": "Side part"}, {"id": "slick", "label": "Slicked back"},
+      {"id": "pomp", "label": "Pompadour"}, {"id": "swoop", "label": "Swoop"}, {"id": "mop", "label": "Mop top"},
+      {"id": "bowl", "label": "Bowl cut"}, {"id": "mullet", "label": "Mullet"},
+      {"id": "ponytail", "label": "Ponytail"}, {"id": "bun", "label": "Top knot"}, {"id": "long", "label": "Long"},
+      {"id": "shaggy", "label": "Shaggy"}, {"id": "receding", "label": "Dad hair"},
+      {"id": "hardpart", "label": "Hard part"}
+    ],
+    "hair_color": [
+      {"id": "black", "label": "Black"}, {"id": "jet", "label": "Blue black"},
+      {"id": "espresso", "label": "Dark brown"}, {"id": "brown", "label": "Brown"},
+      {"id": "chestnut", "label": "Chestnut"}, {"id": "auburn", "label": "Auburn"},
+      {"id": "copper", "label": "Copper"}, {"id": "ginger", "label": "Ginger"},
+      {"id": "strawberry", "label": "Strawberry"}, {"id": "dirty", "label": "Dirty blond"},
+      {"id": "honey", "label": "Honey"}, {"id": "blond", "label": "Blond"}, {"id": "platinum", "label": "Platinum"},
+      {"id": "white", "label": "Snow"}, {"id": "salt", "label": "Salt and pepper"}, {"id": "gray", "label": "Gray"},
+      {"id": "fire", "label": "Fire red"}, {"id": "cheddar", "label": "Cheddar"}, {"id": "lemon", "label": "Lemon"},
+      {"id": "slime", "label": "Slime"}, {"id": "mint", "label": "Mint"}, {"id": "teal", "label": "Teal"},
+      {"id": "sky", "label": "Sky"}, {"id": "electric", "label": "Electric blue"},
+      {"id": "lavender", "label": "Lavender"}, {"id": "purple", "label": "Purple"}, {"id": "pink", "label": "Pink"},
+      {"id": "hotpink", "label": "Hot pink"}
+    ],
+    "facial_hair": [
+      {"id": "none", "label": "Baby face"}, {"id": "stubble", "label": "Stubble"},
+      {"id": "shadow", "label": "Five o'clock"}, {"id": "mustache", "label": "Stache"},
+      {"id": "pencil", "label": "Pencil stache"}, {"id": "biker", "label": "Biker stache"},
+      {"id": "goatee", "label": "Goatee"}, {"id": "chinpuff", "label": "Chin puff"},
+      {"id": "soulpatch", "label": "Soul patch"}, {"id": "chinstrap", "label": "Chin strap"},
+      {"id": "strapstache", "label": "Strap and stache"}, {"id": "beard", "label": "Full beard"},
+      {"id": "shortbeard", "label": "Short beard"}, {"id": "longbeard", "label": "Wizard"},
+      {"id": "muttonchops", "label": "Mutton chops"}, {"id": "sideburns", "label": "Sideburns"},
+      {"id": "anchor", "label": "Anchor"}
+    ],
+    "facial_hair_color": [
+      {"id": "match", "label": "Same as hair"}
+    ],
+    "headwear": [
+      {"id": "none", "label": "Nothing"}, {"id": "band", "label": "Headband"}, {"id": "wide", "label": "Wide band"},
+      {"id": "thin", "label": "Skinny band"}, {"id": "tied", "label": "Ninja tie"},
+      {"id": "striped", "label": "Striped"}, {"id": "logo", "label": "Cheese logo"}, {"id": "visor", "label": "Visor"},
+      {"id": "durag", "label": "Durag"}, {"id": "bandana", "label": "Bandana"},
+      {"id": "capback", "label": "Backwards cap"}, {"id": "beanie", "label": "Beanie"}
+    ],
+    "eyewear": [
+      {"id": "none", "label": "Nothing"}, {"id": "goggles", "label": "Rec specs"},
+      {"id": "sport", "label": "Sport wrap"}, {"id": "specs", "label": "Specs"},
+      {"id": "round", "label": "Round specs"}, {"id": "thick", "label": "Thick frames"},
+      {"id": "shades", "label": "Shades"}, {"id": "laser", "label": "Laser shades"}
+    ],
+    "earrings": [
+      {"id": "none", "label": "Nothing"}, {"id": "stud", "label": "Stud"}, {"id": "studs", "label": "Two studs"},
+      {"id": "gold-stud", "label": "Gold stud"}, {"id": "gold-studs", "label": "Two gold studs"},
+      {"id": "hoop", "label": "Hoop"}, {"id": "hoops", "label": "Two hoops"},
+      {"id": "gold-hoop", "label": "Gold hoop"}, {"id": "gold-hoops", "label": "Two gold hoops"}
+    ],
+    "chain": [
+      {"id": "none", "label": "Nothing"}, {"id": "silver", "label": "Silver chain"},
+      {"id": "gold", "label": "Gold chain"}, {"id": "cuban", "label": "Big gold"},
+      {"id": "cheese", "label": "Cheese pendant"}, {"id": "ball", "label": "Lil ball"},
+      {"id": "beads", "label": "Beads"}, {"id": "ice", "label": "Iced out"}
+    ],
+    "undershirt": [
+      {"id": "none", "label": "Nope"}, {"id": "tee", "label": "Tee"}, {"id": "long", "label": "Long sleeve"}
+    ],
+    "sides": [
+      {"id": "none", "label": "None"}, {"id": "left", "label": "Left"}, {"id": "right", "label": "Right"},
+      {"id": "both", "label": "Both"}
+    ],
+    "socks": [
+      {"id": "none", "label": "No-show"}, {"id": "ankle", "label": "Ankle"}, {"id": "crew", "label": "Crew"},
+      {"id": "crew-stripe", "label": "Crew stripe"}, {"id": "tall", "label": "Tall"},
+      {"id": "tall-stripe", "label": "Tall stripe"}
+    ],
+    "shoe_style": [
+      {"id": "low", "label": "Low"}, {"id": "mid", "label": "Mid"}, {"id": "high", "label": "High top"},
+      {"id": "retro", "label": "Retro"}, {"id": "runner", "label": "Runner"}, {"id": "laced", "label": "Laced up"}
+    ],
+    "gear_color": [
+      {"id": "white", "label": "White"}, {"id": "silver", "label": "Silver"}, {"id": "gray", "label": "Gray"},
+      {"id": "black", "label": "Black"}, {"id": "red", "label": "Red"}, {"id": "maroon", "label": "Maroon"},
+      {"id": "coral", "label": "Coral"}, {"id": "orange", "label": "Orange"}, {"id": "cheddar", "label": "Cheddar"},
+      {"id": "gold", "label": "Gold"}, {"id": "yellow", "label": "Yellow"}, {"id": "lime", "label": "Lime"},
+      {"id": "green", "label": "Green"}, {"id": "forest", "label": "Forest"}, {"id": "aqua", "label": "Aqua"},
+      {"id": "mint", "label": "Mint"}, {"id": "sky", "label": "Sky"}, {"id": "royal", "label": "Royal"},
+      {"id": "navy", "label": "Navy"}, {"id": "purple", "label": "Purple"}, {"id": "lavender", "label": "Lavender"},
+      {"id": "pink", "label": "Pink"}, {"id": "magenta", "label": "Magenta"}, {"id": "tan", "label": "Tan"}
+    ],
+    "pose": [
+      {"id": "stand", "label": "Just standing"}, {"id": "dribble", "label": "Dribbling"},
+      {"id": "shoot", "label": "Jumper"}, {"id": "crossed", "label": "Arms crossed"},
+      {"id": "celebrate", "label": "Hands up"}, {"id": "defense", "label": "D stance"},
+      {"id": "point", "label": "Number one"}, {"id": "hips", "label": "Hands on hips"},
+      {"id": "flex", "label": "Flexing"}, {"id": "hold", "label": "Ball on hip"}
+    ]
+  },
+  "positions": [
+    {"id": "PG", "name": "Point Guard", "min": 66, "max": 75, "default": 70, "dream": 73},
+    {"id": "SG", "name": "Shooting Guard", "min": 68, "max": 77, "default": 72, "dream": 76},
+    {"id": "SF", "name": "Small Forward", "min": 71, "max": 80, "default": 75, "dream": 79},
+    {"id": "PF", "name": "Power Forward", "min": 73, "max": 82, "default": 78, "dream": 81},
+    {"id": "C", "name": "Center", "min": 75, "max": 86, "default": 80, "dream": 84}
+  ],
+  "builds": [
+    {"id": "lean", "name": "Lean", "blurb": "Quick and light. Gets pushed around a bit.", "ratings": {"Quickness": 4, "Stamina": 3, "Handling": 2, "PerimeterDefense": 1, "Strength": -5, "PostDefense": -2, "InsideScoring": -1}},
+    {"id": "athletic", "name": "Athletic", "blurb": "Springy. Jumps out of the gym.", "ratings": {"Jumping": 4, "Quickness": 2, "PerimeterDefense": 1, "Stamina": 1, "Strength": 1}},
+    {"id": "strong", "name": "Strong", "blurb": "Built like a fridge. Moves like one too, sometimes.", "ratings": {"Strength": 7, "PostDefense": 3, "InsideScoring": 2, "OReb": 2, "DReb": 1, "Quickness": -3, "Stamina": -1, "Jumping": -1}}
+  ],
+  "height_per_inch": {"OReb": 0.7, "DReb": 0.7, "Blocking": 0.8, "PostDefense": 0.4, "Strength": 0.3, "Quickness": -0.7, "Handling": -0.4, "PerimeterDefense": -0.2, "Stealing": -0.2},
+  "baselines": {
+    "PG": {"InsideScoring": 28, "JumpShot": 34, "FtShot": 36, "3pShot": 33, "Handling": 40, "Passing": 40, "Quickness": 40, "PostDefense": 24, "PerimeterDefense": 34, "Stealing": 36, "Blocking": 20, "OReb": 22, "DReb": 26, "Jumping": 32, "Strength": 26, "Stamina": 38},
+    "SG": {"InsideScoring": 31, "JumpShot": 38, "FtShot": 37, "3pShot": 36, "Handling": 35, "Passing": 32, "Quickness": 38, "PostDefense": 26, "PerimeterDefense": 35, "Stealing": 34, "Blocking": 22, "OReb": 24, "DReb": 28, "Jumping": 34, "Strength": 28, "Stamina": 37},
+    "SF": {"InsideScoring": 34, "JumpShot": 35, "FtShot": 34, "3pShot": 31, "Handling": 32, "Passing": 31, "Quickness": 35, "PostDefense": 31, "PerimeterDefense": 35, "Stealing": 32, "Blocking": 28, "OReb": 30, "DReb": 33, "Jumping": 36, "Strength": 33, "Stamina": 36},
+    "PF": {"InsideScoring": 37, "JumpShot": 31, "FtShot": 31, "3pShot": 26, "Handling": 27, "Passing": 28, "Quickness": 31, "PostDefense": 36, "PerimeterDefense": 30, "Stealing": 28, "Blocking": 34, "OReb": 36, "DReb": 38, "Jumping": 35, "Strength": 38, "Stamina": 34},
+    "C": {"InsideScoring": 39, "JumpShot": 27, "FtShot": 28, "3pShot": 20, "Handling": 23, "Passing": 26, "Quickness": 27, "PostDefense": 39, "PerimeterDefense": 26, "Stealing": 25, "Blocking": 39, "OReb": 39, "DReb": 41, "Jumping": 34, "Strength": 41, "Stamina": 33}
+  },
+  "rating_caps": {"min": 20, "soft": 52, "soft_rate": 0.6, "max": 60},
+  "tendencies": {
+    "3pUsage": {"base": {"PG": 30, "SG": 34, "SF": 26, "PF": 16, "C": 8}, "per_slider": {"threes": 7}, "per_rating": {"3pShot": 0.5}, "pivot": 35, "min": 2, "max": 60},
+    "Fouling": {"base": {"PG": 30, "SG": 30, "SF": 32, "PF": 35, "C": 38}, "per_slider": {"physical": 6, "gamble_defense": 4}, "per_rating": {}, "pivot": 0, "min": 10, "max": 60}
+  },
+  "ratings": [
+    {"id": "InsideScoring", "label": "Inside", "group": "Scoring"},
+    {"id": "JumpShot", "label": "Jumper", "group": "Scoring"},
+    {"id": "3pShot", "label": "Three", "group": "Scoring"},
+    {"id": "FtShot", "label": "Free throw", "group": "Scoring"},
+    {"id": "Handling", "label": "Handles", "group": "Playmaking"},
+    {"id": "Passing", "label": "Passing", "group": "Playmaking"},
+    {"id": "PerimeterDefense", "label": "Perimeter D", "group": "Defense"},
+    {"id": "PostDefense", "label": "Post D", "group": "Defense"},
+    {"id": "Stealing", "label": "Steals", "group": "Defense"},
+    {"id": "Blocking", "label": "Blocks", "group": "Defense"},
+    {"id": "OReb", "label": "Off. boards", "group": "Boards"},
+    {"id": "DReb", "label": "Def. boards", "group": "Boards"},
+    {"id": "Quickness", "label": "Quickness", "group": "Body"},
+    {"id": "Jumping", "label": "Hops", "group": "Body"},
+    {"id": "Strength", "label": "Strength", "group": "Body"},
+    {"id": "Stamina", "label": "Stamina", "group": "Body"}
+  ],
+  "sliders": [
+    {"id": "threes", "label": "Threes", "low": "Rarely", "high": "Lets it fly"},
+    {"id": "attack_rim", "label": "Attack the rim", "low": "Stays outside", "high": "Goes right at you"},
+    {"id": "post_up", "label": "Post up", "low": "Never", "high": "Lives on the block"},
+    {"id": "pass_first", "label": "Pass first", "low": "Shooter's mind", "high": "Feeds everybody"},
+    {"id": "crash_boards", "label": "Crash boards", "low": "Gets back", "high": "Chases every miss"},
+    {"id": "gamble_defense", "label": "Gamble on D", "low": "Stays home", "high": "Jumps everything"},
+    {"id": "physical", "label": "Physical", "low": "Finesse", "high": "Bumps everybody"}
+  ],
+  "slider_range": {"min": -2, "max": 2},
+  "dream_height": {"min": 66, "max": 88, "gaps": [[73, 4], [79, 5], [83, 6], [99, 7]]},
+  "weight": {
+    "min": 120, "max": 320, "below": 30, "above": 60,
+    "per_10_over": {"Strength": 1.5, "PostDefense": 0.5, "OReb": 0.4, "DReb": 0.4, "Quickness": -1, "Stamina": -0.6}
+  },
+  "jersey": {"min": 0, "max": 99},
+  "name_max": 16,
+  "tabs": [
+    {"id": "basics", "label": "Basics", "fields": [
+      {"key": "pose", "label": "Signature pose", "list": "pose", "kind": "pill"}
+    ]},
+    {"id": "face", "label": "Face", "shuffle": ["skin", "face"], "fields": [
+      {"key": "skin", "label": "Skin", "list": "skin", "kind": "swatch"},
+      {"key": "face_shape", "label": "Head shape", "list": "face_shape", "kind": "thumb", "crop": "face"},
+      {"key": "eyes", "label": "Eyes", "list": "eyes", "kind": "thumb", "crop": "face"},
+      {"key": "eye_color", "label": "Eye color", "list": "eye_color", "kind": "swatch"},
+      {"key": "brows", "label": "Eyebrows", "list": "brows", "kind": "thumb", "crop": "face"},
+      {"key": "nose", "label": "Nose", "list": "nose", "kind": "thumb", "crop": "face"},
+      {"key": "ears", "label": "Ears", "list": "ears", "kind": "thumb", "crop": "face"},
+      {"key": "mouth", "label": "Mouth", "list": "mouth", "kind": "thumb", "crop": "face"},
+      {"key": "marks", "label": "Extras", "list": "marks", "kind": "thumb", "crop": "face"}
+    ]},
+    {"id": "hair", "label": "Hair", "shuffle": ["hair"], "fields": [
+      {"key": "hair", "label": "Style", "list": "hair", "kind": "thumb", "crop": "head"},
+      {"key": "hair_color", "label": "Color", "list": "hair_color", "kind": "swatch"},
+      {"key": "facial_hair", "label": "Facial hair", "list": "facial_hair", "kind": "thumb", "crop": "head"},
+      {"key": "facial_hair_color", "label": "Facial hair color", "list": "hair_color", "kind": "swatch", "extra": "facial_hair_color", "off": {"facial_hair": "none"}}
+    ]},
+    {"id": "gear", "label": "Headgear", "shuffle": ["gear"], "fields": [
+      {"key": "headwear", "label": "On his head", "list": "headwear", "kind": "thumb", "crop": "head"},
+      {"key": "headwear_color", "label": "Color", "list": "gear_color", "kind": "swatch", "off": {"headwear": "none"}},
+      {"key": "eyewear", "label": "Eyes", "list": "eyewear", "kind": "thumb", "crop": "face"},
+      {"key": "earrings", "label": "Ears", "list": "earrings", "kind": "thumb", "crop": "face"},
+      {"key": "chain", "label": "Neck", "list": "chain", "kind": "thumb", "crop": "neck"}
+    ]},
+    {"id": "pads", "label": "Sleeves", "shuffle": ["pads"], "fields": [
+      {"key": "undershirt", "label": "Undershirt", "list": "undershirt", "kind": "seg"},
+      {"key": "undershirt_color", "label": "Undershirt color", "list": "gear_color", "kind": "swatch", "off": {"undershirt": "none"}},
+      {"key": "sleeve", "label": "Arm sleeve", "list": "sides", "kind": "seg"},
+      {"key": "sleeve_color", "label": "Arm sleeve color", "list": "gear_color", "kind": "swatch", "off": {"sleeve": "none"}},
+      {"key": "wristband", "label": "Wristbands", "list": "sides", "kind": "seg"},
+      {"key": "wristband_color", "label": "Wristband color", "list": "gear_color", "kind": "swatch", "off": {"wristband": "none"}},
+      {"key": "tape", "label": "Finger tape", "list": "sides", "kind": "seg"},
+      {"key": "leg_sleeve", "label": "Leg sleeve", "list": "sides", "kind": "seg"},
+      {"key": "leg_sleeve_color", "label": "Leg sleeve color", "list": "gear_color", "kind": "swatch", "off": {"leg_sleeve": "none"}},
+      {"key": "knee_pad", "label": "Knee pads", "list": "sides", "kind": "seg"},
+      {"key": "knee_pad_color", "label": "Knee pad color", "list": "gear_color", "kind": "swatch", "off": {"knee_pad": "none"}}
+    ]},
+    {"id": "kicks", "label": "Kicks", "shuffle": ["kicks"], "fields": [
+      {"key": "jersey_color", "label": "Practice jersey", "list": "gear_color", "kind": "swatch"},
+      {"key": "shoe_style", "label": "Shoes", "list": "shoe_style", "kind": "thumb", "crop": "feet"},
+      {"key": "shoes", "label": "Shoe color", "list": "gear_color", "kind": "swatch"},
+      {"key": "shoe_accent", "label": "Shoe accent", "list": "gear_color", "kind": "swatch"},
+      {"key": "socks", "label": "Socks", "list": "socks", "kind": "thumb", "crop": "legs"},
+      {"key": "sock_color", "label": "Sock color", "list": "gear_color", "kind": "swatch", "off": {"socks": "none"}}
+    ]}
+  ]
+}

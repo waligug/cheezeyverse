@@ -1,0 +1,774 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Your game",
+      "prompt": "Clock's winding down. Ball's yours up top.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Step-back three",
+          "icon": "three",
+          "effects": {
+            "ratings": {"3pShot": 6, "JumpShot": 2},
+            "sliders": {"threes": 1},
+            "archetypes": {"sniper": 3, "stretch_big": 2, "microwave": 1, "unicorn": 2}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Drive to the rim",
+          "icon": "bolt",
+          "effects": {
+            "ratings": {"InsideScoring": 5, "Quickness": 2, "Jumping": 1},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"slasher": 3, "microwave": 1, "hustle": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Back him down",
+          "icon": "muscle",
+          "effects": {
+            "ratings": {"InsideScoring": 4, "Strength": 3, "PostDefense": 1},
+            "sliders": {"post_up": 1, "physical": 1},
+            "archetypes": {"post": 3, "glass_cleaner": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Pull-up jumper",
+          "icon": "pullup",
+          "effects": {"ratings": {"JumpShot": 5, "Handling": 2}, "sliders": {}, "archetypes": {"midrange": 3, "microwave": 1}}
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Your game",
+      "prompt": "2-on-1 fast break. You've got the ball.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Pull up and shoot",
+          "icon": "shoot",
+          "effects": {
+            "ratings": {"JumpShot": 3, "3pShot": 2},
+            "sliders": {"pass_first": -1, "threes": 1},
+            "archetypes": {"microwave": 3, "sniper": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Dish it, every time",
+          "icon": "gift",
+          "effects": {
+            "ratings": {"Passing": 5},
+            "sliders": {"pass_first": 2},
+            "archetypes": {"floor_general": 3, "point_forward": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Make the defender pick",
+          "icon": "eye",
+          "effects": {
+            "ratings": {"Passing": 2, "JumpShot": 2, "Handling": 1},
+            "sliders": {},
+            "archetypes": {"swiss_army": 2, "floor_general": 1, "midrange": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Pump fake him",
+          "icon": "fake",
+          "effects": {
+            "ratings": {"Handling": 3, "FtShot": 2, "JumpShot": 1},
+            "sliders": {},
+            "archetypes": {"midrange": 2, "slasher": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "Your game",
+      "prompt": "Summer before high school. Where are you hooping?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Driveway, by myself",
+          "icon": "hoop",
+          "effects": {"ratings": {"JumpShot": 3, "FtShot": 2}, "sliders": {}, "archetypes": {"sniper": 1, "midrange": 2}}
+        },
+        {
+          "id": "b",
+          "label": "Park runs with grown men",
+          "icon": "sneaker",
+          "effects": {
+            "ratings": {"Strength": 2, "InsideScoring": 2, "Handling": 1},
+            "sliders": {"physical": 1},
+            "archetypes": {"slasher": 1, "bully": 2, "hustle": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Camps with real coaches",
+          "icon": "whistle",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "Passing": 2, "FtShot": 1},
+            "sliders": {"gamble_defense": -1},
+            "archetypes": {"floor_general": 1, "two_way": 2, "swiss_army": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Watching mixtapes",
+          "icon": "tv",
+          "effects": {
+            "ratings": {"Handling": 3, "Jumping": 2},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"microwave": 2, "slasher": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "Your game",
+      "prompt": "Open gym, nobody else there. First thing you do?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Shoot 500 threes",
+          "icon": "three",
+          "effects": {
+            "ratings": {"3pShot": 4, "FtShot": 1},
+            "sliders": {"threes": 1},
+            "archetypes": {"sniper": 3, "stretch_big": 1, "unicorn": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Dribble drills till dark",
+          "icon": "ball",
+          "effects": {
+            "ratings": {"Handling": 4, "Quickness": 1},
+            "sliders": {},
+            "archetypes": {"floor_general": 1, "slasher": 1, "bully": 1, "microwave": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Post moves on a chair",
+          "icon": "muscle",
+          "effects": {
+            "ratings": {"InsideScoring": 3, "PostDefense": 1, "Strength": 1},
+            "sliders": {"post_up": 1},
+            "archetypes": {"post": 3, "point_forward": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Wait for a pickup game",
+          "icon": "team",
+          "effects": {
+            "ratings": {"Passing": 2, "Stamina": 2, "DReb": 1},
+            "sliders": {},
+            "archetypes": {"swiss_army": 2, "hustle": 1, "two_way": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Defense and boards",
+      "prompt": "Their best scorer brings it up. Your job?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Lock him up",
+          "icon": "lock",
+          "effects": {
+            "ratings": {"PerimeterDefense": 6, "Quickness": 1},
+            "sliders": {"gamble_defense": -1},
+            "archetypes": {"lockdown": 3, "swiss_army": 2}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Jump the passing lane",
+          "icon": "steal",
+          "effects": {
+            "ratings": {"Stealing": 6, "Quickness": 1},
+            "sliders": {"gamble_defense": 1},
+            "archetypes": {"pickpocket": 3, "hustle": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Wait at the rim",
+          "icon": "block",
+          "effects": {
+            "ratings": {"Blocking": 6, "PostDefense": 2},
+            "sliders": {},
+            "archetypes": {"rim_protector": 3, "glass_cleaner": 1, "unicorn": 2}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Rest, honestly",
+          "icon": "zzz",
+          "effects": {
+            "ratings": {"InsideScoring": 2, "JumpShot": 2, "Stamina": -2, "PerimeterDefense": -2},
+            "sliders": {"gamble_defense": 1},
+            "archetypes": {"microwave": 3}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "topic": "Defense and boards",
+      "prompt": "Their star just cooked you. Next time down?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Ask to guard him again",
+          "icon": "lock",
+          "effects": {
+            "ratings": {"PerimeterDefense": 3, "Stamina": 1},
+            "sliders": {"gamble_defense": -1},
+            "archetypes": {"lockdown": 3, "two_way": 2}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Foul him hard",
+          "icon": "whistle",
+          "effects": {
+            "ratings": {"Strength": 2, "PostDefense": 1},
+            "sliders": {"physical": 1},
+            "archetypes": {"bully": 2, "rim_protector": 1, "post": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Shake it off",
+          "icon": "headphones",
+          "effects": {
+            "ratings": {"FtShot": 1, "Stamina": 1, "Passing": 1},
+            "sliders": {},
+            "archetypes": {"swiss_army": 1, "floor_general": 1, "midrange": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Talk trash back",
+          "icon": "megaphone",
+          "effects": {
+            "ratings": {"JumpShot": 2, "InsideScoring": 1},
+            "sliders": {},
+            "archetypes": {"microwave": 3, "slasher": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "topic": "Defense and boards",
+      "prompt": "Jumper goes up from the wing. Where are you?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Boxing out",
+          "icon": "board",
+          "effects": {
+            "ratings": {"DReb": 4, "Strength": 1},
+            "sliders": {"crash_boards": 1},
+            "archetypes": {"glass_cleaner": 3, "post": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Crashing from the corner",
+          "icon": "dunk",
+          "effects": {
+            "ratings": {"OReb": 3, "Jumping": 2},
+            "sliders": {"crash_boards": 1},
+            "archetypes": {"hustle": 2, "slasher": 1, "glass_cleaner": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Leaking out for a layup",
+          "icon": "sneaker",
+          "effects": {
+            "ratings": {"Quickness": 3, "Stealing": 1},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"slasher": 2, "pickpocket": 1, "microwave": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Getting back on D",
+          "icon": "shield",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "PostDefense": 1, "Passing": 1},
+            "sliders": {"crash_boards": -1},
+            "archetypes": {"lockdown": 1, "two_way": 2, "floor_general": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "Defense and boards",
+      "prompt": "Fourth quarter, everybody's gassed. You?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Diving on loose balls",
+          "icon": "sweat",
+          "effects": {
+            "ratings": {"Stamina": 3, "OReb": 2, "Strength": 1},
+            "sliders": {"physical": 1, "crash_boards": 1},
+            "archetypes": {"hustle": 3, "glass_cleaner": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Still running the floor",
+          "icon": "sneaker",
+          "effects": {
+            "ratings": {"Quickness": 3, "Stamina": 3},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"slasher": 2, "hustle": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Saving it for the last 2 minutes",
+          "icon": "battery",
+          "effects": {
+            "ratings": {"FtShot": 2, "JumpShot": 2, "Stamina": -1},
+            "sliders": {},
+            "archetypes": {"microwave": 1, "midrange": 1, "sniper": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Calling out every screen",
+          "icon": "megaphone",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "Passing": 2, "Stamina": 1},
+            "sliders": {},
+            "archetypes": {"floor_general": 1, "lockdown": 1, "swiss_army": 1, "hustle": 1, "point_forward": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Clutch",
+      "prompt": "Down 1, ten seconds left. Coach says go.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Give me the ball",
+          "icon": "crown",
+          "effects": {
+            "ratings": {"JumpShot": 3, "Handling": 3, "FtShot": 1},
+            "sliders": {},
+            "archetypes": {"microwave": 2, "midrange": 2, "slasher": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Find the open man",
+          "icon": "pass",
+          "effects": {
+            "ratings": {"Passing": 6, "Handling": 1},
+            "sliders": {"pass_first": 1},
+            "archetypes": {"floor_general": 3, "swiss_army": 1, "point_forward": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Crash for the putback",
+          "icon": "board",
+          "effects": {
+            "ratings": {"OReb": 6, "Jumping": 1},
+            "sliders": {"crash_boards": 1},
+            "archetypes": {"glass_cleaner": 3, "hustle": 2}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Drive and draw the foul",
+          "icon": "whistle",
+          "effects": {
+            "ratings": {"FtShot": 5, "Strength": 1, "InsideScoring": 1},
+            "sliders": {"physical": 1, "attack_rim": 1},
+            "archetypes": {"slasher": 2, "post": 1, "microwave": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "Clutch",
+      "prompt": "Road game, the whole student section is on you. You're at the line.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Swish them both",
+          "icon": "ice",
+          "effects": {
+            "ratings": {"FtShot": 3, "JumpShot": 2},
+            "sliders": {},
+            "archetypes": {"sniper": 1, "midrange": 1, "microwave": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Wave at the crowd first",
+          "icon": "flame",
+          "effects": {
+            "ratings": {"InsideScoring": 2, "Jumping": 2, "Strength": 1},
+            "sliders": {"physical": 1},
+            "archetypes": {"slasher": 2, "hustle": 1, "microwave": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Don't hear a thing",
+          "icon": "headphones",
+          "effects": {
+            "ratings": {"Handling": 2, "Passing": 1, "PerimeterDefense": 1},
+            "sliders": {"gamble_defense": -1},
+            "archetypes": {"lockdown": 1, "floor_general": 1, "swiss_army": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Nervous, but locked in",
+          "icon": "heart",
+          "effects": {
+            "ratings": {"Stamina": 2, "OReb": 1, "DReb": 1, "PerimeterDefense": 1},
+            "sliders": {"crash_boards": 1},
+            "archetypes": {"hustle": 2, "glass_cleaner": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "topic": "Clutch",
+      "prompt": "Last play is drawn up for your teammate.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Set a monster screen",
+          "icon": "muscle",
+          "effects": {
+            "ratings": {"Strength": 2, "Passing": 1, "PostDefense": 1},
+            "sliders": {"physical": 1},
+            "archetypes": {"point_forward": 2, "post": 1, "glass_cleaner": 1, "bully": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Sulk a little",
+          "icon": "zzz",
+          "effects": {
+            "ratings": {"JumpShot": 2, "Handling": 1},
+            "sliders": {"pass_first": -1},
+            "archetypes": {"microwave": 3, "midrange": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Spot up in the corner",
+          "icon": "target",
+          "effects": {
+            "ratings": {"3pShot": 3, "JumpShot": 1},
+            "sliders": {"threes": 1},
+            "archetypes": {"sniper": 2, "stretch_big": 2, "unicorn": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Crash for the miss",
+          "icon": "board",
+          "effects": {
+            "ratings": {"OReb": 3, "Jumping": 1},
+            "sliders": {"crash_boards": 1},
+            "archetypes": {"glass_cleaner": 2, "hustle": 2, "rim_protector": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "topic": "Clutch",
+      "prompt": "You're 0 for 8 at halftime.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Keep shooting",
+          "icon": "flame",
+          "effects": {
+            "ratings": {"3pShot": 2, "JumpShot": 2},
+            "sliders": {"threes": 1},
+            "archetypes": {"microwave": 2, "sniper": 2}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Attack the rim for fouls",
+          "icon": "whistle",
+          "effects": {
+            "ratings": {"FtShot": 3, "InsideScoring": 2},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"slasher": 2, "bully": 2}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Make the extra pass",
+          "icon": "pass",
+          "effects": {
+            "ratings": {"Passing": 4},
+            "sliders": {"pass_first": 1},
+            "archetypes": {"floor_general": 2, "point_forward": 2, "swiss_army": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Go get stops instead",
+          "icon": "lock",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "Stealing": 2, "Blocking": 1},
+            "sliders": {},
+            "archetypes": {"lockdown": 2, "pickpocket": 1, "two_way": 2, "rim_protector": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "topic": "Body and story",
+      "prompt": "Quick one. How tall is your family?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Giants",
+          "icon": "ruler",
+          "effects": {"ratings": {}, "sliders": {}, "archetypes": {"rim_protector": 1, "unicorn": 1}, "growth": "giants"}
+        },
+        {
+          "id": "b",
+          "label": "Normal",
+          "icon": "team",
+          "effects": {"ratings": {}, "sliders": {}, "archetypes": {}, "growth": "normal"}
+        },
+        {
+          "id": "c",
+          "label": "Short, but I'm different",
+          "icon": "star",
+          "effects": {
+            "ratings": {"Quickness": 1},
+            "sliders": {},
+            "archetypes": {"pickpocket": 1, "floor_general": 1},
+            "growth": "short"
+          }
+        },
+        {
+          "id": "d",
+          "label": "No idea",
+          "icon": "question",
+          "effects": {"ratings": {}, "sliders": {}, "archetypes": {}, "growth": "unknown"}
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "topic": "Body and story",
+      "prompt": "Preseason conditioning. Two hours, no ball.",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Love it",
+          "icon": "heart",
+          "effects": {"ratings": {"Stamina": 4, "Quickness": 1}, "sliders": {}, "archetypes": {"hustle": 3, "two_way": 1}}
+        },
+        {
+          "id": "b",
+          "label": "Survive it",
+          "icon": "sweat",
+          "effects": {
+            "ratings": {"Stamina": 2, "Strength": 1},
+            "sliders": {},
+            "archetypes": {"glass_cleaner": 1, "swiss_army": 1, "bully": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Complain the whole time",
+          "icon": "megaphone",
+          "effects": {
+            "ratings": {"JumpShot": 1, "Stamina": -1, "Passing": 1},
+            "sliders": {},
+            "archetypes": {"microwave": 1, "midrange": 2}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Sneak a ball out",
+          "icon": "ball",
+          "effects": {
+            "ratings": {"Handling": 2, "JumpShot": 1, "Stamina": -1},
+            "sliders": {},
+            "archetypes": {"microwave": 1, "slasher": 1, "floor_general": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Body and story",
+      "prompt": "Whose moves do you steal at the park?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "The old school big",
+          "icon": "house",
+          "effects": {
+            "ratings": {"InsideScoring": 2, "PostDefense": 2, "DReb": 2, "Strength": 1},
+            "sliders": {"post_up": 1},
+            "archetypes": {"post": 2, "rim_protector": 1, "glass_cleaner": 1, "point_forward": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "The skinny shooter",
+          "icon": "target",
+          "effects": {
+            "ratings": {"3pShot": 3, "JumpShot": 2, "FtShot": 2},
+            "sliders": {"threes": 1},
+            "archetypes": {"sniper": 3, "stretch_big": 1, "unicorn": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "The crafty little point guard",
+          "icon": "brain",
+          "effects": {
+            "ratings": {"Passing": 3, "Handling": 3},
+            "sliders": {"pass_first": 1},
+            "archetypes": {"floor_general": 3, "pickpocket": 2}
+          }
+        },
+        {
+          "id": "d",
+          "label": "The do-it-all wing",
+          "icon": "star",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "JumpShot": 1, "DReb": 1, "Passing": 1, "Handling": 1},
+            "sliders": {},
+            "archetypes": {"swiss_army": 3, "lockdown": 1}
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "Body and story",
+      "prompt": "Last one. Your jersey goes up in the rafters. Why?",
+      "answers": [
+        {
+          "id": "a",
+          "label": "Best shooter ever",
+          "icon": "trophy",
+          "effects": {
+            "ratings": {"3pShot": 3, "JumpShot": 2},
+            "sliders": {"threes": 1},
+            "archetypes": {"sniper": 3, "stretch_big": 1, "unicorn": 1}
+          }
+        },
+        {
+          "id": "b",
+          "label": "Nobody scored on me",
+          "icon": "shield",
+          "effects": {
+            "ratings": {"PerimeterDefense": 2, "PostDefense": 2, "Blocking": 1, "Stealing": 1},
+            "sliders": {},
+            "archetypes": {"lockdown": 2, "rim_protector": 2, "pickpocket": 1, "unicorn": 1}
+          }
+        },
+        {
+          "id": "c",
+          "label": "Made everyone better",
+          "icon": "team",
+          "effects": {
+            "ratings": {"Passing": 3, "PerimeterDefense": 1},
+            "sliders": {"pass_first": 1},
+            "archetypes": {"floor_general": 2, "swiss_army": 2, "point_forward": 1}
+          }
+        },
+        {
+          "id": "d",
+          "label": "Most posters ever",
+          "icon": "dunk",
+          "effects": {
+            "ratings": {"Jumping": 4, "InsideScoring": 2},
+            "sliders": {"attack_rim": 1},
+            "archetypes": {"slasher": 2, "rim_protector": 1, "hustle": 1}
+          }
+        }
+      ]
+    }
+  ],
+  "reveal": {
+    "intro": [
+      "Okay, I did the math twice and you need to see this.",
+      "Done! My hand hurts but it was worth it. Here it comes.",
+      "I knew what you were by question three, and now I can prove it.",
+      "Drumroll on the desk please, yeah, like that. Okay, look.",
+      "This is my favorite part, I get to flip the clipboard around."
+    ],
+    "by_archetype": {
+      "sniper": [
+        "Put a hand in his face. It won't help, but it's polite.",
+        "If he's warming up, don't stand under the net. It just keeps coming through."
+      ],
+      "slasher": ["Somebody please tell the rim he's coming.", "I'd say slow down, but please don't."],
+      "post": ["He's going to rent out the paint and never pay.", "Backing people down is a love language."],
+      "midrange": ["Elbow, pull up, cash. I could watch it all day.", "The midrange called. It said thank you."],
+      "floor_general": ["Everyone eats when he has the ball.", "Smartest guy in the gym. Second smartest is me."],
+      "lockdown": ["Their best scorer just got a stomach ache and doesn't know why.", "Stick to him like cheese on a pizza."],
+      "pickpocket": ["Hold onto your wallet. And the ball.", "The ball just keeps ending up in his hands. Weird."],
+      "rim_protector": ["Shots go up, shots come back down. Faster.", "Drive on him and you'll be eating leather."],
+      "glass_cleaner": ["Every miss is a gift. He opens all of them.", "Rebounds are free possessions and he's the cashier."],
+      "hustle": ["Bring knee pads. Bring two pairs.", "Never stops running. I'm tired just watching."],
+      "microwave": ["Two makes and he's shooting from the parking lot.", "He has never once seen a shot he didn't like."],
+      "swiss_army": ["Good at everything. Holes included.", "Put him anywhere. He'll figure it out."],
+      "stretch_big": ["Tall AND shoots threes? The other center is going to cry.", "Big guy, small guy's jumper. Rude."],
+      "point_forward": [
+        "Grabs the rebound, brings it up himself, and the other team just watches.",
+        "If you double him, he will find the open guy and smile about it."
+      ],
+      "two_way": [
+        "Good luck scoring on him, and good luck stopping him. Pick one.",
+        "Coach will never have to sub him out. He's fine. He's always fine."
+      ],
+      "bully": ["Somebody tell the bigger guys to brace themselves.", "Bring an ice pack if you plan on guarding him."],
+      "unicorn": [
+        "Tall kids aren't supposed to shoot like that, and yet.",
+        "I checked twice and he's real. I'm as surprised as you are."
+      ]
+    }
+  },
+  "answer_scale": 0.6
+}
