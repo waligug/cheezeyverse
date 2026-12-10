@@ -9,14 +9,14 @@ export function buyableCount(me, index) {
 export function todoList(me, index) {
   const items = [];
   const cards = (me.open_cards || []).filter((d) => !d.answer);
-  if (cards.length) items.push({ label: cards.length > 1 ? 'Answer your ' + cards.length + ' cards' : 'Answer your card', href: '#cards', icon: 'megaphone' });
+  if (cards.length) items.push({ label: cards.length > 1 ? 'Answer your ' + cards.length + ' cards' : 'Answer your card', href: '#cards', icon: 'megaphone', sub: 'Gone after the sim', tone: 'hot' });
   const college = me.college_offers || [];
-  if (me.player.level === 'prep' && college.length && !college.some((o) => o.status === 'picked')) items.push({ label: 'Pick a college', href: '#college', icon: 'house' });
+  if (me.player.level === 'prep' && college.length && !college.some((o) => o.status === 'picked')) items.push({ label: 'Pick a college', href: '#college', icon: 'house', sub: 'This one is for keeps', tone: 'hot' });
   if (!weekLocked(me)) {
-    if (!me.week?.challenge_id && (me.challenge_offers || []).length) items.push({ label: 'Pick a challenge', href: '#week', icon: 'target' });
-    if (!me.week) items.push({ label: 'Save your week', href: '#week', icon: 'whistle' });
+    if (!me.week?.challenge_id && (me.challenge_offers || []).length) items.push({ label: 'Pick a challenge', href: '#week', icon: 'target', sub: 'Free bonus points', tone: 'sky' });
+    if (!me.week) items.push({ label: 'Save your week', href: '#week', icon: 'whistle', sub: 'Focus and how you play', tone: 'sky' });
   }
   const buy = index ? buyableCount(me, index) : 0;
-  if (buy) items.push({ label: buy + (buy === 1 ? ' skill' : ' skills') + ' you can buy', href: '#tree', icon: 'star' });
+  if (buy) items.push({ label: buy + (buy === 1 ? ' skill' : ' skills') + ' you can buy', href: '#tree', icon: 'star', sub: 'Spend your points', tone: 'gold' });
   return items;
 }

@@ -122,7 +122,7 @@ function performers(home, teams) {
   const list = home.top_performers.slice(0, 6);
   if (!list.length) return '';
   return html`<section class="panel h-perf rise" ${rise(4)} aria-labelledby="h-perf">
-    <div class="panel-title"><h2 id="h-perf">Who cooked</h2><span class="muted">Best lines, Day ${home.day}</span></div>
+    <div class="panel-title"><h2 id="h-perf">Top performers</h2><span class="muted">Best lines, Day ${home.day}</span></div>
     <ol class="h-perf-grid">${list.map((e, i) => html`<li><a class="h-pcard lv-${e.league}" href="player.html?id=${encodeURIComponent(e.player_id)}">
       <span class="h-rank">${i + 1}</span><span data-avatar="${e.player_id}"></span>
       <span class="grow"><b class="name">${e.name}</b><span class="stat-line"><i class="h-lv">${LEVELS[e.league]}</i> ${nick(teams, e.team)} · ${restOf(e.line)}</span></span>

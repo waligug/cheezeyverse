@@ -57,9 +57,9 @@ export function headerSection(ctx) {
     <div class="me-talk">${take ? html`<div class="scout-wrap" ${open ? '' : 'hidden'}>${scoutCard(take)}</div>` : ''}
       <div class="colby-says" ${open ? 'hidden' : ''}><canvas class="colby-face" id="colby-face" aria-hidden="true"></canvas><p class="say"><b>Colby:</b> ${colbyLine(ctx)}</p></div></div>
     <div class="me-todo" id="me-todo">
-      <p class="caption">Before the next sim</p>
-      ${todos.length ? html`<ul class="todo">${todos.map((t) => html`<li><a href="${t.href}"><img src="${iconUrl(t.icon)}" alt="" width="20" height="20"><span>${t.label}</span></a></li>`)}</ul>`
-        : html`<p class="you-done">You're all set.</p>`}
+      <div class="todo-head"><img src="${iconUrl('star')}" alt="" width="22" height="22"><b>Before the next sim</b>${todos.length ? html`<span class="todo-count">${todos.length} left</span>` : ''}</div>
+      ${todos.length ? html`<ul class="todo">${todos.map((t) => html`<li class="todo-${t.tone || 'sky'}"><a href="${t.href}"><span class="todo-ic"><img src="${iconUrl(t.icon)}" alt="" width="20" height="20"></span><span class="todo-txt"><b>${t.label}</b>${t.sub ? html`<small>${t.sub}</small>` : ''}</span></a></li>`)}</ul>`
+        : html`<p class="you-done"><img src="${iconUrl('star')}" alt="" width="20" height="20">You're all set. Nice.</p>`}
     </div>
   </section>`;
 }

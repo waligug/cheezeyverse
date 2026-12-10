@@ -24,13 +24,15 @@ const ctx = { timers: [], treeScroll: {} };
 async function loadData(demo) {
   const game = ['tree', 'training', 'sliders', 'archetypes', 'creator'];
   const content = demo ? ['colby', 'choice_cards', 'challenges'] : ['colby'];
-  const [g, c, uni] = await Promise.all([
+  const [g, c, uni, pitches] = await Promise.all([
     Promise.all(game.map(loadGameFile)),
     Promise.all(content.map(loadContentFile)),
     loadUniverse(),
+    loadContentFile('college_pitches').catch(() => ({})),
   ]);
   const data = Object.fromEntries(game.map((k, i) => [k, g[i]]));
   data.colby = c[0];
+  data.college_pitches = pitches || {};
   if (demo) Object.assign(data, { cards: c[1], challenges: c[2], universe: uni.universe });
   return { data, universe: uni.universe, teams: uni.teams };
 }
@@ -74,7 +76,7 @@ function render() {
 }
 
 function redrawWeek(from) {
-  const key = from && ['focus', 'challenge', 'style', 'step'].filter((k) => from.dataset[k] != null)
+  const key = from && ['focus', 'challenge', 'slider'].filter((k) => from.dataset[k] != null)
     .map((k) => `[data-${k}="${from.dataset[k]}"]`).join('');
   const holder = document.createElement('div');
   mount(holder, weekSection(ctx));

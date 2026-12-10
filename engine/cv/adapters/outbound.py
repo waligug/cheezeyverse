@@ -53,15 +53,24 @@ def push_offers_and_deals(hub, sim_db_id, next_db_id, sim_key, next_key):
         d["db_resolved"] = True
 
 
+def college_pitch(uni, pitches, friend, team):
+    lines = pitches.get(team) or []
+    if not lines:
+        return f"{uni['teams'][team]['name']} see you as a {friend['pos']} who can play right away."
+    line = lines[sum(map(ord, team + friend["name"])) % len(lines)]
+    return line.replace("{pos}", friend["pos"]).replace("{name}", friend["name"].split()[0])
+
+
 def push_college_offers(hub, sim_db_id):
     uni = hub.uni
+    pitches = hub.content.get("college_pitches", {})
     out = []
     for pid, offer in uni["offers"].items():
         friend = uni["players"].get(pid)
         if not friend or offer.get("pushed") or not friend.get("db_id"):
             continue
         out += [{"player_id": friend["db_id"], "team": o["team"], "sim_id": sim_db_id,
-                 "pitch": f"{uni['teams'][o['team']]['name']} see you as a {friend['pos']} who can play right away.",
+                 "pitch": college_pitch(uni, pitches, friend, o["team"]),
                  "details": {"score": o["score"]}} for o in offer["options"]]
         offer["pushed"] = True
     hub.gateway.put_college_offers(out)

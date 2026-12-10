@@ -6,17 +6,18 @@ import { height, levelBadge, oneDecimal, pct, pixelLevel, ratingLabel, teamName,
 import { mountSprite } from './lib/avatar-slot.js';
 import { lineChart } from './charts/line.js';
 import { delta, meter, sparkline } from './charts/mini.js';
+import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js';
 
 const app = document.getElementById('app');
 initShell('players.html');
 
 const METRICS = [
-  { key: 'pts', short: 'PTS', long: 'Points per game', unit: 'PPG' },
-  { key: 'reb', short: 'REB', long: 'Rebounds per game', unit: 'RPG' },
-  { key: 'ast', short: 'AST', long: 'Assists per game', unit: 'APG' },
+  { key: 'pts', short: 'PTS', long: 'Points per game', unit: 'PPG', total: 'Total points' },
+  { key: 'reb', short: 'REB', long: 'Rebounds per game', unit: 'RPG', total: 'Total rebounds' },
+  { key: 'ast', short: 'AST', long: 'Assists per game', unit: 'APG', total: 'Total assists' },
   { key: 'fg_pct', short: 'FG%', long: 'Field goal percentage', unit: 'FG%', pct: true },
   { key: 'tp_pct', short: '3P%', long: 'Three-point percentage', unit: '3P%', pct: true },
-  { key: 'mpg', short: 'MIN', long: 'Minutes per game', unit: 'MPG' },
+  { key: 'mpg', short: 'MIN', long: 'Minutes per game', unit: 'MPG', total: 'Total minutes' },
 ];
 const GROUPS = [
   ['Scoring', ['InsideScoring', 'JumpShot', '3pShot', 'FtShot']],
@@ -28,7 +29,9 @@ const GROUPS = [
 const BALL = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a4470f" d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z"/><path fill="#ef8a2c" d="M2 1h4v1h1v3H6v1H2V5H1V2h1z"/><path fill="#ffc27a" d="M2 1h2v1H2z"/><path fill="#5a2306" d="M3 0h1v8H3zM0 4h8v1H0z"/></svg>';
 
 const pctText = (v) => (v == null ? '-' : (v * 100).toFixed(1) + '%');
-const fmt = (m) => (v, axis) => (m.pct ? (axis ? Math.round(v * 100) + '%' : pctText(v)) : axis ? Math.round(v) : oneDecimal(v));
+const fmt = (m, mode) => (v, axis) => (m.pct ? (axis ? Math.round(v * 100) + '%' : pctText(v)) : axis ? Math.round(v).toLocaleString() : num(v, mode));
+const unitOf = (m, mode) => (mode === 'tot' && !m.pct ? m.short : m.unit);
+const longOf = (m, mode) => (mode === 'tot' && m.total ? m.total : m.long);
 const short = (season) => "'" + String(season).slice(-2);
 
 function careerRow(seasons) {
@@ -41,8 +44,9 @@ function careerRow(seasons) {
   return row;
 }
 
-function statColumns(teams) {
-  const d = (key, label, extra = false) => ({ key, label, extra, render: (r) => oneDecimal(r[key]) });
+function statColumns(teams, mode) {
+  const tot = mode === 'tot';
+  const d = (key, label, extra = false) => ({ key, label: tot ? ({ PPG: 'PTS', RPG: 'REB', APG: 'AST', MPG: 'MIN', SPG: 'STL', BPG: 'BLK' })[label] || label : label, extra, render: (r) => num(r[key], mode) });
   const p = (key, label, extra = false) => ({ key, label, extra, render: (r) => pct(r[key]) });
   return [
     { key: 'season', label: 'Season', strong: true, render: (r) => (r.level ? html`${r.season} ${levelBadge(r.level)}` : r.season) },
@@ -95,24 +99,33 @@ function hero(player, team, teams, latest, career) {
         <li class="lv-${step.level}"><b>${LEVELS[step.level]}</b><span>${teams[step.team]?.nickname || step.team}</span><i class="num">${step.from}${step.to !== step.from ? '-' + String(step.to).slice(-2) : ''}</i></li>`)}</ol>` : ''}
     </div>
     ${career ? html`<dl class="pcard-back" aria-label="Career averages"><dt class="pb-title">Career</dt>${[['GP', career.gp], ['PTS', oneDecimal(career.pts)], ['REB', oneDecimal(career.reb)], ['AST', oneDecimal(career.ast)]].map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
-  </section>
-  ${latest ? html`<p class="kicker" id="headline-cap">${latest.season} season <span class="dotsep"></span> ${LEVELS[latest.level]} <span class="dotsep"></span> ${latest.gp} games</p>` : ''}`;
+  </section>`;
 }
 
-function headline(latest, prev) {
+function headline(shown, before, mode) {
   const tiles = [METRICS[0], METRICS[1], METRICS[2], METRICS[3]];
   return html`<div class="headline">${tiles.map((m) => html`
-    <div class="hl-tile"><span class="hl-label">${m.unit}</span><b class="hl-value">${fmt(m)(latest[m.key])}</b>
-      ${delta(latest[m.key], prev?.[m.key], m.pct ? { scale: 100, suffix: '%' } : {})}</div>`)}</div>`;
+    <div class="hl-tile"><span class="hl-label">${unitOf(m, mode)}</span><b class="hl-value">${fmt(m, mode)(shown[m.key])}</b>
+      ${before ? delta(shown[m.key], before?.[m.key], m.pct ? { scale: 100, suffix: '%' } : { digits: mode === 'tot' ? 0 : 1 }) : ''}</div>`)}</div>`;
 }
 
-function shootingHtml(row, career, title) {
+function statHead(seasons, teams, sel, mode, career, careerTot) {
+  const row = sel === 'career' ? career : seasons[sel];
+  const prev = sel === 'career' ? null : asMode(seasons[sel - 1], mode);
+  const shown = sel === 'career' && mode === 'tot' ? careerTot : asMode(row, mode);
+  const cap = sel === 'career' ? html`Career <span class="dotsep"></span> ${seasons.length} seasons <span class="dotsep"></span> ${row.gp} games`
+    : html`${row.season} season <span class="dotsep"></span> ${LEVELS[row.level]} <span class="dotsep"></span> ${row.gp} games`;
+  return html`${statControls(seasons, teams, sel, mode)}<p class="kicker" id="headline-cap">${cap}</p>${headline(shown, prev, mode)}`;
+}
+
+function shootingHtml(row, career, title, mode, totals) {
+  const shown = totals || asMode(row, mode);
   const items = [['Field goals', 'fg_pct', 'fgm', 'fga'], ['Threes', 'tp_pct', 'tpm', 'tpa'], ['Free throws', 'ft_pct', 'ftm', 'fta']];
   return html`<div class="panel-title"><h2 id="h-shoot">Shooting</h2><span class="muted">${title}</span></div>
     <ul class="splits">${items.map(([label, key, m, a]) => html`<li>
       <div class="split-top"><span>${label}</span><b>${pctText(row[key])}</b></div>
       ${meter(row[key] || 0, { max: 1, compare: career?.[key], label, text: pctText(row[key]) })}
-      <span class="split-sub">${oneDecimal(row[m])} of ${oneDecimal(row[a])} a game</span></li>`)}</ul>
+      <span class="split-sub">${num(shown[m], mode)} of ${num(shown[a], mode)}${mode === 'tot' ? '' : ' a game'}</span></li>`)}</ul>
     ${career ? html`<p class="split-legend"><span class="key-mark"></span>Career average</p>` : ''}`;
 }
 
@@ -139,17 +152,6 @@ function ratingsHtml(player, snaps) {
     <details class="more"><summary>All ratings</summary>
       <ul class="rating-list">${all.map(([k, v]) => html`<li><span>${ratingLabel(k)}</span>${sparkline(snaps.map((s) => s.ratings[k]).filter((x) => x != null))}<b>${v}</b></li>`)}</ul>
     </details>`;
-}
-
-function trophies(player) {
-  if (!player.awards?.length) return html`<p class="muted">No hardware yet. Give it time.</p>`;
-  const bySeason = {};
-  for (const a of player.awards) (bySeason[a.season] ||= []).push(a.name);
-  return html`<ol class="shelf">${Object.entries(bySeason).sort((a, b) => b[0] - a[0]).map(([season, names]) => {
-    const counts = {};
-    for (const n of names) counts[n] = (counts[n] || 0) + 1;
-    return html`<li><span class="num">${season}</span><div>${Object.entries(counts).map(([n, c]) => html`<span class="trophy">${n}${c > 1 ? html` <b>x${c}</b>` : ''}</span>`)}</div></li>`;
-  })}</ol>`;
 }
 
 function wireSprite(stage, sprite) {
@@ -188,68 +190,120 @@ runPage(app, async () => {
   const snaps = ratingSnapshots(player, seasons);
   const awardSeasons = new Set((player.awards || []).map((a) => a.season));
 
+  const careerTot = seasons.length ? careerTotals(seasons) : null;
+  const state = { sel: seasons.length - 1, mode: 'pg' };
+  const rowAt = (sel) => (sel === 'career' ? career : seasons[sel]);
+
   mount(app, html`
     <a class="back-link" href="players.html">All players</a>
     ${hero(player, team, teams, latest, career)}
-    ${latest ? headline(latest, prev) : html`<div class="panel empty">No games yet. Stats show up after the first sim.</div>`}
+    ${latest ? html`<section class="stat-head" id="stat-head" aria-label="Season stats"></section>` : html`<div class="panel empty">No games yet. Stats show up after the first sim.</div>`}
     ${seasons.length > 1 ? html`<section class="panel arc" aria-labelledby="h-arc">
       <div class="panel-title"><h2 id="h-arc">Career arc</h2><div class="seg" role="radiogroup" aria-label="Stat to chart" id="metric">${METRICS.map((m, i) => html`
         <button type="button" role="radio" aria-checked="${i === 0}" data-m="${m.key}" title="${m.long}">${m.short}</button>`)}</div></div>
       <div class="readout" id="readout" aria-live="polite"></div>
       <div class="lc-wrap" id="arc-chart"></div>
-      <p class="chart-hint">Tap a season to see it below. Stars mark seasons with awards.</p>
+      <p class="chart-hint">Tap a season to pick it. Stars mark seasons with awards.</p>
     </section>` : latest ? html`<section class="panel arc-soon"><b>Career arc</b><span>One season so far. The chart fills in once there is a second season to compare.</span></section>` : ''}
+    ${latest ? html`<section class="panel bests-panel" aria-labelledby="h-best" id="bests"></section>` : ''}
     <div class="grid two pair">
       <div class="stack">
         ${latest ? html`<section class="panel" aria-labelledby="h-shoot" id="shooting"></section>` : ''}
-        <section class="panel" aria-labelledby="h-awards"><div class="panel-title"><h2 id="h-awards">Trophy shelf</h2><span class="muted">${(player.awards || []).length} total</span></div>${trophies(player)}</section>
+        <section class="panel" aria-labelledby="h-awards"><div class="panel-title"><h2 id="h-awards">Trophy case</h2><span class="muted">${(player.awards || []).length} total</span></div>${trophyCase(player.awards)}</section>
       </div>
       <section class="panel" aria-labelledby="h-rate">${ratingsHtml(player, snaps)}</section>
     </div>
-    ${seasons.length ? html`<details class="panel flush disclose" id="all-seasons"><summary><span><b>All seasons</b><span class="muted">${seasons.length} ${seasons.length === 1 ? 'season' : 'seasons'}, per game, with career totals</span></span></summary><div id="stats"></div></details>` : ''}`);
+    ${seasons.length ? html`<details class="panel flush disclose" id="all-seasons"><summary><span><b>All seasons</b><span class="muted" id="all-note"></span></span></summary><div id="stats"></div></details>` : ''}`);
 
   const stage = document.getElementById('stage');
   mountSprite(document.getElementById('avatar'), player.avatar, { size: 0, crop: 'full', name: player.name, seed: player.id, extra: { height_in: player.height, ...(player.number != null ? { number: player.number } : {}) }, blink: true });
   wireSprite(stage, document.getElementById('sprite'));
   requestAnimationFrame(() => stage.classList.add('ready'));
 
+  const head = document.getElementById('stat-head');
   const shooting = document.getElementById('shooting');
-  const showSeason = (row) => {
-    if (!shooting || !row) return;
-    const label = row === latest && seasons.length === 1 ? row.season + ' season' : row.season + ' ' + LEVELS[row.level];
-    shooting.className = 'panel lv-' + row.level;
-    mount(shooting, shootingHtml(row, seasons.length > 1 ? career : null, label));
+  const bests = document.getElementById('bests');
+  const details = document.getElementById('all-seasons');
+  let drawChart = () => {};
+  let tableBuilt = false;
+
+  const buildTable = () => {
+    tableBuilt = true;
+    const tot = state.mode === 'tot';
+    createTable(document.getElementById('stats'), {
+      caption: player.name + ' season stats', rows: [...seasons].reverse().map((r) => asMode(r, state.mode)), sortKey: 'season', columns: statColumns(teams, state.mode),
+      rowClass: (r) => (r.level ? 'lv-' + r.level : ''), footRow: tot ? careerTot : career,
+    });
   };
-  showSeason(latest);
+
+  const paint = () => {
+    if (!head) return;
+    const row = rowAt(state.sel);
+    mount(head, statHead(seasons, teams, state.sel, state.mode, career, careerTot));
+    mount(bests, bestsHtml(seasons, state.sel, state.mode, teams));
+    if (shooting) {
+      shooting.className = 'panel' + (row.level ? ' lv-' + row.level : '');
+      const label = state.sel === 'career' ? 'Career' : seasonLabel(row, teams);
+      mount(shooting, shootingHtml(row, seasons.length > 1 && state.sel !== 'career' ? career : null, label, state.mode, state.sel === 'career' && state.mode === 'tot' ? careerTot : null));
+    }
+    const note = document.getElementById('all-note');
+    if (note) note.textContent = seasons.length + (seasons.length === 1 ? ' season' : ' seasons') + (state.mode === 'tot' ? ', totals' : ', per game') + ', with career line';
+    if (tableBuilt) buildTable();
+  };
+
+  if (head) {
+    head.addEventListener('change', (e) => {
+      if (e.target.id !== 'season-pick') return;
+      state.sel = e.target.value === 'career' ? 'career' : Number(e.target.value);
+      paint();
+      drawChart();
+      head.querySelector('#season-pick').focus();
+    });
+    head.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mode]');
+      if (!b || b.dataset.mode === state.mode) return;
+      state.mode = b.dataset.mode;
+      paint();
+      drawChart();
+      head.querySelector('[data-mode="' + state.mode + '"]').focus();
+    });
+  }
 
   if (seasons.length > 1) {
     const readout = document.getElementById('readout');
     const chartBox = document.getElementById('arc-chart');
     let metric = METRICS[0];
-    let selected = seasons.length - 1;
-    const draw = () => lineChart(chartBox, {
-      points: seasons.map((s) => ({ label: short(s.season), value: s[metric.key] || 0, level: s.level, mark: awardSeasons.has(s.season) })),
-      format: fmt(metric), selected, floorZero: !metric.pct, label: metric.long + ' by season',
-      onSelect: (i) => {
-        selected = i;
-        const row = seasons[i];
-        const before = seasons[i - 1];
-        mount(readout, html`<b class="ro-val">${fmt(metric)(row[metric.key])}</b><span class="ro-unit">${metric.unit}</span>
-          ${delta(row[metric.key], before?.[metric.key], metric.pct ? { scale: 100, suffix: '%' } : {})}
-          <span class="ro-ctx">${row.season} ${levelBadge(row.level)} ${teams[row.team]?.nickname || row.team || ''}</span>`);
-        showSeason(row);
-      },
-    });
-    draw();
+    let charted = false;
+    drawChart = () => {
+      const rows = seasons.map((s) => asMode(s, state.mode));
+      lineChart(chartBox, {
+        points: rows.map((s) => ({ label: short(s.season), value: s[metric.key] || 0, level: s.level, mark: awardSeasons.has(s.season) })),
+        format: fmt(metric, state.mode), selected: state.sel === 'career' ? seasons.length - 1 : state.sel, floorZero: !metric.pct, label: longOf(metric, state.mode) + ' by season', animate: !charted,
+        onSelect: (i) => {
+          const row = rows[i];
+          const before = rows[i - 1];
+          mount(readout, html`<b class="ro-val">${fmt(metric, state.mode)(row[metric.key])}</b><span class="ro-unit">${unitOf(metric, state.mode)}</span>
+            ${delta(row[metric.key], before?.[metric.key], metric.pct ? { scale: 100, suffix: '%' } : { digits: state.mode === 'tot' ? 0 : 1 })}
+            <span class="ro-ctx">${row.season} ${levelBadge(row.level)} ${teams[row.team]?.nickname || row.team || ''}</span>`);
+          if (state.sel !== i && !(state.sel === 'career' && i === seasons.length - 1)) {
+            state.sel = i;
+            paint();
+          }
+        },
+      });
+      charted = true;
+    };
     const seg = document.getElementById('metric');
     seg.onclick = (e) => {
       const b = e.target.closest('[data-m]');
       if (!b) return;
       metric = METRICS.find((m) => m.key === b.dataset.m);
       seg.querySelectorAll('[data-m]').forEach((x) => x.setAttribute('aria-checked', x === b));
-      draw();
+      drawChart();
     };
   }
+  paint();
+  drawChart();
 
   const ovrBox = document.getElementById('ovr-chart');
   if (ovrBox) {
@@ -259,16 +313,7 @@ runPage(app, async () => {
     });
   }
 
-  const details = document.getElementById('all-seasons');
-  if (details) {
-    let built = false;
-    details.addEventListener('toggle', () => {
-      if (!details.open || built) return;
-      built = true;
-      createTable(document.getElementById('stats'), {
-        caption: player.name + ' season stats', rows: [...seasons].reverse(), sortKey: 'season', columns: statColumns(teams),
-        rowClass: (r) => (r.level ? 'lv-' + r.level : ''), footRow: careerRow(seasons),
-      });
-    });
-  }
+  details?.addEventListener('toggle', () => {
+    if (details.open && !tableBuilt) buildTable();
+  });
 });

@@ -112,7 +112,7 @@ table.data { width: 100%; border-collapse: separate; border-spacing: 0; font-siz
 .data thead th:first-child { z-index: 4; }
 .scrolls .data thead th { top: 0; }
 .data th.left, .data td.left { text-align: left; }
-.data tbody tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--cheddar), 1px 0 0 var(--hair); }
+.data tbody tr.mine td:first-child { box-shadow: 1px 0 0 var(--hair); }
 .data tfoot td { --row: #eef5fa; font-weight: 800; border-top: 1px solid var(--hair-2); border-bottom: 0; }
 .data th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; }
 .data th button:hover { color: var(--sky-5); }
@@ -123,7 +123,7 @@ table.data { width: 100%; border-collapse: separate; border-spacing: 0; font-siz
 .data td.strong { font-weight: 800; color: var(--ink); }
 .data td a { font-weight: 700; }
 .data .rank-n { display: inline-block; min-width: 1.6em; color: var(--ink-3); font-weight: 700; }
-.data tr.lv-prep td:first-child, .data tr.lv-college td:first-child, .data tr.lv-pro td:first-child { box-shadow: inset 3px 0 0 var(--lv), 1px 0 0 var(--hair); }
+.data tr.lv-prep td:first-child, .data tr.lv-college td:first-child, .data tr.lv-pro td:first-child { box-shadow: 1px 0 0 var(--hair); }
 .table-tools { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) var(--s-4); flex-wrap: wrap; }
 .table-tools .muted { font-size: .78rem; color: var(--ink-3); }
 .panel:not(.flush) .table-tools { padding-left: 0; padding-right: 0; }

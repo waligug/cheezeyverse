@@ -98,23 +98,38 @@ function hallOfFame(view, records) {
     mount(view, html`<div class="panel empty">No one has been inducted yet. The first class is coming.</div>`);
     return;
   }
-  mount(view, html`<div class="hof-head"><p><b>${list.length}</b> legends enshrined. Tap a plaque to read their story.</p></div>
+  mount(view, html`<div class="hof-head"><p><b>${list.length}</b> legends enshrined. Tap a plaque to read their story, then tap anywhere to flip it back.</p></div>
     <div class="hof-grid">${list.map(plaque)}</div>`);
   for (const m of list) if (m.avatar) avatars[m.player_id || 'hof:' + m.name] ||= m.avatar;
   paintAvatars(view);
   view.onclick = (e) => {
-    const btn = e.target.closest('.flip') || (!e.target.closest('a') && e.target.closest('.front'));
-    if (!btn) return;
-    const card = btn.closest('.plaque');
-    const open = !card.classList.contains('flipped');
-    card.classList.toggle('flipped', open);
-    card.querySelector('.front .flip').setAttribute('aria-expanded', open);
-    card.querySelector('.back').setAttribute('aria-hidden', !open);
-    card.querySelector('.front').toggleAttribute('inert', open);
-    card.querySelectorAll('.back a, .back button').forEach((el) => { el.tabIndex = open ? 0 : -1; });
-    (open ? card.querySelector('.back-btn') : card.querySelector('.front .flip')).focus({ preventScroll: true });
+    const card = e.target.closest('.plaque');
+    if (!card || e.target.closest('a')) return;
+    const wasOpen = card.classList.contains('flipped');
+    closePlaques(card);
+    setFlip(card, !wasOpen);
   };
 }
+
+function setFlip(card, open, focus = true) {
+  card.classList.toggle('flipped', open);
+  card.querySelector('.front .flip').setAttribute('aria-expanded', open);
+  card.querySelector('.back').setAttribute('aria-hidden', !open);
+  card.querySelector('.front').toggleAttribute('inert', open);
+  card.querySelectorAll('.back a, .back button').forEach((el) => { el.tabIndex = open ? 0 : -1; });
+  if (focus) (open ? card.querySelector('.back-btn') : card.querySelector('.front .flip')).focus({ preventScroll: true });
+}
+
+function closePlaques(except, focus = false) {
+  document.querySelectorAll('.plaque.flipped').forEach((card) => { if (card !== except) setFlip(card, false, focus); });
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('.plaque') && !e.target.closest('.tabs, [role="tablist"]')) closePlaques();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePlaques(null, true);
+});
 
 runPage(app, async () => {
   const [records, universe, index] = await Promise.all([getJson('records.json'), loadUniverse(), getJson('players/index.json').catch(() => ({ players: [] }))]);

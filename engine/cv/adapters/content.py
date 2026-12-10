@@ -25,4 +25,5 @@ def load_content(repo=REPO):
         "training": training.load_training(_json(game / "training.json")),
         "sliders": training.load_sliders(_json(game / "sliders.json")),
         "templates": load_templates(repo),
+        "college_pitches": _json(content / "college_pitches.json") if (content / "college_pitches.json").exists() else {},
     }

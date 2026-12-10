@@ -293,8 +293,21 @@ def check_templates():
     return counts
 
 
+def check_college_pitches():
+    data = load("college_pitches.json")
+    if data is None:
+        return {}
+    for team, lines in data.items():
+        check_pool(f"college_pitches.{team}", lines, 3, {"pos", "name", "team"})
+    every = [t for lines in data.values() for t in lines]
+    for t in {t for t in every if every.count(t) > 1}:
+        fail("college_pitches.json", f"exact duplicate line: {t}")
+    return {"college_pitches": len(every)}
+
+
 def main():
     counts = {}
+    counts.update(check_college_pitches())
     counts.update(check_challenges())
     counts.update(check_colby())
     counts.update(check_templates())

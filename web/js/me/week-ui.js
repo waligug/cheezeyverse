@@ -48,26 +48,97 @@ function challengeCards(ctx, locked) {
 }
 
 const POS = (n) => (n + 2) * 25;
+const signed = (n) => (n > 0 ? '+' + n : String(n));
 
 function sliderRows(ctx, locked) {
   return ctx.data.sliders.sliders.map((s) => {
     const { lo, hi } = sliderRange(ctx.me.player, s.id);
     const value = Number(ctx.draft.sliders[s.id] || 0);
-    const steps = [-2, -1, 0, 1, 2].map((n) => {
+    const ticks = [-2, -1, 0, 1, 2].map((n) => {
       const shut = n < lo || n > hi;
-      return html`<button type="button" class="step ${n === 0 ? 'zero' : ''} ${shut ? 'shut' : ''}" data-style="${s.id}" data-step="${n}" style="left:${POS(n)}%"
-        aria-pressed="${n === value}" aria-label="${s.name} ${n > 0 ? '+' + n : n}${shut ? ', locked' : ''}" ${shut ? raw('title="Unlock this in the skill tree"') : ''} ${locked ? raw('disabled') : ''}>${shut ? raw(LOCK) : ''}</button>`;
+      return html`<span class="tick ${n === 0 ? 'zero' : ''} ${shut ? 'shut' : ''}" style="left:${POS(n)}%" ${shut ? raw('title="Unlock this in the skill tree"') : ''}>${shut ? raw(LOCK) : ''}</span>`;
     });
     const a = Math.min(POS(0), POS(value));
     const b = Math.max(POS(0), POS(value));
     return html`<div class="slider-row">
-      <div class="slider-top"><span class="sname">${s.name}</span><span class="now num ${value ? 'on' : ''}">${value > 0 ? '+' + value : value}</span></div>
-      <div class="track" role="group" aria-label="${s.name}">
+      <div class="slider-top"><span class="sname" id="sl-${s.id}">${s.name}</span><span class="now num ${value ? 'on' : ''}">${signed(value)}</span></div>
+      <div class="track ${locked ? 'off' : ''}" role="slider" tabindex="${locked ? '-1' : '0'}" data-slider="${s.id}" data-lo="${lo}" data-hi="${hi}"
+        aria-labelledby="sl-${s.id}" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${value}" aria-valuetext="${signed(value)}, ${value < 0 ? s.low : value > 0 ? s.high : 'even'}" ${locked ? raw('aria-disabled="true"') : ''}>
         <span class="rail" aria-hidden="true" style="left:${POS(lo)}%;right:${100 - POS(hi)}%"></span>
-        <span class="fill" aria-hidden="true" style="left:${a}%;right:${100 - b}%"></span>${steps}
+        <span class="fill" aria-hidden="true" style="left:${a}%;right:${100 - b}%"></span>${ticks}
+        <span class="knob" aria-hidden="true" style="left:${POS(value)}%"></span>
       </div>
       <div class="slider-ends"><small>${s.low}</small><small>${s.high}</small></div>
     </div>`;
+  });
+}
+
+function paintSlider(track, pos, value) {
+  const zero = POS(0);
+  track.querySelector('.knob').style.left = pos + '%';
+  const fill = track.querySelector('.fill');
+  fill.style.left = Math.min(zero, pos) + '%';
+  fill.style.right = 100 - Math.max(zero, pos) + '%';
+  const now = track.closest('.slider-row').querySelector('.now');
+  now.textContent = signed(value);
+  now.classList.toggle('on', value !== 0);
+}
+
+function wireSliders(panel, ctx, commit) {
+  const lockedTip = () => toast('Unlock the next step in the skill tree.', 'info');
+  const set = (track, value) => {
+    const old = Number(ctx.draft.sliders[track.dataset.slider] || 0);
+    if (value === old) return paintSlider(track, POS(value), value);
+    ctx.draft.sliders[track.dataset.slider] = value;
+    track.classList.remove('dragging');
+    paintSlider(track, POS(value), value);
+    setTimeout(() => commit(track), 170);
+  };
+  panel.querySelectorAll('.track[data-slider]:not(.off)').forEach((track) => {
+    const lo = Number(track.dataset.lo);
+    const hi = Number(track.dataset.hi);
+    const at = (e) => {
+      const r = track.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      const raw = Math.round(pct / 25) - 2;
+      const value = Math.max(lo, Math.min(hi, raw));
+      return { pos: Math.max(POS(lo), Math.min(POS(hi), pct)), value, blocked: raw !== value };
+    };
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      track.focus({ preventScroll: true });
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('dragging');
+      drag = at(e);
+      paintSlider(track, drag.pos, drag.value);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      drag = at(e);
+      paintSlider(track, drag.pos, drag.value);
+    });
+    const end = (e) => {
+      if (!drag) return;
+      const last = e.type === 'pointercancel' ? null : at(e);
+      drag = null;
+      track.classList.remove('dragging');
+      if (!last) return paintSlider(track, POS(Number(ctx.draft.sliders[track.dataset.slider] || 0)), Number(ctx.draft.sliders[track.dataset.slider] || 0));
+      if (last.blocked) lockedTip();
+      set(track, last.value);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('keydown', (e) => {
+      const now = Number(ctx.draft.sliders[track.dataset.slider] || 0);
+      const keys = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: lo - now, End: hi - now, PageDown: -1, PageUp: 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      const next = now + keys[e.key];
+      if (next < lo || next > hi) return next >= -2 && next <= 2 ? lockedTip() : null;
+      set(track, next);
+    });
   });
 }
 
@@ -92,19 +163,20 @@ export function weekSection(ctx) {
 
 export function wireWeek(root, ctx, { redraw, save }) {
   const panel = root.querySelector('#week');
+  const touched = (from) => {
+    ctx.draft.dirty = true;
+    ctx.weekSaved = false;
+    redraw(from);
+  };
+  wireSliders(panel, ctx, touched);
   panel.addEventListener('click', async (e) => {
     const btn = e.target.closest('button');
     if (!btn || btn.disabled) return;
     const d = ctx.draft;
     if (btn.dataset.focus) d.focus = btn.dataset.focus;
     else if (btn.dataset.challenge) d.challenge = d.challenge === btn.dataset.challenge ? null : btn.dataset.challenge;
-    else if (btn.dataset.style) {
-      if (btn.classList.contains('shut')) return toast('Unlock this in the skill tree.', 'info');
-      d.sliders[btn.dataset.style] = Number(btn.dataset.step);
-    } else if (btn.id === 'save-week') return save();
+    else if (btn.id === 'save-week') return save();
     else return;
-    d.dirty = true;
-    ctx.weekSaved = false;
-    redraw(btn);
+    touched(btn);
   });
 }

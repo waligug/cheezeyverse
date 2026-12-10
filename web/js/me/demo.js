@@ -37,7 +37,6 @@ function freshState(payload, data, seed) {
     return { sim_id: 41, challenge_id: c.id, tier, text: c.text, stat_check: c.stat_check };
   });
   const college = data.universe.leagues.find((l) => l.key === 'college')?.teams || [];
-  const pitches = ['We run, we shoot, we have the nicest dorms in the conference.', 'You start from day one. Coach already printed your jersey.', 'Small gym, loud crowd, and nobody leaves early.'];
   const ratings = { ...payload.ratings };
   const prev = { ...ratings };
   for (const k of ['3pShot', 'JumpShot', 'Stamina']) if (prev[k]) prev[k] -= 1;
@@ -47,7 +46,7 @@ function freshState(payload, data, seed) {
     slider_ranges: Object.fromEntries(STYLES.map((s) => [s, { lo: -1, hi: 1 }])),
     ratings, prev, week: null, last_focus: 'shooting', offers: tiers,
     deals: [{ id: 1, card_id: card.id, title: card.title, body: card.body, options: card.options, deadline_seq: 41, answer: null, resolved: false }],
-    college: college.slice(0, 3).map((t, i) => ({ id: i + 1, team: t.id, pitch: pitches[i % 3], status: 'offered' })),
+    college: college.slice(0, 3).map((t, i) => ({ id: i + 1, team: t.id, pitch: data.college_pitches?.[t.id]?.[0] || '', status: 'offered' })),
     ledger: [{ id: 1, delta: 10, reason: 'sim', balance_after: 120 }],
   };
 }

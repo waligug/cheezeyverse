@@ -29,6 +29,15 @@ export function offerFacts(offer, ctx) {
   return { team, row, place, role, fit };
 }
 
+export function pitchFor(offer, ctx) {
+  const lines = ctx.data?.college_pitches?.[offer.team];
+  const p = ctx.me.player;
+  if (!lines?.length) return offer.pitch || '';
+  const team = ctx.teams[offer.team];
+  const fill = { pos: p.position || 'player', name: p.first_name, team: team?.nickname || offer.team };
+  return lines[hash(offer.team + p.first_name + p.last_name) % lines.length].replace(/\{(\w+)\}/g, (all, k) => fill[k] ?? all);
+}
+
 function fitWord(fit) {
   return fit >= 80 ? 'Great fit' : fit >= 62 ? 'Good fit' : fit >= 45 ? 'Okay fit' : 'Long shot';
 }
@@ -43,6 +52,7 @@ function offerCard(o, ctx, picked) {
   const mine = o.status === 'picked';
   const state = picked ? (mine ? 'mine' : 'passed') : '';
   const name = team.city ? team.city + ' ' + team.nickname : o.team;
+  const pitch = pitchFor(o, ctx);
   return html`<article class="offer-card ${state}" style="--tc:${team.color || 'var(--college)'}" data-offer-card="${o.id}">
     <div class="oc-band">${crest(team, o.team)}${mine ? html`<span class="oc-flag">Committed</span>` : ''}</div>
     <div class="oc-body">
@@ -54,7 +64,7 @@ function offerCard(o, ctx, picked) {
         <div><dt>Record</dt><dd class="num">${row ? row.w + '-' + row.l : 'New'}${place ? html` <small>${ordinal(place)} in div</small>` : ''}</dd></div>
         <div><dt>Home court</dt><dd>${team.arena || 'TBD'}</dd></div>
       </dl>
-      ${o.pitch ? html`<p class="oc-pitch">"${o.pitch}"</p>` : ''}
+      ${pitch ? html`<p class="oc-pitch">"${pitch}"</p>` : ''}
     </div>
     <div class="oc-foot">${picked
       ? html`<span class="oc-done">${mine ? 'This is your school' : 'Passed'}</span>`
