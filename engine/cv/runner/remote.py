@@ -44,6 +44,8 @@ def requested_at(value):
 
 
 def tick(config, run, gateway=None, log=print) -> bool:
+    if is_paused(config):
+        return False
     gateway = gateway or _gateway(config)
     flags = gateway.settings()
     asked = requested_at(flags.get("run_now_requested"))
@@ -86,10 +88,13 @@ def watch(config, run, once=False, interval=60.0, sleep=time.sleep, gateway=None
     while True:
         try:
             tick(config, run, gateway, log)
-            if daily is not None:
-                daily_tick(config, daily, now() if now else None, log)
         except Exception as exc:
             log(f"watch: {exc!r}")
+        if daily is not None:
+            try:
+                daily_tick(config, daily, now() if now else None, log)
+            except Exception as exc:
+                log(f"watch daily: {exc!r}")
         if once:
             return 0
         sleep(interval)
