@@ -3,11 +3,11 @@
     {
       "id": "q1",
       "topic": "Your game",
-      "prompt": "First the big one. How do you usually get your buckets?",
+      "prompt": "Clock's winding down. Ball's yours up top.",
       "answers": [
         {
           "id": "a",
-          "label": "Deep threes",
+          "label": "Step-back three",
           "icon": "three",
           "effects": {
             "ratings": {"3pShot": 6, "JumpShot": 2},
@@ -17,7 +17,7 @@
         },
         {
           "id": "b",
-          "label": "Get to the rim",
+          "label": "Drive to the rim",
           "icon": "bolt",
           "effects": {
             "ratings": {"InsideScoring": 5, "Quickness": 2, "Jumping": 1},
@@ -27,7 +27,7 @@
         },
         {
           "id": "c",
-          "label": "Back 'em down",
+          "label": "Back him down",
           "icon": "muscle",
           "effects": {
             "ratings": {"InsideScoring": 4, "Strength": 3, "PostDefense": 1},
@@ -46,11 +46,11 @@
     {
       "id": "q4",
       "topic": "Your game",
-      "prompt": "You're open, and so is your teammate. What do you do?",
+      "prompt": "2-on-1 fast break. You've got the ball.",
       "answers": [
         {
           "id": "a",
-          "label": "Shoot it. Obviously.",
+          "label": "Pull up and shoot",
           "icon": "shoot",
           "effects": {
             "ratings": {"JumpShot": 3, "3pShot": 2},
@@ -60,7 +60,7 @@
         },
         {
           "id": "b",
-          "label": "Pass. Always.",
+          "label": "Dish it, every time",
           "icon": "gift",
           "effects": {
             "ratings": {"Passing": 5},
@@ -70,7 +70,7 @@
         },
         {
           "id": "c",
-          "label": "Whoever's more open",
+          "label": "Make the defender pick",
           "icon": "eye",
           "effects": {
             "ratings": {"Passing": 2, "JumpShot": 2, "Handling": 1},
@@ -80,7 +80,7 @@
         },
         {
           "id": "d",
-          "label": "Pump fake first",
+          "label": "Pump fake him",
           "icon": "fake",
           "effects": {
             "ratings": {"Handling": 3, "FtShot": 2, "JumpShot": 1},
@@ -93,17 +93,17 @@
     {
       "id": "q9",
       "topic": "Your game",
-      "prompt": "Where'd you actually learn the game?",
+      "prompt": "Summer before high school. Where are you hooping?",
       "answers": [
         {
           "id": "a",
-          "label": "Driveway hoop",
+          "label": "Driveway, by myself",
           "icon": "hoop",
           "effects": {"ratings": {"JumpShot": 3, "FtShot": 2}, "sliders": {}, "archetypes": {"sniper": 1, "midrange": 2}}
         },
         {
           "id": "b",
-          "label": "Park runs with grown-ups",
+          "label": "Park runs with grown men",
           "icon": "sneaker",
           "effects": {
             "ratings": {"Strength": 2, "InsideScoring": 2, "Handling": 1},
@@ -113,7 +113,7 @@
         },
         {
           "id": "c",
-          "label": "Camps and coaches",
+          "label": "Camps with real coaches",
           "icon": "whistle",
           "effects": {
             "ratings": {"PerimeterDefense": 2, "Passing": 2, "FtShot": 1},
@@ -123,7 +123,7 @@
         },
         {
           "id": "d",
-          "label": "Highlight videos",
+          "label": "Watching mixtapes",
           "icon": "tv",
           "effects": {
             "ratings": {"Handling": 3, "Jumping": 2},
@@ -136,11 +136,11 @@
     {
       "id": "q10",
       "topic": "Your game",
-      "prompt": "Empty gym, one hour, nobody around. What happens?",
+      "prompt": "Open gym, nobody else there. First thing you do?",
       "answers": [
         {
           "id": "a",
-          "label": "500 threes",
+          "label": "Shoot 500 threes",
           "icon": "three",
           "effects": {
             "ratings": {"3pShot": 4, "FtShot": 1},
@@ -150,7 +150,7 @@
         },
         {
           "id": "b",
-          "label": "Dribble till dark",
+          "label": "Dribble drills till dark",
           "icon": "ball",
           "effects": {
             "ratings": {"Handling": 4, "Quickness": 1},
@@ -170,7 +170,7 @@
         },
         {
           "id": "d",
-          "label": "Pickup with whoever shows",
+          "label": "Wait for a pickup game",
           "icon": "team",
           "effects": {
             "ratings": {"Passing": 2, "Stamina": 2, "DReb": 1},
@@ -183,11 +183,11 @@
     {
       "id": "q2",
       "topic": "Defense and boards",
-      "prompt": "The other team has the ball. What are you doing?",
+      "prompt": "Their best scorer brings it up. Your job?",
       "answers": [
         {
           "id": "a",
-          "label": "Lock up their best guy",
+          "label": "Lock him up",
           "icon": "lock",
           "effects": {
             "ratings": {"PerimeterDefense": 6, "Quickness": 1},
@@ -197,7 +197,7 @@
         },
         {
           "id": "b",
-          "label": "Jump the passing lanes",
+          "label": "Jump the passing lane",
           "icon": "steal",
           "effects": {
             "ratings": {"Stealing": 6, "Quickness": 1},
@@ -207,7 +207,7 @@
         },
         {
           "id": "c",
-          "label": "Protect the rim",
+          "label": "Wait at the rim",
           "icon": "block",
           "effects": {
             "ratings": {"Blocking": 6, "PostDefense": 2},
@@ -217,7 +217,7 @@
         },
         {
           "id": "d",
-          "label": "Honestly? Resting",
+          "label": "Rest, honestly",
           "icon": "zzz",
           "effects": {
             "ratings": {"InsideScoring": 2, "JumpShot": 2, "Stamina": -2, "PerimeterDefense": -2},
@@ -230,11 +230,11 @@
     {
       "id": "q11",
       "topic": "Defense and boards",
-      "prompt": "Somebody scores on you. Badly. Now what?",
+      "prompt": "Their star just cooked you. Next time down?",
       "answers": [
         {
           "id": "a",
-          "label": "Ask for him again",
+          "label": "Ask to guard him again",
           "icon": "lock",
           "effects": {
             "ratings": {"PerimeterDefense": 3, "Stamina": 1},
@@ -244,7 +244,7 @@
         },
         {
           "id": "b",
-          "label": "Foul him next time",
+          "label": "Foul him hard",
           "icon": "whistle",
           "effects": {
             "ratings": {"Strength": 2, "PostDefense": 1},
@@ -264,7 +264,7 @@
         },
         {
           "id": "d",
-          "label": "Talk back",
+          "label": "Talk trash back",
           "icon": "megaphone",
           "effects": {
             "ratings": {"JumpShot": 2, "InsideScoring": 1},
@@ -277,7 +277,7 @@
     {
       "id": "q12",
       "topic": "Defense and boards",
-      "prompt": "The shot goes up. Where are you?",
+      "prompt": "Jumper goes up from the wing. Where are you?",
       "answers": [
         {
           "id": "a",
@@ -291,7 +291,7 @@
         },
         {
           "id": "b",
-          "label": "Flying in from the wing",
+          "label": "Crashing from the corner",
           "icon": "dunk",
           "effects": {
             "ratings": {"OReb": 3, "Jumping": 2},
@@ -301,7 +301,7 @@
         },
         {
           "id": "c",
-          "label": "Leaking out",
+          "label": "Leaking out for a layup",
           "icon": "sneaker",
           "effects": {
             "ratings": {"Quickness": 3, "Stealing": 1},
@@ -311,7 +311,7 @@
         },
         {
           "id": "d",
-          "label": "Already back on D",
+          "label": "Getting back on D",
           "icon": "shield",
           "effects": {
             "ratings": {"PerimeterDefense": 2, "PostDefense": 1, "Passing": 1},
@@ -324,11 +324,11 @@
     {
       "id": "q5",
       "topic": "Defense and boards",
-      "prompt": "Fourth quarter. Everybody's tired. What about you?",
+      "prompt": "Fourth quarter, everybody's gassed. You?",
       "answers": [
         {
           "id": "a",
-          "label": "Dive on every loose ball",
+          "label": "Diving on loose balls",
           "icon": "sweat",
           "effects": {
             "ratings": {"Stamina": 3, "OReb": 2, "Strength": 1},
@@ -338,7 +338,7 @@
         },
         {
           "id": "b",
-          "label": "Run the floor",
+          "label": "Still running the floor",
           "icon": "sneaker",
           "effects": {
             "ratings": {"Quickness": 3, "Stamina": 3},
@@ -348,7 +348,7 @@
         },
         {
           "id": "c",
-          "label": "Save it for crunch time",
+          "label": "Saving it for the last 2 minutes",
           "icon": "battery",
           "effects": {
             "ratings": {"FtShot": 2, "JumpShot": 2, "Stamina": -1},
@@ -358,7 +358,7 @@
         },
         {
           "id": "d",
-          "label": "Talk. Loud. All game.",
+          "label": "Calling out every screen",
           "icon": "megaphone",
           "effects": {
             "ratings": {"PerimeterDefense": 2, "Passing": 2, "Stamina": 1},
@@ -371,7 +371,7 @@
     {
       "id": "q3",
       "topic": "Clutch",
-      "prompt": "Down one, ten seconds left. What happens?",
+      "prompt": "Down 1, ten seconds left. Coach says go.",
       "answers": [
         {
           "id": "a",
@@ -385,7 +385,7 @@
         },
         {
           "id": "b",
-          "label": "Find the open guy",
+          "label": "Find the open man",
           "icon": "pass",
           "effects": {
             "ratings": {"Passing": 6, "Handling": 1},
@@ -405,7 +405,7 @@
         },
         {
           "id": "d",
-          "label": "Draw the foul",
+          "label": "Drive and draw the foul",
           "icon": "whistle",
           "effects": {
             "ratings": {"FtShot": 5, "Strength": 1, "InsideScoring": 1},
@@ -418,11 +418,11 @@
     {
       "id": "q7",
       "topic": "Clutch",
-      "prompt": "Rival school, packed gym, everyone's yelling at you. Then what?",
+      "prompt": "Road game, the whole student section is on you. You're at the line.",
       "answers": [
         {
           "id": "a",
-          "label": "Ice in my veins",
+          "label": "Swish them both",
           "icon": "ice",
           "effects": {
             "ratings": {"FtShot": 3, "JumpShot": 2},
@@ -432,7 +432,7 @@
         },
         {
           "id": "b",
-          "label": "I feed off it",
+          "label": "Wave at the crowd first",
           "icon": "flame",
           "effects": {
             "ratings": {"InsideScoring": 2, "Jumping": 2, "Strength": 1},
@@ -442,7 +442,7 @@
         },
         {
           "id": "c",
-          "label": "Tune it all out",
+          "label": "Don't hear a thing",
           "icon": "headphones",
           "effects": {
             "ratings": {"Handling": 2, "Passing": 1, "PerimeterDefense": 1},
@@ -452,7 +452,7 @@
         },
         {
           "id": "d",
-          "label": "Nervous, but I go hard",
+          "label": "Nervous, but locked in",
           "icon": "heart",
           "effects": {
             "ratings": {"Stamina": 2, "OReb": 1, "DReb": 1, "PerimeterDefense": 1},
@@ -465,7 +465,7 @@
     {
       "id": "q13",
       "topic": "Clutch",
-      "prompt": "Coach draws up the last play for somebody else.",
+      "prompt": "Last play is drawn up for your teammate.",
       "answers": [
         {
           "id": "a",
@@ -489,7 +489,7 @@
         },
         {
           "id": "c",
-          "label": "Spot up for the kick-out",
+          "label": "Spot up in the corner",
           "icon": "target",
           "effects": {
             "ratings": {"3pShot": 3, "JumpShot": 1},
@@ -512,7 +512,7 @@
     {
       "id": "q14",
       "topic": "Clutch",
-      "prompt": "Nothing's falling tonight. What do you do?",
+      "prompt": "You're 0 for 8 at halftime.",
       "answers": [
         {
           "id": "a",
@@ -526,7 +526,7 @@
         },
         {
           "id": "b",
-          "label": "Get to the line",
+          "label": "Attack the rim for fouls",
           "icon": "whistle",
           "effects": {
             "ratings": {"FtShot": 3, "InsideScoring": 2},
@@ -546,7 +546,7 @@
         },
         {
           "id": "d",
-          "label": "Defend twice as hard",
+          "label": "Go get stops instead",
           "icon": "lock",
           "effects": {
             "ratings": {"PerimeterDefense": 2, "Stealing": 2, "Blocking": 1},
@@ -559,7 +559,7 @@
     {
       "id": "q15",
       "topic": "Body and story",
-      "prompt": "How tall are the grown-ups in your family?",
+      "prompt": "Quick one. How tall is your family?",
       "answers": [
         {
           "id": "a",
@@ -569,7 +569,7 @@
         },
         {
           "id": "b",
-          "label": "Normal-ish",
+          "label": "Normal",
           "icon": "team",
           "effects": {"ratings": {}, "sliders": {}, "archetypes": {}, "growth": "normal"}
         },
@@ -595,7 +595,7 @@
     {
       "id": "q16",
       "topic": "Body and story",
-      "prompt": "Two hours of running. No ball. How's it going?",
+      "prompt": "Preseason conditioning. Two hours, no ball.",
       "answers": [
         {
           "id": "a",
@@ -638,7 +638,7 @@
     {
       "id": "q6",
       "topic": "Body and story",
-      "prompt": "Whose game do you copy in the driveway?",
+      "prompt": "Whose moves do you steal at the park?",
       "answers": [
         {
           "id": "a",
@@ -685,7 +685,7 @@
     {
       "id": "q8",
       "topic": "Body and story",
-      "prompt": "Twenty years from now, what do people say about you?",
+      "prompt": "Last one. Your jersey goes up in the rafters. Why?",
       "answers": [
         {
           "id": "a",
@@ -699,7 +699,7 @@
         },
         {
           "id": "b",
-          "label": "Nobody scored on him",
+          "label": "Nobody scored on me",
           "icon": "shield",
           "effects": {
             "ratings": {"PerimeterDefense": 2, "PostDefense": 2, "Blocking": 1, "Stealing": 1},
@@ -709,7 +709,7 @@
         },
         {
           "id": "c",
-          "label": "He made everyone better",
+          "label": "Made everyone better",
           "icon": "team",
           "effects": {
             "ratings": {"Passing": 3, "PerimeterDefense": 1},
