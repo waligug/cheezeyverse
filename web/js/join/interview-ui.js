@@ -29,6 +29,14 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
     });
   }
 
+  function reveal(el) {
+    const nav = document.querySelector('.tabbar, .bottom-nav');
+    const floor = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect().top : innerHeight;
+    const room = qa.closest('.dialog').getBoundingClientRect().top - 72;
+    const over = Math.min(el.getBoundingClientRect().bottom + 12 - floor, room);
+    if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+  }
+
   function dots() {
     return interview.questions.map((q, i) => {
       const cls = i === index ? 'now' : state.answers[q.id] ? 'done' : '';
@@ -69,7 +77,10 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
     const q = interview.questions[index];
     const pane = qa.querySelector('.pane');
     pane.classList.add('hold');
-    say(intro ? `${intro} ${q.prompt}` : q.prompt, 'talk', () => pane.classList.remove('hold'));
+    say(intro ? `${intro} ${q.prompt}` : q.prompt, 'talk', () => {
+      pane.classList.remove('hold');
+      reveal(qa.querySelector('.answers'));
+    });
   }
 
   function choose(id) {
@@ -93,6 +104,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
         const next = qa.querySelector('.next');
         next.hidden = false;
         next.focus({ preventScroll: true });
+        reveal(next);
       });
     }, 650);
   }
