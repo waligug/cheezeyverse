@@ -42,6 +42,14 @@ function basicsSections(creator) {
       <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Wedgeworth"></label>
     </div>
     <p class="err" id="name-err" hidden></p>
+    <div class="from">
+      <span class="lbl">From</span>
+      <button type="button" class="from-btn" id="from-btn" aria-expanded="false" aria-controls="from-pop"><span id="from-flag" class="flag"></span><span id="from-name"></span><i aria-hidden="true">&#9662;</i></button>
+      <div class="from-pop" id="from-pop" hidden>
+        <input id="from-q" type="search" placeholder="Search countries" autocomplete="off" spellcheck="false" aria-label="Search countries">
+        <div class="from-list" id="from-list" role="listbox" aria-label="Countries"></div>
+      </div>
+    </div>
     <div class="jersey-row">
       <span class="lbl">Jersey number</span>
       <div class="stepper">
@@ -113,6 +121,22 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   const weight = $('#weight');
   const err = $('#name-err');
   const undoBtn = $('#undo');
+  const countries = data.countries || [];
+  const fromPop = $('#from-pop');
+  const fromQ = $('#from-q');
+  const fromList = $('#from-list');
+  const country = (code) => countries.find((c) => c.code === code) || { code, name: code, flag: '' };
+  const fold = (t) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function listCountries() {
+    const q = fold(fromQ.value.trim());
+    const hits = countries.filter((c) => !q || fold(c.name).includes(q) || c.code.toLowerCase() === q);
+    fromList.innerHTML = hits.slice(0, 60).map((c) => `<button type="button" role="option" class="from-opt" data-code="${c.code}" aria-selected="${c.code === state.profile.nationality}"><span class="flag">${c.flag}</span>${esc(c.name)}</button>`).join('') || '<p class="muted">No match</p>';
+  }
+  function openFrom(open) {
+    fromPop.hidden = !open;
+    $('#from-btn').setAttribute('aria-expanded', String(open));
+    if (open) { fromQ.value = ''; listCountries(); fromQ.focus({ preventScroll: true }); }
+  }
   const poses = creator.parts.pose.map((p) => p.id);
   const history = [];
   let activeTab = creator.tabs[0].id;
@@ -255,7 +279,10 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     const pos = positionOf(creator, state.profile.position);
     const name = `${state.profile.first_name} ${state.profile.last_name}`.trim();
     const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
-    $('#tag-name').textContent = name || 'New kid';
+    const home = country(state.profile.nationality || 'US');
+    $('#from-flag').textContent = home.flag;
+    $('#from-name').textContent = home.name;
+    $('#tag-name').textContent = `${home.flag ? home.flag + ' ' : ''}${name || 'New kid'}`;
     $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} now, ${formatHeight(state.profile.dream_in)} dream · ${state.profile.weight} lb · ${buildName}`;
     $('#pose-name').textContent = creator.parts.pose.find((p) => p.id === a.pose)?.label || '';
     onChange();
@@ -312,6 +339,14 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   root.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
     if (tab) return showTab(tab.dataset.tab);
+    if (e.target.closest('#from-btn')) return openFrom(fromPop.hidden);
+    const opt = e.target.closest('.from-opt');
+    if (opt) {
+      remember();
+      state.profile.nationality = opt.dataset.code;
+      openFrom(false);
+      return paint();
+    }
     const sub = e.target.closest('.sub');
     if (sub) return showSect(activeTab, Number(sub.dataset.sect));
     const st = e.target.closest('.sect-step');
@@ -374,6 +409,13 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     err.hidden = true;
     paint();
   }));
+
+  fromQ.addEventListener('input', listCountries);
+  fromQ.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') openFrom(false);
+    if (e.key === 'Enter') { e.preventDefault(); fromList.querySelector('.from-opt')?.click(); }
+  });
+  document.addEventListener('click', (e) => { if (!fromPop.hidden && !e.target.closest('.from')) openFrom(false); });
 
   undoBtn.addEventListener('click', () => {
     const prev = history.pop();

@@ -16,7 +16,7 @@ import('../lib/shell.js').then((m) => m.initShell?.('join.html')).catch(() => {}
 function freshState() {
   return {
     step: 'create',
-    profile: { first_name: '', last_name: '', position: 'SG', dream_in: 76, height_in: 71, build: 'athletic' },
+    profile: { first_name: '', last_name: '', nationality: 'US', position: 'SG', dream_in: 76, height_in: 71, build: 'athletic' },
     avatar: { ...DEFAULT_AVATAR, ...randomAvatar(Date.now()), height_in: 72, build: 'athletic' },
     answers: {},
   };

@@ -202,6 +202,7 @@ export function buildPayload(profile, avatar, answers, built) {
   return {
     first_name: profile.first_name.trim(),
     last_name: profile.last_name.trim(),
+    nationality: profile.nationality || 'US',
     jersey: avatar.number,
     position: profile.position,
     height_in: built.size.height_in,

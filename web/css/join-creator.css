@@ -103,3 +103,20 @@
   .aero .chip.pic .thumb { width: 72px; height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { .aero .sect { animation: none; } }
+/* Flag art: Twemoji (CC-BY 4.0), see fonts/TWEMOJI-FLAGS-LICENSE.txt */
+@font-face { font-family: "Twemoji Flags"; src: url(../fonts/twemoji-flags.woff2) format("woff2"); unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E007F; font-display: swap; }
+.aero .flag, .aero .tag-name { font-family: "Twemoji Flags", var(--a-font); }
+.aero .from { position: relative; margin-top: 14px; }
+.aero .from-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--hair-2, #b9d4ea); background: linear-gradient(180deg, #fff, #f1f7fc); color: #0b2e52; font: 700 1rem var(--a-font); text-align: left; }
+.aero .from-btn:hover { border-color: #6fb6e8; }
+.aero .from-btn .flag { font-size: 1.4rem; line-height: 1; }
+.aero .from-btn i { margin-left: auto; font-style: normal; color: #4a6680; }
+.aero .from-pop { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); padding: 8px; border-radius: 10px;
+  background: #fff; border: 1px solid #8ec3e8; box-shadow: 0 12px 30px rgba(0,40,90,.25); }
+.aero .from-pop input { width: 100%; min-height: 40px; padding: 6px 12px; border-radius: 6px; border: 1px solid #b9d4ea; font: 600 1rem var(--a-font); }
+.aero .from-list { max-height: 260px; overflow-y: auto; margin-top: 6px; overscroll-behavior: contain; }
+.aero .from-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer;
+  background: none; color: #0b2e52; font: 600 .95rem var(--a-font); text-align: left; }
+.aero .from-opt:hover, .aero .from-opt[aria-selected="true"] { background: #e3f3ff; }
+.aero .from-opt .flag { font-size: 1.25rem; line-height: 1; }

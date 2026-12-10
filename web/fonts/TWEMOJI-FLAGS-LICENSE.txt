@@ -1,0 +1,2 @@
+twemoji-flags.woff2 is "Twemoji Country Flags" from country-flag-emoji-polyfill 0.1.10 (MIT).
+Flag art: Twemoji by Twitter, CC-BY 4.0, https://github.com/twitter/twemoji

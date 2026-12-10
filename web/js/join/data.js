@@ -52,7 +52,7 @@ export const loadGameFile = (name) => cached(GAME, name);
 export const loadContentFile = (name) => cached(CONTENT, name);
 
 export async function loadGameData() {
-  const names = ['creator', 'interview', 'archetypes'];
+  const names = ['creator', 'interview', 'archetypes', 'countries'];
   const [parts, lines] = await Promise.all([Promise.all(names.map(loadGameFile)), loadContentFile('interview_lines')]);
   const out = Object.fromEntries(names.map((name, i) => [name, parts[i]]));
   out.interview = withLines(out.interview, lines);
