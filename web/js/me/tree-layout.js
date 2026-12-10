@@ -1,26 +1,10 @@
 export const COLS = 4;
-const cache = new Map();
+export const TRACKS = COLS * 2;
+const cache = new WeakMap();
 const KIND_RANK = { path: 0, specialty: 1, node: 2, signature: 3 };
-const MODES = ['linked', 'dfs', 'roots', 'up-linked', 'up-dfs'];
-const half = (v) => Math.round(v * 2) / 2;
+const MODES = ['linked', 'dfs', 'roots', 'up-linked', 'up-dfs', 'up-roots'];
 
-function pack(items, cols) {
-  items.sort((a, b) => a.want - b.want || a.order - b.order);
-  let prev = -Infinity;
-  for (const it of items) {
-    it.x = Math.max(0, it.want, prev + 1);
-    prev = it.x;
-  }
-  let next = Infinity;
-  for (let i = items.length - 1; i >= 0; i--) {
-    items[i].x = Math.min(items[i].x, cols - 1, next - 1);
-    next = items[i].x;
-  }
-  if (items.length && items[0].x < 0) items.forEach((it, i) => { it.x = i; });
-  return items;
-}
-
-function layers(g, cols, mode) {
+function layers(g, mode, room) {
   const up = mode.startsWith('up');
   const P = up ? g.kids : g.parents;
   const K = up ? g.parents : g.kids;
@@ -31,99 +15,201 @@ function layers(g, cols, mode) {
     K.get(n.id).map((k) => g.byId.get(k)).sort(g.cmp).forEach(walk);
   };
   g.nodes.filter((n) => !P.get(n.id).length).sort(g.cmp).forEach(walk);
-  const place = new Map();
-  let rows = 0;
+  const row = new Map();
   let left = [...g.nodes];
-  for (let r = 0; left.length; r++) {
-    const ready = left.filter((n) => P.get(n.id).every((p) => place.has(p) && place.get(p).row < r));
-    const lastRow = (n) => Math.max(...P.get(n.id).map((p) => place.get(p).row));
+  let r = 0;
+  for (; left.length; r++) {
+    const ready = left.filter((n) => P.get(n.id).every((p) => row.has(p) && row.get(p) < r));
+    const lastRow = (n) => Math.max(...P.get(n.id).map((p) => row.get(p)));
     const linked = ready.filter((n) => P.get(n.id).length).sort((a, b) => lastRow(a) - lastRow(b) || g.cmp(a, b));
     const roots = ready.filter((n) => !P.get(n.id).length).sort(g.cmp);
     let pool = mode.endsWith('roots') ? [...roots, ...linked] : [...linked, ...roots];
     if (mode.endsWith('dfs')) pool = pool.sort((a, b) => pre.get(a.id) - pre.get(b.id));
-    const take = pool.slice(0, cols);
-    const groups = new Map();
-    const items = take.map((n) => {
-      const ps = P.get(n.id);
-      const it = { n, order: pre.get(n.id), want: ps.length ? ps.reduce((s, p) => s + place.get(p).x, 0) / ps.length : null };
-      if (it.want != null) {
-        const key = ps.join('|');
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(it);
-      }
-      return it;
-    });
-    for (const list of groups.values()) list.forEach((it, j) => { it.want = half(it.want + j - (list.length - 1) / 2); });
-    const free = items.filter((it) => it.want == null);
-    const used = items.filter((it) => it.want != null);
-    free.forEach((it, j) => {
-      it.want = used.length ? cols - free.length + j : half((cols - free.length) / 2 + j);
-    });
-    for (const it of pack(items, cols)) place.set(it.n.id, { row: r, x: it.x });
+    const pin = (n) => P.get(n.id).filter((p) => row.has(p)).length;
+    let open = left.reduce((s, n) => s + pin(n), 0);
+    const take = [];
+    for (const n of pool) {
+      if (take.length && 2 * (take.length + 1) + open - pin(n) > room) continue;
+      take.push(n);
+      open -= pin(n);
+    }
+    for (const n of take) row.set(n.id, r);
     const taken = new Set(take.map((n) => n.id));
     left = left.filter((n) => !taken.has(n.id));
-    rows = r + 1;
   }
-  if (up) for (const v of place.values()) v.row = rows - 1 - v.row;
-  return { place, rows };
+  if (up) for (const [id, v] of row) row.set(id, r - 1 - v);
+  return { row, rows: r, pre };
 }
 
-function segments(a, b) {
-  const y = b.row - 0.5 + a.x * 0.01;
-  return [[a.x, a.row, a.x, y], [a.x, y, b.x, y], [b.x, y, b.x, b.row]];
-}
-
-function hits(s, t) {
-  const [h, v] = s[1] === s[3] ? [s, t] : [t, s];
-  if (h[1] !== h[3] || v[0] !== v[2]) return false;
-  const x = v[0];
-  const y = h[1];
-  return x > Math.min(h[0], h[2]) + 0.01 && x < Math.max(h[0], h[2]) - 0.01 && y > Math.min(v[1], v[3]) + 0.01 && y < Math.max(v[1], v[3]) - 0.01;
-}
-
-function cost(edges, lay) {
-  let long = 0;
-  let cross = 0;
-  const spans = edges.map((e) => ({ e, a: lay.place.get(e.from), b: lay.place.get(e.to) }));
-  const segs = spans.map(({ a, b }) => segments(a, b));
-  const byRow = new Map();
-  for (const v of lay.place.values()) { if (!byRow.has(v.row)) byRow.set(v.row, []); byRow.get(v.row).push(v.x); }
-  const clear = (u, a, b) => { for (let r = a.row + 1; r < b.row; r++) if ((byRow.get(r) || []).some((x) => Math.abs(x - u) < 0.5)) return false; return true; };
-  for (const { a, b } of spans) {
-    long += b.row - a.row - 1;
-    if (b.row - a.row > 1 && !clear(a.x, a, b) && !clear(b.x, a, b)) long += 2;
+function chains(nodes, edges, lay) {
+  const levels = Array.from({ length: lay.rows }, () => []);
+  const items = new Map();
+  for (const n of nodes) {
+    const it = { id: n.id, w: 2, key: lay.pre.get(n.id), up: [], down: [] };
+    items.set(n.id, it);
+    levels[lay.row.get(n.id)].push(it);
   }
-  for (let i = 0; i < segs.length; i++) {
-    for (let j = i + 1; j < segs.length; j++) {
-      if (spans[i].e.from === spans[j].e.from || spans[i].e.to === spans[j].e.to) continue;
-      for (const s of segs[i]) for (const t of segs[j]) if (hits(s, t)) cross++;
+  const links = edges.map((e) => {
+    const a = items.get(e.from);
+    const b = items.get(e.to);
+    const path = [a];
+    for (let r = lay.row.get(e.from) + 1; r < lay.row.get(e.to); r++) {
+      const d = { w: 1, key: (a.key + b.key) / 2, up: [], down: [] };
+      levels[r].push(d);
+      path.push(d);
     }
+    path.push(b);
+    for (let i = 1; i < path.length; i++) { path[i - 1].down.push(path[i]); path[i].up.push(path[i - 1]); }
+    return { e, path };
+  });
+  for (const lv of levels) {
+    lv.sort((a, b) => a.key - b.key);
+    lv.forEach((it, i) => { it.pos = i; });
   }
-  return long * 6 + cross * 4 + lay.rows;
+  return { levels, links };
 }
 
-function permutations(list) {
-  if (list.length < 2) return [list];
-  return list.flatMap((x, i) => permutations([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [x, ...rest]));
-}
-
-function refine(lay, edges) {
-  for (let pass = 0; pass < 2; pass++) {
-    for (let r = 0; r < lay.rows; r++) {
-      const ids = [...lay.place].filter(([, v]) => v.row === r).map(([id]) => id);
-      if (ids.length < 2) continue;
-      const xs = ids.map((id) => lay.place.get(id).x);
-      let best = cost(edges, lay);
-      let keep = xs;
-      for (const perm of permutations(xs)) {
-        ids.forEach((id, i) => { lay.place.get(id).x = perm[i]; });
-        const c = cost(edges, lay);
-        if (c < best - 0.001) { best = c; keep = perm; }
+function crossings(levels) {
+  let c = 0;
+  for (let r = 0; r + 1 < levels.length; r++) {
+    const segs = [];
+    for (const u of levels[r]) for (const v of u.down) segs.push([u.pos, v.pos]);
+    for (let i = 0; i < segs.length; i++) {
+      for (let j = i + 1; j < segs.length; j++) {
+        const [a, b] = segs[i];
+        const [x, y] = segs[j];
+        if ((a - x) * (b - y) < 0) c++;
       }
-      ids.forEach((id, i) => { lay.place.get(id).x = keep[i]; });
     }
   }
-  return lay;
+  return c;
+}
+
+function pairCross(u, v) {
+  let c = 0;
+  for (const side of ['up', 'down']) for (const p of u[side]) for (const q of v[side]) if (p.pos > q.pos) c++;
+  return c;
+}
+
+function transpose(levels) {
+  for (let pass = 0, better = true; better && pass < 12; pass++) {
+    better = false;
+    for (const lv of levels) {
+      for (let i = 0; i + 1 < lv.length; i++) {
+        const u = lv[i];
+        const v = lv[i + 1];
+        if (pairCross(u, v) > pairCross(v, u)) {
+          lv[i] = v;
+          lv[i + 1] = u;
+          v.pos = i;
+          u.pos = i + 1;
+          better = true;
+        }
+      }
+    }
+  }
+}
+
+function order(levels) {
+  const snap = () => levels.map((lv) => [...lv]);
+  transpose(levels);
+  let best = snap();
+  let low = crossings(levels);
+  for (let it = 0; it < 12 && low > 0; it++) {
+    const down = it % 2 === 0;
+    const rs = levels.map((_, r) => r);
+    if (!down) rs.reverse();
+    for (const r of rs) {
+      const lv = levels[r];
+      const side = down ? 'up' : 'down';
+      const bary = new Map(lv.map((x) => [x, x[side].length ? x[side].reduce((s, y) => s + y.pos, 0) / x[side].length : x.pos]));
+      lv.sort((a, b) => bary.get(a) - bary.get(b) || a.pos - b.pos);
+      lv.forEach((x, i) => { x.pos = i; });
+    }
+    transpose(levels);
+    const c = crossings(levels);
+    if (c < low) { low = c; best = snap(); }
+  }
+  best.forEach((lv, r) => { levels[r] = lv; lv.forEach((x, i) => { x.pos = i; }); });
+  return low;
+}
+
+function fit(lv, want, room) {
+  const off = [0];
+  for (let i = 1; i < lv.length; i++) off.push(off[i - 1] + (lv[i - 1].w + lv[i].w) / 2);
+  const blocks = [];
+  lv.forEach((it, i) => {
+    const wt = it.w === 1 ? 3 : 1;
+    blocks.push({ v: want[i] - off[i], wt, n: 1 });
+    while (blocks.length > 1 && blocks[blocks.length - 2].v > blocks[blocks.length - 1].v) {
+      const b = blocks.pop();
+      const a = blocks.pop();
+      blocks.push({ v: (a.v * a.wt + b.v * b.wt) / (a.wt + b.wt), wt: a.wt + b.wt, n: a.n + b.n });
+    }
+  });
+  const lo = lv[0].w / 2;
+  const hi = room - lv[lv.length - 1].w / 2 - off[off.length - 1];
+  const c = [];
+  for (const b of blocks) for (let k = 0; k < b.n; k++) c.push(Math.min(hi, Math.max(lo, b.v)) + off[c.length]);
+  const snap = (it, x) => (it.w === 2 ? Math.round(x) : Math.round(x - 0.5) + 0.5);
+  lv.forEach((it, i) => {
+    it.c = snap(it, c[i]);
+    if (i) it.c = Math.max(it.c, lv[i - 1].c + (lv[i - 1].w + it.w) / 2);
+    else it.c = Math.max(it.c, it.w / 2);
+  });
+  for (let i = lv.length - 1; i >= 0; i--) {
+    const it = lv[i];
+    it.c = Math.min(it.c, i === lv.length - 1 ? room - it.w / 2 : lv[i + 1].c - (lv[i + 1].w + it.w) / 2);
+  }
+}
+
+function position(levels, room) {
+  for (const lv of levels) {
+    const span = lv.reduce((s, it) => s + it.w, 0);
+    let x = Math.floor((room - span) / 2);
+    for (const it of lv) { it.c = x + it.w / 2; x += it.w; }
+  }
+  const mean = (list) => list.reduce((s, y) => s + y.c, 0) / list.length;
+  const sweep = (r, sides) => {
+    const lv = levels[r];
+    if (!lv.length) return;
+    fit(lv, lv.map((it) => {
+      const ns = sides.flatMap((s) => it[s]);
+      return ns.length ? mean(ns) : it.c;
+    }), room);
+  };
+  for (let it = 0; it < 6; it++) {
+    for (let r = 1; r < levels.length; r++) sweep(r, ['up']);
+    for (let r = levels.length - 2; r >= 0; r--) sweep(r, ['down']);
+  }
+  for (let r = 0; r < levels.length; r++) sweep(r, ['up', 'down']);
+}
+
+function score(levels, links, cross) {
+  let bend = 0;
+  let dummies = 0;
+  for (const { path } of links) {
+    dummies += path.length - 2;
+    for (let i = 1; i < path.length; i++) bend += Math.abs(path[i].c - path[i - 1].c);
+  }
+  const wide = Math.max(...levels.map((lv) => lv.reduce((s, it) => s + it.w, 0)));
+  return cross * 1000 + dummies * 4 + levels.length * 6 + bend + (wide > TRACKS ? 500 : 0);
+}
+
+function solve(g, edges) {
+  let best = null;
+  for (const room of [TRACKS, TRACKS - 2]) {
+    for (const mode of MODES) {
+      const lay = layers(g, mode, room);
+      const { levels, links } = chains(g.nodes, edges, lay);
+      const cross = order(levels);
+      position(levels, TRACKS);
+      const s = score(levels, links, cross);
+      if (!best || s < best.s) best = { s, cross, levels, links, lay };
+    }
+    if (best.cross === 0) break;
+  }
+  return best;
 }
 
 function components(nodes, parents, kids) {
@@ -144,11 +230,11 @@ function components(nodes, parents, kids) {
   return out;
 }
 
-function laneLayout(index, level, laneId, cols) {
+function laneLayout(index, level, laneId) {
   const nodes = index.tree.nodes.filter((n) => n.level === level && (n.path || 'core') === laneId);
   if (!nodes.length) return null;
   const inLane = new Set(nodes.map((n) => n.id));
-  const order = new Map(nodes.map((n, i) => [n.id, i]));
+  const order0 = new Map(nodes.map((n, i) => [n.id, i]));
   const specOrder = new Map(index.tree.specialties.map((s, i) => [s.id, i]));
   const parents = new Map(nodes.map((n) => [n.id, n.requires.filter((r) => inLane.has(r))]));
   const kids = new Map(nodes.map((n) => [n.id, []]));
@@ -158,7 +244,7 @@ function laneLayout(index, level, laneId, cols) {
     if (!size.has(id)) size.set(id, 1 + kids.get(id).reduce((s, k) => s + sizeOf(k), 0));
     return size.get(id);
   };
-  const rank = (n) => [KIND_RANK[n.kind] ?? 2, specOrder.get(n.specialty) ?? 99, -sizeOf(n.id), order.get(n.id)];
+  const rank = (n) => [KIND_RANK[n.kind] ?? 2, specOrder.get(n.specialty) ?? 99, -sizeOf(n.id), order0.get(n.id)];
   const cmp = (a, b) => {
     const x = rank(a);
     const y = rank(b);
@@ -170,45 +256,70 @@ function laneLayout(index, level, laneId, cols) {
   const blocks = components(nodes, parents, kids).map((ids) => {
     const members = nodes.filter((n) => ids.has(n.id));
     const own = edges.filter((e) => ids.has(e.to));
-    const g = { nodes: members, parents, kids, byId: index.byId, cmp };
-    const lay = MODES.map((m) => refine(layers(g, cols, m), own)).reduce((a, b) => (cost(own, b) < cost(own, a) ? b : a));
-    const xs = [...lay.place.values()].map((v) => v.x);
-    const min = Math.min(...xs);
-    for (const v of lay.place.values()) v.x -= min;
-    return { lay, width: Math.max(...xs) - min + 1, lead: [...members].sort(cmp)[0], size: members.length };
+    const sol = solve({ nodes: members, parents, kids, byId: index.byId, cmp }, own);
+    const all = sol.levels.flat();
+    const min = Math.floor(Math.min(...all.map((it) => it.c - it.w / 2)));
+    const max = Math.ceil(Math.max(...all.map((it) => it.c + it.w / 2)));
+    for (const it of all) it.c -= min;
+    return { sol, width: max - min, lead: [...members].sort(cmp)[0], size: members.length };
   });
   blocks.sort((a, b) => (KIND_RANK[a.lead.kind] ?? 2) - (KIND_RANK[b.lead.kind] ?? 2) || (a.size === 1) - (b.size === 1) || cmp(a.lead, b.lead));
 
   const place = new Map();
+  const out = [];
   let top = 0;
   while (blocks.length) {
     const band = [blocks.shift()];
-    let room = cols - band[0].width;
+    let room = TRACKS - band[0].width;
     for (let i = 0; i < blocks.length && room > 0;) {
       if (blocks[i].width <= room && (blocks[i].size === 1) === (band[0].size === 1)) {
         room -= blocks[i].width;
         band.push(...blocks.splice(i, 1));
       } else i++;
     }
-    let x = half(room / 2);
+    let x = Math.floor(room / 2);
     for (const b of band) {
-      for (const [id, v] of b.lay.place) place.set(id, { row: top + v.row, x: x + v.x });
+      b.sol.levels.forEach((lv, r) => lv.forEach((it) => {
+        it.c += x;
+        it.row = top + r;
+        if (it.id) place.set(it.id, { row: it.row, x: (it.c - 1) / 2, c: it.c });
+      }));
+      for (const { e, path } of b.sol.links) out.push({ ...e, row: path[0].row, pts: path.map((it) => it.c) });
       x += b.width;
     }
-    top += Math.max(...band.map((b) => b.lay.rows));
+    top += Math.max(...band.map((b) => b.sol.levels.length));
   }
   const rows = Array.from({ length: top }, () => []);
   for (const n of nodes) rows[place.get(n.id).row].push({ n, x: place.get(n.id).x });
   rows.forEach((r) => r.sort((a, b) => a.x - b.x));
   const outside = new Map(nodes.map((n) => [n.id, n.requires.filter((r) => !inLane.has(r))]));
-  return { rows, place, edges, outside, cols };
+  return { rows, place, edges: out, outside, cols: COLS, tracks: TRACKS };
 }
 
-export function levelLayout(index, level, cols = COLS) {
-  const key = level + ':' + cols;
-  if (!cache.has(key)) {
-    const lanes = [{ id: 'core', name: 'Core', blurb: 'Anyone can take these.' }, ...index.tree.paths];
-    cache.set(key, lanes.map((lane) => ({ ...lane, grid: laneLayout(index, level, lane.id, cols) })).filter((l) => l.grid));
+export function edgeShape(e, X, yA, yB, gapTop, gapBot) {
+  const segs = [];
+  let x = X(e.pts[0]);
+  let y = yA;
+  for (let i = 0; i + 1 < e.pts.length; i++) {
+    const t = gapTop(e.row + i);
+    const b = gapBot(e.row + i);
+    const nx = X(e.pts[i + 1]);
+    if (t > y) segs.push(['L', x, y, x, t]);
+    const m = (b - t) / 2;
+    segs.push(x === nx ? ['L', x, t, x, b] : ['C', x, t, x, t + m, nx, b - m, nx, b]);
+    x = nx;
+    y = b;
   }
-  return cache.get(key);
+  if (yB > y) segs.push(['L', x, y, x, yB]);
+  return segs;
+}
+
+export function levelLayout(index, level) {
+  if (!cache.has(index)) cache.set(index, new Map());
+  const memo = cache.get(index);
+  if (!memo.has(level)) {
+    const lanes = [{ id: 'core', name: 'Core', blurb: 'Anyone can take these.' }, ...index.tree.paths];
+    memo.set(level, lanes.map((lane) => ({ ...lane, grid: laneLayout(index, level, lane.id) })).filter((l) => l.grid));
+  }
+  return memo.get(level);
 }

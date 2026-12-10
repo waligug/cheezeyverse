@@ -1,7 +1,7 @@
 import { html, mount, raw, whenNear } from '../lib/dom.js';
 import { renderTabs } from '../lib/tabs.js';
 import { BIG_KINDS, LEVEL_NAME, LEVEL_RANK, closesFor, nodeState } from './rules.js';
-import { levelLayout } from './tree-layout.js';
+import { edgeShape, levelLayout } from './tree-layout.js';
 import { PATH_ICON, iconUrl, nodeIcon } from './ui.js';
 import { openNodeSheet } from './tree-sheet.js';
 
@@ -57,7 +57,7 @@ function boardHtml(ctx, level) {
   ctx.lanes = lanes;
   const lanesHtml = lanes.map((lane) => html`<section class="lane ${me.player.path === lane.id ? 'mine' : ''} ${me.player.path && lane.id !== 'core' && me.player.path !== lane.id ? 'shut' : ''}" data-lane="${lane.id}" aria-label="${lane.name}">
     <header class="lane-head"><img src="${iconUrl(PATH_ICON[lane.id] || 'star')}" alt="" width="28" height="28"><div><b>${lane.name}</b><small>${lane.blurb}</small></div>${laneTag(lane, me.player)}</header>
-    <div class="lane-body" style="--cols:${lane.grid.cols * 2}"><svg class="edges" aria-hidden="true"></svg>
+    <div class="lane-body" style="--cols:${lane.grid.tracks}"><svg class="edges" aria-hidden="true"></svg>
       ${lane.grid.rows.map((row, r) => html`<div class="trow" data-row="${r}">${row.map(({ n, x }) => {
         const st = nodeState(n, me.player, owned, index);
         ctx.states.set(n.id, st);
@@ -69,49 +69,11 @@ function boardHtml(ctx, level) {
     <div class="board" id="board">${lanesHtml}</div>`;
 }
 
-const R = 8;
-
-function roundPath(pts) {
-  const p = pts.filter((q, i) => i === 0 || q[0] !== pts[i - 1][0] || q[1] !== pts[i - 1][1]);
-  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
-  for (let i = 1; i < p.length - 1; i++) {
-    const [ax, ay] = p[i - 1];
-    const [bx, by] = p[i];
-    const [cx, cy] = p[i + 1];
-    const r1 = Math.min(R, Math.hypot(bx - ax, by - ay) / 2);
-    const r2 = Math.min(R, Math.hypot(cx - bx, cy - by) / 2);
-    const u = [Math.sign(bx - ax), Math.sign(by - ay)];
-    const v = [Math.sign(cx - bx), Math.sign(cy - by)];
-    d += ` L${(bx - u[0] * r1).toFixed(1)} ${(by - u[1] * r1).toFixed(1)} Q${bx.toFixed(1)} ${by.toFixed(1)} ${(bx + v[0] * r2).toFixed(1)} ${(by + v[1] * r2).toFixed(1)}`;
-  }
-  const last = p[p.length - 1];
-  return d + ` L${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
-}
-
-function route(a, b, grid, X, gap, merge) {
-  const clear = (u) => {
-    for (let r = a.row + 1; r < b.row; r++) if (grid.rows[r].some((c) => Math.abs(c.x - u) < 0.5)) return false;
-    return true;
-  };
-  const off = merge ? 5 : (a.x - (grid.cols - 1) / 2) * 2 - 4;
-  const start = [X(a.x), a.bottom];
-  const end = [X(b.x), b.top];
-  if (a.x === b.x && clear(a.x)) return [start, end];
-  if (b.row === a.row + 1 || clear(a.x)) {
-    const y = gap(b.row - 1) + off;
-    return [start, [X(a.x), y], [X(b.x), y], end];
-  }
-  if (clear(b.x)) {
-    const y = gap(a.row) + off;
-    return [start, [X(a.x), y], [X(b.x), y], end];
-  }
-  let lane = -0.5;
-  for (let u = -0.5; u <= grid.cols - 0.5; u += 0.5) {
-    if (clear(u) && Math.abs(u - a.x) + Math.abs(u - b.x) < Math.abs(lane - a.x) + Math.abs(lane - b.x)) lane = u;
-  }
-  const y1 = gap(a.row) + off;
-  const y2 = gap(b.row - 1) + off;
-  return [start, [X(a.x), y1], [X(lane), y1], [X(lane), y2], [X(b.x), y2], end];
+function pathData(segs) {
+  const f = (v) => v.toFixed(1);
+  let d = `M${f(segs[0][1])} ${f(segs[0][2])}`;
+  for (const s of segs) d += s[0] === 'L' ? ` L${f(s[3])} ${f(s[4])}` : ` C${f(s[3])} ${f(s[4])} ${f(s[5])} ${f(s[6])} ${f(s[7])} ${f(s[8])}`;
+  return d;
 }
 
 function measureLane(laneEl, ctx) {
@@ -120,38 +82,36 @@ function measureLane(laneEl, ctx) {
   const base = body.getBoundingClientRect();
   const cs = getComputedStyle(body);
   const left = parseFloat(cs.paddingLeft);
-  const colW = (body.clientWidth - left - parseFloat(cs.paddingRight)) / lane.grid.cols;
+  const trackW = (body.clientWidth - left - parseFloat(cs.paddingRight)) / lane.grid.tracks;
   const spot = new Map();
   body.querySelectorAll('.tnode').forEach((el) => {
     const bub = el.querySelector('.bub').getBoundingClientRect();
     const whole = el.getBoundingClientRect();
     spot.set(el.dataset.node, { ...lane.grid.place.get(el.dataset.node), top: bub.top - base.top - 3, bottom: whole.bottom - base.top + 1 });
   });
-  return { lane, body, left, colW, spot, w: body.clientWidth, h: body.clientHeight };
+  return { lane, body, left, trackW, spot, w: body.clientWidth, h: body.clientHeight };
 }
 
 function drawEdges(board, ctx) {
   const owned = new Set(ctx.me.nodes);
   const measured = [...board.querySelectorAll('.lane')].map((el) => measureLane(el, ctx));
-  for (const { lane, body, left, colW, spot, w, h } of measured) {
-    const X = (u) => left + (u + 0.5) * colW;
+  for (const { lane, body, left, trackW, spot, w, h } of measured) {
+    const X = (c) => left + c * trackW;
     const tops = [];
     const bottoms = [];
     for (const s of spot.values()) {
       tops[s.row] = Math.min(tops[s.row] ?? Infinity, s.top);
       bottoms[s.row] = Math.max(bottoms[s.row] ?? -Infinity, s.bottom);
     }
-    const gap = (r) => (bottoms[r] + tops[r + 1]) / 2;
     const paths = { off: [], next: [], on: [] };
-    const into = new Map();
-    for (const e of lane.grid.edges) into.set(e.to, (into.get(e.to) || 0) + 1);
     for (const e of lane.grid.edges) {
       const a = spot.get(e.from);
       const b = spot.get(e.to);
       if (!a || !b) continue;
       const st = ctx.states.get(e.to).state;
       const cls = owned.has(e.to) && owned.has(e.from) ? 'on' : owned.has(e.from) && (st === 'buyable' || st === 'expensive') ? 'next' : 'off';
-      paths[cls].push(`<path class="${cls}" d="${roundPath(route(a, b, lane.grid, X, gap, into.get(e.to) > 1))}"/>`);
+      const d = pathData(edgeShape(e, X, a.bottom, b.top, (r) => bottoms[r] + 2, (r) => tops[r + 1]));
+      paths[cls].push(`<path class="${cls}" data-from="${e.from}" data-to="${e.to}" d="${d}"/>`);
     }
     const svg = body.querySelector('.edges');
     svg.setAttribute('width', w);
