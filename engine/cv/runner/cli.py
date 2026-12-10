@@ -41,6 +41,8 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("pause", help="stop daily runs until resume").add_argument("reason", nargs="*")
     repair = sub.add_parser("repair", help="set aside an unreadable run journal")
     repair.add_argument("--discard-journal", action="store_true", required=True)
+    rehearse = sub.add_parser("rehearse", help="test daily runs on save COPIES, steps read from each save's day")
+    rehearse.add_argument("--sims", type=int, default=1)
     probe = sub.add_parser("probe", help="EXPERIMENTAL: inspect FBPB3 multi-day buttons on a save COPY")
     probe.add_argument("what", choices=["labels", "click"])
     probe.add_argument("--save", required=True)
@@ -64,6 +66,8 @@ def main(argv=None, config=None) -> int:
             return _backup(config)
         if args.command == "probe":
             return _probe(args, config, lock)
+        if args.command == "rehearse":
+            return _rehearse(args, config, lock)
         if control.is_paused(config) and args.command == "daily":
             print("paused; `run.py resume` to lift")
             return EXIT_OK
@@ -128,6 +132,18 @@ def _backup(config) -> int:
     EventLog(config.events_path).emit("backup_done", leagues=done)
     print(json.dumps(done, indent=1))
     return EXIT_OK
+
+
+def _rehearse(args, config, lock, game=None) -> int:
+    from . import rehearsal
+    refused = rehearsal.refusal(config)
+    if refused:
+        print(refused, file=sys.stderr)
+        return EXIT_FATAL
+    if game is None:
+        from ..driver.game import Game
+        game = Game.for_windows(config.game_dir, config.leaguedata, lock.held)
+    return rehearsal.rehearse(rehearsal.services(config, game), args.sims)
 
 
 def _probe(args, config, lock) -> int:

@@ -3,6 +3,7 @@ import { html, mount, raw, runPage } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
+import { leadersBoard } from './stats/leaders.js';
 import { LEVELS, oneDecimal, pct, playerLink, rankMark, teamCell, teamName } from './lib/format.js';
 
 const app = document.getElementById('app');
@@ -125,6 +126,10 @@ runPage(app, async () => {
   const show = async () => {
     setParams({ league: current.league, tab: current.tab });
     mount(view, html`<div class="loading">Loading...</div>`);
+    if (current.tab === 'leaders') {
+      const stats = await getJson('leagues/' + current.league + '/stats.json').catch(() => null);
+      if (stats?.rows?.length) return leadersBoard(view, stats, teams, friends);
+    }
     const file = { standings: 'standings', schedule: 'schedule', leaders: 'leaders' }[current.tab];
     const data = await getJson('leagues/' + current.league + '/' + file + '.json');
     if (current.tab === 'standings') {

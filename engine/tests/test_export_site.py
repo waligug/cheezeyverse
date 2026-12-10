@@ -171,6 +171,57 @@ def test_codec_numbers_replace_grades(tmp):
     check(body["dob"].startswith("3/14/"), body["dob"])
 
 
+def boxed_source(lines):
+    from datetime import date
+    harbor = hand_player(7, "Sam Lee", gs=30, pts=20.0)
+    ridge = {"team_name": "Ridge", "w": 10, "l": 20, "players": [hand_player(9, "Al Wu", gs=30)], "unavailable": []}
+    source = hand_source([harbor])
+    source.rosters["6"] = ridge
+    source.games, source.boxes = [], {}
+    for day, (sam, al, home_score, away_score) in enumerate(lines, start=20):
+        box = f"{day}-1"
+        source.games.append({"home": "Harbor", "away": "Ridge", "home_score": home_score, "away_score": away_score,
+                             "phase": "regular", "date": date(2030, 1, day), "box": box, "played": True, "day": day, "slot": 0})
+        base = {"pos": "SG", "min": 30, "reb": 4, "ast": 3, "stl": 1, "blk": 0, "tov": 2, "pf": 2,
+                "fgm": 6, "fga": 12, "tpm": 2, "tpa": 5, "ftm": 2, "fta": 2}
+        source.boxes[box] = {"teams": [
+            {"name": "Harbor", "quarters": [], "players": [dict(base, fbpb_id="7", name="Sam Lee", pts=sam),
+                                                           dict(base, fbpb_id="70", name="Bench Guy", pts=2, min=0)]},
+            {"name": "Ridge", "quarters": [], "players": [dict(base, fbpb_id="9", name="Al Wu", pts=al)]}]}
+    return source
+
+
+def test_game_log_and_highs(tmp):
+    from cv.export.build_gamelog import GAME_LOG_COLS, STATS_COLS
+    out, state = Path(tmp) / "data", Path(tmp) / "state"
+    export_site([boxed_source([(18, 9, 80, 70), (31, 12, 70, 75)])], out, state, ran_at="x")
+    index = json.loads((out / "players" / "index.json").read_text())["players"]
+    sam_id = next(p["id"] for p in index if p["name"] == "Sam Lee")
+    sam = json.loads((out / "players" / f"{sam_id}.json").read_text())
+    log = sam["game_log"]
+    check(log["cols"] == GAME_LOG_COLS and (log["season"], log["level"]) == (2030, "prep"), log)
+    at = {c: i for i, c in enumerate(log["cols"])}
+    check([r[at["pts"]] for r in log["rows"]] == [18, 31], log["rows"])
+    first = log["rows"][0]
+    check(first[at["home"]] == 1 and first[at["tm"]] == 80 and first[at["op"]] == 70 and first[at["ph"]] == "r", first)
+    check(first[at["oreb"]] is None and first[at["tm_fga"]] == 24 and first[at["tm_min"]] == 30, "team sums skip nothing, oreb unknown")
+    check(sam["game_highs"]["pts"]["v"] == 31 and sam["game_highs"]["pts"]["g"] == log["rows"][1][0], sam["game_highs"])
+    text = (out / "players" / f"{sam_id}.json").read_text()
+    check("[" + json.dumps(first[0]) + ", " + str(first[1]) + ", " in text, "rows are written on one line")
+    stats = json.loads((out / "leagues" / "prep" / "stats.json").read_text())
+    check(stats["cols"] == STATS_COLS and len(stats["rows"]) == 2, stats)
+    row = dict(zip(stats["cols"], stats["rows"][0]))
+    check(row["name"] == "Sam Lee" and row["gp"] == 30 and row["pts"] == 2 * 40 + 3 + 10 and row["min"] == 600, row)
+
+    del sam["game_log"]["rows"][1]
+    sam["game_highs"]["reb"] = {"v": 22, "season": 2029, "level": "prep", "g": "g_old", "opp": "X"}
+    (out / "players" / f"{sam_id}.json").write_text(json.dumps(sam))
+    export_site([boxed_source([(10, 9, 80, 70), (12, 12, 70, 75), (14, 3, 60, 61)])], out, state, ran_at="x")
+    again = json.loads((out / "players" / f"{sam_id}.json").read_text())
+    check(len(again["game_log"]["rows"]) == 3, "new export rows replace the same games")
+    check(again["game_highs"]["pts"]["v"] == 31 and again["game_highs"]["reb"]["v"] == 22, again["game_highs"])
+
+
 def run():
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, fn in tests:

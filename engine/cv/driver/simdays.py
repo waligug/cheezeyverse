@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from . import screens
+from . import screens, simwatch
 from .buttons import expect_button
-from .errors import DriverError, OffseasonReached, SeasonBoundary
+from .errors import DriverError, OffseasonReached, SeasonBoundary, SimTimeout
 from .waits import CLOCK, wait_until_still
 
 
@@ -16,14 +16,14 @@ def end_season_visible(surface) -> bool:
 
 def open_hot_seat(surface) -> None:
     surface.click(screens.NAV_HOT_SEAT)
-    wait_until_still(lambda: surface.grab().tobytes(), 0.4, 15, 0.1)
+    wait_until_still(lambda: surface.grab(None, True).tobytes(), 0.4, 15, 0.1)
 
 
 def wait_for_new_day(surface, before: bytes, timeout: float, settle: float) -> bool:
     """Watch the 160x21 date label with a cheap BitBlt, act only on a PrintWindow that agrees. A
     covering window would otherwise read as a changed date, and a day wrongly called finished is a
     day never simmed. PrintWindow also checks once a second so a statically covered label cannot
-    make the day time out and be clicked twice."""
+    make the day time out and be clicked twice. After the date settles FBPB3 must also go idle."""
     end = CLOCK.monotonic() + timeout
     quiet_until, next_periodic = 0.0, CLOCK.monotonic() + 1.0
     while CLOCK.monotonic() < end:
@@ -34,6 +34,9 @@ def wait_for_new_day(surface, before: bytes, timeout: float, settle: float) -> b
             if date_signature(surface) != before:
                 wait_until_still(lambda: surface.grab(screens.HOTSEAT_DATE_BOX, True).tobytes(),
                                  settle, 5, 0.1)
+                if not simwatch.wait_cpu_idle(surface, simwatch.DAY_IDLE_HOLD, simwatch.DAY_IDLE_LIMIT):
+                    raise SimTimeout(f"the date moved but FBPB3 stayed busy for {simwatch.DAY_IDLE_LIMIT}s "
+                                     "after SIM DAY. Nothing else was clicked.")
                 return True
             if end_season_visible(surface):
                 raise OffseasonReached("END SEASON replaced SIM DAY")
@@ -92,8 +95,12 @@ def _sim_loop(surface, n, timeout, settle, on_day, done) -> int:
     return n
 
 
-def sim_until_offseason(surface, limit: int = 90, on_day=None) -> int:
-    """Playoffs: keep simming days until END SEASON is read. Never stops on a timeout alone."""
+PLAYOFF_DAY_LIMIT = 70
+
+
+def sim_until_offseason(surface, limit: int = PLAYOFF_DAY_LIMIT, on_day=None) -> int:
+    """Playoffs: SIM DAY until END SEASON is read (measured: 58 clicks, day 187 to 245, in every league;
+    days with no game still take a click). The count is only a ceiling."""
     try:
         sim_days(surface, limit, allow_season_end=True, on_day=on_day)
     except OffseasonReached as exc:

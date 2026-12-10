@@ -21,7 +21,7 @@ def install_clock():
     clock = FakeClock()
     waits.CLOCK = clock
     for name in ("clicks", "loadsave", "simdays", "buttons", "phases", "htmlexport", "game", "win",
-                 "fast_paths"):
+                 "fast_paths", "simwatch"):
         module = sys.modules.get(f"cv.driver.{name}")
         if module is not None and hasattr(module, "CLOCK"):
             module.CLOCK = clock
@@ -75,6 +75,9 @@ class FakeSurface:
 
     def window_title(self):
         return self.title
+
+    def cpu_cores(self):
+        return 0.0
 
     def sim_clicks(self):
         return sum(1 for c in self.clicks if c == tuple(screens.HOTSEAT_SIM_DAY))

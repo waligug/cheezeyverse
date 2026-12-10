@@ -39,9 +39,10 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
   FBPB3, of which at least 3 per team are spare "reserve" seats for incoming characters.
 - One sim per day at 19:00 America/Chicago (the engine reads the Chicago clock, not the Windows zone),
   up to 14 in-game days per sim, all three leagues.
-  Phase lengths are per league (measured on the prep save: preseason 14 days, day 1 to 15; regular season
-  172 days, day 15 to 187; playoffs from day 187; college and pro default to the same until measured).
-  They come from the league's own schedule when readable, else `CV_PRESEASON_DAYS_<LEAGUE>` and
+  Phase lengths are per league but measured identical in all three: preseason 14 days (day 1 to 15), regular
+  season 172 days (day 15 to 187), playoffs 58 SIM DAY clicks (day 187 to 245, END SEASON then shows; it is
+  END SEASON on screen, not the count, that ends them), offseason from day 245. They come from the league's own
+  schedule when readable, else that measured calendar, else `CV_PRESEASON_DAYS_<LEAGUE>` and
   `CV_REGULAR_DAYS_<LEAGUE>`. Preseason is one sim per league of its own length. The last regular sim of a
   league is clipped to its remaining days and never crosses the end of its regular season, so leagues can be
   in different phases on the same day (prep in the playoffs while pro still plays regular games). The playoffs
@@ -164,6 +165,25 @@ The engine writes JSON after every sim; the site only reads.
 - `records.json`: all-time leaders, season records, hall of fame
 - `game/*.json` and `content/*.json`: copies of the rule data, so the site reads them from `data/`
 - `players/<id>.json` also carries a `depth` block (role, depth chart slot, minutes)
+- `players/<id>.json` `game_log`: this season's games from parsed box pages, regular season and playoffs only:
+  `{season, level, cols, rows}`, one array per game, oldest first. `cols` is `g` (game id, links the box), `day`,
+  `date`, `ph` (`r` regular, `p` playoffs), `opp`, `home` (1/0), `tm` and `op` (final score for his team and
+  the other team), then his line `min pts reb oreb ast stl blk tov pf fgm fga tpm tpa ftm fta` (`oreb` is null when
+  the box has no OReb column), then his team's `tm_min tm_fga tm_fta tm_tov` for usage. Rows an earlier export saw
+  for the same season and level stay when their box page is gone. No box pages, no `game_log`.
+- `players/<id>.json` `game_highs`: career single-game highs `{pts|reb|ast|stl|blk|tpm: {v, season, level, g, opp}}`,
+  carried across seasons; a tie keeps the earlier game.
+- `leagues/<key>/stats.json`: every rostered player with a game this season, for the leaders board:
+  `{league, season, team_games, cols, rows}` with `cols` `id name team pos friend gp gs min pts reb oreb ast stl blk
+  tov pf fgm fga tpm tpa ftm fta`, all season totals. `id` is null for players without a page. Shooting totals
+  come straight from FBPB3; the rest are its per-game averages times games, so they can be off by one.
+- JSON is written indented, except that a list of plain values stays on one line (keeps the compact rows small).
+- `tools/v2/sample_stats.py` fills `web/data/sample` with the same `game_log`, `game_highs` and `stats.json` shapes
+  (seeded, rerun after changing the sample players).
+- Site use: the player page adds collapsed Advanced (TS%, eFG%, usage from `game_log`, AST/TO, game score, per 36,
+  shot profile), Splits and Game log sections, built only when opened. The Leagues page Leaders tab reads
+  `stats.json` (stat picker, per game or totals, qualified only: half the team's games, plus 3 shots a game for
+  FG% and TS%) and falls back to `leaders.json` when it is missing.
 Player ids are stable strings `p_<uuid8>` across leagues.
 
 ## Events (engine to bot)
@@ -182,6 +202,14 @@ read/write), `cv/export` (site JSON), `cv/store` (kv stores and the REST gateway
 Supabase keys). Daily sequence: backup, roster guard, apply pending changes to the saves (destination
 leagues first), sim, save, roster guard, HTML export, record (ingest results, pay points, challenges, cards,
 offseason when due), export site data, notify the bot, build and publish the site.
+
+Driver rules (`cv/driver`, details in `engine/SERVERPC.md`): a multi-day sim (SIM PRESEASON, SIM MONTH, SIM TO
+PLAYOFFS) is finished only when the button at (910,651) no longer reads STOP SIMMING, the date box has been still
+for 2.5 s and FBPB3 has used under 0.15 core for 2 s; SIM DAY needs the date to move then 0.5 s of idle CPU. Every
+click is refused while STOP SIMMING shows. Pollers grab with BitBlt (`cheap=True`), never PrintWindow. The
+offseason step list is per league: pro adds FREE AGENCY between HIRE STAFF and TRAINING CAMPS. A sim that fails or
+times out is retried once from the prepared copy, then reported to #ops; a recorded league is never re-simmed.
+`run.py rehearse` runs the real daily flow on save copies with steps read from each save's day.
 
 ## Look
 

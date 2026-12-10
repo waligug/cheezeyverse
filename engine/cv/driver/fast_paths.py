@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import screens
+from . import screens, simwatch
 from .errors import DriverError
 from .waits import CLOCK
 
@@ -37,32 +37,30 @@ class ProbeResult:
     label_before: str
     seconds: float
     date_changed: bool
+    saw_stop_simming: bool = False
+    finished: bool = False
+    error: str = ""
     message_boxes: list[str] = field(default_factory=list)
     end_season_after: bool = False
     note: str = "read the saved league's day with the codec and compare to the day before"
 
 
-def probe_click(surface, name: str, timeout: float = 120) -> ProbeResult:
-    """Click one candidate ONCE on a save copy and report what happened. The caller must have
-    loaded a save copy and must save and read the day afterwards. Refuses unknown names."""
+def probe_click(surface, name: str, timeout: float = simwatch.SIM_TO_PLAYOFFS_LIMIT) -> ProbeResult:
+    """Click one candidate ONCE on a save copy and wait with the sim finish rule (STOP SIMMING gone, date
+    still, FBPB3 idle), polling with cheap grabs only. The caller must have loaded a save copy and must save
+    and read the day afterwards. Refuses unknown names."""
     point = GRID.get(name)
     if point is None:
         raise FastPathDisabled(f"unknown probe target {name!r}; known: {sorted(GRID)}")
     label = surface.button_text(point)
-    before = surface.grab(screens.HOTSEAT_DATE_BOX).tobytes()
     started = CLOCK.monotonic()
-    surface.click(point)
-    changed = False
-    while CLOCK.monotonic() - started < timeout:
-        if surface.grab(screens.HOTSEAT_DATE_BOX).tobytes() != before:
-            changed = True
-        if surface.message_boxes():
-            break
-        CLOCK.sleep(0.25)
-        if changed and CLOCK.monotonic() - started > 3 and not surface.progress_popup_visible():
-            break
-    return ProbeResult(name, label, round(CLOCK.monotonic() - started, 1), changed,
-                       surface.message_boxes(),
+    watch, error = simwatch.SimWatch(name), ""
+    try:
+        watch = simwatch.click_sim(surface, point, name, timeout)
+    except DriverError as exc:
+        error = str(exc)
+    return ProbeResult(name, label, round(CLOCK.monotonic() - started, 1), watch.date_changes > 0,
+                       watch.saw_stop_simming, not error, error, surface.message_boxes(),
                        surface.button_text(screens.HOTSEAT_END_SEASON) == "ENDSEASON")
 
 

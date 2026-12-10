@@ -137,7 +137,7 @@ class Execution:
         started = time.monotonic()
         j.begin("sim", key)
         game.load(self.cfg.league(key).save_name)
-        days = game.run_phase(step.kind_for(key), step.days_for(key), step.days_left.get(key))
+        days = game.run_phase(step.kind_for(key), step.days_for(key), step.days_left.get(key), league=key)
         j.begin("save", key, days=days)
         path = game.save()
         j.done("save", key, days=days, seconds=round(time.monotonic() - started, 1),

@@ -9,7 +9,7 @@ from .waits import CLOCK, wait_for, wait_until_still
 
 
 def _still(surface, settle=0.5, timeout=30, poll=0.1):
-    return wait_until_still(lambda: surface.grab().tobytes(), settle, timeout, poll)
+    return wait_until_still(lambda: surface.grab(None, True).tobytes(), settle, timeout, poll)
 
 
 def load_row(surface, row: int, wait: float = 20) -> None:

@@ -17,10 +17,10 @@ class StaleSim(Exception):
 class CalendarConfig:
     """Phase lengths per league: (key, preseason days, regular-season days). A regular sim is at most
     days_per_sim and is clipped to what is left of that league's regular season. Preseason, playoffs and
-    the offseason are one sim each; playoffs_days is only the planned length (the driver sims until the
-    champion is decided)."""
+    the offseason are one sim each; playoff_days is only the planned length (the driver sims until END SEASON
+    shows, measured at 58 days, day 187 to 245, in every league)."""
     days_per_sim: int = 14
-    playoff_days: int = 14
+    playoff_days: int = 58
     offseason_days: int = 14
     leagues: tuple = DEFAULT_LEAGUES
 

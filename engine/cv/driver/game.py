@@ -71,15 +71,18 @@ class Game:
         self.verify_active(save_name)
         self.log(f"loaded {save_name}")
 
-    def run_phase(self, kind: str, days: int = 0, days_left: int | None = None, on_day=None) -> int:
+    def run_phase(self, kind: str, days: int = 0, days_left: int | None = None, on_day=None,
+                  league: str | None = None) -> int:
         """One phase step on the loaded league. `regular` needs days_left (never click blind past
-        the regular-season end); an unknown count is refused, not guessed."""
+        the regular-season end); an unknown count is refused, not guessed. `offseason` needs the league
+        key (prep, college, pro): each has its own step list."""
         self._need_lock()
         if self.active is None:
             raise WrongLeague("no league is loaded")
         self.verify_active(self.active)
         if kind == "preseason":
-            phases.sim_preseason(self.surface)
+            watch = phases.sim_preseason(self.surface)
+            self.log(f"preseason simmed in {watch.seconds}s ({watch.date_changes} date changes)")
             return 0
         if kind == "regular":
             if days_left is None:
@@ -88,7 +91,7 @@ class Game:
         if kind == "playoffs":
             return phases.sim_playoffs(self.surface, on_day=on_day)
         if kind == "offseason":
-            return len(phases.run_offseason(self.surface, self.log))
+            return len(phases.run_offseason(self.surface, league, self.log))
         raise DriverError(f"unknown phase {kind!r}; expected one of {PHASES}")
 
     def save(self) -> Path:

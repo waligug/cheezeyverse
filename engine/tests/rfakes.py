@@ -46,6 +46,7 @@ class FakeGame:
         self.active = None
         self.calls = []
         self.closed = 0
+        self.leagues_seen = []
 
     def healthy(self):
         return self.active is not None
@@ -58,8 +59,9 @@ class FakeGame:
         self.calls.append(("load", save_name))
         self.active = save_name
 
-    def run_phase(self, kind, days=0, days_left=None, on_day=None):
+    def run_phase(self, kind, days=0, days_left=None, on_day=None, league=None):
         self.calls.append(("phase", self.active, kind, days, days_left))
+        self.leagues_seen.append(league)
         self._maybe("phase")
         return days
 

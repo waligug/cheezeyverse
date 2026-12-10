@@ -57,8 +57,8 @@
    "stl": 1.2,
    "blk": 0.3,
    "tov": 2.2,
-   "fgm": 2.8,
-   "fga": 7.0,
+   "fgm": 4.9,
+   "fga": 12.0,
    "fg_pct": 0.408,
    "tpm": 0.6,
    "tpa": 1.8,
@@ -109,5 +109,49 @@
     "Stamina": 44
    }
   }
- ]
+ ],
+ "game_highs": {
+  "pts": {
+   "v": 26,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_117_6",
+   "opp": null
+  },
+  "reb": {
+   "v": 21,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_90_5",
+   "opp": null
+  },
+  "ast": {
+   "v": 11,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_144_7",
+   "opp": null
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_50_6",
+   "opp": null
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_96_4",
+   "opp": null
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_78_4",
+   "opp": null
+  }
+ }
 }

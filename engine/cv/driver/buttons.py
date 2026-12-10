@@ -1,7 +1,7 @@
 """Reading owner-drawn buttons by OCR and refusing to click one that does not say what we expect."""
 from __future__ import annotations
 
-from . import screens
+from . import screens, simwatch
 from .errors import DriverError
 from .ocr import close, normalize, same
 from .waits import CLOCK, wait_until_still
@@ -83,20 +83,21 @@ def expect_action_button(surface, timeout: float = 60) -> str:
 
 
 def stage_signature(surface) -> bytes:
-    return surface.grab(screens.STAGE_BOX).tobytes()
+    return surface.grab(screens.STAGE_BOX, True).tobytes()
 
 
 def wait_stage_change(surface, before: bytes, timeout: float = 120) -> None:
-    """The stage text must differ, no progress popup may be up, and the screen must be still. The
-    animated progress bar sits outside STAGE_BOX on purpose."""
+    """The stage text must differ, no progress popup may be up, the screen must be still and FBPB3 idle.
+    The animated progress bar sits outside STAGE_BOX on purpose."""
     end = CLOCK.monotonic() + timeout
     while CLOCK.monotonic() < end:
         if surface.message_boxes():
             raise DriverError("a dialog blocked the stage transition")
         if not surface.progress_popup_visible() and stage_signature(surface) != before:
-            if wait_until_still(lambda: surface.grab().tobytes(), 0.4, 5, 0.1):
-                if not surface.progress_popup_visible() and stage_signature(surface) != before:
+            if wait_until_still(lambda: surface.grab(None, True).tobytes(), 0.4, 5, 0.1):
+                if not surface.progress_popup_visible() and stage_signature(surface) != before \
+                        and simwatch.wait_cpu_idle(surface, 1.0, max(1.0, end - CLOCK.monotonic())):
                     return
         CLOCK.sleep(0.2)
-    raise DriverError("the stage did not change; further steps were stopped")
+    raise DriverError(f"the stage did not change and settle with FBPB3 idle in {timeout}s; further steps were stopped")
 

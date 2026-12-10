@@ -164,7 +164,7 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
         days_per_sim=int(get("CV_DAYS_PER_SIM") or 14),
         preseason_days=_days(get, "CV_PRESEASON_DAYS", leagues, DEFAULT_PRESEASON),
         regular_days=_days(get, "CV_REGULAR_DAYS", leagues, DEFAULT_REGULAR),
-        playoff_days=int(get("CV_PLAYOFF_DAYS") or 14),
+        playoff_days=int(get("CV_PLAYOFF_DAYS") or 58),
         offseason_days=int(get("CV_OFFSEASON_DAYS") or 14),
         rehearsed_depth=_flag(get("CV_REHEARSED_DEPTH"), False),
         leagues=leagues,

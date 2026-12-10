@@ -1,3 +1,4 @@
+from .build_gamelog import game_highs, game_log_block, merge_game_log
 from .notable import efficiency
 
 RATING_KEYS = ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness", "PostDefense",
@@ -102,7 +103,19 @@ def merge_previous(new, old, season):
     return new
 
 
-def build_player(ctx, fbpb_id, previous=None):
+def attach_game_log(out, ctx, rows, previous):
+    log = merge_game_log(game_log_block(ctx, rows or []), (previous or {}).get("game_log"))
+    old_highs = (previous or {}).get("game_highs") or {}
+    if log["rows"]:
+        out["game_log"] = log
+    elif (previous or {}).get("game_log"):
+        out["game_log"] = previous["game_log"]
+    highs = game_highs(log, old_highs) if log["rows"] else old_highs
+    if highs:
+        out["game_highs"] = highs
+
+
+def build_player(ctx, fbpb_id, previous=None, log_rows=None):
     player, roster, team = ctx.players[fbpb_id]
     pid = ctx.player_id(fbpb_id, player["name"])
     friend = ctx.friend_info(fbpb_id)
@@ -123,6 +136,7 @@ def build_player(ctx, fbpb_id, previous=None):
                                   "ratings": {k: r["ratings"][k] for k in RATING_KEYS if k in r.get("ratings", {})}}
                                  for r in codec["archive"]]
     out["path"] = path_history(out["seasons"])
+    attach_game_log(out, ctx, log_rows, previous)
     return merge_previous(out, previous, ctx.season)
 
 

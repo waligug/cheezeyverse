@@ -6,7 +6,7 @@ import subprocess
 import warnings
 from pathlib import Path
 
-from . import screens
+from . import screens, simwatch
 from .clicks import RdpSafeClicker
 from .errors import DriverError
 from .ocr import ButtonReader
@@ -22,7 +22,8 @@ class WinSurface:
         self.main = None
         self._hwnd = None
         self._clicker = None
-        self._reader = ButtonReader(lambda box: self.grab(box))
+        self._reader = ButtonReader(lambda box: self.grab(box, cheap=True))
+        self._cpu = None
 
     @staticmethod
     def button_box(point) -> Box:
@@ -42,7 +43,7 @@ class WinSurface:
     def kill(self) -> None:
         subprocess.run(["taskkill", "/IM", "FBPB3.exe", "/F"], capture_output=True)
         CLOCK.sleep(2)
-        self.app = self.main = self._hwnd = None
+        self.app = self.main = self._hwnd = self._cpu = None
 
     def launch(self, timeout: float = 60) -> None:
         warnings.filterwarnings("ignore", message="32-bit application")
@@ -58,6 +59,7 @@ class WinSurface:
         self.main = self.app.window(class_name="ThunderRT6MDIForm")
         self._hwnd = None
         self._clicker = RdpSafeClicker(self.main)
+        self._cpu = simwatch.ProcessCpu(lambda: self.app.process)
         self.main.wait("visible", timeout=timeout)
         CLOCK.sleep(3)
         self.assert_clickable()
@@ -74,7 +76,13 @@ class WinSurface:
         self._clicker.assert_clickable()
 
     def click(self, point, wait: float = 0.0) -> None:
+        simwatch.refuse_if_simming(self, point)
         self._clicker.click(point, wait)
+
+    def cpu_cores(self) -> float:
+        if self._cpu is None:
+            raise DriverError("FBPB3 is not attached; its CPU use cannot be read")
+        return self._cpu.cores()
 
     def window_title(self) -> str:
         return self.main.window_text() or ""
@@ -87,9 +95,9 @@ class WinSurface:
         return self._hwnd
 
     def grab(self, box=None, cheap: bool = False):
-        """PrintWindow (cheap=False) renders the window even when covered; BitBlt (cheap=True) is
-        ~130x cheaper for a small box but reads whatever is in front. Watch cheaply, confirm with
-        PrintWindow."""
+        """PrintWindow (cheap=False) renders the window even when covered but forces a repaint that keeps
+        FBPB3 near 0.3 core, so idle is never seen. BitBlt (cheap=True) reads whatever is in front and costs
+        the game nothing. Every poller is cheap; PrintWindow only for one-off confirmations."""
         import win32gui
         import win32ui
         from PIL import Image

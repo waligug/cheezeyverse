@@ -36,16 +36,15 @@ TOOLS_HTML_OUTPUT = Point(264, 174)
 
 HOTSEAT_SIM_DAY = Point(794, 585)
 HOTSEAT_SIM_PRESEASON = Point(910, 585)
-# SIM TO PLAYOFFS was seen to stop on the first playoff day without simming a playoff game, but no real
-# "finished" signal for a multi-day button is confirmed yet (to be confirmed on SERVERPC). Until it is, the
-# runner waits on no multi-day completion: every regular-season day is a SIM DAY click, the last regular sim
-# of each league is clipped to its remaining days, and SIM MONTH is never used (it crosses the season end).
 HOTSEAT_SIM_TO_GAME = Point(794, 651)
+# While SIM PRESEASON, SIM MONTH or SIM TO PLAYOFFS runs, this button reads STOP SIMMING and a click on it
+# stops the sim. Every click is refused while it does (simwatch.refuse_if_simming).
 HOTSEAT_SIM_TO_PLAYOFFS = Point(910, 651)
 # The offseason panel replaces the sim buttons once the season is over, one row higher.
 HOTSEAT_END_SEASON = Point(794, 552)
 HOTSEAT_OFFSEASON = Point(910, 552)
 HOTSEAT_HIRE_STAFF = Point(910, 585)
+HOTSEAT_FREE_AGENCY = Point(910, 651)
 HOTSEAT_TRAINING_CAMPS = Point(910, 651)
 PHASE_PROCESS_ALL = Point(805, 662)
 
@@ -71,7 +70,7 @@ BUTTON_HALF_WIDTH, BUTTON_HALF_HEIGHT = 57, 12
 # depending on the stage, which is why every click is preceded by reading the label.
 SHARED_POINTS = (
     {"HOTSEAT_SIM_PRESEASON", "HOTSEAT_HIRE_STAFF"},
-    {"HOTSEAT_SIM_TO_PLAYOFFS", "HOTSEAT_TRAINING_CAMPS"},
+    {"HOTSEAT_SIM_TO_PLAYOFFS", "HOTSEAT_FREE_AGENCY", "HOTSEAT_TRAINING_CAMPS"},
 )
 
 CLICKABLE = {
@@ -88,10 +87,12 @@ LABELS = {
     "HOTSEAT_END_SEASON": "ENDSEASON",
     "HOTSEAT_OFFSEASON": "OFFSEASON",
     "HOTSEAT_HIRE_STAFF": "HIRESTAFF",
+    "HOTSEAT_FREE_AGENCY": "FREEAGENCY",
     "HOTSEAT_TRAINING_CAMPS": "TRAININGCAMPS",
 }
 ACTION_WORDS = ("PROCESSALL", "RUNALLDAYS")
 SIM_BUTTON_WORDS = ("SIMTOPLAYOFFS", "SIMDAY", "SIMPRESEASON", "SIMTOGAME")
+SIM_RUNNING_PREFIX = "STOPSIM"
 
 CHEEZEY_STYLE = {
     "menu_bg_image": "", "bg_image": "",

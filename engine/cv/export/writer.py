@@ -3,8 +3,24 @@ import os
 from pathlib import Path
 
 
+def _scalar(value):
+    return not isinstance(value, (dict, list, tuple))
+
+
+def _encode(value, depth):
+    if isinstance(value, dict) and value:
+        pad = "\n" + " " * (depth + 1)
+        body = ",".join(pad + json.dumps(str(k), ensure_ascii=False) + ": " + _encode(v, depth + 1) for k, v in value.items())
+        return "{" + body + "\n" + " " * depth + "}"
+    if isinstance(value, (list, tuple)) and value and not all(_scalar(v) for v in value):
+        pad = "\n" + " " * (depth + 1)
+        return "[" + ",".join(pad + _encode(v, depth + 1) for v in value) + "\n" + " " * depth + "]"
+    return json.dumps(value, ensure_ascii=False, default=str)
+
+
 def dumps(data):
-    return json.dumps(data, indent=1, ensure_ascii=False, default=str, sort_keys=False) + "\n"
+    """Indented JSON, but a list of plain values stays on one line so compact rows (game logs) stay small."""
+    return _encode(data, 0) + "\n"
 
 
 def write_json(path, data):

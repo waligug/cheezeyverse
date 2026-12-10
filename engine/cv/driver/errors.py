@@ -16,3 +16,11 @@ class WrongLeague(DriverError):
 
 class LockNotHeld(DriverError):
     pass
+
+
+class SimRunning(DriverError):
+    """STOP SIMMING is on screen; any click could stop the sim. Nothing was clicked."""
+
+
+class SimTimeout(DriverError):
+    """A sim did not finish inside its ceiling. Nothing was clicked after the sim button."""

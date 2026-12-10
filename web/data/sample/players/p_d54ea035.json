@@ -57,8 +57,8 @@
    "stl": 1.1,
    "blk": 0.5,
    "tov": 2.4,
-   "fgm": 3.9,
-   "fga": 9.3,
+   "fgm": 7.7,
+   "fga": 18.3,
    "fg_pct": 0.42,
    "tpm": 0.5,
    "tpa": 1.9,
@@ -81,8 +81,8 @@
    "stl": 1.3,
    "blk": 0.6,
    "tov": 2.7,
-   "fgm": 4.7,
-   "fga": 10.7,
+   "fgm": 9.1,
+   "fga": 20.7,
    "fg_pct": 0.44,
    "tpm": 0.6,
    "tpa": 2.2,
@@ -105,8 +105,8 @@
    "stl": 1.4,
    "blk": 0.6,
    "tov": 3.0,
-   "fgm": 5.7,
-   "fga": 11.9,
+   "fgm": 9.2,
+   "fga": 19.1,
    "fg_pct": 0.482,
    "tpm": 0.7,
    "tpa": 2.4,
@@ -129,8 +129,8 @@
    "stl": 0.9,
    "blk": 0.4,
    "tov": 2.1,
-   "fgm": 3.3,
-   "fga": 8.1,
+   "fgm": 7.0,
+   "fga": 17.0,
    "fg_pct": 0.412,
    "tpm": 0.4,
    "tpa": 1.7,
@@ -153,8 +153,8 @@
    "stl": 1.3,
    "blk": 0.6,
    "tov": 2.9,
-   "fgm": 5.2,
-   "fga": 11.3,
+   "fgm": 9.2,
+   "fga": 19.9,
    "fg_pct": 0.462,
    "tpm": 0.7,
    "tpa": 2.3,
@@ -303,5 +303,49 @@
     "Stamina": 53
    }
   }
- ]
+ ],
+ "game_highs": {
+  "pts": {
+   "v": 48,
+   "season": 2025,
+   "level": "prep",
+   "g": "g_prep_122_9",
+   "opp": null
+  },
+  "reb": {
+   "v": 18,
+   "season": 2025,
+   "level": "prep",
+   "g": "g_prep_166_6",
+   "opp": null
+  },
+  "ast": {
+   "v": 10,
+   "season": 2025,
+   "level": "prep",
+   "g": "g_prep_44_2",
+   "opp": null
+  },
+  "stl": {
+   "v": 4,
+   "season": 2024,
+   "level": "prep",
+   "g": "g_prep_39_3",
+   "opp": null
+  },
+  "blk": {
+   "v": 2,
+   "season": 2023,
+   "level": "prep",
+   "g": "g_prep_24_0",
+   "opp": null
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2023,
+   "level": "prep",
+   "g": "g_prep_130_6",
+   "opp": null
+  }
+ }
 }

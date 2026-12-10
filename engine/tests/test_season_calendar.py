@@ -50,8 +50,8 @@ def test_leagues_end_regular_season_on_different_sims():
     by_sim = {s[1]: s[3] for s in sims}
     assert by_sim["s1-regular-13"] == {"prep": ("regular", 4), "college": ("regular", 4), "pro": ("regular", 14)}
     mixed = by_sim["s1-regular-14"]
-    assert mixed == {"prep": ("playoffs", 14), "college": ("playoffs", 14), "pro": ("regular", 8)}, mixed
-    assert "s1-playoffs-1" in by_sim and by_sim["s1-playoffs-1"] == {"pro": ("playoffs", 14)}
+    assert mixed == {"prep": ("playoffs", 58), "college": ("playoffs", 58), "pro": ("regular", 8)}, mixed
+    assert "s1-playoffs-1" in by_sim and by_sim["s1-playoffs-1"] == {"pro": ("playoffs", 58)}
     assert by_sim["s1-offseason-1"].keys() == {"prep", "college", "pro"}
     assert sum(l[1] for s in sims if s[0] == 1 for l in [s[3]["pro"]] if l[0] == "regular") == 190
     assert state.season == 2 and cal.league_phases(state, cfg) == {"prep": "preseason", "college": "preseason", "pro": "preseason"}
@@ -65,7 +65,7 @@ def test_global_phase_is_the_earliest_league_and_offseason_waits_for_all():
     assert cal.league_phases(state, cfg) == {"prep": "playoffs", "pro": "regular"} and state.phase == "regular"
     plan = cal.plan_sim(state, cfg)
     assert not plan.completes_phase and plan.sim_id == "s1-regular-2"
-    assert plan.legs == {"prep": {"phase": "playoffs", "start": 0, "days": 14, "done": True},
+    assert plan.legs == {"prep": {"phase": "playoffs", "start": 0, "days": 58, "done": True},
                          "pro": {"phase": "regular", "start": 14, "days": 14, "done": False}}
     state = cal.advance_phase(cal.apply_sim(state, plan), cfg)
     assert cal.league_phases(state, cfg) == {"prep": "offseason", "pro": "regular"} and state.phase == "regular"
@@ -111,6 +111,20 @@ def test_schedule_bounds_and_lengths():
     assert leagueclock.lengths_from(dict(clock, day=177), "regular", 162) == (None, 172)
     assert leagueclock.lengths_from(dict(clock, day=1), "preseason", 0) == (14, None)
     assert leagueclock.lengths_from({}, "regular", 0) == (None, None)
+
+
+def test_measured_calendar_fills_in_without_a_schedule():
+    lc = leagueclock
+    assert (lc.PRESEASON_DAYS, lc.REGULAR_DAYS, lc.PLAYOFF_DAYS) == (14, 172, 58)
+    assert [lc.phase_at(d) for d in (1, 14, 15, 186, 187, 244, 245)] == [
+        "preseason", "preseason", "regular", "regular", "playoffs", "playoffs", "offseason"]
+    assert lc.phase_at(0) is None and lc.phase_at(None) is None and lc.phase_at(999) is None
+    assert lc.lengths_from({"day": 1}, "preseason", 0) == (14, None)
+    assert lc.lengths_from({"day": 15}, "regular", 0) == (None, 172)
+    assert lc.lengths_from({"day": 101}, "regular", 86) == (None, 172)
+    assert lc.lengths_from({"day": 101}, "preseason", 0) == (None, None), "a save in another phase says nothing"
+    assert lc.lengths_from({"day": 15, "first_playoff": 190}, "regular", 0) == (None, 175), "the schedule wins"
+    assert cal.CalendarConfig().length("prep", "playoffs") == 58
 
 
 def test_the_run_clock_is_chicago_not_the_windows_zone():

@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .build_gamelog import build_league_stats, game_logs
 from .build_home import build_home
 from .build_league import (build_awards, build_box, build_champions, build_leaders, build_schedule,
                            build_standings, build_transactions, game_id, last_played_day)
@@ -36,7 +37,7 @@ def write_league(ctx, out):
     base = Path(out) / "leagues" / ctx.key
     files = {"standings": build_standings(ctx), "schedule": build_schedule(ctx), "leaders": build_leaders(ctx),
              "rosters": build_roster_lines(ctx), "transactions": build_transactions(ctx), "awards": build_awards(ctx),
-             "champions": build_champions(ctx)}
+             "champions": build_champions(ctx), "stats": build_league_stats(ctx)}
     written = sum(write_json(base / f"{name}.json", data) for name, data in files.items())
     for game in ctx.source.games:
         box = build_box(ctx, game) if game["box"] else None
@@ -47,12 +48,13 @@ def write_league(ctx, out):
 
 def write_players(ctx, out):
     entries = []
+    logs = game_logs(ctx)
     for fbpb_id in sorted(ctx.notable):
         if fbpb_id not in ctx.players:
             continue
         pid = ctx.player_id(fbpb_id, ctx.players[fbpb_id][0]["name"])
         path = Path(out) / "players" / f"{pid}.json"
-        player = build_player(ctx, fbpb_id, read_json(path))
+        player = build_player(ctx, fbpb_id, read_json(path), logs.get(fbpb_id))
         write_json(path, player)
         entries.append(index_entry(player))
     return entries

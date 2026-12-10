@@ -6,6 +6,27 @@ from ..export.htmltables import read_page
 from ..export.parse_schedule import assign_days, parse_schedule
 
 MAX_DAY = 400
+FIRST_DAY = 1
+FIRST_REGULAR = 15
+FIRST_PLAYOFF = 187
+OFFSEASON_DAY = 245
+PRESEASON_DAYS = FIRST_REGULAR - FIRST_DAY
+REGULAR_DAYS = FIRST_PLAYOFF - FIRST_REGULAR
+PLAYOFF_DAYS = OFFSEASON_DAY - FIRST_PLAYOFF
+
+
+def phase_at(day):
+    """The phase a save on `day` is in, by the calendar measured in all three leagues (prep, college and pro
+    are identical). END SEASON on screen, not this, decides when the playoffs are over."""
+    if not day or day < FIRST_DAY or day > MAX_DAY:
+        return None
+    if day < FIRST_REGULAR:
+        return "preseason"
+    if day < FIRST_PLAYOFF:
+        return "regular"
+    if day < OFFSEASON_DAY:
+        return "playoffs"
+    return "offseason"
 
 
 def schedule_bounds(games):
@@ -48,8 +69,12 @@ def read_clock(config, league):
 
 
 def lengths_from(clock, phase, day_in_phase):
-    """(preseason, regular) lengths this clock implies for a league now in `phase`; None where unknown."""
+    """(preseason, regular) lengths this clock implies for a league now in `phase`; None where unknown. The
+    league's schedule wins; without one the measured calendar fills in for a save on a day it covers."""
     day, first, playoff = clock.get("day"), clock.get("first_regular"), clock.get("first_playoff")
+    if day and phase_at(day) == phase:
+        first = first or FIRST_REGULAR
+        playoff = playoff or FIRST_PLAYOFF
     if not day or day > MAX_DAY:
         return None, None
     if phase == "preseason" and first and day_in_phase == 0 and first > day:

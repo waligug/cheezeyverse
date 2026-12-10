@@ -6,6 +6,7 @@ import { height, levelBadge, oneDecimal, ovrTier, pct, pixelLevel, ratingLabel, 
 import { mountSprite } from './lib/avatar-slot.js';
 import { lineChart } from './charts/line.js';
 import { delta, meter, sparkline } from './charts/mini.js';
+import { deepShell, wireDeep } from './stats/player-deep.js';
 import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js';
 
 const app = document.getElementById('app');
@@ -209,6 +210,7 @@ runPage(app, async () => {
       <p class="chart-hint">Tap a season to pick it. Stars mark seasons with awards.</p>
     </section>` : latest ? html`<section class="panel arc-soon"><b>Career arc</b><span>One season so far. The chart fills in once there is a second season to compare.</span></section>` : ''}
     ${latest ? html`<section class="panel bests-panel" aria-labelledby="h-best" id="bests"></section>` : ''}
+    ${latest ? deepShell(player) : ''}
     <div class="grid two pair">
       <div class="stack">
         ${latest ? html`<section class="panel" aria-labelledby="h-shoot" id="shooting"></section>` : ''}
@@ -229,6 +231,7 @@ runPage(app, async () => {
   const details = document.getElementById('all-seasons');
   let drawChart = () => {};
   let tableBuilt = false;
+  const deep = latest ? wireDeep(app, player, seasons, teams) : null;
 
   const buildTable = () => {
     tableBuilt = true;
@@ -252,6 +255,7 @@ runPage(app, async () => {
     const note = document.getElementById('all-note');
     if (note) note.textContent = seasons.length + (seasons.length === 1 ? ' season' : ' seasons') + (state.mode === 'tot' ? ', totals' : ', per game') + ', with career line';
     if (tableBuilt) buildTable();
+    deep?.update(state.sel);
   };
 
   if (head) {

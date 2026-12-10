@@ -22,6 +22,7 @@ def happy_path():
         assert rfakes.dat(cfg, name) == f"{name}|day0|applied|simmed", rfakes.dat(cfg, name)
     assert [c for c in svc.game.calls if c[0] == "phase"] == [
         ("phase", n, "regular", 14, 40) for n in ("CV_Prep", "CV_College", "CV_Pro")]
+    assert svc.game.leagues_seen == ["prep", "college", "pro"], "the driver is told which league it sims"
     assert svc.store.applied == {k: [f"{k}-a", f"{k}-b"] for k in ("prep", "college", "pro")}
     assert svc.season.recorded == [("s1-regular-01", {"prep": 14, "college": 14, "pro": 14})]
     assert svc.exporter.calls == ["s1-regular-01"] and len(svc.published) == 1
