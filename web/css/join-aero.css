@@ -151,10 +151,5 @@
 @media (min-width: 900px) {
   .aero .go-row { bottom: 18px; }
   .aero .go-row .btn { width: auto; min-width: 280px; }
-  .aero .stage { height: clamp(230px, 38vh, 400px); }
-  .aero .tabs-bar { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 10px; }
-  .aero .tab { min-height: 40px; padding: 0 6px; font-size: .95rem; border-radius: 6px; text-align: center; justify-content: center; }
-  .aero .tab:not([aria-selected="true"]) { background: linear-gradient(180deg, #fff, #eef6fc 50%, #e2eef8 51%, #f1f7fc); box-shadow: inset 0 0 0 1px #b9d4ea; }
-  .aero .tab:not([aria-selected="true"]):hover { background: linear-gradient(180deg, #f2fbff, #dff1fd 50%, #c9e6fa 51%, #e4f4fe); box-shadow: inset 0 0 0 1px #6fb6e8; }
 }
 .aero .interview:has(.report:not(:empty)) .hud .back { visibility: hidden; }

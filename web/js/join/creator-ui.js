@@ -35,8 +35,8 @@ function fieldHtml(creator, f) {
   return `<div class="field"${off}><h3>${esc(f.label)}</h3><div class="${wrap}">${options(creator, f).map((it) => chip(f, it)).join('')}</div></div>`;
 }
 
-function basicsHtml(creator) {
-  return `
+function basicsSections(creator) {
+  const who = `
     <div class="name-row">
       <label class="input"><span>First name</span><input id="first-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Chip"></label>
       <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Wedgeworth"></label>
@@ -49,12 +49,12 @@ function basicsHtml(creator) {
         <input id="jersey" type="number" inputmode="numeric" min="${creator.jersey.min}" max="${creator.jersey.max}" aria-label="Jersey number">
         <button type="button" class="round" data-jersey="1" aria-label="Higher number">+</button>
       </div>
-    </div>
-    <div class="field"><h3>Position</h3>
-      <div class="seg pos-seg" role="group" aria-label="Position">
-        ${creator.positions.map((p) => `<button type="button" data-group="position" data-value="${p.id}" aria-pressed="false"><b>${p.id}</b><small>${esc(p.name)}</small></button>`).join('')}
-      </div>
-    </div>
+    </div>`;
+  const position = `
+    <div class="pos-grid" role="group" aria-label="Position">
+      ${creator.positions.map((p) => `<button type="button" class="pos-card" data-group="position" data-value="${p.id}" aria-pressed="false"><b>${p.id}</b><small>${esc(p.name)}</small><i>${formatHeight(p.dream)} dream</i></button>`).join('')}
+    </div>`;
+  const size = `
     <div class="height-row">
       <div class="height-top"><span class="lbl">Dream height</span><b id="height-label" class="num"></b></div>
       <input id="height" type="range" step="1" min="${creator.dream_height.min}" max="${creator.dream_height.max}" aria-label="Dream height in inches">
@@ -70,24 +70,36 @@ function basicsHtml(creator) {
     <div class="builds" role="group" aria-label="Build">
       ${creator.builds.map((b) => `<button type="button" class="build" data-group="build" data-value="${b.id}" aria-pressed="false"><b>${esc(b.name)}</b><small>${esc(b.blurb)}</small></button>`).join('')}
     </div>`;
+  return [{ label: 'Name', html: who }, { label: 'Position', html: position }, { label: 'Size', html: size }];
+}
+
+function sectionsOf(creator, t) {
+  const fields = t.fields.map((f) => ({ label: f.key === 'pose' ? 'Pose' : f.label, html: fieldHtml(creator, f) }));
+  return t.id === 'basics' ? [...basicsSections(creator), ...fields] : fields;
 }
 
 export function creatorMarkup(creator) {
-  return creator.tabs.map((t, i) => `
+  return creator.tabs.map((t, i) => {
+    const sects = sectionsOf(creator, t);
+    return `
     <section class="panel ctl-panel" role="tabpanel" id="tab-${t.id}" aria-labelledby="tabbtn-${t.id}" ${i ? 'hidden' : ''}>
       <div class="ctl-head">
         <h2>${t.id === 'basics' ? 'Who is he?' : esc(t.label)}</h2>
-        <button type="button" class="btn small ghost shuffle" data-shuffle="${t.id}">Shuffle ${t.id === 'basics' ? 'size' : esc(t.label.toLowerCase())}</button>
+        <button type="button" class="btn small ghost shuffle" data-shuffle="${t.id}">Shuffle</button>
       </div>
-      ${t.id === 'basics' ? basicsHtml(creator) : ''}
-      ${t.fields.map((f) => fieldHtml(creator, f)).join('')}
-    </section>`).join('');
+      <div class="subnav" role="group" aria-label="${esc(t.label)} sections">
+        ${sects.map((x, j) => `<button type="button" class="sub" data-sect="${j}" aria-pressed="${!j}">${esc(x.label)}</button>`).join('')}
+      </div>
+      ${sects.map((x, j) => `<div class="sect" data-sect="${j}" ${j ? 'hidden' : ''}>${x.html}</div>`).join('')}
+      <div class="sect-foot"><button type="button" class="btn small ghost sect-step" data-step="-1">&lsaquo; Back</button><button type="button" class="btn small sect-step" data-step="1"></button></div>
+    </section>`;
+  }).join('');
 }
 
+const ICON_CROP = { basics: 'bust', face: 'face', hair: 'head', gear: 'head', pads: 'torso', kicks: 'feet' };
 function tabsMarkup(creator) {
-  return creator.tabs.map((t, i) => `<button type="button" role="tab" class="tab" id="tabbtn-${t.id}" data-tab="${t.id}" aria-controls="tab-${t.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${esc(t.label)}</button>`).join('');
+  return creator.tabs.map((t, i) => `<button type="button" role="tab" class="tab cat" id="tabbtn-${t.id}" data-tab="${t.id}" aria-controls="tab-${t.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><span class="cat-ico"><canvas data-crop="${ICON_CROP[t.id] || 'head'}"></canvas></span><span class="cat-name">${esc(t.label)}</span></button>`).join('');
 }
-
 export function mountCreator(root, data, state, { onChange, onDone }) {
   const { creator } = data;
   const $ = (sel) => root.querySelector(sel);
@@ -104,6 +116,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   const poses = creator.parts.pose.map((p) => p.id);
   const history = [];
   let activeTab = creator.tabs[0].id;
+  const sectOf = {};
+  const sectNames = (id) => [...$(`#tab-${id}`).querySelectorAll('.sub')].map((b) => b.textContent);
   let frame = 0;
   let blink = false;
   first.value = state.profile.first_name;
@@ -138,7 +152,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   function paintThumbs() {
     const a = state.avatar;
     const panel = $(`#tab-${activeTab}`);
-    const todo = [...panel.querySelectorAll('.chip.pic')].map((btn) => {
+    const sect = panel.querySelector('.sect:not([hidden])') || panel;
+    const todo = [...sect.querySelectorAll('.chip.pic')].map((btn) => {
       const g = btn.dataset.group;
       const spec = { ...a, ...BARE[g], [g]: btn.dataset.value };
       return { btn, spec, key: JSON.stringify(spec) + btn.dataset.crop };
@@ -161,6 +176,62 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     panel.querySelectorAll('.chip.match .dot').forEach((dot) => dot.style.setProperty('--c', COLORS.hair_color[a.hair_color] || '#1f1a17'));
   }
 
+  let iconKey = '';
+  function paintIcons() {
+    const key = JSON.stringify(state.avatar);
+    if (key === iconKey) return;
+    iconKey = key;
+    root.querySelectorAll('.cat-ico canvas').forEach((c) => {
+      renderAvatar(c, state.avatar, 0, { crop: c.dataset.crop, pose: 'stand' });
+      const k = (c.parentNode.clientWidth || 36) * 0.9 / Math.max(c.width, c.height);
+      c.style.width = c.width * k + 'px';
+      c.style.height = c.height * k + 'px';
+    });
+  }
+  let iconFrame = 0;
+  const queueIcons = () => { cancelAnimationFrame(iconFrame); iconFrame = requestAnimationFrame(paintIcons); };
+
+  function stepLabel() {
+    const names = sectNames(activeTab);
+    const i = sectOf[activeTab] || 0;
+    const ids = creator.tabs.map((t) => t.id);
+    const ti = ids.indexOf(activeTab);
+    const panel = $(`#tab-${activeTab}`);
+    const next = panel.querySelector('.sect-step[data-step="1"]');
+    const back = panel.querySelector('.sect-step[data-step="-1"]');
+    back.hidden = i === 0 && ti === 0;
+    const last = i === names.length - 1 && ti === ids.length - 1;
+    if (i < names.length - 1) next.innerHTML = `Next: ${esc(names[i + 1])} &rsaquo;`;
+    else if (!last) next.innerHTML = `Next: ${esc(creator.tabs[ti + 1].label)} &rsaquo;`;
+    else next.innerHTML = 'Meet the scout &rsaquo;';
+    next.classList.toggle('cheddar', last);
+  }
+
+  function showSect(id, i) {
+    sectOf[id] = i;
+    const panel = $(`#tab-${id}`);
+    panel.querySelectorAll('.sub').forEach((b) => {
+      const on = Number(b.dataset.sect) === i;
+      b.setAttribute('aria-pressed', String(on));
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    panel.querySelectorAll('.sect').forEach((x) => { x.hidden = Number(x.dataset.sect) !== i; });
+    stepLabel();
+    paintThumbs();
+  }
+
+  function moveSect(dir) {
+    const ids = creator.tabs.map((t) => t.id);
+    const n = sectNames(activeTab).length;
+    const i = (sectOf[activeTab] || 0) + dir;
+    if (i >= 0 && i < n) return showSect(activeTab, i);
+    const ti = ids.indexOf(activeTab) + dir;
+    if (ti >= ids.length) return $('#to-interview').click();
+    if (ti < 0) return;
+    showTab(ids[ti]);
+    showSect(ids[ti], dir > 0 ? 0 : sectNames(ids[ti]).length - 1);
+  }
+
   function paint() {
     const a = state.avatar;
     a.height_in = state.profile.height_in;
@@ -180,6 +251,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
       el.classList.toggle('off', Object.entries(off).every(([k, v]) => a[k] === v));
     });
     paintThumbs();
+    queueIcons();
     const pos = positionOf(creator, state.profile.position);
     const name = `${state.profile.first_name} ${state.profile.last_name}`.trim();
     const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
@@ -205,6 +277,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
       if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
     root.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== `tab-${id}`; });
+    stepLabel();
     paintThumbs();
   }
 
@@ -239,6 +312,10 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   root.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
     if (tab) return showTab(tab.dataset.tab);
+    const sub = e.target.closest('.sub');
+    if (sub) return showSect(activeTab, Number(sub.dataset.sect));
+    const st = e.target.closest('.sect-step');
+    if (st) return moveSect(Number(st.dataset.step));
     const shuf = e.target.closest('[data-shuffle]');
     if (shuf) return shuffle(shuf.dataset.shuffle);
     const ps = e.target.closest('[data-pose-step]');
@@ -325,6 +402,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     else if (!NAME_OK.test(f) || !NAME_OK.test(l)) msg = 'Letters only, please. Spaces, dashes and apostrophes are fine.';
     if (msg) {
       showTab('basics');
+      showSect('basics', 0);
       err.textContent = msg;
       err.hidden = false;
       (f ? last : first).focus();
@@ -348,5 +426,6 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
 
   syncHeightRange();
   paint();
+  stepLabel();
   return { paint };
 }
