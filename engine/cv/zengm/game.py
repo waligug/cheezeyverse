@@ -1,11 +1,14 @@
 """GameDriver for ZenGM: rosters come straight from the universe, results land in world.json."""
 from __future__ import annotations
 
+import gzip
+import json
+import shutil
 from pathlib import Path
 
 from ..adapters.hub import get_hub
 from ..adapters.teams import team_rows
-from . import awards, playoffs, world as wd
+from . import awards, extras, playoffs, world as wd
 from .mapping import sim_player, sim_ratings
 from .sim import NodeRunner, line_of, sim_dir
 from .source import write_source
@@ -108,12 +111,19 @@ class ZenGMGame:
             old = self.world
             lengths = {"preseason": self.config.preseason_for(key), "regular": self.config.regular_for(key)}
             self.world = wd.new_season(key, season, self.teams(key), lengths)
+            for old_pbp in (Path(self.config.save_dir(key)) / "pbp").glob("*"):
+                if old_pbp.name.isdigit() and int(old_pbp.name) < season - 1:
+                    shutil.rmtree(old_pbp, ignore_errors=True)
             if old:
                 self.world["champions"] = old.get("champions", [])
                 self.world["sids"] = old.get("sids", {})
                 self.world["history"] = (old.get("history", []) + [{"season": old["season"], "stats": old["stats"],
                                                                     "players": old["players"]}])[-1:]
         self.world.setdefault("sids", {})
+        if "rivals" not in self.world:
+            for t in self.world["teams"]:
+                t["style"] = extras.style_for(t["id"], season)
+            self.world.update(rivals=extras.rivals(self.world["teams"]), injuries={}, highlights=[])
         return self.world
 
     def sid(self, world, p):
@@ -149,6 +159,17 @@ class ZenGMGame:
             out[tid] = out[tid][:DRESSED]
         return out
 
+    def team_input(self, world, tid, roster, rivalry):
+        style = next(t for t in world["teams"] if t["id"] == tid).get("style") or {}
+        players = []
+        for n, (p, sid) in enumerate(roster):
+            sp = extras.apply_nodes(sim_player(p, sid), p.get("nodes"))
+            sp["tend"]["three"] = round(sp["tend"]["three"] * style.get("three", 1.0), 3)
+            sp["injured"] = str(sid) in world["injuries"]
+            sp["pt"] = 0.75 if n >= style.get("depth", 10) else 1.25 if rivalry and n < 5 else 1
+            players.append(sp)
+        return {"id": tid, "pace": style.get("pace", 1.0), "players": players}
+
     def run_phase(self, kind, days=0, days_left=None, on_day=None, league=None):
         key = league or self.active
         world = self.current_world(key)
@@ -178,19 +199,23 @@ class ZenGMGame:
                 world["weekly"].append(pow_)
 
     def play(self, world, games):
+        world.setdefault("injuries", {})
+        world.setdefault("highlights", [])
         rosters = self.rosters(world)
         payload = {"rules": world["rules"]["zengm"], "playoffs": games[0]["phase"] == "playoffs",
-                   "season": world["season"], "games": []}
+                   "season": world["season"], "injuryRate": extras.INJURY_RATE, "pbp": True, "games": []}
         for g in games:
+            rivalry = extras.is_rivalry(world, g)
             payload["games"].append({
                 "gid": g["gid"], "day": g["day"], "seed": f"{world['season']}:{world['league']}:{g['gid']}",
                 "neutral": bool(g.get("neutral")),
-                "home": {"id": g["home"], "players": [sim_player(p, sid) for p, sid in rosters[g["home"]]]},
-                "away": {"id": g["away"], "players": [sim_player(p, sid) for p, sid in rosters[g["away"]]]}})
+                "home": self.team_input(world, g["home"], rosters[g["home"]], rivalry),
+                "away": self.team_input(world, g["away"], rosters[g["away"]], rivalry)})
+        nodes = {sid: p.get("nodes") for roster in rosters.values() for p, sid in roster}
         for g, res in zip(games, self.runner(payload)):
-            self.file_game(world, g, res)
+            self.file_game(world, g, res, nodes)
 
-    def file_game(self, world, g, res):
+    def file_game(self, world, g, res, nodes=None):
         teams = {t["id"]: t for t in res["teams"]}
         result = {"home": teams[g["home"]]["pts"], "away": teams[g["away"]]["pts"], "ot": res.get("overtimes", 0)}
         world["results"][str(g["gid"])] = result
@@ -202,10 +227,27 @@ class ZenGMGame:
                 line = line_of(p["stat"])
                 lines.append({"sid": p["id"], "name": p["name"], "pos": world["players"].get(str(p["id"]), {}).get("pos", ""),
                               "line": line})
+                line["grade"] = extras.grade(line)
                 if line["min"] > 0 and g["phase"] != "preseason":
                     self.add_totals(world, p["id"], tid, line, g["phase"])
+                if p.get("injured") and str(p["id"]) not in world["injuries"]:
+                    world["injuries"][str(p["id"])] = extras.new_injury(
+                        world, p["id"], g["gid"], world["league"], extras.injury_scale((nodes or {}).get(p["id"])))
             box["teams"].append({"tid": tid, "qtrs": side["qtrs"], "players": lines})
+        everyone = [p for s in box["teams"] for p in s["players"] if p["line"]["min"] > 0]
+        winner = g["home"] if result["home"] > result["away"] else g["away"]
+        mine = [p for s in box["teams"] if s["tid"] == winner for p in s["players"] if p["line"]["min"] > 0] or everyone
+        if mine:
+            star = max(mine, key=lambda p: (extras.game_score(p["line"]), -p["sid"]))
+            box["pog"], star["line"]["pog"] = star["sid"], True
         world["boxes"][str(g["gid"])] = box
+        extras.tick_injuries(world, g, None)
+        world["highlights"] = (world["highlights"] + extras.highlights(world, g, box, res.get("clutch"), result))[-300:]
+        if res.get("pbp"):
+            folder = Path(self.config.save_dir(world["league"])) / "pbp" / str(world["season"])
+            folder.mkdir(parents=True, exist_ok=True)
+            with gzip.open(folder / f"{g['gid']}.json.gz", "wt", encoding="utf-8") as fh:
+                json.dump(res["pbp"], fh, separators=(",", ":"))
         if g["phase"] == "playoffs":
             playoffs.after_game(world, g, result)
             po = world["playoffs"]

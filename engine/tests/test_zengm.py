@@ -49,7 +49,7 @@ def _play_out(w, phase):
             w["players"][str(1000 * int(tid[1:]) + k)] = {"name": f"{tid}p{k}", "pos": "G", "team": tid, "rookie": k == 9}
     import cv.zengm.game as zg
     original = zg.sim_player
-    zg.sim_player = lambda p, sid: {"id": sid, "name": p["name"]}
+    zg.sim_player = lambda p, sid: {"id": sid, "name": p["name"], "tend": {"three": 1.0}}
     try:
         while w["day"] < 300:
             game.sim_day(w, w["day"] + 1, phase(w["day"] + 1))
@@ -89,6 +89,22 @@ def test_source_json_loads_like_html(tmp=None):
     assert played and played[0]["date"].year == 2030 and src.boxes[played[0]["box"]]["teams"][0]["players"]
     assert src.weekly_awards[0]["rows"][0]["date"].isoformat()
     assert src.rosters["1"]["players"][0]["grades"]["ins"]
+
+
+def test_extras():
+    from cv.zengm import extras
+    assert extras.rivals(TEAMS) == {"T0": "T2", "T2": "T0", "T4": "T6", "T6": "T4", "T1": "T3", "T3": "T1", "T5": "T7", "T7": "T5"}
+    assert extras.style_for("T1", 2031) == extras.style_for("T1", 2032), "a coach keeps his style a few seasons"
+    sp = extras.apply_nodes({"tend": {"three": 1.0}}, ["sig.logo-range", "shooter.deadeye.04", "not.a.node"])
+    assert sp["tend"]["three"] == 1.25 and sp["mods"]["acc3"] == 0.05
+    w = {"season": 2030, "league": "pro", "injuries": {}, "players": {"7": {"team": "T0"}}}
+    w["injuries"]["7"] = inj = extras.new_injury(w, 7, 3, "pro")
+    assert inj == extras.new_injury(w, 7, 3, "pro") and inj["games"] >= 1
+    for gid in range(4, 4 + inj["games"]):
+        extras.tick_injuries(w, {"gid": gid, "home": "T0", "away": "T1"}, None)
+    assert not w["injuries"], "back after missing his games"
+    assert extras.grade({"min": 36, "pts": 40, "fgm": 15, "fga": 22, "reb": 10, "ast": 6}) == "A+"
+    assert extras.grade({"min": 20, "pts": 0, "fga": 9, "tov": 4}) == "F" and extras.grade({"min": 0}) == ""
 
 
 def test_mapping():
@@ -180,6 +196,9 @@ def test_real_runner_if_built():
     games = [b for b in world["boxes"].values()]
     pts = [s["players"][0]["line"]["pts"] for b in games for s in b["teams"]]
     assert games and max(pts) > 0
+    assert all(b.get("pog") for b in games) and any(p["line"]["grade"] for b in games for s in b["teams"] for p in s["players"])
+    assert list((cfg.save_dir("pro") / "pbp").rglob("*.json.gz")), "play-by-play is kept for replays"
+    assert all(t.get("style") for t in world["teams"]) and world["rivals"]
 
 
 if __name__ == "__main__":

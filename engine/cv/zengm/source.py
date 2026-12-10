@@ -144,8 +144,10 @@ def build(world, uni=None):
                            "grades": {c: grade(r.get(k)) for c, k in GRADE_OF.items()},
                            "pot_grades": {c: grade(pots.get(k)) for c, k in POT_OF.items()},
                            "season": per_game(stats[sid]) if sid in stats else {}, "career": {}, "contract": []})
+        hurt = [[players[s]["name"], inj["type"], str(max(1, round(inj["games"] / 3))), f"{inj['games']} games"]
+                for s, inj in sorted(world.get("injuries", {}).items()) if players.get(s, {}).get("team") == tid]
         rosters[t["ref"]] = {"team_name": t["name"], "w": rows[tid]["w"], "l": rows[tid]["l"], "players": roster,
-                             "unavailable": []}
+                             "unavailable": hurt}
 
     award_rows = []
     for a in world.get("season_awards", []):

@@ -29,8 +29,9 @@ def sim_ratings(p):
     return {k: _clamp(v) for k, v in out.items()}
 
 
-SLIDER_TEND = {"threes": ("three", 0.25), "attack_rim": ("rim", 0.3), "post_up": ("post", 0.3),
-               "pass_first": ("shoot", -0.08), "physical": ("foul", 0.12), "gamble_defense": ("foul", 0.15)}
+SLIDER_TEND = {"attack_rim": (("rim", 0.3), ("draw", 0.1)), "post_up": (("post", 0.3),),
+               "pass_first": (("shoot", -0.08), ("iso", -0.15)), "physical": (("foul", 0.12), ("draw", 0.05)),
+               "gamble_defense": (("foul", 0.15),)}
 
 
 def sim_tendencies(p):
@@ -38,13 +39,11 @@ def sim_tendencies(p):
     tend = {"three": max(0.3, min(2.5, (t.get("3pUsage", 35) or 35) / 35)),
             "foul": max(0.5, min(1.8, (t.get("Fouling", 50) or 50) / 50))}
     for slider, step in (p.get("sliders") or {}).items():
-        if slider in SLIDER_TEND and isinstance(step, (int, float)):
-            key, per = SLIDER_TEND[slider]
-            if key == "three":
-                continue
-            tend[key] = tend.get(key, 1.0) + per * step
+        if isinstance(step, (int, float)):
+            for key, per in SLIDER_TEND.get(slider, ()):
+                tend[key] = tend.get(key, 1.0) + per * step
     tend["shoot"] = max(0.8, min(1.25, tend.get("shoot", 1.0)))
-    for key in ("rim", "post"):
+    for key in ("rim", "post", "draw", "iso"):
         if key in tend:
             tend[key] = max(0.3, min(2.5, tend[key]))
     tend["foul"] = max(0.5, min(1.8, tend["foul"]))
