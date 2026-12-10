@@ -1,6 +1,6 @@
 from . import cards as cards_mod
 from . import challenges, journal as jr, points, tree as tree_mod, training
-from .util import ensure
+from .util import ensure, identity
 
 AWARD_PAY = {"major": 25, "all_league": 12, "all_defense": 8, "all_rookie": 8}
 PLAYOFF_WIN_PAY = 3
@@ -89,7 +89,7 @@ def step_award_pay(uni, sim, boxes, flags, content):
     for p in _friends(uni):
         entries = []
         for award in uni.get("season_awards", {}).get(str(season), []):
-            if award["name"] == p["name"]:
+            if identity(p) and identity(p) == (award.get("league"), str(award.get("fid"))):
                 entries.append(points.make_entry(sim["sim_id"], p["id"], f"award:{award['award']}",
                                                  AWARD_PAY.get(award["group"], 5)))
         if wins.get(str(season), {}).get(p.get("team")):

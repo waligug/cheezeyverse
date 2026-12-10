@@ -69,7 +69,7 @@ class Config:
             commissioner_id=_int(g("CV_COMMISSIONER_ID")),
             admin_ids=_ids(g("CV_ADMIN_IDS")),
             site_url=(g("CV_SITE_URL", "") or "").rstrip("/"),
-            web_data=g("CV_WEB_DATA", "") or "",
+            web_data=g("CV_WEB_DATA_DIR") or g("CV_WEB_DATA", "") or "",
             events_dir=g("CV_EVENTS_DIR", "") or "",
             templates_dir=g("CV_TEMPLATES_DIR") or str(ROOT / "content" / "templates"),
             engine_dir=g("CV_ENGINE_DIR") or str(ROOT / "engine"),

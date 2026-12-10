@@ -26,3 +26,8 @@ def ensure(player, key, default):
     if key not in player or player[key] is None:
         player[key] = default
     return player[key]
+
+
+def identity(player):
+    save = player.get("save") or {}
+    return (save.get("league"), str(save["fid"])) if save.get("fid") is not None else None

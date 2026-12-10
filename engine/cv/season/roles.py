@@ -11,6 +11,16 @@ def role_of(gs, games, mpg, rank):
     return "bench"
 
 
+ROLE_NAMES = {"starter": "Starter", "sixth_man": "6th man", "bench": "Bench"}
+
+
+def spot_of(rank, gp):
+    if not rank or not gp:
+        return None
+    return f"No. {rank} in minutes"
+
+
 def depth_info(gs, gp, games, mpg, rank):
-    return {"role": role_of(gs, games, mpg, rank), "gs": gs, "gp": gp, "team_games": games,
-            "mpg": round(mpg, 1), "minutes_rank": rank}
+    role = role_of(gs, games, mpg, rank)
+    return {"role": role, "role_name": ROLE_NAMES[role], "spot": spot_of(rank, gp), "gs": gs, "gp": gp,
+            "team_games": games, "mpg": round(mpg, 1), "minutes_rank": rank}

@@ -1,5 +1,4 @@
-"""The season adapter: asks the calendar what is due, then files what happened. Everything after the
-sim is a journaled step (engine/cv/season), so a crash resumes instead of repeating."""
+"""Asks the calendar what is due, then files what happened as journaled steps."""
 from __future__ import annotations
 
 from ..runner.protocols import Step

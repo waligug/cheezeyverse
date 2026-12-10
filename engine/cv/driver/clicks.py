@@ -1,13 +1,4 @@
-"""Real mouse clicks, made safe for a box that is driven over Remote Desktop.
-
-FBPB3's owner-drawn VB6 controls ignore posted window messages, so the only way in is a real
-mouse click, and a real click needs a desktop that is being drawn.
-
-A minimized RDP client tells the server to stop drawing: GetForegroundWindow() is 0 and clicks
-land nowhere. Disconnecting the RDP session fires the "session keeper" task (SYSTEM), which tscons
-it onto the console, which draws on the dummy plug forever. A user may disconnect their own
-session without elevation, so that is all recover_desktop does.
-"""
+"""Real mouse clicks; FBPB3's VB6 controls ignore posted messages."""
 from __future__ import annotations
 
 import os

@@ -9,12 +9,20 @@ const app = document.getElementById('app');
 initShell('players.html');
 
 function careerRow(seasons) {
-  const games = seasons.reduce((sum, s) => sum + s.gp, 0);
+  const games = seasons.reduce((sum, s) => sum + (s.gp || 0), 0);
+  if (!games) return null;
   const avg = (key) => seasons.reduce((sum, s) => sum + s[key] * s.gp, 0) / games;
   const made = (m, a) => seasons.reduce((s, x) => s + x[m] * x.gp, 0) / Math.max(seasons.reduce((s, x) => s + x[a] * x.gp, 0), 1);
   const row = { season: 'Career', level: null, team: null, gp: games, fg_pct: made('fgm', 'fga'), tp_pct: made('tpm', 'tpa'), ft_pct: made('ftm', 'fta') };
   for (const key of ['mpg', 'pts', 'reb', 'oreb', 'dreb', 'ast', 'stl', 'blk', 'tov', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta']) row[key] = avg(key);
   return row;
+}
+
+function ratingCells(player) {
+  if (player.ratings_kind === 'grades') {
+    return Object.entries(player.grades?.current || {}).map(([k, v]) => html`<div class="rating"><span>${ratingLabel(k)}</span><b>${v}</b></div>`);
+  }
+  return Object.entries({ ...player.ratings, ...player.tendencies }).map(([k, v]) => html`<div class="rating"><span>${ratingLabel(k)}</span><b>${v}</b></div>`);
 }
 
 function statColumns(teams) {
@@ -61,7 +69,7 @@ runPage(app, async () => {
     </div>
     <section class="panel flush" aria-labelledby="h-stats"><div class="panel-title"><h2 id="h-stats">Season by season</h2><span class="muted">Per game</span></div><div id="stats"></div></section>
     <section class="panel" aria-labelledby="h-rate"><h2 id="h-rate">Ratings</h2>
-      <div class="ratings">${Object.entries({ ...player.ratings, ...player.tendencies }).map(([k, v]) => html`<div class="rating"><span>${ratingLabel(k)}</span><b>${v}</b></div>`)}</div></section>`);
+      ${(() => { const cells = ratingCells(player); return cells.length ? html`<div class="ratings">${cells}</div>` : html`<p class="muted">No scouting report yet.</p>`; })()}</section>`);
 
   mountAvatar(document.getElementById('avatar'), player.avatar, { size: 112, color: team?.color, name: player.name });
   const rows = [...player.seasons].sort((a, b) => b.season - a.season);

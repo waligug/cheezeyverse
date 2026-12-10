@@ -7,6 +7,15 @@ TENDENCY_KEYS = ("3pUsage", "Fouling")
 KEY_RATING_COUNT = 5
 DEFAULT_TENDENCY = {"3pUsage": 30, "Fouling": 40}
 DB_SIM_KIND = {"playoffs": "playoff"}
+ARCHETYPE_FOCUS = {"sniper": "shooting", "midrange": "shooting", "microwave": "shooting", "stretch_big": "shooting",
+                   "slasher": "finishing", "post": "finishing", "floor_general": "passing", "lockdown": "perimeter_d",
+                   "pickpocket": "perimeter_d", "rim_protector": "post_d", "glass_cleaner": "rebounding",
+                   "hustle": "athleticism", "swiss_army": "athleticism"}
+POSITION_FOCUS = {"PG": "handles", "SG": "shooting", "SF": "finishing", "PF": "rebounding", "C": "post_d"}
+
+
+def default_focus(archetype, position):
+    return ARCHETYPE_FOCUS.get(archetype) or POSITION_FOCUS.get(position, "athleticism")
 
 
 def friend_id(db_id):
@@ -35,7 +44,7 @@ def friend_from_row(row, seed="cv"):
         "ratings": ratings, "potentials": starting_potentials(ratings, pid, seed),
         "tendencies": dict(tendencies), "base_tendencies": dict(tendencies),
         "points": row.get("points", 0), "history": [], "nodes": [], "week": {}, "sliders": {},
-        "slot": None, "save": None,
+        "slot": None, "save": None, "last_focus": row.get("last_focus") or default_focus(row.get("archetype"), row["position"]),
     }
 
 
@@ -51,6 +60,8 @@ def sync_from_row(friend, row, week, season_sim_db_id=None):
     friend["sliders"] = {k: int(v) for k, v in sliders.items()}
     friend["week"] = {"focus": focus, "challenge_pick": challenge}
     friend["college_pick"] = row.get("college_pick")
+    if not friend.get("last_focus"):
+        friend["last_focus"] = row.get("last_focus") or default_focus(row.get("archetype"), row.get("position"))
     friend["declare_early"] = bool(row.get("declare_early"))
     if row.get("status") == "retired" and friend["status"] != "retired":
         friend["status"] = "retired"
@@ -68,8 +79,8 @@ def player_update(friend, respec_until=None):
               "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {}))}
     if friend["status"] in ("active", "retired"):
         update["status"] = friend["status"]
-    if friend.get("slot"):
-        update["game_player_id"] = f"{friend['slot']['league']}:{friend['slot']['name']}"
+    if friend.get("save") and friend["save"].get("fid") is not None:
+        update["game_player_id"] = f"{friend['save']['league']}:{friend['save']['fid']}"
     if friend.get("respec_until"):
         update["respec_until"] = friend["respec_until"]
     return update
@@ -91,10 +102,10 @@ def challenge_result_row(friend, result, tier, points):
             "detail": {"progress": result["progress"], "target": result["target"]}}
 
 
-def deal_row(friend, deal, filled, dealt_sim_id, deadline_sim_id):
+def deal_row(friend, deal, filled, dealt_sim_id):
     return {"player_id": friend["db_id"], "card_id": deal["card_id"], "title": filled["title"], "body": filled["body"],
             "options": [{"id": o["id"], "label": o["label"]} for o in filled["options"]],
-            "dealt_sim_id": dealt_sim_id, "deadline_sim_id": deadline_sim_id}
+            "dealt_sim_id": dealt_sim_id, "deadline_seq": deal["deadline_sim_no"]}
 
 
 def deal_result(deal, card, status):

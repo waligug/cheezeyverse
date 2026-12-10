@@ -19,7 +19,7 @@ def build_services(config, lock: SaveLock, strict: bool = True) -> adapters.Serv
     game = Game.for_windows(config.game_dir, config.leaguedata, lock.held)
     return adapters.Services(config, parts["season"], parts["store"], parts["save_writer"],
                              parts["exporter"], EventLog(config.events_path), game,
-                             publish.spawn_background)
+                             publish.spawn_background, parts["guard"])
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -31,7 +31,7 @@ def _parser() -> argparse.ArgumentParser:
                        ("status", "print runner state as JSON"), ("resume", "lift the pause"),
                        ("backup", "copy the three saves now"),
                        ("watch", "poll the admin settings every minute; runs `now` when a run is requested"),
-                       ("publish", "push web/data to gh-pages (normally spawned by a run)")):
+                       ("publish", "build the site and push it to gh-pages (normally spawned by a run)")):
         q = sub.add_parser(name, help=text)
         if name == "publish":
             q.add_argument("--message")

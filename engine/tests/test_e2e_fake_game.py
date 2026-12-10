@@ -39,8 +39,9 @@ def build_universe():
             uni["teams"][tid] = {"id": tid, "league": league, "city": f"{league.title()}ville{t}", "nickname": f"Mice{t}",
                                  "name": f"{league.title()}ville{t} Mice{t}", "abbr": tid, "color": "#336699", "prestige": 40 + 5 * t,
                                  "wins": 0, "losses": 0}
-            uni["slots"][league][tid] = [{"name": f"Spare {tid}{k}", "first": "Spare", "last": f"{tid}{k}", "dob": f"1/{k + 1}/2012",
-                                           "height": 70, "weight": 160, "claimed_by": None} for k in range(3)]
+            uni["slots"][league][tid] = [{"fid": 900 + 10 * len(uni["teams"]) + k, "name": f"Spare {tid}{k}", "first": "Spare",
+                                          "last": f"{tid}{k}", "dob": f"1/{k + 1}/2012", "height": 70, "weight": 160,
+                                          "claimed_by": None} for k in range(3)]
             for slot in range(12):
                 age = {"prep": 14, "college": 18, "pro": 22}[league] + slot % 4
                 p = new_player(rng, league, age, slot % 4 + 1 if league != "pro" else slot + 1)
@@ -69,7 +70,7 @@ class SyntheticFeed:
             self.season, self.record, self.day = season, {}, {}
         rng = rng_for("feed", season, league, self.day.get(league, 0))
         teams = sorted(t for t, team in uni["teams"].items() if team["league"] == league)
-        data = {"games": [], "box": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [], "depth": {},
+        data = {"games": [], "box": {}, "box_ids": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [], "depth_ids": {},
                 "champion": None, "playoff_wins": {}, "last_day": self.day.get(league, 0)}
         for _ in range(result.days_simmed):
             self.day[league] = self.day.get(league, 0) + 1
@@ -82,16 +83,20 @@ class SyntheticFeed:
                     row = self.record.setdefault(tid, {"w": 0, "l": 0, "streak": ""})
                     row["w" if won else "l"] += 1
                     row["streak"] = ("W" if won else "L") + str(int(row["streak"][1:] or 0) + 1 if row["streak"][:1] == ("W" if won else "L") else 1)
-                for name, friend in friends.items():
-                    team = uni["players"][next(i for i, p in uni["players"].items() if p["name"] == name)]["team"]
+                for pid, who in friends.items():
+                    team = who["team"]
                     if team in (home, away):
                         pts = rng.randint(6, 38)
-                        data["box"].setdefault(name, []).append({"min": 30, "pts": pts, "reb": rng.randint(2, 12), "ast": rng.randint(1, 11),
-                                                                 "stl": 1, "blk": 0, "tov": 2, "team": team,
-                                                                 "opp": away if team == home else home, "win": (hs > as_) == (team == home)})
+                        line = {"min": 30, "pts": pts, "reb": rng.randint(2, 12), "ast": rng.randint(1, 11), "stl": 1, "blk": 0,
+                                "tov": 2, "team": team, "opp": away if team == home else home, "win": (hs > as_) == (team == home)}
+                        data["box"].setdefault(who["name"], []).append(line)
+                        data["box_ids"].setdefault(who["fid"], []).append(line)
+                        data["box_ids"].setdefault(str(int(who["fid"]) + 1), []).append(dict(line, team="elsewhere", pts=99))
         data["standings"] = {tid: dict(row) for tid, row in self.record.items()}
-        if uni["calendar"]["phase"] == "playoffs" and league == "pro":
-            data["awards"] = [{"award": "Most Valuable Player", "name": next(iter(friends), "Nobody"), "group": "major", "league": league}]
+        if uni["calendar"]["phase"] == "playoffs" and league == "pro" and friends:
+            who = next(iter(friends.values()))
+            data["awards"] = [{"award": "Most Valuable Player", "name": "Someone Else", "fid": who["fid"], "group": "major", "league": league},
+                              {"award": "Sixth Man", "name": who["name"], "fid": "1", "group": "major", "league": league}]
         return data
 
 
@@ -148,7 +153,7 @@ def friend(hub):
 def test_seasons_end_to_end():
     cfg, hub, gateway, svc, clock = setup()
     levels, seen_keys = [], []
-    crashed = False
+    crashed = declared = False
     original = outbound.sync_out
     for run in range(1, 80):
         if run == 7 and not crashed:
@@ -171,11 +176,15 @@ def test_seasons_end_to_end():
             levels.append(f["level"])
         if f["level"] != "pro" and f["class_year"] == 1 and hub.uni["calendar"]["phase"] in ("regular",):
             pass
+        if f["level"] == "college" and hub.uni["calendar"]["phase"] == "regular" and not declared:
+            gateway.players[FRIEND_DB_ID]["declare_early"] = declared = True
         if hub.uni["calendar"]["phase"] == "offseason" and f["level"] != "pro":
             f["class_year"], f["age"] = 4, 17 if f["level"] == "prep" else 21
         if hub.uni["calendar"]["season"] >= 2033 and hub.uni["calendar"]["phase"] == "preseason":
             break
     assert levels == ["prep", "college", "pro"], levels
+    assert any(u.get("declare_early") is True for _, u in gateway.updates), "the early declaration was read"
+    assert gateway.players[FRIEND_DB_ID]["declare_early"] is False, "the offseason clears declare_early and pushes it"
     f = friend(hub)
     kinds = [(league, kind) for league, kind, pid in svc.writer.applied if pid == f["id"]]
     assert ("prep", "stamp") in kinds and ("college", "stamp") in kinds and ("pro", "stamp") in kinds
@@ -188,6 +197,10 @@ def test_seasons_end_to_end():
     assert gateway.balances[FRIEND_DB_ID] == sum(e["delta"] for e in gateway.ledger.values())
     assert any(e["reason"] == "prestige" for e in gateway.ledger.values()), "promotion pays prestige points"
     assert any(e["reason"] == "award" for e in gateway.ledger.values()), "season awards pay in the offseason sim"
+    award_keys = [k for (pid, k) in gateway.ledger if ":award:" in k]
+    assert any("Most Valuable Player" in k for k in award_keys), "awards match the friend by his save id"
+    assert not any("Sixth Man" in k for k in award_keys), "a same-named player's award is not his"
+    assert f["career"]["best_pts"] < 99, "box lines of another id or team never land on the friend"
 
     results = [r for r in gateway.results.values()]
     assert results and any(r["passed"] for r in results) and all("progress" in r["detail"] for r in results)
@@ -213,6 +226,9 @@ def test_seasons_end_to_end():
             drafts.append(current)
     assert drafts and all(picks == sorted(picks) and len(set(picks)) == len(picks) for picks in drafts), drafts
     assert any(drafts), "somebody was drafted"
+    universe = json.loads((cfg.web_data_dir / "universe.json").read_text())
+    assert universe["season"] == hub.uni["calendar"]["season"] and [l["key"] for l in universe["leagues"]] == ["prep", "college", "pro"]
+    assert universe["next_sim_at"] and all(l["teams"] for l in universe["leagues"]), "written from engine state with no HTML"
     draft = json.loads((cfg.web_data_dir / "draft.json").read_text())
     assert draft["big_board"] and draft["results"] and draft["signing_day"]
     assert (cfg.web_data_dir / "game" / "tree.json").exists() and (cfg.web_data_dir / "content" / "challenges.json").exists()

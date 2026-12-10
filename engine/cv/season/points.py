@@ -35,9 +35,9 @@ def make_entry(sim_id, player_id, reason, amount):
 
 
 def sim_pay(sim_id, player_id, summary, extra_flat=0):
-    entries = []
-    if summary["games"] > 0 or summary.get("always_pay"):
-        entries.append(make_entry(sim_id, player_id, "sim_pay", FLAT_PAY + extra_flat))
+    entries = [make_entry(sim_id, player_id, "sim_pay", FLAT_PAY + extra_flat)]
+    if summary["games"] <= 0:
+        return entries
     room = BONUS_CAP
     achieved = {name for name, _ in BONUSES if summary.get(name)}
     if "triple_double" in achieved:

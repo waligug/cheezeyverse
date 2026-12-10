@@ -1,12 +1,10 @@
-"""Universe to the world: user-facing rows through the gateway and events through the event log. Every
-write here is safe to repeat, so a record step that dies halfway is simply run again."""
+"""Universe to the world: user-facing rows and events. Every write is safe to repeat."""
 from __future__ import annotations
 
 import json
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from ..season.cards import ANSWER_WINDOW_SIMS
 from ..season.points import CHALLENGE_PAY
 from ..store import rows
 from . import phases
@@ -45,8 +43,7 @@ def push_offers_and_deals(hub, sim_db_id, next_db_id, sim_key, next_key):
     gw.put_challenge_results(sim_db_id, results)
     fresh = [d for d in uni["deals"].values() if not d.get("db_id") and d["sim_id"] == next_key]
     if fresh:
-        payload = [rows.deal_row(uni["players"][d["player_id"]], d, d["filled"], sim_db_id, next_db_id + ANSWER_WINDOW_SIMS)
-                   for d in fresh]
+        payload = [rows.deal_row(uni["players"][d["player_id"]], d, d["filled"], sim_db_id) for d in fresh]
         ids = gw.put_deals(payload)
         for d in fresh:
             d["db_id"] = ids.get((uni["players"][d["player_id"]]["db_id"], d["card_id"]))
@@ -130,7 +127,7 @@ def sync_out(hub, step, next_plan, summary):
     sim_db_id = uni["db"]["sims"][step.key]
     scheduled = next_run_at(hub.config, hub.now())
     next_id = gw.schedule_sim(rows.DB_SIM_KIND.get(next_plan["phase"], next_plan["phase"]), next_plan["season"],
-                              next_plan["number"], scheduled)
+                              next_plan["number"], scheduled, uni.get("sim_no_global", 0) + 1)
     uni["db"]["sims"][next_plan["key"]] = next_id
     uni["db"]["next_sim_at"] = scheduled
     push_ledger(hub, sim_db_id)

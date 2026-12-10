@@ -1,7 +1,4 @@
-"""Every coordinate the driver clicks or reads, in one place.
-
-Window-relative pixels measured on the 1019x762 FBPB3 main window (1920x1080 dummy-plug display).
-"""
+"""Every coordinate the driver clicks or reads, measured on the 1019x762 FBPB3 window."""
 from __future__ import annotations
 
 from typing import NamedTuple

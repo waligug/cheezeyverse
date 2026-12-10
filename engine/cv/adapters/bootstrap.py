@@ -1,5 +1,4 @@
-"""The first universe, read from the three saves. Reserve seats (floor-rated bodies the game never plays)
-become slots a character is stamped onto; everyone else on a roster is an AI player the offseason can move."""
+"""The first universe, read from the three saves."""
 from __future__ import annotations
 
 import json
@@ -19,6 +18,12 @@ def is_reserve(player):
     return max(player.values[k] for k in RATINGS if k not in TENDENCIES) <= RESERVE_CEILING
 
 
+def seat_record(player):
+    v = player.values
+    return {"fid": player.id, "name": player.name, "first": player.first, "last": player.last, "dob": player.dob,
+            "height": v["Height"], "weight": v["Weight"], "claimed_by": None}
+
+
 def team_record(row, league):
     return {"id": row["id"], "league": league, "city": row["city"], "nickname": row["nickname"],
             "name": f"{row['city']} {row['nickname']}", "abbr": row["abbrev"], "color": row["color"],
@@ -34,8 +39,7 @@ def read_league(uni, league, path, rows, year):
             continue
         tid, v = ids[p.team - 1], p.values
         if is_reserve(p):
-            uni["slots"][league][tid].append({"name": p.name, "first": p.first, "last": p.last, "dob": p.dob,
-                                               "height": v["Height"], "weight": v["Weight"], "claimed_by": None})
+            uni["slots"][league][tid].append(seat_record(p))
             continue
         age = year - v["BirthYear"]
         pid = f"a_{league}_{p.id}"

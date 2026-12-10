@@ -1,3 +1,4 @@
+import { esc } from '../lib/dom.js';
 import { iconPix } from '../join/icons.js';
 import { toCanvas } from '../join/pixel.js';
 
@@ -52,7 +53,7 @@ export function toast(message, kind = 'bad') {
 export function openSheet(content, { label = 'Details' } = {}) {
   const back = document.createElement('div');
   back.className = 'sheet-back';
-  back.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${label}"><button type="button" class="sheet-x" aria-label="Close">&times;</button><div class="sheet-body"></div></div>`;
+  back.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><button type="button" class="sheet-x" aria-label="Close">&times;</button><div class="sheet-body"></div></div>`;
   const body = back.querySelector('.sheet-body');
   body.innerHTML = content;
   const opener = document.activeElement;

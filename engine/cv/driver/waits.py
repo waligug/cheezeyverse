@@ -1,5 +1,4 @@
-"""Polling helpers. Every deadline is time.monotonic(): this machine runs unattended and an NTP
-step must never make a wait expire early or hang past its limit."""
+"""Polling helpers. Deadlines use time.monotonic so an NTP step never breaks a wait."""
 from __future__ import annotations
 
 import time

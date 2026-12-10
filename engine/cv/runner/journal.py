@@ -1,13 +1,4 @@
-"""Durable record of one run, so a killed run is repaired instead of repeated.
-
-Why it exists (v1 lesson): spends were written into league.dat first and marked applied in the
-store second, so a crash between them applied them twice on the next run. Here a league's store
-write happens only after its save is proven and journaled, and every stage is marked before and
-after it runs. Missing journal is clean; an unreadable one is never clean.
-
-Per-league stages, in order: backup, apply, prepared, sim, save, html, record.
-Run stages: exported, season_recorded, notified, published.
-"""
+"""Durable record of one run, so a killed run is repaired instead of repeated."""
 from __future__ import annotations
 
 import json
@@ -18,7 +9,7 @@ from pathlib import Path
 
 from .protocols import Step
 
-LEAGUE_STAGES = ("backup", "apply", "prepared", "sim", "save", "html", "record")
+LEAGUE_STAGES = ("backup", "guard_before", "apply", "prepared", "sim", "save", "guard_after", "html", "record")
 RUN_STAGES = ("exported", "season_recorded", "notified", "published")
 STARTED, DONE = "started", "done"
 
@@ -134,8 +125,8 @@ def league_plan(journal: Journal, league: str, current_mark, prepared_mark) -> s
 
     skip             recorded; nothing left to do
     record_only      saved and proven; only the store/season writes remain. Never re-sim.
-    fresh            nothing was applied yet and the file is untouched: carry on from the start
-    reapply          apply or the prepared copy was cut short: restore the pre-run backup, apply again
+    fresh            carry on with prepare: nothing applied yet, or apply is proven and only the prepared copy is missing
+    reapply          apply was cut short: restore the pre-run backup, apply again
     sim              apply is proven and league.dat is exactly as apply left it: sim it
     restore_and_sim  a save was in flight, or the file is not what apply left: restore the prepared
                      copy and sim again. Safe because nothing was recorded for the lost sim.
@@ -148,8 +139,10 @@ def league_plan(journal: Journal, league: str, current_mark, prepared_mark) -> s
         return "restore_and_sim"
     if journal.state("apply", league) is None:
         return "fresh"
-    if not (journal.is_done("apply", league) and journal.is_done("prepared", league)):
+    if not journal.is_done("apply", league):
         return "reapply"
+    if not journal.is_done("prepared", league):
+        return "fresh"
     if current_mark is not None and current_mark == prepared_mark:
         return "sim"
     return "restore_and_sim"

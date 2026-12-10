@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cv.season import calendar as cal
 from cv.season import progression as prog
 from cv.season.generate import new_player
-from cv.season.seats import Seats
+from cv.season.seats import SeatError, Seats
 from cv.season.util import clone, rng_for
 
 CFG = prog.ProgressionConfig(seed="t")
@@ -213,6 +213,51 @@ def test_full_pro_team_makes_room_for_drafted_friend():
     prog.prepare_offers(uni, CFG, lambda s: None)
     assert prog.run_offseason(uni, CFG, lambda s: None)["ok"]
     assert uni["players"]["p_friend2"]["level"] == "pro"
+
+
+def with_seats(uni, free):
+    uni["slots"] = {league: {} for league in LEAGUE_SHAPE}
+    for tid, team in uni["teams"].items():
+        uni["slots"][team["league"]][tid] = [{"fid": f"{tid}-{k}", "name": f"Seat {tid}{k}", "claimed_by": None}
+                                             for k in range(free.get(tid, 0))]
+    for p in uni["players"].values():
+        if p["friend"]:
+            seat = {"fid": f"{p['id']}-seat", "name": p["name"], "claimed_by": p["id"]}
+            uni["slots"][uni["teams"][p["team"]]["league"]][p["team"]].append(seat)
+            p["slot"] = dict(seat, league=uni["teams"][p["team"]]["league"], team=p["team"])
+    return uni
+
+
+def test_moves_only_go_where_the_save_has_a_seat():
+    uni, plan = build_universe()
+    with_seats(uni, {"pn3": 1, "co2": 1})
+    play_season(uni)
+    prog.prepare_offers(uni, CFG, lambda s: None)
+    assert prog.run_offseason(uni, CFG, lambda s: None)["ok"]
+    drafted = uni["players"]["p_friend2"]
+    assert drafted["level"] == "pro" and drafted["team"] == "pn3", drafted["team"]
+    picks = [p for p in uni.get("draft", {}).get("1", []) if p["player"] == "p_friend2"]
+    assert all(p["team"] == "pn3" for p in picks), "the draft names the team he lands on"
+    assert uni["players"]["p_friend0"]["team"] in ("co0", "co2"), "college seats freed by a departing friend count"
+
+    drafted["team"] = "pn0"
+    try:
+        prog.verify(uni, CFG)
+        raise AssertionError("verify must check the real seats")
+    except prog.OffseasonError as exc:
+        assert "pn0" in str(exc) and "Friend 2" in str(exc), exc
+
+
+def test_no_seat_anywhere_is_loud():
+    uni, plan = build_universe()
+    with_seats(uni, {"co2": 1})
+    play_season(uni)
+    prog.prepare_offers(uni, CFG, lambda s: None)
+    try:
+        prog.run_offseason(uni, CFG, lambda s: None)
+        raise AssertionError("a friend with nowhere to go must stop the offseason")
+    except SeatError as exc:
+        assert "Friend 2" in str(exc) and "pro" in str(exc), exc
 
 
 if __name__ == "__main__":

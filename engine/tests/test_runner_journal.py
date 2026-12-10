@@ -27,7 +27,7 @@ def main():
     j.begin("apply", "prep", ids=["a"])
     assert plan(j) == "reapply", "an apply cut short is undone from the pre-run backup"
     j.done("apply", "prep", ids=["a"])
-    assert plan(j) == "reapply", "apply proven but no prepared copy: not trusted"
+    assert plan(j) == "fresh", "apply proven and marked in the store: only the prepared copy is redone"
     j.done("prepared", "prep", mark=list(MARK), path="x")
     assert plan(j) == "sim"
     assert plan(j, current=(101.0, 64)) == "restore_and_sim", "file changed since apply"

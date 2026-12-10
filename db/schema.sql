@@ -1,5 +1,8 @@
 create extension if not exists pgcrypto;
 
+alter default privileges revoke execute on functions from public;
+alter default privileges in schema public revoke execute on functions from anon, authenticated;
+
 create table if not exists public.cv2_profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   discord_username text,
@@ -150,6 +153,8 @@ create table if not exists public.cv2_choice_card_deals (
   result jsonb
 );
 create index if not exists cv2_deals_player_idx on public.cv2_choice_card_deals (player_id, resolved);
+alter table public.cv2_sims add column if not exists seq int;
+alter table public.cv2_choice_card_deals add column if not exists deadline_seq int;
 
 create table if not exists public.cv2_point_ledger (
   id bigint generated always as identity primary key,

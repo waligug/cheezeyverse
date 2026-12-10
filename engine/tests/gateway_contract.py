@@ -3,7 +3,7 @@ def run(gw, check, count, pids):
     gw.set_setting("sims_paused", True)
     check("settings round trip", gw.settings().get("sims_paused") is True)
     sid = gw.schedule_sim("regular", 1, 1, "2030-01-01T19:00:00+00:00")
-    check("schedule is idempotent", gw.schedule_sim("regular", 1, 1, "2030-01-02T19:00:00+00:00") == sid)
+    check("schedule is idempotent", gw.schedule_sim("regular", 1, 1, "2030-01-02T19:00:00+00:00", 3) == sid)
     check("begin takes the scheduled sim", gw.begin_sim("regular", 1, 1) == sid)
     check("begin again returns the running sim", gw.begin_sim("regular", 1, 1) == sid)
     live = {p["id"]: p for p in gw.live_players()}
@@ -11,9 +11,15 @@ def run(gw, check, count, pids):
     entry = {"player_id": a, "key": "s1:%s:sim_pay" % a, "reason": "sim_pay", "delta": 12}
     check("ledger applies once", gw.add_ledger(sid, [entry]) == 1 and gw.add_ledger(sid, [entry]) == 0)
     spend = {"player_id": a, "key": "s1:%s:big_spend" % a, "reason": "spend", "delta": -500}
-    gw.add_ledger(sid, [spend])
+    try:
+        gw.add_ledger(sid, [spend])
+        check("a debit below zero is refused, not clamped", False)
+    except Exception as exc:
+        check("a debit below zero is refused, not clamped", "below zero" in str(exc), str(exc))
+    fine = {"player_id": a, "key": "s1:%s:small_spend" % a, "reason": "spend", "delta": -17}
+    gw.add_ledger(sid, [fine])
     after = {p["id"]: p for p in gw.live_players()}
-    check("balance follows the ledger and never goes below zero", after[a]["points"] == 0)
+    check("balance follows the ledger", after[a]["points"] == 0)
     check("one ledger row per key", count("cv2_point_ledger") == 2)
     offer = {"player_id": a, "challenge_id": "c1", "tier": "easy", "text": "Score 10", "stat_check": {"stat": "pts"}}
     gw.put_challenge_offers(sid, [offer])
@@ -24,7 +30,7 @@ def run(gw, check, count, pids):
     gw.put_challenge_results(sid, [dict(res, passed=True, points=5)])
     check("results upsert", count("cv2_challenge_results") == 1)
     deal = {"player_id": a, "card_id": "k1", "title": "T", "body": "B", "options": [{"id": "x", "label": "X"}],
-            "dealt_sim_id": sid, "deadline_sim_id": sid}
+            "dealt_sim_id": sid, "deadline_seq": 4}
     ids = gw.put_deals([deal])
     again = gw.put_deals([deal])
     check("deal stored once with a stable id", ids == again and count("cv2_choice_card_deals") == 1 and ids[(a, "k1")])

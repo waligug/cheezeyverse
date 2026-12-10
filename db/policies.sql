@@ -17,7 +17,7 @@ grant usage on schema public to anon, authenticated, service_role;
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
 
-grant select (id, discord_username, display_name, avatar_url) on public.cv2_profiles to anon, authenticated;
+grant select (id, display_name, avatar_url) on public.cv2_profiles to anon, authenticated;
 grant select (id, profile_id, first_name, last_name, jersey, position, height_in, weight, build, avatar, archetype,
   level, status, team, game_player_id, path, specialty, signature, college_pick, public_id, created_at)
   on public.cv2_players to anon, authenticated;

@@ -1,6 +1,4 @@
-"""What the engine reads from and writes to the user-facing tables. Two twins: RestGateway talks to the
-real typed cv2_* tables through PostgREST, MemoryGateway keeps dicts for tests and dry runs. Both are
-exercised by the same contract test (engine/tests/gateway_contract.py)."""
+"""The user-facing cv2_* tables: RestGateway over PostgREST, MemoryGateway for tests."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -57,19 +55,22 @@ class MemoryGateway:
     def finish_sim(self, sim_id, status, summary):
         self.sims[sim_id].update(status=status, summary=summary, finished_at=now_iso())
 
-    def schedule_sim(self, kind, season, number, scheduled_at):
+    def schedule_sim(self, kind, season, number, scheduled_at, seq=None):
         for sid, sim in sorted(self.sims.items()):
             if sim["status"] == "scheduled":
+                sim["seq"] = seq
                 return sid
-        return self._new_sim(kind=kind, season=season, number=number, scheduled_at=scheduled_at)
+        return self._new_sim(kind=kind, season=season, number=number, scheduled_at=scheduled_at, seq=seq)
 
     def add_ledger(self, sim_id, entries):
         added = 0
         for e in entries:
             if (e["player_id"], e["key"]) in self.ledger:
                 continue
+            if self.balances[e["player_id"]] + e["delta"] < 0:
+                raise ValueError(f"ledger entry {e['key']} would take {e['player_id']} below zero")
             self.ledger[(e["player_id"], e["key"])] = dict(e, sim_id=sim_id)
-            self.balances[e["player_id"]] = max(0, self.balances[e["player_id"]] + e["delta"])
+            self.balances[e["player_id"]] += e["delta"]
             added += 1
         return added
 
@@ -136,7 +137,7 @@ class RestGateway:
         nodes, deals = {}, {}
         for n in self.rest.select("cv2_player_nodes", columns="player_id,node_id", extra={"player_id": in_list(ids)}):
             nodes.setdefault(n["player_id"], []).append(n["node_id"])
-        for d in self.rest.select("cv2_choice_card_deals", columns="id,player_id,card_id,dealt_sim_id,deadline_sim_id,answer,resolved",
+        for d in self.rest.select("cv2_choice_card_deals", columns="id,player_id,card_id,dealt_sim_id,deadline_seq,answer,resolved",
                                   match={"resolved": "false"}, extra={"player_id": in_list(ids)}):
             deals.setdefault(d["player_id"], []).append(d)
         return [dict(r, nodes=sorted(nodes.get(r["id"], [])), deals=deals.get(r["id"], [])) for r in rows]
@@ -159,11 +160,13 @@ class RestGateway:
     def finish_sim(self, sim_id, status, summary):
         self.rest.patch("cv2_sims", {"id": sim_id}, {"status": status, "summary": summary, "finished_at": now_iso()})
 
-    def schedule_sim(self, kind, season, number, scheduled_at):
+    def schedule_sim(self, kind, season, number, scheduled_at, seq=None):
         waiting = self.rest.select("cv2_sims", match={"status": "scheduled"}, order="id.asc", limit=1)
         if waiting:
+            self.rest.patch("cv2_sims", {"id": waiting[0]["id"]}, {"seq": seq})
             return waiting[0]["id"]
-        row = {"status": "scheduled", "kind": kind, "season": season, "number": number, "scheduled_at": scheduled_at}
+        row = {"status": "scheduled", "kind": kind, "season": season, "number": number, "scheduled_at": scheduled_at,
+               "seq": seq}
         return self.rest.insert("cv2_sims", row, returning=True)[0]["id"]
 
     def add_ledger(self, sim_id, entries):

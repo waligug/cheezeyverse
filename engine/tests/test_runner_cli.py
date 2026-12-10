@@ -19,7 +19,8 @@ def run(argv, cfg):
 
 
 def main():
-    cfg = rfakes.make_config(CV_SEASON="off", CV_STORE="off", CV_SAVE_WRITER="off", CV_EXPORTER="off")
+    cfg = rfakes.make_config(CV_SEASON="off", CV_STORE="off", CV_SAVE_WRITER="off", CV_EXPORTER="off",
+                             CV_GUARD="off")
     code, out = run(["status"], cfg)
     state = json.loads(out)
     assert code == 0 and state["paused"] is False and state["journal"] is None

@@ -1,15 +1,4 @@
-"""EXPERIMENTAL. Off by default (CV_FAST_PATHS=0). Nothing in the daily run calls this unless enabled.
-
-Two hook points for later:
-
-1. FBPB3's own multi-day buttons (SIM TO GAME, and whatever frmSimMonth is labelled). They must be
-   probed on a COPY of a save before use, because three things are unknown: the label, whether it
-   stops at the regular-season end (if not it takes over the rollover), and how many days it
-   advanced (if that cannot be read back, daily points cannot be granted). A button is usable only
-   when a probe record says so, and the record is written by a person after reading the result.
-
-2. The in-process mod (hooking modSimGames / modGamePro inside FBPB3.exe). Stub only.
-"""
+"""Experimental multi-day buttons, off unless CV_FAST_PATHS=1 and a probe record allows one."""
 from __future__ import annotations
 
 import json

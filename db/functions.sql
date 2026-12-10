@@ -139,8 +139,8 @@ declare
   k text; v numeric; total int := 0; val int;
   newp public.cv2_players;
 begin
-  if fname !~ '^[[:alpha:]][[:alpha:] .''-]{0,19}$' then raise exception 'First name must be 1 to 20 letters.'; end if;
-  if lname !~ '^[[:alpha:]][[:alpha:] .''-]{0,19}$' then raise exception 'Last name must be 1 to 20 letters.'; end if;
+  if fname !~ '^[A-Za-z][A-Za-z .''-]{0,19}$' then raise exception 'First name must be 1 to 20 letters.'; end if;
+  if lname !~ '^[A-Za-z][A-Za-z .''-]{0,19}$' then raise exception 'Last name must be 1 to 20 letters.'; end if;
   jersey := public.cv2_int(p -> 'jersey', 'Jersey number', 0, 99);
   hr := public.cv2_setting('position_heights') -> pos;
   if hr is null then raise exception 'Position must be PG, SG, SF, PF or C.'; end if;
@@ -317,13 +317,14 @@ declare
   oid text := option_id;
   d public.cv2_choice_card_deals;
   nxt bigint := public.cv2_next_sim_id();
+  nxt_seq int := (select s.seq from public.cv2_sims s where s.id = public.cv2_next_sim_id());
 begin
   select d2.* into d from public.cv2_choice_card_deals d2
     join public.cv2_players p on p.id = d2.player_id
     where d2.id = did and p.profile_id = uid for update of d2;
   if not found then raise exception 'That card is not yours.'; end if;
   if d.resolved or d.answer is not null then raise exception 'You already answered that card.'; end if;
-  if d.deadline_sim_id is not null and (nxt is null or nxt > d.deadline_sim_id) then
+  if d.deadline_seq is not null and (nxt is null or nxt_seq > d.deadline_seq) then
     raise exception 'That card has expired.'; end if;
   if not jsonb_path_exists(d.options, '$[*] ? (@.id == $id)', jsonb_build_object('id', oid)) then
     raise exception 'That is not one of the options on this card.'; end if;

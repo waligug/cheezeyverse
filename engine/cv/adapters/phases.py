@@ -1,5 +1,4 @@
-"""Season-calendar moments beyond a sim's own bookkeeping: college offers and boards when the regular
-season ends, awards after the playoffs, and the offseason (signing day and the draft)."""
+"""Calendar moments: college offers and boards, awards after the playoffs, the offseason."""
 from __future__ import annotations
 
 from ..season import progression as prog
@@ -7,7 +6,7 @@ from ..season import stories
 from ..season.generate import board_score, overall, potential_overall
 from ..season.postsim import emit
 from ..season.seats import season_of
-from ..season.util import rng_for
+from ..season.util import identity, rng_for
 
 GRADES = ("A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D")
 STRENGTH_NOTE = {"3pShot": "Pure shooter.", "JumpShot": "Smooth jumper.", "Handling": "Ball on a string.",
@@ -50,7 +49,8 @@ def finish_playoffs(uni, sim):
     uni.setdefault("season_awards", {})[season] = [a for a in sim["awards"] if a.get("group") != "staff"]
     uni.setdefault("playoff_wins", {})[season] = dict(sim["playoff_wins"])
     for award in uni["season_awards"][season]:
-        friend = next((p for p in uni["players"].values() if p.get("friend") and p["name"] == award["name"]), None)
+        friend = next((p for p in uni["players"].values() if p.get("friend") and identity(p)
+                       and identity(p) == (award.get("league"), str(award.get("fid")))), None)
         if friend:
             emit(uni, f"{season}:award:{friend['id']}:{award['award']}", "award", award=award["award"],
                  player_id=friend["id"], name=friend["name"], team=team_card(uni, friend["team"]), season=int(season),

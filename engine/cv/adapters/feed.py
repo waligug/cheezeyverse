@@ -1,17 +1,16 @@
-"""Turns what a sim left behind (HTML Output, league.dat) into the plain dicts the season code uses.
-A feed has one method, read(); tests plug in a synthetic one."""
+"""Turns what a sim left behind (HTML Output, league.dat) into plain dicts. Players are keyed by their FBPB3 id."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from ..codec import LeagueDat
+from ..codec import LeagueDat, POTENTIALS, RATINGS
 from ..export.source import load_league_folder
 from ..season import stories
 from ..season.roles import depth_info
 from .teams import directory, team_rows
 
-EMPTY = {"games": [], "box": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [],
-         "depth": {}, "champion": None, "playoff_wins": {}, "last_day": 0}
+EMPTY = {"games": [], "box": {}, "box_ids": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [],
+         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0}
 
 
 def empty():
@@ -52,14 +51,16 @@ class HtmlFeed:
                 opp = away if own == home else home
                 won = (game["home_score"] > game["away_score"]) == (own == home)
                 for p in side["players"]:
-                    data["box"].setdefault(p["name"], []).append(
-                        dict({k: v for k, v in p.items() if k not in ("fbpb_id", "name", "pos")},
-                             team=own, opp=opp, win=won))
+                    line = dict({k: v for k, v in p.items() if k not in ("fbpb_id", "name", "pos")},
+                                team=own, opp=opp, win=won, day=game["day"], fid=str(p.get("fbpb_id") or ""))
+                    data["box"].setdefault(p["name"], []).append(line)
+                    if p.get("fbpb_id"):
+                        data["box_ids"].setdefault(str(p["fbpb_id"]), []).append(line)
         self._rosters(data, source, tid)
-        data["awards"] = [{"award": a["award"], "name": a["name"], "group": a["group"], "league": league}
-                          for a in source.season_awards if a["group"] != "staff"]
-        data["weekly"] = [{"award": w["award"], "name": r["name"], "date": r["date"].isoformat()}
-                          for w in source.weekly_awards for r in w["rows"]]
+        data["awards"] = [{"award": a["award"], "name": a["name"], "fid": str(a.get("fbpb_id") or ""), "group": a["group"],
+                           "league": league} for a in source.season_awards if a["group"] != "staff"]
+        data["weekly"] = [{"award": w["award"], "name": r["name"], "fid": str(r.get("fbpb_id") or ""),
+                           "date": r["date"].isoformat()} for w in source.weekly_awards for r in w["rows"]]
         if source.champions and source.champions[0]["season"] == uni["calendar"]["season"]:
             data["champion"] = tid(source.champions[0]["champion"]["team_name"])
         data["news"] = self._news(source, tid, teams)
@@ -76,8 +77,8 @@ class HtmlFeed:
             ranked = sorted(roster["players"], key=lambda p: -p["season"].get("mpg", 0))
             for rank, p in enumerate(ranked, 1):
                 s = p["season"]
-                data["depth"][p["name"]] = depth_info(s.get("gs", 0), s.get("gp", 0), games, s.get("mpg", 0.0), rank)
-                data["depth"][p["name"]]["team"] = team
+                info = depth_info(s.get("gs", 0), s.get("gp", 0), games, s.get("mpg", 0.0), rank)
+                data["depth_ids"][str(p["fbpb_id"])] = dict(info, team=team)
 
     def _news(self, source, tid, teams):
         items = []
@@ -96,12 +97,12 @@ class HtmlFeed:
             return {}
         lg = LeagueDat.open(path)
         out = {}
-        for name, dob in friends.items():
-            hits = [p for p in lg.players if p.name == name and (not dob or p.dob == dob)]
-            if len(hits) == 1:
-                v = hits[0].values
-                from ..codec import POTENTIALS, RATINGS
-                out[name] = {"ratings": {k: v[k] for k in RATINGS if k not in ("3pUsage", "Fouling")},
-                             "tendencies": {k: v[k] for k in ("3pUsage", "Fouling")},
-                             "potentials": {k: v[k] for k in POTENTIALS}, "height": v["Height"], "weight": v["Weight"]}
+        for pid, who in friends.items():
+            player = lg.by_id.get(int(who["fid"])) if str(who.get("fid", "")).isdigit() else None
+            if player is None or player.name != who["name"]:
+                continue
+            v = player.values
+            out[pid] = {"ratings": {k: v[k] for k in RATINGS if k not in ("3pUsage", "Fouling")},
+                        "tendencies": {k: v[k] for k in ("3pUsage", "Fouling")},
+                        "potentials": {k: v[k] for k in POTENTIALS}, "height": v["Height"], "weight": v["Weight"]}
         return out

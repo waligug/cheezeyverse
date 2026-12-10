@@ -22,7 +22,7 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 |---|---|---|
 | `sim_started` | ops | `sim_id`, `kind` (regular, playoff, offseason, preseason) |
 | `sim_finished` | ops | `sim_id`, `duration_s` |
-| `sim_failed` | ops, pings commissioner | `sim_id`, `step`, `error` |
+| `sim_failed` | ops, pings commissioner | `sim_id`, `step`, `error`, optional `league`, `player_id`, `name` (a friend the saves could not take: no seat, cut by the AI and not put back, or a write that failed) |
 | `recap` | daily | `sim_id`, `season`, `day`, `headline`, `situation`, `leagues`: `[{key, name, top: [{player_id, name, team, line}]}]`, `friends`: `[{player_id, name, team, line, blurb}]` |
 | `milestone` | milestones | `kind` (career_high, career_total, record, hall_of_fame, or any), `prev`, `opp`, `player_id`, `name`, `team`, `stat`, `value`, optional `text` (replaces the template), `title`, `avatar` |
 | `award` | milestones | `award`, `player_id`, `name`, `team`, `season`, `league`, `avatar` |
@@ -62,7 +62,7 @@ plus `team` as the full team name ("City Nickname").
 
 ## Other data the bot reads
 
-Site JSON from `CV_WEB_DATA` (folder) or `CV_SITE_URL/data/`: `universe.json`,
+Site JSON from `CV_WEB_DATA_DIR` (folder; `CV_WEB_DATA` still works) or `CV_SITE_URL/data/`: `universe.json`,
 `players/index.json`, `players/<id>.json`, `leagues/<key>/{standings,schedule,leaders}.json`,
 `draft.json`. Field names are read loosely: `teams` or `rows` for standings, `categories` for
 leaders, `games` for schedule, `board` for the draft board.

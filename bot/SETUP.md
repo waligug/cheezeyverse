@@ -21,7 +21,7 @@ Fill in `bot\.env`:
   Keep ops private.
 - `CV_COMMISSIONER_ID`: your user id, pinged when a sim fails.
 - `CV_ADMIN_IDS`: comma separated user ids allowed to use `/sim`.
-- `CV_SITE_URL`, and either `CV_WEB_DATA` (folder the engine publishes to) or leave it empty to read the site.
+- `CV_SITE_URL`, and either `CV_WEB_DATA_DIR` (folder the engine publishes to, same name as the engine; the old `CV_WEB_DATA` still works) or leave it empty to read the site.
 - `CV_EVENTS_DIR`: the folder the engine writes events to. See `bot\EVENTS.md`.
 - `CV_ENGINE_DIR`: the engine folder (has `run.py`).
 - `CV_SUPABASE_URL` and `CV_SUPABASE_SERVICE_KEY`, or `CV_MAPPING_FILE` for a local mapping.

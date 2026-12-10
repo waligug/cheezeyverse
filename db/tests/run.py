@@ -179,6 +179,8 @@ def run_tests(conn, fixture):
     bad = [
         ("bad name", "First name", good_payload(first_name="")),
         ("name with digits", "First name", good_payload(first_name="R2D2")),
+        ("name with an accent", "First name", good_payload(first_name="Jos\u00e9")),
+        ("last name outside ascii", "Last name", good_payload(last_name="\u00d8stergaard")),
         ("jersey 100", "Jersey", good_payload(jersey=100)),
         ("jersey -1", "Jersey", good_payload(jersey=-1)),
         ("bad position", "Position", good_payload(position="XX")),
@@ -287,21 +289,27 @@ def run_tests(conn, fixture):
     as_admin(conn)
     conn.execute("update cv2_sims set scheduled_at = now() + interval '1 day' where id = %s", [sim])
 
-    deal = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, title, options, dealt_sim_id, deadline_sim_id)
-        values (%s, 'c1', 'Pick', %s, %s, %s) returning id""", [p["id"], psycopg.types.json.Jsonb([{"id": "a", "label": "Yes"}, {"id": "b", "label": "No"}]), sim, sim]).fetchone()[0]
+    conn.execute("update cv2_sims set seq = 7 where id = %s", [sim])
+    deal = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, title, options, dealt_sim_id, deadline_seq)
+        values (%s, 'c1', 'Pick', %s, %s, 7) returning id""", [p["id"], psycopg.types.json.Jsonb([{"id": "a", "label": "Yes"}, {"id": "b", "label": "No"}]), sim]).fetchone()[0]
     as_user(conn, bob)
     expect_error(conn, "card of another player refused", "not yours", "select public.cv2_answer_card(%s, 'a')", [deal])
     as_user(conn, alice)
     expect_error(conn, "card refuses bad option", "not one of the options", "select public.cv2_answer_card(%s, 'z')", [deal])
     r = call(conn, "cv2_answer_card", deal, "b")
-    check("answer_card happy path", r["answer"] == "b")
+    check("answer_card happy path on the deadline sim", r["answer"] == "b")
     expect_error(conn, "card cannot be answered twice", "already answered", "select public.cv2_answer_card(%s, 'a')", [deal])
     as_admin(conn)
-    d2 = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, options, deadline_sim_id) values (%s, 'c2', %s, %s) returning id""",
-                      [p["id"], psycopg.types.json.Jsonb([{"id": "a"}]), sim]).fetchone()[0]
-    conn.execute("update cv2_sims set status = 'done' where id = %s", [sim])
+    d2 = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, options, deadline_seq) values (%s, 'c2', %s, 6) returning id""",
+                      [p["id"], psycopg.types.json.Jsonb([{"id": "a"}])]).fetchone()[0]
     as_user(conn, alice)
-    expect_error(conn, "expired card refused", "expired", "select public.cv2_answer_card(%s, 'a')", [d2])
+    expect_error(conn, "card past its deadline sim number is refused", "expired", "select public.cv2_answer_card(%s, 'a')", [d2])
+    as_admin(conn)
+    conn.execute("update cv2_sims set status = 'done' where id = %s", [sim])
+    d3 = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, options, deadline_seq) values (%s, 'c3', %s, 9) returning id""",
+                      [p["id"], psycopg.types.json.Jsonb([{"id": "a"}])]).fetchone()[0]
+    as_user(conn, alice)
+    expect_error(conn, "card with no sim scheduled is refused", "expired", "select public.cv2_answer_card(%s, 'a')", [d3])
     as_admin(conn)
     conn.execute("update cv2_sims set status = 'scheduled' where id = %s", [sim])
 
@@ -334,6 +342,11 @@ def run_tests(conn, fixture):
     check("respec refunds path nodes and charges cost", r["refunded"] == spent and r["points"] == before + spent - cost, str(r))
     me = call(conn, "cv2_me")
     check("respec keeps core nodes", sorted(me["nodes"]) == sorted(kept) and pk["core"]["id"] in me["nodes"], str(me["nodes"]))
+    check("respec refunds path picks from every level", {nodes[n]["level"] for n in dropped} >= {"prep", "college"}, str(dropped))
+    sys.path.insert(0, str(HERE.parents[1] / "engine"))
+    from cv.season.tree import is_path_node
+    engine_drop = [n for n in owned_now if is_path_node(nodes[n])]
+    check("engine respec drops exactly what cv2_respec drops", sorted(engine_drop) == sorted(dropped), str(engine_drop))
     check("respec clears path, specialty, signature", me["player"]["path"] is None and me["player"]["specialty"] is None and me["player"]["signature"] is None)
     check("respec recomputes slider ranges from kept nodes", me["player"]["slider_ranges"] == expected_ranges(nodes, kept), str(me["player"]["slider_ranges"]))
     check("respec clamps sliders", all(me["player"]["slider_ranges"][k]["lo"] <= v <= me["player"]["slider_ranges"][k]["hi"]
@@ -376,16 +389,27 @@ def run_tests(conn, fixture):
     check("user sees own pending plus others active", n == 2, str(n))
 
     as_admin(conn)
+    conn.execute("create or replace function public.cv2_zz_probe() returns int language sql as 'select 1'")
+    conn.execute("set role anon")
+    try:
+        conn.execute("select public.cv2_zz_probe()")
+        check("a new function is not executable by anon by default", False)
+    except errors.InsufficientPrivilege:
+        check("a new function is not executable by anon by default", True)
+    as_admin(conn)
+    conn.execute("drop function public.cv2_zz_probe()")
     conn.execute("set role anon")
     n = conn.execute("select count(*) from cv2_players").fetchone()[0]
     check("anon sees only non-pending players", n == 1, str(n))
     n = conn.execute("select count(*) from cv2_tree_nodes").fetchone()[0]
     check("anon reads tree nodes", n > 0)
+    check("anon reads display names", conn.execute("select count(display_name) from cv2_profiles").fetchone()[0] >= 1)
     for sql, name in [("select ratings from cv2_players", "anon cannot read ratings"),
                       ("select answers from cv2_players", "anon cannot read interview answers"),
                       ("select points from cv2_players", "anon cannot read points"),
                       ("select * from cv2_point_ledger", "anon cannot read ledger"),
-                      ("select * from cv2_player_week", "anon cannot read weeks")]:
+                      ("select * from cv2_player_week", "anon cannot read weeks"),
+                      ("select discord_username from cv2_profiles", "anon cannot read discord usernames")]:
         try:
             conn.execute(sql)
             check(name, False)

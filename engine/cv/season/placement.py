@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import points
 from .generate import overall
-from .seats import league_teams
+from .seats import SeatError, league_teams
 from .tree import prestige_gain
 from .util import rng_for
 
@@ -84,9 +84,15 @@ def friend_destination(uni, player, cfg, seats, rng):
     pick = offer.get("pick") if offer else None
     ordered = ([pick] if pick in options else []) + [t for t in options if t != pick]
     for tid in ordered:
-        if seats.friends_on(tid) < cfg.spare_target:
+        if seats.friends_on(tid) < cfg.spare_target and seats.has_real_seat(tid):
             return tid
-    teams = league_teams(uni, "college")
+    return best_open_team(uni, player, "college", seats, rng)
+
+
+def best_open_team(uni, player, league, seats, rng):
+    teams = [t for t in league_teams(uni, league) if seats.has_real_seat(t)]
+    if not teams:
+        raise SeatError(f"no {league} team has a free reserve seat for {player['name']} ({player['id']})")
     return max(teams, key=lambda t: (fit_score(player, t, uni, seats, rng), t))
 
 

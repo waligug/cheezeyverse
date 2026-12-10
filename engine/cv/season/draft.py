@@ -1,5 +1,5 @@
 from .generate import board_score, overall
-from .placement import fit_score, is_senior, promote
+from .placement import best_open_team, is_senior, promote
 from .seats import league_teams, season_of, win_pct
 from .util import rng_for
 
@@ -72,7 +72,9 @@ def run_draft(uni, cfg, seats):
 
 
 def _acceptable(player, tid, seats):
-    if player["friend"] or seats.free_for_ai(tid) > 0:
+    if player["friend"]:
+        return seats.has_real_seat(tid)
+    if seats.free_for_ai(tid) > 0:
         return True
     worst = seats._worst_ai(tid)
     return worst is not None and overall(worst) + PASS_MARGIN < overall(player)
@@ -91,7 +93,7 @@ def clear_undrafted(uni, cfg, seats, remaining):
         if not is_senior(p, cfg):
             continue
         if p["friend"]:
-            tid = max(league_teams(uni, "pro"), key=lambda t: (fit_score(p, t, uni, seats, rng), t))
+            tid = best_open_team(uni, p, "pro", seats, rng)
             seats.room_for_friend(tid)
             promote(uni, p, "pro", tid, cfg)
             seats.place(p, tid)

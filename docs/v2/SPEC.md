@@ -40,7 +40,7 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
 - One sim per day at 19:00 America/Chicago, 14 in-game days per sim, all three leagues.
   Preseason is simmed in one go before the first regular sim. About 12 regular sims, 1 playoff
   sim, 1 offseason sim per season.
-- Points: flat 10 per sim. Bonuses (capped at 10 per sim total): double-double 2, triple-double
+- Points: flat 10 per sim for every active friend, games or not (the offseason sim too). Bonuses (capped at 10 per sim total): double-double 2, triple-double
   5, career high in points 2, player of the week 4, challenge easy 3 / medium 6 / hard 10
   (challenge payout is outside the cap). Season awards and playoff wins pay in the offseason sim.
 - No buying ratings. Growth = tree nodes + training focus + choice cards + FBPB3 development.
@@ -49,7 +49,8 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
   so a player who never picks still grows. Raising a rating past its potential raises the potential.
 - Soft cap: above 100 a rating or potential keeps 35% of each step. Pros 34 and over give back rating
   each sim (`aging_cap` nodes limit it). Promotion pays prestige points (5% of points spent, 40 max) and
-  opens a 7 day respec window (`respec_until`); respec refunds the non-core nodes of the current level.
+  opens a 7 day respec window (`respec_until`); the one paid respec refunds every non-core node of every level
+  (path, specialty and signature picks) and keeps core. Prestige already paid stays paid.
 - Sliders: one number per style, -1..+1 normally, -2..+2 once a `slider_range` node opens the second step.
   A node opens the step on its own side only (+1 opens +2, -1 opens -2). `players.slider_ranges` stores `{lo, hi}` per style
   (default -1/+1); `cv2_slider_ranges` in `db/functions.sql` recomputes it from owned nodes.
@@ -141,7 +142,8 @@ and news writes idempotent. Settings `sims_paused` and `run_now_requested` are t
 `python engine/run.py watch` honours them. `cv2_sims` gets one row per sim, and the next one is scheduled
 at 19:00 the day after a run. The universe (AI players included) lives in the kv table; user-facing rows
 (ratings, level, team, points, offers, deals, results, draft, news) are synced to the typed tables.
-`db/tests/run_engine.py` checks this against real Postgres.
+`db/tests/run_engine.py` checks this against real Postgres. `cv2_sims.seq` is the engine's running sim number; a choice card's
+`deadline_seq` is the last sim it can still be answered before, and `cv2_answer_card` compares the two.
 
 ## Published site data (`web/data/`)
 
@@ -170,9 +172,9 @@ draft_end. Payloads are listed in `bot/EVENTS.md`.
 plain `uni` dict: calendar, tree, training, cards, challenges, offseason), `cv/codec` (save
 read/write), `cv/export` (site JSON), `cv/store` (kv stores and the REST gateway), `cv/adapters`
 (season, store, savewriter, exporter: the defaults in `cv/config.py`, so `daily` needs only paths and
-Supabase keys). Daily sequence: backup, apply pending changes to the saves, sim, save, HTML export,
-record (ingest results, pay points, challenges, cards, offseason when due), export site data, notify
-the bot, publish.
+Supabase keys). Daily sequence: backup, roster guard, apply pending changes to the saves (destination
+leagues first), sim, save, roster guard, HTML export, record (ingest results, pay points, challenges, cards,
+offseason when due), export site data, notify the bot, build and publish the site.
 
 ## Look
 

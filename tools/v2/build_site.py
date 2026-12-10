@@ -19,14 +19,19 @@ def short_hash(data):
     return hashlib.sha256(data).hexdigest()[:10]
 
 
-def copy_web(out, with_sample):
+def copy_web(out, with_sample, web=WEB, data_dir=None):
     def ignore(folder, names):
         skipped = {n for n in names if n in SKIP_NAMES or n.endswith(".test.mjs")}
-        if not with_sample and Path(folder).resolve() == (WEB / "data").resolve():
+        here = Path(folder).resolve()
+        if here == web.resolve() and data_dir is not None:
+            skipped.add("data")
+        if not with_sample and here in ((web / "data").resolve(), Path(data_dir or web / "data").resolve()):
             skipped.add("sample")
         return skipped
 
-    shutil.copytree(WEB, out, ignore=ignore, dirs_exist_ok=True)
+    shutil.copytree(web, out, ignore=ignore, dirs_exist_ok=True)
+    if data_dir is not None and Path(data_dir).exists():
+        shutil.copytree(data_dir, out / "data", ignore=ignore, dirs_exist_ok=True)
 
 
 def mirror_sample(out):
@@ -38,22 +43,23 @@ def mirror_sample(out):
             shutil.copy2(f, target)
 
 
-def copy_rules(out):
+def copy_rules(out, root=ROOT):
     game_out = out / "data" / "game"
     game_out.mkdir(parents=True, exist_ok=True)
-    for f in sorted((ROOT / "game").glob("*.json")):
+    for f in sorted((root / "game").glob("*.json")):
         shutil.copy2(f, game_out / f.name)
     content_out = out / "data" / "content"
     (content_out / "templates").mkdir(parents=True, exist_ok=True)
-    for f in sorted((ROOT / "content").glob("*.json")):
+    for f in sorted((root / "content").glob("*.json")):
         shutil.copy2(f, content_out / f.name)
-    for f in sorted((ROOT / "content" / "templates").glob("*.json")):
+    for f in sorted((root / "content" / "templates").glob("*.json")):
         shutil.copy2(f, content_out / "templates" / f.name)
 
 
-def write_config(out):
-    url = os.environ.get("CV_SUPABASE_URL", "").strip()
-    key = os.environ.get("CV_SUPABASE_ANON_KEY", "").strip()
+def write_config(out, env=None):
+    env = os.environ if env is None else env
+    url = env.get("CV_SUPABASE_URL", "").strip()
+    key = env.get("CV_SUPABASE_ANON_KEY", "").strip()
     if not (url or key):
         return False
     body = {"supabaseUrl": url, "supabaseAnonKey": key}
@@ -106,20 +112,21 @@ def bust_html(out, js_hashes):
         page.write_text(HTML_REF.sub(swap, text), encoding="utf-8")
 
 
-def build(out, with_sample=False):
-    out = Path(out).resolve()
-    if out == WEB.resolve() or out == ROOT or ROOT.resolve() in out.parents and out.parts[-1] in ("web", "game", "content"):
+def build(out, with_sample=False, root=ROOT, data_dir=None, env=None, log=print):
+    out, root = Path(out).resolve(), Path(root).resolve()
+    web = root / "web"
+    if out == web or out == root or root in out.parents and out.parts[-1] in ("web", "game", "content"):
         raise SystemExit(f"refusing to build into {out}")
     if out.exists():
         shutil.rmtree(out)
-    copy_web(out, with_sample)
+    copy_web(out, with_sample, web, data_dir)
     if with_sample:
         mirror_sample(out)
-    copy_rules(out)
-    configured = write_config(out)
+    copy_rules(out, root)
+    configured = write_config(out, env)
     bust_html(out, bust_js(out))
     files = sum(1 for p in out.rglob("*") if p.is_file())
-    print(f"built {out} ({files} files, config {'from env' if configured else 'placeholder'}, sample {'on' if with_sample else 'off'})")
+    log(f"built {out} ({files} files, config {'from env' if configured else 'placeholder'}, sample {'on' if with_sample else 'off'})")
     return out
 
 

@@ -3,9 +3,9 @@ import { dateTime } from '../lib/format.js';
 import { iconUrl } from './ui.js';
 
 function deadline(deal, me) {
-  const next = me.next_sim?.id;
-  if (!deal.deadline_sim_id || !next) return 'Answer soon';
-  const left = deal.deadline_sim_id - next;
+  const next = me.next_sim?.seq;
+  if (deal.deadline_seq == null || next == null) return 'Answer soon';
+  const left = deal.deadline_seq - next;
   if (left <= 0) return 'Answer before the next sim';
   return 'Answer within ' + (left + 1) + ' sims';
 }

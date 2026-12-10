@@ -83,6 +83,8 @@ TREE = tree.index_tree({"nodes": [
     {"id": "b", "level": "college", "cost": 6, "effects": {"tendencies": {"3pUsage": 5}}},
     {"id": "n", "level": "college", "cost": 6, "effects": {"slider_range": {"threes": -1}}},
     {"id": "c", "level": "prep", "path": "core", "cost": 2, "effects": {"ratings": {"JumpShot": 1}}},
+    {"id": "pp", "level": "prep", "path": "shooter", "cost": 3, "effects": {"ratings": {"FtShot": 1}}},
+    {"id": "ps", "level": "prep", "path": "core", "kind": "specialty", "cost": 1, "effects": {}},
     {"id": "big", "level": "pro", "cost": 2, "effects": {"potentials": {"Pot3pShot": 20}}}],
     "respec_cost": {"college": 40, "pro": 80}, "prestige": {"per_points_spent": 0.05, "max": 40},
     "potential_soft_cap": {"above": 100, "keep": 0.35}, "aging_cap": 0.5})
@@ -103,9 +105,13 @@ def test_tree_apply_respec_prestige_soft_cap():
     tree.apply_pending(p, TREE)
     assert p["slider_ranges"]["threes"]["lo"] == -1
     assert tree.prestige_gain(p, TREE, "college") == 1
+    p["nodes"] += ["pp", "ps"]
+    tree.apply_pending(p, TREE)
     result = tree.respec(p, TREE, "college")
-    assert result["refund"] == 10 and result["fee"] == 40 and result["net"] == -30
+    assert sorted(result["removed"]) == ["a", "b", "pp", "ps"], "every level's path picks go, like cv2_respec"
+    assert result["refund"] == 14 and result["fee"] == 40 and result["net"] == -26
     assert p["ratings"]["3pShot"] == 50 and p["nodes"] == ["c"] and p["points_per_sim"] == 0
+    assert p.get("prestige") == 1, "prestige already paid stays paid"
     p["ratings"]["3pShot"] = 99
     p["potentials"]["Pot3pShot"] = 95
     p["nodes"].append("big")

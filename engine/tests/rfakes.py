@@ -1,4 +1,6 @@
+import atexit
 import os
+import shutil
 import struct
 import sys
 import tempfile
@@ -16,8 +18,14 @@ class Crash(BaseException):
     """Stands in for a power cut: nothing in the runner may catch it."""
 
 
+def temp_dir(prefix="cv-test-"):
+    path = tempfile.mkdtemp(prefix=prefix)
+    atexit.register(shutil.rmtree, path, True)
+    return Path(path)
+
+
 def make_config(tmp: Path | None = None, **env):
-    tmp = Path(tmp or tempfile.mkdtemp(prefix="cv-test-"))
+    tmp = Path(tmp or temp_dir())
     docs = tmp / "docs"
     for i, name in enumerate(("CV_Prep", "CV_College", "CV_Pro")):
         d = docs / "leaguedata" / name
@@ -89,7 +97,7 @@ class FakeGame:
 class FakeSeason:
     def __init__(self, kind="regular", days=14, days_left=40):
         self.kind, self.days, self.days_left = kind, days, days_left
-        self.recorded, self.hooked = [], []
+        self.recorded = []
 
     def next_step(self, leagues):
         return Step(f"s1-{self.kind}-{len(self.recorded) + 1:02d}", self.kind, self.days, tuple(leagues),
@@ -98,27 +106,26 @@ class FakeSeason:
     def record_step(self, step, results):
         self.recorded.append((step.key, {k: r.days_simmed for k, r in results.items()}))
 
-    def before_offseason(self, step, league, save_dir):
-        self.hooked.append(league)
-
 
 class FakeStore:
-    def __init__(self):
+    def __init__(self, extra=None):
         self.applied = {}
+        self.extra = extra or {}
 
     def pending_changes(self, league):
         done = set(self.applied.get(league, []))
-        return [c for c in [Change(f"{league}-a", "node", {}), Change(f"{league}-b", "slider", {})]
-                if c.id not in done]
+        made = [Change(f"{league}-a", "node", {}), Change(f"{league}-b", "slider", {})]
+        made += [Change(cid, cid.split(":")[0], payload) for cid, payload in self.extra.get(league, [])]
+        return [c for c in made if c.id not in done]
 
     def mark_applied(self, league, ids):
         self.applied.setdefault(league, []).extend(ids)
 
 
 class FakeWriter:
-    def __init__(self, crash_on=None, short=False):
+    def __init__(self, crash_on=None, short=False, fail_on=None):
         self.calls = []
-        self.crash_on, self.short = crash_on, short
+        self.crash_on, self.short, self.fail_on = crash_on, short, fail_on
 
     def apply(self, save_dir, league, changes):
         self.calls.append(league)
@@ -127,6 +134,9 @@ class FakeWriter:
             self.crash_on = None
             path.write_bytes(path.read_bytes() + b"|half")
             raise Crash()
+        if self.fail_on == league:
+            self.fail_on = None
+            raise RuntimeError(f"the {league} save refused the write")
         path.write_bytes(path.read_bytes() + b"|applied")
         ids = [c.id for c in changes]
         return ids[:-1] if self.short else ids

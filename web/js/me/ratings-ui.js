@@ -42,7 +42,7 @@ export function ratingsSection(ctx) {
 }
 
 function roleOf(pub) {
-  if (pub.depth?.role) return pub.depth.role;
+  if (pub.depth?.role) return pub.depth.role_name || pub.depth.role;
   if (typeof pub.role === 'string') return pub.role;
   const row = pub.current?.gp ? pub.current : (pub.seasons || []).slice(-1)[0];
   if (!row?.gp) return null;

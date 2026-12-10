@@ -1,5 +1,4 @@
-"""The Windows side: process, window, screenshots, message boxes. pywinauto is imported lazily so
-the package imports on Linux. Higher layers talk to this through the small Surface protocol."""
+"""The Windows side: process, window, screenshots, message boxes. pywinauto loads lazily."""
 from __future__ import annotations
 
 import ctypes

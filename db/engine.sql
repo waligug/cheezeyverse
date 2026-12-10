@@ -25,8 +25,11 @@ begin
   if exists (select 1 from public.cv2_point_ledger where player_id = pid and reason = why and ref = reference) then
     return null;
   end if;
-  update public.cv2_players set points = greatest(points + delta, 0) where id = pid returning points into bal;
-  if bal is null then raise exception 'No such player.'; end if;
+  update public.cv2_players set points = points + delta where id = pid and points + delta >= 0 returning points into bal;
+  if bal is null then
+    if not exists (select 1 from public.cv2_players where id = pid) then raise exception 'No such player.'; end if;
+    raise exception 'Ledger entry % would take player % below zero.', reference, pid;
+  end if;
   insert into public.cv2_point_ledger (player_id, delta, reason, ref, sim_id, balance_after)
   values (pid, delta, why, reference, for_sim, bal);
   return bal;

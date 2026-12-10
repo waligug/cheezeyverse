@@ -104,6 +104,9 @@ class LeagueDat:
     def sign_many(self, assignments, minutes=True, years=contracts.SIGNING_YEARS):
         roster.sign_many(self, assignments, minutes, years)
 
+    def swap_identity(self, a, b):
+        return roster.swap_identity(self, a, b)
+
     def dress(self, player, take_minutes_from_weakest=True):
         return roster.dress(self, player, take_minutes_from_weakest)
 

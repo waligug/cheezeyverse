@@ -1,11 +1,12 @@
-"""The admin page's two switches, stored in cv2_settings: sims_paused stops runs, run_now_requested asks
-for one. `run.py watch` polls them; the scheduled task keeps running `daily` on its own."""
+"""The admin page's switches in cv2_settings: sims_paused stops runs, run_now_requested asks for one."""
 from __future__ import annotations
 
 import time
 from datetime import datetime, timezone
 
 from .control import RunnerState
+
+EXIT_BUSY = 3
 
 
 def _gateway(config):
@@ -54,9 +55,14 @@ def tick(config, run, gateway=None, log=print) -> bool:
         return False
     log("run requested from the admin page")
     try:
-        run()
-    finally:
+        code = run()
+    except Exception:
         gateway.set_setting("run_now_requested", False)
+        raise
+    if code == EXIT_BUSY:
+        log("another run holds the saves; the request stays open")
+        return False
+    gateway.set_setting("run_now_requested", False)
     return True
 
 

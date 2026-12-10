@@ -1,10 +1,4 @@
-"""The runner never calls Discord. It appends events to a JSONL file; the bot tails it (bot/EVENTS.md).
-
-One JSON object per line: {"id", "type", "at", "payload"}. Ids that are not given are "e<ns>", strictly
-increasing on one machine, and a line is one write under PIPE_BUF so the background publisher may emit
-too. Ids built from the sim (for example "s1-regular-03:recap") make a re-emit after a crash harmless,
-because the bot skips ids it has handled.
-"""
+"""Events for the bot, one JSON line each in events.jsonl (bot/EVENTS.md)."""
 from __future__ import annotations
 
 import json

@@ -95,8 +95,7 @@ def respec(player, tree, level):
     fee = tree["respec_cost"].get(level)
     if fee is None:
         raise ValueError(f"no respec at {level}")
-    removed = [n for n in player.get("nodes", []) if n in tree["nodes"]
-               and tree["nodes"][n]["level"] == level and is_path_node(tree["nodes"][n])]
+    removed = [n for n in player.get("nodes", []) if n in tree["nodes"] and is_path_node(tree["nodes"][n])]
     refund = sum(tree["nodes"][n]["cost"] for n in removed)
     player["nodes"] = [n for n in player["nodes"] if n not in removed]
     apply_pending(player, tree)

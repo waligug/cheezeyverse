@@ -5,7 +5,7 @@ from .constants import LEAGUE_YEARS
 from . import journal as jr
 from . import placement
 from .generate import new_player, overall
-from .seats import Seats, season_of
+from .seats import Seats, season_of, seat_room
 from .training import apply_sim_training
 from .util import clamp, rng_for, stable_hash
 
@@ -187,6 +187,12 @@ def verify(uni, cfg):
             problems.append(f"friend {p['id']} level {p['level']} on {team['league']} team")
         elif p["class_year"] > LEAGUE_YEARS[p["level"]]:
             problems.append(f"friend {p['id']} class year {p['class_year']} past {p['level']}")
+    room = seat_room(uni) or {}
+    for tid, left in sorted(room.items()):
+        if left < 0:
+            short = [p["name"] for p in uni["players"].values() if p.get("friend") and p.get("team") == tid
+                     and not any(s["claimed_by"] == p["id"] for s in uni["slots"][uni["teams"][tid]["league"]].get(tid, []))]
+            problems.append(f"{tid} has {-left} reserve seat(s) too few in the save for {', '.join(sorted(short))}")
     if problems:
         raise OffseasonError("; ".join(problems))
     return {"ok": True, "teams": len(seats.rosters)}

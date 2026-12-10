@@ -1,7 +1,7 @@
 import struct
 
 from .binary import encode_string, skip_strings, valid_name_part
-from .constants import DEPTH_SLOTS, LINEUP_SLOTS
+from .constants import DEPTH_SLOTS, LINEUP_SLOTS, POTENTIALS, RATINGS
 from .contracts import SIGNING_YEARS, ensure_paid
 from .errors import CodecError
 from .guards import require_safe_depth_write
@@ -59,6 +59,21 @@ def rename_many(league, changes):
         value = b"".join(encode_string(s) for s in (f"{first} {last}", first, last))
         edits.append((player.S, end - player.S, value))
     league.apply_edits(edits)
+
+
+IDENTITY = ("Height", "Weight", "BirthMonth", "BirthDay", "BirthYear", "Position", "Exp", *RATINGS, *POTENTIALS)
+
+
+def swap_identity(league, a, b):
+    """Trade names, bio and ratings between two records without touching rosters or depth charts."""
+    ida, idb = a.id, b.id
+    va, vb = ({k: p.values[k] for k in IDENTITY} for p in (a, b))
+    rename_many(league, [(a, b.first, b.last), (b, a.first, a.last)])
+    a, b = league.by_id[ida], league.by_id[idb]
+    for name in IDENTITY:
+        league.set(a, name, vb[name])
+        league.set(b, name, va[name])
+    return a, b
 
 
 def release_many(league, players):

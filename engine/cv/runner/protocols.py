@@ -1,5 +1,4 @@
-"""What the runner needs from the other pieces. Other agents write the codec and season code; the
-runner codes against these shapes and loads the real thing lazily (see adapters.py)."""
+"""What the runner needs from the other pieces."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -38,6 +37,12 @@ class LeagueResult:
     applied_ids: list = field(default_factory=list)
 
 
+@dataclass
+class ApplyResult:
+    applied: list
+    failed: dict = field(default_factory=dict)
+
+
 @dataclass(frozen=True)
 class Change:
     id: str
@@ -61,9 +66,13 @@ class Store(Protocol):
 
 
 class SaveWriter(Protocol):
-    def apply(self, save_dir: Path, league: str, changes: list[Change]) -> list[str]:
-        """Write changes into league.dat, verify by reading it back, return the ids applied.
-        Raises if any write cannot be verified. The game must not hold save_dir open for write."""
+    def apply(self, save_dir: Path, league: str, changes: list[Change]) -> "list[str] | ApplyResult":
+        """Write and verify; a change that cannot be written is reported in ApplyResult.failed."""
+
+
+class RosterGuard(Protocol):
+    def protect(self, save_dir: Path, league: str, when: str, before_write=None) -> dict:
+        """Undo what the game's AI did to friends and reserve seats; returns {"failed": [...], ...}."""
 
 
 class Exporter(Protocol):

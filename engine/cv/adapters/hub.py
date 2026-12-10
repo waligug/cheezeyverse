@@ -1,6 +1,4 @@
-"""One shared bundle per run: the engine state, the gateway to the user-facing tables, the content and
-the event log. The season, store and exporter adapters are loaded separately by the runner; they find
-each other here so they never hold two copies of the universe."""
+"""One shared bundle per run: engine state, gateway, content and event log."""
 from __future__ import annotations
 
 import os

@@ -1,7 +1,4 @@
-"""One OS-backed lock for everything that touches the saves: sims, offseasons, backups.
-
-The lock file is permanent: deleting it would let another process lock a different inode. The OS
-releases the byte lock when a process dies, including on a crash or power cut. Never blocks."""
+"""One OS-backed lock for everything that touches the saves. Never blocks."""
 from __future__ import annotations
 
 import os

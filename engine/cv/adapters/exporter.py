@@ -9,8 +9,10 @@ from ..export import IdMap, export_site, load_league_folder
 from ..export.writer import read_json, write_json
 from .draftdata import build_draft
 from .hub import get_hub
-from .teams import team_rows
+from .teams import directory, team_rows
+from ..export.context import LEAGUE_NAMES
 from ..season.roles import depth_info
+from ..season.util import identity
 
 
 class SiteExporter:
@@ -26,6 +28,8 @@ class SiteExporter:
                    for key, r in results.items() if r.html_dir and Path(r.html_dir).exists()]
         if sources:
             self._site(sources, out, uni)
+        else:
+            write_json(out / "universe.json", self._universe(uni, out))
         draft = build_draft(uni, self.hub.seed)
         if draft:
             write_json(out / "draft.json", draft)
@@ -44,15 +48,27 @@ class SiteExporter:
                     next_sim_at=uni["db"].get("next_sim_at"))
         self._depth(sources, out, state)
 
+    def _universe(self, uni, out):
+        old = read_json(out / "universe.json") or {}
+        leagues = {l["key"]: l for l in old.get("leagues", [])}
+        for league in self.config.leagues:
+            leagues.setdefault(league.key, {"key": league.key, "name": LEAGUE_NAMES.get(league.key, league.key),
+                                            "teams": self.rows.get(league.key, [])})
+        return {"season": uni["calendar"]["season"], "day": max(uni.get("last_day", {}).values(), default=old.get("day", 0)),
+                "phase": uni["calendar"].get("phase", old.get("phase")), "next_sim_at": uni["db"].get("next_sim_at"),
+                "leagues": [leagues[l.key] for l in self.config.leagues if l.key in leagues]}
+
     def _friends(self, sources, uni, state):
-        by_name = {p["name"]: p for p in uni["players"].values() if p.get("friend")}
+        mine = {identity(p): p for p in uni["players"].values() if p.get("friend") and identity(p)}
         idmap = IdMap(Path(state) / "player_ids.json")
         found = {}
         for source in sources:
-            for roster in source.rosters.values():
+            teams = directory(self.rows, source.key)
+            for ref, roster in source.rosters.items():
+                tid = teams.resolve(roster["team_name"], ref)["id"]
                 for p in roster["players"]:
-                    friend = by_name.get(p["name"])
-                    if friend:
+                    friend = mine.get((source.key, str(p["fbpb_id"])))
+                    if friend and friend["save"]["team"] == tid:
                         found[f"{source.key}:{p['fbpb_id']}"] = {"avatar": friend.get("avatar") or None, "bio": None}
                         idmap.entries[idmap.key(source.key, p["fbpb_id"], p["name"])] = friend["id"]
         idmap._used = set(idmap.entries.values())
@@ -72,6 +88,8 @@ class SiteExporter:
                     if data:
                         s = p["season"]
                         data["depth"] = depth_info(s.get("gs", 0), s.get("gp", 0), games, s.get("mpg", 0.0), rank)
+                        friend = self.hub.uni["players"].get(pid) or {}
+                        data["recent_games"] = (friend.get("depth") or {}).get("recent_games", data.get("recent_games", []))
                         write_json(path, data)
 
 

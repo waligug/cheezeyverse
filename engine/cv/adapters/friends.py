@@ -1,5 +1,4 @@
-"""Friends: the characters people made on the site. Pull their rows into the universe, give new ones a
-reserve seat on a prep team, and work out what the save still has to learn about each of them."""
+"""Friends: the characters people made on the site, their reserve seats and what the saves still need."""
 from __future__ import annotations
 
 import hashlib
@@ -8,6 +7,9 @@ import json
 from ..runner.protocols import Change
 from ..store.rows import friend_from_row, friend_id, sync_from_row
 from ..season.seats import league_teams
+from .savenames import ascii_name
+
+SLOT_KEYS = ("fid", "name", "first", "last", "dob", "height", "weight")
 
 
 def friends_of(uni, **where):
@@ -20,21 +22,17 @@ def free_slot(uni, league, tid):
 
 
 def claim_slot(uni, friend, league, tid):
-    """The friend's team if it has a free seat, else the emptiest other team in the league."""
-    held = next((s for s in uni["slots"].get(league, {}).get(tid, []) if s["claimed_by"] == friend["id"]), None)
-    if held:
-        friend["slot"] = {"league": league, "team": tid, **{k: held[k] for k in ("name", "first", "last", "dob", "height", "weight")}}
-        return held
-    order = [tid] + sorted((t for t in league_teams(uni, league) if t != tid),
-                           key=lambda t: (sum(1 for s in uni["slots"][league][t] if s["claimed_by"]), t))
-    for candidate in order:
-        slot = free_slot(uni, league, candidate)
-        if slot:
-            slot["claimed_by"] = friend["id"]
-            friend["team"], friend["level"] = candidate, league
-            friend["slot"] = {"league": league, "team": candidate, **{k: slot[k] for k in ("name", "first", "last", "dob", "height", "weight")}}
-            return slot
-    return None
+    slots = uni["slots"].get(league, {}).get(tid, [])
+    slot = next((s for s in slots if s["claimed_by"] == friend["id"]), None) or free_slot(uni, league, tid)
+    if slot is None:
+        return None
+    slot["claimed_by"] = friend["id"]
+    friend["slot"] = {"league": league, "team": tid, **{k: slot.get(k) for k in SLOT_KEYS}}
+    return slot
+
+
+def seats_on(uni, league, tid):
+    return sum(1 for s in uni["slots"].get(league, {}).get(tid, []) if not s["claimed_by"])
 
 
 def pull_friends(hub):
@@ -57,17 +55,30 @@ def pull_friends(hub):
         if pick and offer and any(o["team"] == pick for o in offer["options"]):
             offer["pick"] = pick
     uni["declares"] = sorted(p["id"] for p in friends_of(uni, level="college") if p.get("declare_early"))
-    place_new_friends(uni)
+    for friend in place_new_friends(uni):
+        alert(hub, f"unplaced:{friend['id']}", friend, "every prep team is out of reserve seats, so "
+              f"{friend['name']} is still waiting for a team")
     hub.pulled = True
 
 
 def place_new_friends(uni):
+    waiting = []
     for friend in friends_of(uni, status="pending"):
         if friend.get("slot"):
             continue
-        teams = sorted(league_teams(uni, "prep"), key=lambda t: (sum(1 for s in uni["slots"]["prep"][t] if s["claimed_by"]), t))
+        teams = [t for t in league_teams(uni, "prep") if seats_on(uni, "prep", t)]
+        teams.sort(key=lambda t: (-seats_on(uni, "prep", t), t))
         if teams and claim_slot(uni, friend, "prep", teams[0]):
-            friend["status"] = "active"
+            friend["status"], friend["level"], friend["team"] = "active", "prep", teams[0]
+        else:
+            waiting.append(friend)
+    return waiting
+
+
+def alert(hub, key, friend, error):
+    sim = (hub.uni.get("planned") or {}).get("key")
+    hub.events.emit("sim_failed", f"{sim}:{key}", sim_id=sim, step="seats", error=error,
+                    player_id=friend["id"], name=friend["name"], resumable=True)
 
 
 def _hash(value):
@@ -84,30 +95,53 @@ def deltas(friend):
     return out
 
 
-def stamp_payload(friend, league):
+def birth_date(uni, friend):
+    if not friend.get("dob"):
+        digest = int(hashlib.sha256(friend["id"].encode()).hexdigest(), 16)
+        year = uni["calendar"]["season"] - friend.get("age", 14)
+        friend["dob"] = f"{digest % 12 + 1}/{digest // 12 % 28 + 1}/{year}"
+    return friend["dob"]
+
+
+def stamp_payload(uni, friend, league):
     slot = friend["slot"]
-    return {"pid": friend["id"], "league": league, "team": friend["team"], "slot": slot, "first": friend["first"],
-            "last": friend["last"], "position": friend["pos"], "height": friend["height"], "weight": friend["weight"],
-            "jersey": friend.get("jersey"), "ratings": dict(friend["ratings"]), "potentials": dict(friend["potentials"]),
+    first, last = ascii_name(friend["first"]), ascii_name(friend["last"])
+    return {"pid": friend["id"], "league": league, "team": friend["team"], "slot": slot, "first": first, "last": last,
+            "name": f"{first} {last}", "dob": birth_date(uni, friend), "position": friend["pos"],
+            "height": friend["height"], "weight": friend["weight"], "jersey": friend.get("jersey"),
+            "ratings": dict(friend["ratings"]), "potentials": dict(friend["potentials"]),
             "tendencies": dict(friend.get("tendencies", {}))}
 
 
-def changes_for(uni, league):
+def vacate_payload(friend, saved, needs=None):
+    return {"pid": friend["id"], "league": saved["league"], "slot": saved["slot"], "fid": saved.get("fid"),
+            "name": saved.get("name") or friend["name"], "dob": saved.get("dob"), "needs": needs}
+
+
+def changes_for(uni, league, problems=None):
+    problems = [] if problems is None else problems
     out = []
     for friend in friends_of(uni):
         saved, here = friend.get("save"), friend["level"] == league and friend["status"] == "active"
+        for old in friend.get("vacate_due", []):
+            if old["league"] == league:
+                out.append(("vacate", f"vacate:{friend['id']}:{league}", vacate_payload(friend, old)))
         if saved and saved["league"] == league and not here:
-            out.append(("vacate", f"vacate:{friend['id']}:{league}", {"pid": friend["id"], "league": league, "slot": saved["slot"],
-                                                                                    "name": friend["name"], "first": friend["first"], "last": friend["last"]}))
+            moving = friend["status"] == "active"
+            needs = f"stamp:{friend['id']}:{friend['level']}:" if moving else None
+            out.append(("vacate", f"vacate:{friend['id']}:{league}", vacate_payload(friend, saved, needs)))
         elif here and (not saved or saved["league"] != league):
             if not claim_slot(uni, friend, league, friend["team"]):
+                problems.append((friend, f"{friend['name']} has no reserve seat on {friend['team']} ({league}); "
+                                         "he stays where he is until one opens"))
                 continue
-            out.append(("stamp", f"stamp:{friend['id']}:{league}:{friend['team']}", stamp_payload(friend, league)))
+            out.append(("stamp", f"stamp:{friend['id']}:{league}:{friend['team']}", stamp_payload(uni, friend, league)))
         elif here:
             diff = deltas(friend)
             if diff:
                 payload = {"pid": friend["id"], "league": league, "team": friend["team"], "slot": saved["slot"],
-                           "name": friend["name"], **{f"d_{k}": v for k, v in diff.items()}}
+                           "fid": saved.get("fid"), "name": saved.get("name") or friend["name"], "dob": saved.get("dob"),
+                           **{f"d_{k}": v for k, v in diff.items()}}
                 out.append(("sync", f"sync:{friend['id']}:{_hash(diff)}", payload))
     return [Change(cid, kind, payload) for kind, cid, payload in out]
 
@@ -118,17 +152,23 @@ def finish_change(uni, change_kind, payload):
         return
     league = payload["league"]
     if change_kind == "stamp":
-        friend["save"] = {"league": league, "team": payload["team"], "slot": payload["slot"], "synced": {
-            "ratings": dict(payload["ratings"]), "potentials": dict(payload["potentials"]),
-            "tendencies": dict(payload["tendencies"])}}
+        old = friend.get("save")
+        if old and old["league"] != league:
+            friend.setdefault("vacate_due", []).append(old)
+        friend["save"] = {"league": league, "team": payload["team"], "slot": payload["slot"],
+                          "fid": payload["slot"].get("fid"), "name": payload["name"], "dob": payload["dob"],
+                          "synced": {"ratings": dict(payload["ratings"]), "potentials": dict(payload["potentials"]),
+                                     "tendencies": dict(payload["tendencies"])}}
     elif change_kind == "sync":
         synced = friend["save"]["synced"]
         for part in ("ratings", "potentials", "tendencies"):
             for key, delta in payload.get(f"d_{part}", {}).items():
                 synced[part][key] = synced[part].get(key, 0) + delta
     elif change_kind == "vacate":
-        for slot in uni["slots"][league][payload["slot"]["team"]]:
-            if slot["name"] == payload["slot"]["name"]:
+        seat = payload["slot"]
+        for slot in uni["slots"].get(league, {}).get(seat["team"], []):
+            if slot["claimed_by"] == friend["id"]:
                 slot["claimed_by"] = None
+        friend["vacate_due"] = [s for s in friend.get("vacate_due", []) if s["league"] != league]
         if friend.get("save") and friend["save"]["league"] == league:
             friend["save"] = None

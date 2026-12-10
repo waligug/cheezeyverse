@@ -8,13 +8,16 @@ _rehearsed = False
 
 @contextlib.contextmanager
 def rehearsed_writes():
-    """Lift the 20-team refusal for a write already proven on a clone that FBPB3 loaded and simmed."""
     global _rehearsed
     previous, _rehearsed = _rehearsed, True
     try:
         yield
     finally:
         _rehearsed = previous
+
+
+def depth_writes_allowed(league):
+    return _rehearsed or len(league.teams()) < LARGE_LEAGUE_TEAMS
 
 
 def require_safe_depth_write(league, what):

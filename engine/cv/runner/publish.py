@@ -1,18 +1,15 @@
-"""Publish web/data to gh-pages from a separate worktree, so the working tree is never touched.
-
-The commit and push run in a detached background process (`run.py publish`): the push alone took
-51 s in v1 and nothing else needs the machine by then. A failure writes a publish_failed event
-for #ops instead of failing the sim, which is already saved and recorded."""
+"""Builds the whole site and pushes it to gh-pages; archive/ (the v1 site) is never touched."""
 from __future__ import annotations
 
 import os
 import shutil
 import subprocess
 import sys
+import types
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..config import Config
+from ..config import Config, read_dotenv
 from .lock import SaveLock
 from .notify import EventLog
 
@@ -43,30 +40,47 @@ def ensure_worktree(config: Config) -> Path:
     return wt
 
 
-def sync_data(source: Path, wt: Path) -> None:
-    target = wt / "data"
-    if target.exists():
-        shutil.rmtree(target)
-    # sample/ is dev fixtures; it never ships.
-    shutil.copytree(source, target, ignore=shutil.ignore_patterns("sample", ".*"))
+KEEP = {".git", "archive", "CNAME"}
+
+
+def build_site(config: Config) -> Path:
+    script = config.repo / "tools" / "v2" / "build_site.py"
+    module = types.ModuleType("cv_build_site")
+    module.__file__ = str(script)
+    exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), module.__dict__)
+    env = {**read_dotenv(config.repo / ".env"), **os.environ}
+    return module.build(config.data_dir / "site", root=config.repo, data_dir=config.web_data_dir, env=env,
+                        log=lambda *_: None)
+
+
+def sync_site(built: Path, wt: Path) -> None:
+    for item in wt.iterdir():
+        if item.name in KEEP:
+            continue
+        if item.is_dir():
+            shutil.rmtree(item)
+        else:
+            item.unlink()
+    shutil.copytree(built, wt, dirs_exist_ok=True, ignore=shutil.ignore_patterns(*KEEP))
+    (wt / ".nojekyll").write_text("")
 
 
 def publish_now(config: Config, message: str | None = None) -> bool:
     """Returns True when something was pushed, False when there was nothing new."""
-    if not config.web_data_dir.exists():
-        raise PublishError(f"no data to publish at {config.web_data_dir}")
+    if not (config.web_data_dir / "universe.json").exists():
+        raise PublishError(f"no site data to publish at {config.web_data_dir}")
     wt = ensure_worktree(config)
     if _git(wt, "rev-parse", "--verify", "--quiet", "HEAD", check=False).returncode == 0:
         _git(wt, "fetch", config.pages_remote, config.pages_branch, check=False)
         remote_ref = f"{config.pages_remote}/{config.pages_branch}"
         if _git(wt, "rev-parse", "--verify", "--quiet", remote_ref, check=False).returncode == 0:
             _git(wt, "reset", "--hard", remote_ref)
-    sync_data(config.web_data_dir, wt)
-    _git(wt, "add", "-A", "data")
+    sync_site(build_site(config), wt)
+    _git(wt, "add", "-A")
     if not _git(wt, "status", "--porcelain").stdout.strip():
         return False
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    _git(wt, "commit", "-m", message or f"site data {stamp}")
+    _git(wt, "commit", "-m", message or f"site {stamp}")
     _git(wt, "push", config.pages_remote, f"HEAD:{config.pages_branch}")
     return True
 

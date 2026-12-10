@@ -1,6 +1,4 @@
-"""Loads the real season, store, codec and exporter lazily from "module:attr" names in the
-environment (CV_SEASON, CV_STORE, CV_SAVE_WRITER, CV_EXPORTER). The attr is a class or factory
-taking the Config. Nothing here imports another agent's package at import time."""
+"""Loads the season, store, writer, guard and exporter lazily from "module:attr" names (CV_SEASON and so on)."""
 from __future__ import annotations
 
 import importlib
@@ -13,7 +11,7 @@ from .notify import EventLog
 from .protocols import Change, LeagueResult, Step
 
 REQUIRED = ("season",)
-OPTIONAL = ("store", "save_writer", "exporter")
+OPTIONAL = ("store", "save_writer", "guard", "exporter")
 
 
 class NotConfigured(RuntimeError):
@@ -46,12 +44,17 @@ class NullWriter:
         return []
 
 
+class NullGuard:
+    def protect(self, save_dir: Path, league: str, when: str, before_write=None) -> dict:
+        return {}
+
+
 class NullExporter:
     def export(self, step: Step, results: dict[str, LeagueResult], out_dir: Path) -> list[Path]:
         return []
 
 
-NULLS = {"store": NullStore, "save_writer": NullWriter, "exporter": NullExporter}
+NULLS = {"store": NullStore, "save_writer": NullWriter, "guard": NullGuard, "exporter": NullExporter}
 
 
 @dataclass
@@ -64,11 +67,11 @@ class Services:
     events: EventLog
     game: Any
     spawn_publish: Any = None
+    guard: Any = None
 
 
 def resolve(config: Config, strict: bool = True) -> dict:
-    """The four pluggable pieces. strict (the daily default) refuses to run when any is unset, so a
-    half-configured box never quietly skips player changes or the site export."""
+    """strict (the daily default) refuses to run when any piece is unset."""
     found, missing = {}, []
     for name in REQUIRED + OPTIONAL:
         spec = config.adapters.get(name, "")

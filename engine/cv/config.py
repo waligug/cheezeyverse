@@ -16,6 +16,7 @@ DEFAULT_ADAPTERS = {
     "season": "cv.adapters.season:SeasonAdapter",
     "store": "cv.adapters.store:EngineStore",
     "save_writer": "cv.adapters.savewriter:CodecSaveWriter",
+    "guard": "cv.adapters.guard:RosterGuard",
     "exporter": "cv.adapters.exporter:SiteExporter",
 }
 

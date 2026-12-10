@@ -34,7 +34,8 @@ def test_small_bonuses():
     s = points.summarize([{"pts": 12, "reb": 11}], {"career_high": 30})
     got = {e["reason"]: e["amount"] for e in points.sim_pay("s2", "p", s)}
     assert got == {"sim_pay": 10, "double_double": 2}
-    assert points.sim_pay("s2", "p", points.summarize([])) == []
+    benched = points.sim_pay("s2", "p", points.summarize([], {"player_of_week": True}))
+    assert [(e["reason"], e["amount"]) for e in benched] == [("sim_pay", 10)], "flat pay every sim, bonuses need games"
 
 
 def test_challenge_payout_outside_cap():
@@ -149,6 +150,21 @@ def test_journal_resume():
     jr.run_step(holder, "r", "b", {}, step_b, save)
     assert holder["n"] == 11 and calls == ["a", "b", "b"]
     assert jr.first_unfinished(holder["journal"], "r", ["a", "b"]) is None
+
+
+def test_depth_info_names_the_spot():
+    from cv.season.roles import depth_info
+    info = depth_info(2, 10, 12, 22.5, 3)
+    assert info["spot"] == "No. 3 in minutes" and info["role"] == "sixth_man" and info["role_name"] == "6th man"
+    assert depth_info(0, 0, 12, 0.0, 9)["spot"] is None
+
+
+def test_recent_games_for_my_player():
+    from cv.adapters.ingest import recent_games
+    uni = {"teams": {"T2": {"abbr": "BRI"}}}
+    games = recent_games(uni, [{"pts": 9, "reb": 2, "ast": 1, "opp": "T2", "win": False, "day": 3},
+                               {"pts": 21, "reb": 5, "ast": 4, "opp": "T2", "win": True, "day": 5}])
+    assert games[0] == {"result": "W", "opp": "BRI", "day": 5, "line": "21 pts, 5 reb, 4 ast"} and len(games) == 2
 
 
 if __name__ == "__main__":

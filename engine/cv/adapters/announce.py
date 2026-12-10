@@ -1,10 +1,9 @@
-"""Stories out of a recorded sim: the recap, milestones and news. Situations come from the game data
-(who won by how much, who put up a triple-double) and the wording from content/templates."""
+"""Recap, milestones and news out of a recorded sim, worded from content/templates."""
 from __future__ import annotations
 
 from ..season import stories
 from ..season.postsim import emit
-from ..season.util import rng_for
+from ..season.util import identity, rng_for
 from .ingest import line_text
 from .phases import team_card
 
@@ -39,8 +38,9 @@ def recap(uni, hub, step, plan, sim, friends, templates):
         blurb = stories.friend_blurb(templates, situation, dict(values, name=p["name"], pts=lines[-1]["pts"],
                                                                 reb=lines[-1]["reb"], ast=lines[-1]["ast"]), rng)
         friend_rows.append(dict(row, blurb=blurb) if blurb else row)
+    mine = {(identity(p), p["save"]["team"]): p["id"] for p in friends.values() if identity(p)}
     leagues = [{"key": key, "name": LEAGUE_NAMES.get(key, key), "top": [
-        {"player_id": next((p["id"] for p in uni["players"].values() if p["name"] == t["name"]), None), "name": t["name"],
+        {"player_id": mine.get(((key, str(t.get("fid"))), t["team"])), "name": t["name"],
          "team": team_card(uni, t["team"]), "line": t["line"]} for t in tops]} for key, tops in sim["top"].items()]
     day = max(uni["last_day"].values(), default=0)
     emit(uni, f"{step.key}:recap", "recap", sim_id=step.key, season=plan.season, day=day, headline=headline,

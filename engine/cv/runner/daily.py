@@ -1,5 +1,4 @@
-"""The daily run as a resumable state machine. Every stage checks the journal first, so running it
-again after a crash or a failure continues where it stopped and never repeats a finished sim."""
+"""The daily run as a resumable state machine: every stage checks the journal first."""
 from __future__ import annotations
 
 import time
@@ -11,7 +10,7 @@ from . import backup
 from .adapters import NotConfigured, Services
 from .control import RunnerState, today_string
 from .journal import Journal, JournalCorrupt, league_plan
-from .protocols import LeagueResult
+from .protocols import ApplyResult, LeagueResult
 
 SIM_KIND = {"playoffs": "playoff"}
 EXIT_OK, EXIT_FAILED, EXIT_FATAL, EXIT_BUSY = 0, 1, 2, 3
@@ -46,13 +45,13 @@ class Execution:
             if plan == "reapply":
                 self.svc.game.close()
                 backup.restore(self.j.info("backup", key)["path"], self.save_dir(key))
-                self.j.reset("apply", "prepared", "sim", "save", "html", league=key)
+                self.j.reset("guard_before", "apply", "prepared", "sim", "save", "guard_after", "html", league=key)
                 self.log(f"{key}: restored the pre-run backup, will apply again")
                 plan = "fresh"
             elif plan == "restore_and_sim":
                 self.svc.game.close()
                 backup.restore(self.j.info("prepared", key)["path"], self.save_dir(key))
-                self.j.reset("sim", "save", "html", league=key)
+                self.j.reset("sim", "save", "guard_after", "html", league=key)
                 self.j.done("prepared", key, mark=list(file_mark(self.dat(key))))
                 self.log(f"{key}: restored the prepared copy, will sim again")
                 plan = "sim"
@@ -60,24 +59,78 @@ class Execution:
         return plans
 
     def prepare(self, key: str) -> None:
-        j, svc = self.j, self.svc
+        j = self.j
         if not j.is_done("backup", key):
             j.begin("backup", key)
             dest = backup.backup_save(self.save_dir(key), self.run_dir)
             j.done("backup", key, path=str(dest))
+        self.protect(key, "before")
         if not j.is_done("apply", key):
-            changes = svc.store.pending_changes(key)
-            ids = [c.id for c in changes]
-            j.begin("apply", key, ids=ids)
-            applied = svc.writer.apply(self.save_dir(key), key, changes) if changes else []
-            missing = set(ids) - set(applied)
-            if missing:
-                raise RuntimeError(f"{key}: the writer did not verify {sorted(missing)}")
-            j.done("apply", key, ids=list(applied))
+            self.apply(key)
         if not j.is_done("prepared", key):
             j.begin("prepared", key)
             snap = backup.snapshot_prepared(self.save_dir(key), self.run_dir / "prepared")
             j.done("prepared", key, path=str(snap), mark=list(file_mark(self.dat(key))))
+
+    def applied_this_run(self) -> set:
+        return {i for k in self.step.leagues for i in self.j.info("apply", k).get("ids", [])}
+
+    def apply(self, key: str) -> None:
+        j, svc = self.j, self.svc
+        changes = svc.store.pending_changes(key)
+        landed = self.applied_this_run()
+        ready = [c for c in changes if not (c.payload or {}).get("needs")
+                 or any(i.startswith(c.payload["needs"]) for i in landed)]
+        held = [c.id for c in changes if c not in ready]
+        j.begin("apply", key, ids=[c.id for c in ready])
+        broken = None
+        try:
+            result = svc.writer.apply(self.save_dir(key), key, ready) if ready else []
+        except Exception as exc:
+            broken, result = f"{type(exc).__name__}: {exc}", []
+        if not isinstance(result, ApplyResult):
+            result = ApplyResult(list(result), {})
+        failed = dict(result.failed)
+        unproven = [c.id for c in ready if c.id not in result.applied and c.id not in failed]
+        if broken or unproven:
+            self.svc.game.close()
+            backup.restore(j.info("backup", key)["path"], self.save_dir(key))
+            failed = {c.id: failed.get(c.id, broken or "the writer could not prove this change") for c in ready}
+            applied = []
+            j.reset("guard_before", league=key)
+            self.protect(key, "before")
+        else:
+            applied = list(result.applied)
+        j.done("apply", key, ids=applied, failed=failed, held=held)
+        self.mark(key)
+        describe = getattr(svc.store, "describe", lambda cid: {})
+        for cid, error in sorted(failed.items()):
+            who = describe(cid) or {}
+            self.alert(f"apply:{cid}", step="apply", league=key, player_id=who.get("player_id"), name=who.get("name"),
+                       error=f"{who.get('name') or cid} was not written into the {key} save: {error}")
+        if held:
+            self.log(f"{key}: held until the destination save takes them: {held}")
+
+    def protect(self, key: str, when: str) -> None:
+        guard, stage = self.svc.guard, f"guard_{when}"
+        if guard is None or self.j.is_done(stage, key):
+            return
+        self.j.begin(stage, key)
+        close = None if self.cfg.write_with_game_open else self.svc.game.close
+        try:
+            report = guard.protect(self.save_dir(key), key, when, close)
+        except Exception as exc:
+            report = {"failed": [{"error": f"the roster guard broke on {key}: {type(exc).__name__}: {exc}"}]}
+        for n, item in enumerate(report.get("failed", [])):
+            self.alert(f"guard:{when}:{key}:{item.get('player_id') or n}", step="guard", league=key, **item)
+        counts = {k: (len(v) if isinstance(v, list) else v) for k, v in report.items()
+                  if k in ("restored", "released", "reseated", "moved", "defanged", "failed")}
+        self.j.done(stage, key, **counts)
+        if any(counts.values()):
+            self.log(f"{key} roster guard ({when}): {counts}")
+
+    def alert(self, key: str, **payload) -> None:
+        self.svc.events.emit("sim_failed", f"{self.step.key}:{key}", sim_id=self.step.key, resumable=True, **payload)
 
     def sim(self, key: str) -> None:
         j, game, step = self.j, self.svc.game, self.step
@@ -98,12 +151,16 @@ class Execution:
         out = self.svc.game.export_html()
         self.j.done("html", key, dir=str(out))
 
+    def mark(self, key: str) -> None:
+        info = self.j.info("apply", key)
+        if info.get("ids") and not info.get("marked"):
+            self.svc.store.mark_applied(key, info["ids"])
+        self.j.done("apply", key, marked=True)
+
     def record(self, key: str) -> None:
         if self.j.is_done("record", key):
             return
-        ids = self.j.info("apply", key).get("ids", [])
-        if ids:
-            self.svc.store.mark_applied(key, ids)
+        self.mark(key)
         self.j.done("record", key)
 
     def results(self) -> dict:
@@ -121,17 +178,15 @@ class Execution:
         plans = self.recover()
         if any(p == "fresh" for p in plans.values()) and not self.cfg.write_with_game_open:
             svc.game.close()
-        for key, plan in plans.items():
-            if plan == "fresh":
+        for key in reversed(step.leagues):
+            if plans[key] == "fresh":
                 self.prepare(key)
                 plans[key] = "sim"
-        hook = getattr(svc.season, "before_offseason", None)
         for key, plan in plans.items():
             if plan == "sim":
-                if step.kind == "offseason" and hook:
-                    hook(step, key, self.save_dir(key))
                 self.sim(key)
             if plan in ("sim", "record_only"):
+                self.protect(key, "after")
                 self.html(key)
         for key in step.leagues:
             self.record(key)

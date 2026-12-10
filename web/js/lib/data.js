@@ -7,9 +7,15 @@ async function tryFetch(path) {
   return res.json();
 }
 
+export function sampleAllowed(loc = globalThis.location) {
+  if (!loc) return false;
+  return ['localhost', '127.0.0.1'].includes(loc.hostname) || new URLSearchParams(loc.search).has('sample');
+}
+
 export function getJson(path) {
   if (!cache.has(path)) {
-    const pending = tryFetch(path).catch(() => tryFetch('sample/' + path));
+    const real = tryFetch(path);
+    const pending = sampleAllowed() ? real.catch(() => tryFetch('sample/' + path)) : real;
     cache.set(path, pending);
     pending.catch(() => cache.delete(path));
   }

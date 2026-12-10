@@ -9,7 +9,8 @@ Reads and edits FBPB3 `league.dat` saves. `LeagueDat.open(path)`, `.players`, `.
 
 - `records.py` finds player records, `ids.py` recovers player ids, `teams.py` finds rosters, lineups and depth charts.
 - Every id carries an `id_source`. Ids marked `inferred` were guessed from a gap and signing them is refused.
-- Depth and lineup writes on a 20-team save are refused unless inside `rehearsed_writes()`.
+- Depth and lineup writes on a 20-team save are refused unless inside `rehearsed_writes()`. `swap_identity()` trades
+  names, bio and ratings between two records without touching rosters, for that save.
 - `save()` writes a temp file, re-parses it, checks every value, then replaces the original (with a timestamped backup).
 
 ## cv/export
@@ -23,8 +24,9 @@ Player ids live in `<state_dir>/player_ids.json`. Full player pages go to friend
 
 ## cv/runner, cv/season, cv/store, cv/adapters
 
-`python engine/run.py daily` runs the journaled day: backup, apply pending changes, sim, save, HTML export, record,
-export, notify, publish. `cv/season` holds the rules on a plain universe dict, `cv/store` the key/value stores and
+`python engine/run.py daily` runs the journaled day: backup, roster guard, apply pending changes (destination leagues
+first), sim, save, roster guard, HTML export, record, export, notify, publish. Friends are found in the saves and the
+HTML by their FBPB3 id, never by name alone. `cv/season` holds the rules on a plain universe dict, `cv/store` the key/value stores and
 the REST gateway to the `cv2_*` tables, and `cv/adapters` connects them to the saves and the site (defaults in
 `cv/config.py`). `python engine/run.py watch` honours the admin switches in `cv2_settings`.
 
@@ -34,5 +36,7 @@ the REST gateway to the `cv2_*` tables, and `cv/adapters` connects them to the s
     python engine/tests/test_export_html.py
     python engine/tests/test_export_site.py
     python engine/tests/test_e2e_fake_game.py
+    python engine/tests/test_e2e_codec_saves.py
+    python engine/tests/test_adapter_savewriter.py
     python db/tests/run_engine.py
     CV_TEST_SAVE=path/to/league.dat python engine/tests/test_codec_parity.py

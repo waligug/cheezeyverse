@@ -46,7 +46,7 @@ function freshState(payload, data, seed) {
     sliders: Object.fromEntries(STYLES.map((s) => [s, Number(payload.sliders?.[s] || 0)])),
     slider_ranges: Object.fromEntries(STYLES.map((s) => [s, { lo: -1, hi: 1 }])),
     ratings, prev, week: null, last_focus: 'shooting', offers: tiers,
-    deals: [{ id: 1, card_id: card.id, title: card.title, body: card.body, options: card.options, deadline_sim_id: 41, answer: null, resolved: false }],
+    deals: [{ id: 1, card_id: card.id, title: card.title, body: card.body, options: card.options, deadline_seq: 41, answer: null, resolved: false }],
     college: college.slice(0, 3).map((t, i) => ({ id: i + 1, team: t.id, pitch: pitches[i % 3], status: 'offered' })),
     ledger: [{ id: 1, delta: 10, reason: 'sim', balance_after: 120 }],
   };
@@ -72,7 +72,7 @@ export function createDemo(data) {
   const me = () => ({
     profile: { display_name: 'Demo', is_admin: false },
     player: player(),
-    next_sim: { id: 41, status: 'scheduled', scheduled_at: nextAt() },
+    next_sim: { id: 41, seq: 40, status: 'scheduled', scheduled_at: nextAt() },
     declare_open: state.level === 'college',
     nodes: [...state.nodes],
     week: state.week,

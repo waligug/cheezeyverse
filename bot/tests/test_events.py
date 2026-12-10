@@ -98,6 +98,13 @@ def test_draft_events_are_queued_not_posted():
     assert "title" not in items[1]["embed"]
 
 
+def test_web_data_env_matches_the_engine():
+    from bot.config import Config
+    assert Config.from_env({"CV_WEB_DATA_DIR": "/srv/data"}).web_data == "/srv/data"
+    assert Config.from_env({"CV_WEB_DATA": "/old"}).web_data == "/old", "the old name still works"
+    assert Config.from_env({"CV_WEB_DATA_DIR": "/new", "CV_WEB_DATA": "/old"}).web_data == "/new"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

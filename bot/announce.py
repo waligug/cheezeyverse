@@ -70,8 +70,12 @@ class Announcer:
 
     def on_sim_failed(self, p, ev):
         boss = f"<@{self.cfg.commissioner_id}> " if self.cfg.commissioner_id else ""
-        body = embed(title="Sim failed", description=str(p.get("error", "unknown error"))[:1500], color=RED,
-                     fields=[("Step", p.get("step", "?"), True), ("Sim", p.get("sim_id", ev["id"]), True)])
+        fields = [("Step", p.get("step", "?"), True), ("Sim", p.get("sim_id", ev["id"]), True)]
+        if p.get("name"):
+            fields.append(("Player", p["name"], True))
+        if p.get("league"):
+            fields.append(("League", p["league"], True))
+        body = embed(title="Sim failed", description=str(p.get("error", "unknown error"))[:1500], color=RED, fields=fields)
         return [Post("ops", f"{boss}the sim broke.", body, [self.cfg.commissioner_id] if boss else [])]
 
     def on_recap(self, p, ev):

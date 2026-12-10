@@ -22,6 +22,11 @@ def test_tick_and_pause():
         assert remote.tick(config, lambda: ran.append(1), gw, log=lambda m: None) is True and ran == [1]
         assert gw.settings()["run_now_requested"] is False
         assert remote.watch(config, lambda: ran.append(2), once=True, gateway=gw, log=lambda m: None) == 0 and ran == [1]
+        gw.set_setting("run_now_requested", "2099-01-01T00:00:00+00:00")
+        assert remote.tick(config, lambda: 3, gw, log=lambda m: None) is False
+        assert gw.settings()["run_now_requested"], "a busy run leaves the request for the next poll"
+        assert remote.tick(config, lambda: 1, gw, log=lambda m: None) is True
+        assert gw.settings()["run_now_requested"] is False, "a run that happened, even a failed one, clears it"
 
 
 if __name__ == "__main__":
