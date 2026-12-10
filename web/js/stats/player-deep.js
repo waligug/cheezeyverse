@@ -14,7 +14,7 @@ const shortDate = (g) => (g.date ? MONTH[Number(g.date.slice(5, 7)) - 1] + ' ' +
 const TILES = [
   { key: 'ts', label: 'TS%', hint: 'Shooting, counting threes and free throws', f: pct1, scale: 100, suffix: '%' },
   { key: 'efg', label: 'eFG%', hint: 'FG% with threes worth more', f: pct1, scale: 100, suffix: '%' },
-  { key: 'usg', label: 'USG%', hint: 'Share of team plays he finishes', f: (v) => (v == null ? '-' : v.toFixed(1) + '%'), digits: 1 },
+  { key: 'usg', label: 'USG%', hint: 'Share of team plays used while on the floor', f: (v) => (v == null ? '-' : v.toFixed(1) + '%'), digits: 1 },
   { key: 'astTo', label: 'AST/TO', hint: 'Assists for every turnover', f: two, digits: 2 },
   { key: 'gmsc', label: 'Game score', hint: 'One number for a night. 10 is solid, 20 is great', f: one, digits: 1 },
   { key: 'per', label: 'PER', hint: 'FBPB3 efficiency rating, 15 is average', f: one, digits: 1 },
@@ -60,7 +60,7 @@ function shotProfile(row) {
   if (!total) return html`<p class="muted">No shots yet.</p>`;
   const share = (v) => Math.round((v / total) * 100) + '%';
   const parts = [{ key: 'two', value: twos, label: 'Twos' }, { key: 'three', value: threes, label: 'Threes' }, { key: 'ft', value: free, label: 'Free throws' }];
-  return html`<p class="adv-sub">Where his points come from</p>
+  return html`<p class="adv-sub">Where the points come from</p>
     ${raw(stackBar(parts, 'Points from twos ' + share(twos) + ', threes ' + share(threes) + ', free throws ' + share(free)))}
     <ul class="sb-legend">${parts.map((p) => html`<li><i class="sb-${p.key}"></i>${p.label} <b>${share(p.value)}</b></li>`)}</ul>`;
 }
@@ -135,7 +135,7 @@ function logShell(player, games, teams) {
   if (!games.length) return html`<p class="muted">No box scores yet this season.</p>`;
   const log = player.game_log;
   const highs = Object.entries(player.game_highs || {}).filter(([, h]) => h.season === log.season && h.level === log.level);
-  return html`<p class="adv-sub">${log.season} ${LEVELS[log.level]}, ${teams[player.team]?.nickname || ''} ${games.length} games</p>
+  return html`<p class="adv-sub">${log.season} ${LEVELS[log.level]}${teams[player.team] ? html`<span class="dotsep"></span>${teams[player.team].nickname}` : ''}<span class="dotsep"></span>${games.length} games</p>
     <div class="log-top"><div class="seg" role="radiogroup" aria-label="Stat to chart" id="log-stat">${LOG_STATS.map((s, i) => html`
       <button type="button" role="radio" aria-checked="${i === 0}" data-k="${s.key}" title="${s.long}">${s.label}</button>`)}</div></div>
     <div class="gc-wrap" id="log-chart"></div>

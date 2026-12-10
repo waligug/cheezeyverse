@@ -14,8 +14,21 @@ ARCHETYPE_FOCUS = {"sniper": "shooting", "midrange": "shooting", "microwave": "s
 POSITION_FOCUS = {"PG": "handles", "SG": "shooting", "SF": "finishing", "PF": "rebounding", "C": "post_d"}
 
 
-def default_focus(archetype, position):
-    return ARCHETYPE_FOCUS.get(archetype) or POSITION_FOCUS.get(position, "athleticism")
+def default_focus(archetype, position, archetype2=None):
+    return ARCHETYPE_FOCUS.get(archetype) or ARCHETYPE_FOCUS.get(archetype2) or POSITION_FOCUS.get(position, "athleticism")
+
+
+def focus_for(row):
+    return default_focus(row.get("archetype"), row.get("position"), row.get("archetype2"))
+
+
+def body_from_row(friend, row):
+    if friend.get("height_start") is None:
+        friend["height_start"] = row.get("height_in", friend.get("height"))
+    friend["height_target"] = row.get("height_target")
+    friend["growth"] = row.get("growth") or "unknown"
+    friend["archetype"], friend["archetype2"] = row.get("archetype"), row.get("archetype2")
+    return friend
 
 
 def friend_id(db_id):
@@ -37,15 +50,15 @@ def friend_from_row(row, seed="cv"):
     pid = friend_id(row["id"])
     ratings = {k: int(row["ratings"].get(k, 40)) for k in SKILLS}
     tendencies = {k: int(row["ratings"].get(k, DEFAULT_TENDENCY[k])) for k in TENDENCY_KEYS}
-    return {
+    return body_from_row({
         "id": pid, "db_id": row["id"], "name": full_name(row), "first": row["first_name"], "last": row["last_name"],
         "friend": True, "status": "pending", "level": "prep", "team": None, "age": 14, "class_year": 1,
         "pos": row["position"], "avatar": row.get("avatar") or {}, "height": row["height_in"], "weight": row["weight"], "jersey": row["jersey"],
         "ratings": ratings, "potentials": starting_potentials(ratings, pid, seed),
         "tendencies": dict(tendencies), "base_tendencies": dict(tendencies),
         "points": row.get("points", 0), "history": [], "nodes": [], "week": {}, "sliders": {},
-        "slot": None, "save": None, "last_focus": row.get("last_focus") or default_focus(row.get("archetype"), row["position"]),
-    }
+        "slot": None, "save": None, "last_focus": row.get("last_focus") or focus_for(row),
+    }, row)
 
 
 def sync_from_row(friend, row, week, season_sim_db_id=None):
@@ -61,7 +74,8 @@ def sync_from_row(friend, row, week, season_sim_db_id=None):
     friend["week"] = {"focus": focus, "challenge_pick": challenge}
     friend["college_pick"] = row.get("college_pick")
     if not friend.get("last_focus"):
-        friend["last_focus"] = row.get("last_focus") or default_focus(row.get("archetype"), row.get("position"))
+        friend["last_focus"] = row.get("last_focus") or focus_for(row)
+    body_from_row(friend, row)
     friend["declare_early"] = bool(row.get("declare_early"))
     if row.get("status") == "retired" and friend["status"] != "retired":
         friend["status"] = "retired"
@@ -76,7 +90,8 @@ def player_update(friend, respec_until=None):
     ratings = player_ratings(friend)
     update = {"ratings": ratings, "ratings_prev": friend.get("ratings_last") or ratings, "public_id": friend["id"],
               "last_focus": friend.get("last_focus"), "declare_early": bool(friend.get("declare_early")),
-              "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {}))}
+              "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {})),
+              "height_in": friend["height"]}
     if friend["status"] in ("active", "retired"):
         update["status"] = friend["status"]
     if friend.get("save") and friend["save"].get("fid") is not None:

@@ -26,7 +26,7 @@ function drawLog(sims) {
     columns: [
       { key: 'id', label: 'Sim', strong: true, render: (r) => '#' + r.id },
       { key: 'season', label: 'Season' }, { key: 'day', label: 'Day' },
-      { key: 'status', label: 'Status', left: true }, { key: 'games', label: 'Games', render: (r) => r.games ?? '-' },
+      { key: 'status', label: 'Status', left: true, render: (r) => String(r.status || '-').replace(/^./, (c) => c.toUpperCase()) }, { key: 'games', label: 'Games', render: (r) => r.games ?? '-' },
       { key: 'started', label: 'Started', extra: true, render: (r) => dateTime(r.started) },
       { key: 'finished', label: 'Finished', extra: true, render: (r) => dateTime(r.finished) },
       { key: 'note', label: 'Note', extra: true, left: true, sortable: false },

@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 
 from . import draft as draft_mod
+from . import height as height_mod
 from .constants import LEAGUE_YEARS
 from . import journal as jr
 from . import placement
@@ -31,9 +32,10 @@ class ProgressionConfig:
     tree: dict | None = None
     training: dict | None = None
     sliders: dict | None = None
+    height_per_inch: dict | None = None
 
     def fingerprint(self):
-        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "training", "sliders")}
+        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "training", "sliders", "height_per_inch")}
 
 
 def _live(uni, level=None):
@@ -117,16 +119,19 @@ def aging_giveback(player, cfg):
 
 def step_growth(uni, cfg):
     season = season_of(uni)
-    friends = 0
+    friends, grew = 0, {}
     for p in _live(uni):
         if p["friend"]:
+            inches = height_mod.grow(p, season, cfg.height_per_inch)
+            if inches:
+                grew[p["id"]] = inches
             if cfg.training:
                 apply_sim_training(p, cfg.training, cfg.sliders, sims=cfg.offseason_growth_sims)
             aging_giveback(p, cfg)
             friends += 1
         else:
             develop_ai(p, rng_for(cfg.seed, "grow", season, p["id"]))
-    return {"friends": friends}
+    return {"friends": friends, "grew": grew}
 
 
 def _fill_from_pool(uni, cfg, seats, tid, rng, target):

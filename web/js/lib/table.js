@@ -20,7 +20,7 @@ function compare(column, dir) {
 
 export function createTable(container, { columns, rows, sortKey = null, sortDir = 'desc', footRow = null, rowClass = null, caption = '' }) {
   const id = 'table-' + ++tableCount;
-  const state = { all: false, sortKey, sortDir };
+  const state = { all: matchMedia('(min-width: 900px)').matches, sortKey, sortDir };
   const hasExtra = columns.some((c) => c.extra);
 
   let draw = () => {

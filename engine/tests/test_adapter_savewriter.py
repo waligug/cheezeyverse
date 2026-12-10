@@ -81,6 +81,13 @@ def test_stamp_sync_vacate_round_trip():
         assert me.values["JumpShot"] == 68, "deltas land on top of what the game did"
         assert me.values["Handling"] == 46 and me.values["PotJumpShot"] == 68 and me.values["Fouling"] == 40
 
+        grow = Change("sync:p_1:h", "sync", {"pid": "p_1", "league": "prep", "team": "T01", "slot": stamp.payload["slot"],
+                                            "fid": seat_id, "name": "Marcus Cheezey-Jones", "dob": DOB, "height": 80,
+                                            "d_ratings": {"Blocking": 2}})
+        assert writer.apply(folder, "prep", [grow]).applied == [grow.id]
+        me = LeagueDat.open(folder / "league.dat").by_id[seat_id]
+        assert me.values["Height"] == 80 and me.values["JumpShot"] == 68, "a height sync writes the new height only"
+
         vacate = Change("vacate:p_1:prep", "vacate", {"pid": "p_1", "league": "prep", "slot": stamp.payload["slot"],
                                                       "fid": seat_id, "name": "Marcus Cheezey-Jones", "dob": DOB})
         writer.apply(folder, "prep", [vacate])

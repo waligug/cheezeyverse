@@ -107,6 +107,8 @@ class CodecSaveWriter:
             lg.set(player, name, clamp(player.values[name] + delta, 1, 125))
         for name, delta in p.get("d_tendencies", {}).items():
             lg.set(player, name, clamp(player.values[name] + delta, 0, 100))
+        if "height" in p:
+            lg.set(player, "Height", p["height"])
         lift_potentials(lg, player)
 
     def _vacate(self, lg, league, p):
@@ -149,5 +151,9 @@ class CodecSaveWriter:
                        if player.values[k] != (clamp(v, 1, 125) if k in SKILLS else v)}
                 if bad or player.dob != p["dob"]:
                     raise CodecError(f"{p['name']} did not read back as written: {bad or player.dob}")
+            elif change.kind == "sync" and "height" in p:
+                player = locate(lg, p.get("fid"), p["name"], p.get("dob"))
+                if player.values["Height"] != p["height"]:
+                    raise CodecError(f"{p['name']} height did not read back as written: {player.values['Height']}")
             elif change.kind == "vacate":
                 locate(lg, p.get("fid"), p["slot"]["name"], p["slot"]["dob"])

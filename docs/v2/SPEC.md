@@ -150,7 +150,14 @@ and news writes idempotent. Settings `sims_paused` and `run_now_requested` are t
 `python engine/run.py watch` honours them. `cv2_sims` gets one row per sim, and the next one is scheduled
 at 19:00 the day after a run. The universe (AI players included) lives in the kv table; user-facing rows
 (ratings, level, team, points, offers, deals, results, draft, news) are synced to the typed tables.
-`db/tests/run_engine.py` checks this against real Postgres. `cv2_sims.seq` is the engine's running sim number; a choice card's
+`db/tests/run_engine.py` checks this against real Postgres.
+
+Player body: `cv2_create_player` takes `height_in` 62..88 for every position (setting `height_range`; the old
+per-position `position_heights` setting is gone), `height_target` (dream height, 66..88 from `height_target_range`,
+never below `height_in`), `growth` (`giants|normal|short|unknown`, setting `growth_types`, `unknown` when not sent) and
+`archetype2` (null, or an id from the `archetype_ids` setting that `seed_tree.py` copies from `game/archetypes.json`,
+different from `archetype`). All three are columns on `cv2_players`, readable like `archetype` and returned by `cv2_me`.
+`height_in` is the current height: the engine writes it back after the save grows the player. `cv2_sims.seq` is the engine's running sim number; a choice card's
 `deadline_seq` is the last sim it can still be answered before, and `cv2_answer_card` compares the two.
 
 ## Published site data (`web/data/`)
@@ -202,6 +209,16 @@ read/write), `cv/export` (site JSON), `cv/store` (kv stores and the REST gateway
 Supabase keys). Daily sequence: backup, roster guard, apply pending changes to the saves (destination
 leagues first), sim, save, roster guard, HTML export, record (ingest results, pay points, challenges, cards,
 offseason when due), export site data, notify the bot, build and publish the site.
+
+Height growth (`cv/season/height.py`, run inside the offseason `growth` step): the final height is `height_target`
+plus an offset rolled once from the player id (giants 0..+2, normal -1..+1, short -2..+1, unknown -2..+2), clamped
+62..90 and kept in `height_plan` on the friend. The gap from the starting height grows 40%, 30%, 15% after prep years
+1, 2, 3 and the last 15% after college year 1, rounded on the running total so the last step lands exactly on the final
+height. Never shrinks. A friend first seen past prep year 1 only gets the steps still ahead of him (their shares, not
+the whole gap). Each step is recorded in `height_plan.done`, so a re-run grows nothing. Every inch nudges ratings by
+`game/creator.json` `height_per_inch`, through the same fractional accumulator as training. The new height goes to
+FBPB3 as `height` on a `sync` change (written and read back by the save writer) and to `cv2_players.height_in`.
+`archetype2` only backs up `archetype` when picking the default training focus.
 
 Driver rules (`cv/driver`, details in `engine/SERVERPC.md`): a multi-day sim (SIM PRESEASON, SIM MONTH, SIM TO
 PLAYOFFS) is finished only when the button at (910,651) no longer reads STOP SIMMING, the date box has been still

@@ -68,3 +68,8 @@ export function rankMark(n, cls = 'rank-n') {
 export function ovrTier(v) {
   return v >= 80 ? 'gold' : v >= 70 ? 'silver' : v >= 60 ? 'bronze' : 'plain';
 }
+
+export function honor(text) {
+  const m = /^(.*\S)\s+x(\d+)$/i.exec(String(text));
+  return m ? m[2] + 'x ' + m[1] : String(text);
+}

@@ -14,7 +14,7 @@ def literal(obj):
     return f"{TAG}{text}{TAG}::jsonb"
 
 
-def build_sql(tree, training=None):
+def build_sql(tree, training=None, archetypes=None):
     nodes = [dict(n, kind=n.get("kind", "node")) for n in tree.get("nodes", [])]
     have = {n["id"] for n in nodes}
     for sig in tree.get("signatures", []):
@@ -59,6 +59,8 @@ update public.cv2_tree_nodes set active = false where id not in (select id from 
         settings["prestige"] = tree["prestige"]
     if training:
         settings["focus_ids"] = [f["id"] for f in training.get("focuses", [])]
+    if archetypes:
+        settings["archetype_ids"] = [a["id"] for a in archetypes.get("archetypes", [])]
     for key, value in settings.items():
         out.append(f"""insert into public.cv2_settings (key, value) values ('{key}', {literal(value)})
 on conflict (key) do update set value = excluded.value, updated_at = now();""")
@@ -72,7 +74,9 @@ def main():
     tree = json.loads(src.read_text(encoding="utf-8"))
     training_path = src.parent / "training.json"
     training = json.loads(training_path.read_text(encoding="utf-8")) if training_path.exists() else None
-    dest.write_text(build_sql(tree, training), encoding="utf-8")
+    archetypes_path = ROOT / "game" / "archetypes.json"
+    archetypes = json.loads(archetypes_path.read_text(encoding="utf-8")) if archetypes_path.exists() else None
+    dest.write_text(build_sql(tree, training, archetypes), encoding="utf-8")
     print(f"wrote {dest} ({len(tree.get('nodes', []))} nodes)")
 
 

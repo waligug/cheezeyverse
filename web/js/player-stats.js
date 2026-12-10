@@ -48,7 +48,7 @@ const BEST = [
   { key: 'ast', label: 'Assists', icon: 'pass' },
   { key: 'stl', label: 'Steals', icon: 'steal' },
   { key: 'blk', label: 'Blocks', icon: 'block' },
-  { key: 'tpm', label: 'Threes made', icon: 'three' },
+  { key: 'tpm', label: 'Threes', icon: 'three' },
   { key: 'fg_pct', label: 'FG%', icon: 'target', pct: true, min: 'fga' },
   { key: 'mpg', label: 'Minutes', icon: 'battery' },
 ];
@@ -71,12 +71,12 @@ export function bestsHtml(seasons, sel, mode, teams) {
     }
     const v = picked[b.key];
     const rank = pool.filter((r) => r[b.key] > v).length + 1;
-    const high = v != null && rank === 1;
+    const high = v != null && rank === 1 && pool.length > 1;
     return html`<li class="best lv-${picked.level} ${high ? 'is-high' : ''}"><span class="best-ic"><img src="${iconUrl(b.icon)}" alt="" width="20" height="20"></span>
       <span class="best-label">${b.label}</span><b class="best-val num">${fmt(v)}</b>
-      <span class="best-when">${v == null ? '' : high ? (pool.length > 1 ? html`<span class="best-flag">Career high</span>` : 'First season') : html`Best ${fmt(top[b.key])} in ${shortSeason(top)}`}</span></li>`;
+      <span class="best-when">${v == null || pool.length < 2 ? '' : high ? html`<span class="best-flag">Career high</span>` : html`Best ${fmt(top[b.key])} in ${shortSeason(top)}`}</span></li>`;
   });
-  const title = picked ? 'This season vs your best' : 'Career highs';
+  const title = picked ? (seasons.length > 1 ? 'This season vs career best' : 'This season') : 'Career highs';
   const note = picked ? (mode === 'tot' ? 'Season totals' : 'Per game') + ', ' + seasonLabel(seasons[sel], teams) : (mode === 'tot' ? 'Best season totals' : 'Best season averages');
   return html`<div class="panel-title"><h2 id="h-best">${title}</h2><span class="muted">${note}</span></div><ul class="bests">${cards}</ul>`;
 }

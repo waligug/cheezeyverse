@@ -32,8 +32,10 @@ function standingsView(host, standings, teams) {
 
 function gameRow(game, league, teams) {
   const final = game.status === 'final';
-  const inner = html`<span>${teamName(teams, game.away)} <span class="at">at</span> ${teamName(teams, game.home)}</span>
-    <span class="sc num">${final ? game.away_score + '-' + game.home_score : 'Upcoming'}</span>`;
+  const won = (side) => final && game[side + '_score'] > game[(side === 'home' ? 'away' : 'home') + '_score'];
+  const side = (s) => (won(s) ? html`<b>${teamName(teams, game[s])}</b>` : teamName(teams, game[s]));
+  const inner = html`<span>${side('away')} <span class="at">at</span> ${side('home')}</span>
+    <span class="sc num">${final ? game.away_score + '-' + game.home_score : ''}</span>`;
   return game.has_box
     ? html`<a class="game-row" href="leagues.html?league=${league}&game=${game.id}">${inner}</a>`
     : html`<div class="game-row">${inner}</div>`;
@@ -44,7 +46,7 @@ function scheduleView(host, schedule, league, teams) {
   const open = (d) => schedule.games.some((g) => g.day === d && g.status !== 'final');
   const days = [...all.filter(open).sort((a, b) => a - b), ...all.filter((d) => !open(d)).sort((a, b) => b - a)];
   if (!days.length) return mount(host, html`<div class="panel empty">No games on the schedule yet.</div>`);
-  mount(host, html`<div class="panel"><p class="muted" style="font-size:.85rem">Tap a score to open the box score.</p>${days.map((day) => html`
+  mount(host, html`<div class="panel">${schedule.games.some((g) => g.has_box) ? html`<p class="muted sched-hint">Tap a blue score to open the box score.</p>` : ''}${days.map((day) => html`
     <p class="caption day-label">Day ${day}${open(day) ? ', coming up' : ''}</p>
     <div class="game-list">${schedule.games.filter((g) => g.day === day).map((g) => gameRow(g, league, teams))}</div>`)}</div>`);
 }
@@ -60,7 +62,7 @@ function leadersView(host, leaders, teams, friends) {
       columns: [
         { key: 'name', label: 'Player', render: (r) => html`${rankMark(r.rank)}${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
         { key: 'team', label: 'Team', left: true, render: (r) => teams[r.team]?.abbrev || r.team },
-        { key: 'value', label: cat.label.slice(0, 3).toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
+        { key: 'value', label: ({ pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'STL', blk: 'BLK', tpm: '3PM', fg_pct: 'FG%' })[cat.key] || cat.key.toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
       ],
     });
   }
@@ -73,7 +75,7 @@ function boxTable(host, rows, label) {
   createTable(host, {
     caption: label, rows, footRow: foot, rowClass: (r) => (r.friend ? 'mine' : ''),
     columns: [
-      { key: 'name', label: 'Player', sortable: false, render: (r) => r.player_id !== undefined && r.pos ? html`${playerLink(r.player_id, r.name, r.friend)} <span class="muted">${r.pos}</span>` : r.name },
+      { key: 'name', label: 'Player', sortable: false, render: (r) => r.player_id !== undefined && r.pos ? html`${playerLink(r.player_id, r.name)} <span class="muted">${r.pos}</span>${r.friend ? html` <span class="badge friend">Friend</span>` : ''}` : r.name },
       { key: 'min', label: 'Min', sortable: false }, { key: 'pts', label: 'Pts', sortable: false, strong: true },
       { key: 'reb', label: 'Reb', sortable: false }, { key: 'ast', label: 'Ast', sortable: false },
       { key: 'stl', label: 'Stl', sortable: false, extra: true }, { key: 'blk', label: 'Blk', sortable: false, extra: true },

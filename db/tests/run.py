@@ -76,6 +76,7 @@ def good_payload(**over):
     ratings = {k: 50 for k in ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness",
                "PostDefense", "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping", "Strength", "Stamina"]}
     p = {"first_name": "Marcus", "last_name": "Cheezey-Jones", "jersey": 7, "position": "SG", "height_in": 76,
+         "height_target": 86, "growth": "normal", "archetype2": "slasher",
          "weight": 190, "build": "wing", "avatar": {"skin": 2}, "answers": {"q1": "a"}, "archetype": "sharpshooter",
          "ratings": ratings, "sliders": {"threes": 1, "physical": -1}}
     p.update(over)
@@ -184,6 +185,8 @@ def run_tests(conn, fixture):
     p = call(conn, "cv2_create_player", good_payload())
     check("create_player happy path", p["first_name"] == "Marcus" and p["status"] == "pending" and p["level"] == "prep" and p["slider_ranges"]["threes"] == {"lo": -1, "hi": 1})
     check("create_player normalizes sliders", p["sliders"]["threes"] == 1 and p["sliders"]["pass_first"] == 0)
+    check("create_player stores dream height, growth and second archetype",
+          (p["height_in"], p["height_target"], p["growth"], p["archetype2"]) == (76, 86, "normal", "slasher"), str(p))
     expect_error(conn, "second player refused", "already have a player", "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(good_payload())])
 
     as_user(conn, bob, {"user_name": "bob"})
@@ -195,8 +198,17 @@ def run_tests(conn, fixture):
         ("jersey 100", "Jersey", good_payload(jersey=100)),
         ("jersey -1", "Jersey", good_payload(jersey=-1)),
         ("bad position", "Position", good_payload(position="XX")),
-        ("too tall for PG", "Height", good_payload(position="PG", height_in=90)),
-        ("too short for C", "Height", good_payload(position="C", height_in=70)),
+        ("height over 88", "Height", good_payload(position="PG", height_in=89, height_target=88)),
+        ("height under 62", "Height", good_payload(position="C", height_in=61, height_target=70)),
+        ("missing dream height", "Dream height", {k: v for k, v in good_payload().items() if k != "height_target"}),
+        ("dream height over 88", "Dream height", good_payload(height_target=89)),
+        ("dream height under 66", "Dream height", good_payload(height_in=62, height_target=65)),
+        ("dream height below height now", "shorter than your height", good_payload(height_in=80, height_target=78)),
+        ("bad growth", "Growth must be", good_payload(growth="huge")),
+        ("growth that is not text", "Growth must be", good_payload(growth=3)),
+        ("archetype2 same as primary", "different from the first", good_payload(archetype="sniper", archetype2="sniper")),
+        ("unknown archetype2", "Second archetype", good_payload(archetype2="dunk_god")),
+        ("archetype2 with odd characters", "Second archetype", good_payload(archetype2="Sniper!")),
         ("rating too high", "JumpShot", good_payload(ratings={**good_payload()["ratings"], "JumpShot": 95})),
         ("rating missing", "Stamina", good_payload(ratings={k: v for k, v in good_payload()["ratings"].items() if k != "Stamina"})),
         ("rating total too high", "add up", good_payload(ratings={k: 70 for k in good_payload()["ratings"]})),
@@ -212,6 +224,21 @@ def run_tests(conn, fixture):
     for name, needle, payload in bad:
         expect_error(conn, f"create_player refuses {name}", needle, "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(payload)])
     check("refused creates leave no rows", conn.execute("select count(*) from cv2_players where profile_id = %s", [bob]).fetchone()[0] == 0)
+    body_cases = [
+        ("tall guard", good_payload(position="PG", height_in=84, height_target=88, growth="giants", archetype="sniper", archetype2="floor_general"),
+         (84, 88, "giants", "floor_general")),
+        ("short center", good_payload(position="C", height_in=64, height_target=68, growth="short", archetype="post", archetype2=None),
+         (64, 68, "short", None)),
+        ("no growth sent", {k: v for k, v in good_payload(height_in=62, height_target=66).items() if k != "growth"},
+         (62, 66, "unknown", "slasher")),
+    ]
+    for name, payload, want in body_cases:
+        made = call(conn, "cv2_create_player", payload)
+        got = (made["height_in"], made["height_target"], made["growth"], made["archetype2"])
+        check(f"create_player accepts {name}", got == want, str(got))
+        as_admin(conn)
+        conn.execute("delete from cv2_players where id = %s", [made["id"]])
+        as_user(conn, bob, {"user_name": "bob"})
     as_admin(conn)
     conn.execute("set role anon")
     try:
@@ -371,6 +398,8 @@ def run_tests(conn, fixture):
 
     check("cv2_me returns player and next sim", me["player"]["id"] == p["id"] and me["next_sim"]["id"] == sim and len(me["ledger"]) > 0)
     check("cv2_me returns last_focus, ratings_prev, public_id", all(k in me["player"] for k in ("last_focus", "ratings_prev", "public_id")), str(list(me["player"])))
+    check("cv2_me returns dream height, growth and second archetype",
+          (me["player"]["height_target"], me["player"]["growth"], me["player"]["archetype2"]) == (86, "normal", "slasher"), str(me["player"]))
 
     as_admin(conn)
     conn.execute("update cv2_players set public_id = 'p_abcd1234', last_focus = 'shooting', ratings_prev = %s where id = %s",

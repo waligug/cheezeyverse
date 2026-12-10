@@ -2,7 +2,7 @@ import { getJson, loadUniverse, param, setParams } from './lib/data.js';
 import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
-import { levelBadge, oneDecimal } from './lib/format.js';
+import { honor, levelBadge, oneDecimal } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
@@ -75,7 +75,7 @@ function plaque(m, i) {
         <p class="pl-meta">${[m.pos, m.years].filter(Boolean).join(' · ')}</p>
         ${m.teams?.length ? html`<div class="pl-teams">${teamDots(m.teams)}</div>` : ''}
         ${line.length ? html`<dl class="pl-line">${line.map(([k, v]) => html`<div><dt>${k}</dt><dd>${oneDecimal(v)}</dd></div>`)}</dl>` : ''}
-        ${m.honors?.length ? html`<ul class="pl-honors">${m.honors.slice(0, 3).map((h) => html`<li>${h}</li>`)}</ul>` : ''}
+        ${m.honors?.length ? html`<ul class="pl-honors">${m.honors.slice(0, 3).map((h) => html`<li>${honor(h)}</li>`)}</ul>` : ''}
         <button type="button" class="flip" aria-expanded="false">Read the story</button>
       </div>
       <div class="face back" aria-hidden="true">

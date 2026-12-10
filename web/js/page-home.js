@@ -3,7 +3,7 @@ import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell, openSearch } from './lib/shell.js';
 import { startCountdown } from './lib/countdown.js';
 import { renderTabs } from './lib/tabs.js';
-import { LEVELS, levelBadge, oneDecimal, plural, rankMark } from './lib/format.js';
+import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark } from './lib/format.js';
 import { mountAvatar } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
@@ -166,7 +166,7 @@ function teasers(draft, records) {
     ${hof ? html`<a class="h-tease h-hof rise" ${rise(10)} href="records.html?tab=hof">
       <p class="caption">Hall of Fame class of ${hof.class}</p><h3>${hof.name}</h3>
       ${hof.blurb ? html`<p class="h-quote">${hof.blurb}</p>` : ''}
-      ${hof.honors?.length ? html`<ul class="h-honors">${hof.honors.slice(0, 3).map((x) => html`<li>${x}</li>`)}</ul>` : ''}
+      ${hof.honors?.length ? html`<ul class="h-honors">${hof.honors.slice(0, 3).map((x) => html`<li>${honor(x)}</li>`)}</ul>` : ''}
       <span class="h-go">Visit the wall ${ARROW}</span></a>` : ''}
     ${rec ? html`<a class="h-tease h-rec rise" ${rise(11)} href="records.html?tab=season">
       <p class="caption">${rec.label}</p><p class="h-rec-val num">${rec.value}</p><p class="h-rec-who">${rec.name}, ${rec.season}</p>

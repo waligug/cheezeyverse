@@ -32,6 +32,10 @@ Slider ranges: `cv2_players.slider_ranges` holds `{lo, hi}` per style, starting 
 `cv2_respec` both use it. Respec refunds and removes path, specialty and signature nodes (anything that is not a plain
 core node) and keeps core nodes.
 
+Player body columns: `height_target`, `growth` and `archetype2` come from `cv2_create_player`; `height_in` starts as the
+height picked on the join page and the engine keeps it current as the player grows. The `archetype_ids` setting comes from
+`game/archetypes.json` through `seed_tree.py`, so re-run step 4 when that file changes.
+
 Engine-filled player columns: `ratings_prev` (ratings at the previous sim), `public_id` (the site id, `p_xxxxxxxx`) and
 `last_focus`. `declare_early` is set by the player through `cv2_declare_early(declare_flag)`, only for college players
 while the next scheduled sim is the offseason sim. The engine reads it into `uni["declares"]` and clears it in the offseason.

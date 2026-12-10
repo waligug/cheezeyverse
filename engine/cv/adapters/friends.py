@@ -92,6 +92,8 @@ def deltas(friend):
         diff = {k: v - saved[part].get(k, 0) for k, v in friend.get(part, {}).items() if v != saved[part].get(k, 0)}
         if diff:
             out[part] = diff
+    if saved.get("height") is not None and friend.get("height") != saved["height"]:
+        out["height"] = friend["height"]
     return out
 
 
@@ -141,7 +143,7 @@ def changes_for(uni, league, problems=None):
             if diff:
                 payload = {"pid": friend["id"], "league": league, "team": friend["team"], "slot": saved["slot"],
                            "fid": saved.get("fid"), "name": saved.get("name") or friend["name"], "dob": saved.get("dob"),
-                           **{f"d_{k}": v for k, v in diff.items()}}
+                           **{("height" if k == "height" else f"d_{k}"): v for k, v in diff.items()}}
                 out.append(("sync", f"sync:{friend['id']}:{_hash(diff)}", payload))
     return [Change(cid, kind, payload) for kind, cid, payload in out]
 
@@ -158,12 +160,14 @@ def finish_change(uni, change_kind, payload):
         friend["save"] = {"league": league, "team": payload["team"], "slot": payload["slot"],
                           "fid": payload["slot"].get("fid"), "name": payload["name"], "dob": payload["dob"],
                           "synced": {"ratings": dict(payload["ratings"]), "potentials": dict(payload["potentials"]),
-                                     "tendencies": dict(payload["tendencies"])}}
+                                     "tendencies": dict(payload["tendencies"]), "height": payload["height"]}}
     elif change_kind == "sync":
         synced = friend["save"]["synced"]
         for part in ("ratings", "potentials", "tendencies"):
             for key, delta in payload.get(f"d_{part}", {}).items():
                 synced[part][key] = synced[part].get(key, 0) + delta
+        if "height" in payload:
+            synced["height"] = payload["height"]
     elif change_kind == "vacate":
         seat = payload["slot"]
         for slot in uni["slots"].get(league, {}).get(seat["team"], []):

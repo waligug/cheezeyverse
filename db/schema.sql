@@ -105,6 +105,15 @@ alter table public.cv2_players add column if not exists ratings_prev jsonb not n
 alter table public.cv2_players add column if not exists public_id text;
 alter table public.cv2_players add column if not exists last_focus text;
 alter table public.cv2_players add column if not exists declare_early boolean not null default false;
+alter table public.cv2_players add column if not exists height_target int;
+alter table public.cv2_players add column if not exists growth text;
+alter table public.cv2_players add column if not exists archetype2 text;
+alter table public.cv2_players drop constraint if exists cv2_players_growth_check;
+alter table public.cv2_players add constraint cv2_players_growth_check
+  check (growth is null or growth in ('giants','normal','short','unknown'));
+alter table public.cv2_players drop constraint if exists cv2_players_height_target_check;
+alter table public.cv2_players add constraint cv2_players_height_target_check
+  check (height_target is null or height_target between 62 and 90);
 
 create table if not exists public.cv2_challenge_offers (
   sim_id bigint not null references public.cv2_sims(id) on delete cascade,
@@ -233,7 +242,9 @@ insert into public.cv2_settings (key, value) values
   ('tendency_keys', '["3pUsage","Fouling"]'),
   ('slider_styles', '["threes","attack_rim","post_up","pass_first","crash_boards","gamble_defense","physical"]'),
   ('prep_bounds', '{"min":20,"max":80,"total_max":900}'),
-  ('position_heights', '{"PG":[68,78],"SG":[70,80],"SF":[74,82],"PF":[76,84],"C":[79,88]}'),
+  ('height_range', '[62,88]'),
+  ('height_target_range', '[66,88]'),
+  ('growth_types', '["giants","normal","short","unknown"]'),
   ('weight_range', '[120,320]'),
   ('slider_base_range', '1'),
   ('slider_max_range', '2'),
@@ -241,3 +252,4 @@ insert into public.cv2_settings (key, value) values
   ('respec_cost', '{"college":40,"pro":80}'),
   ('prestige', '{"per_points_spent":0.05,"max":6}')
 on conflict (key) do nothing;
+delete from public.cv2_settings where key = 'position_heights';

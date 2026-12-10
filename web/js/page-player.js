@@ -84,7 +84,7 @@ function hero(player, team, teams, latest, career) {
   return html`
   <section class="pcard lv-${player.level}" style="--team:${team?.color || 'var(--sky-4)'}" aria-label="${player.name} player card">
     <div class="pcard-stage" id="stage">
-      <span class="pcard-corner">${(LEVELS[player.level] || '').toUpperCase()}${player.number != null ? html` <b>#${player.number}</b>` : ''}</span>
+      ${player.number != null ? html`<span class="pcard-corner"><b>#${player.number}</b></span>` : ''}
       <div class="court" aria-hidden="true"></div>
       <button type="button" class="sprite" id="sprite" aria-label="Make ${player.name} dribble">
         <span class="sprite-body" id="avatar"></span>

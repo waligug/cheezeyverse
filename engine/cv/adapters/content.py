@@ -25,5 +25,6 @@ def load_content(repo=REPO):
         "training": training.load_training(_json(game / "training.json")),
         "sliders": training.load_sliders(_json(game / "sliders.json")),
         "templates": load_templates(repo),
+        "height_per_inch": _json(game / "creator.json").get("height_per_inch", {}) if (game / "creator.json").exists() else {},
         "college_pitches": _json(content / "college_pitches.json") if (content / "college_pitches.json").exists() else {},
     }

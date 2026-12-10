@@ -3,7 +3,7 @@ import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
-import { height, oneDecimal, ratingLabel, teamName } from './lib/format.js';
+import { height, oneDecimal, rankMark, ratingLabel, teamName } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
 import { meter } from './charts/mini.js';
 
@@ -32,7 +32,7 @@ function drawer(r, extra) {
   return html`<div class="pr-drawer-inner">
     ${extra || ''}
     ${s ? html`<section><h4>Last season</h4>${tiles([['GP', s.gp], ['PTS', oneDecimal(s.pts)], ['REB', oneDecimal(s.reb)], ['AST', oneDecimal(s.ast)], ['FG%', pctText(s.fg_pct)], ['3P%', pctText(s.tp_pct)]])}</section>` : ''}
-    ${c ? html`<section><h4>Combine</h4>${tiles([['Height', height(r.height)], ['Wingspan', height(c.wingspan)], ['Vertical', c.vertical + '"'], ['Sprint', c.sprint + 's'], ['Agility', c.lane_agility + 's'], ['Bench', c.bench + ' reps']])}</section>` : ''}
+    ${c ? html`<section><h4>Combine</h4>${tiles([['Height', height(r.height)], ['Wingspan', height(c.wingspan)], ['Vertical', c.vertical + '"'], ['Sprint', two(c.sprint) + 's'], ['Agility', two(c.lane_agility) + 's'], ['Bench', c.bench + ' reps']])}</section>` : ''}
     ${r.ratings ? html`<section><h4>Ratings snapshot</h4><ul class="snap">${Object.entries(r.ratings).map(([k, v]) => html`<li><span>${ratingLabel(k)}</span>${meter(v, { label: ratingLabel(k), text: String(v) })}<b>${v}</b></li>`)}</ul></section>` : ''}
     ${r.blurb || r.note ? html`<section class="scout"><h4>Scout says</h4><p>${r.blurb || r.note}${r.blurb && r.note ? html` <span class="muted">${r.note}</span>` : ''}</p></section>` : ''}
   </div>`;
@@ -63,7 +63,7 @@ function stars(n) {
 
 const VIEWS = {
   board: (d) => ({ title: 'Big board', note: 'College players ranked by the scouts.', rows: d.big_board, render: (r, i) => row(r, i, {
-    lead: html`<span class="pr-rank">${r.rank}</span>`, sub: html`${r.pos} <span class="dotsep"></span> ${height(r.height)} <span class="dotsep"></span> ${school(r.from)}`,
+    lead: rankMark(r.rank, 'pr-rank'), sub: html`${r.pos} <span class="dotsep"></span> ${height(r.height)} <span class="dotsep"></span> ${school(r.from)}`,
     side: gradeChip(r.grade), cls: 'lv-college' }) }),
   results: (d) => ({ title: 'Draft results, season ' + d.results_season, note: 'Who went where.', rows: d.results, render: (r, i) => row(r, i, {
     lead: html`<span class="pr-pick"><small>R${r.round}</small>${r.pick}</span>`, sub: html`${r.pos} <span class="dotsep"></span> to ${teamName(teams, r.team)}`,
@@ -85,13 +85,15 @@ function showList(view, data, id) {
   });
 }
 
+const two = (v) => (v == null ? '-' : Number(v).toFixed(2));
+
 function showCombine(view, draft) {
   mount(view, html`<div class="list-head"><h2>Combine</h2><span class="muted">Measured at the combine. Tap a header to sort.</span></div>
     <section class="panel flush"><div id="dt"></div></section>`);
   createTable(document.getElementById('dt'), { caption: 'Combine', rows: draft.combine, sortKey: 'rank', sortDir: 'asc', columns: [
     { key: 'name', label: 'Prospect', left: true, render: nameOf }, { key: 'height', label: 'Height', render: (r) => height(r.height) },
     { key: 'wingspan', label: 'Wingspan', render: (r) => height(r.wingspan) }, { key: 'vertical', label: 'Vert (in)' },
-    { key: 'sprint', label: 'Sprint (s)' }, { key: 'lane_agility', label: 'Agility (s)' }, { key: 'bench', label: 'Bench' },
+    { key: 'sprint', label: 'Sprint (s)', render: (r) => two(r.sprint) }, { key: 'lane_agility', label: 'Agility (s)', render: (r) => two(r.lane_agility) }, { key: 'bench', label: 'Bench' },
   ] });
 }
 

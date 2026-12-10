@@ -26,6 +26,7 @@ BIN, DB, PORT, RESULTS, check, start_cluster = run.BIN, run.DB, run.PORT, run.RE
 
 import gateway_contract  # noqa: E402
 from cv.store import HttpRest, RestGateway, SupabaseStore  # noqa: E402
+from cv.store import rows as player_rows  # noqa: E402
 
 
 class Reply:
@@ -194,6 +195,17 @@ def run_tests(conn):
     gw.update_players({a: {"ratings_prev": {"JumpShot": 54}, "public_id": "p_" + a.replace("-", "")[:8], "last_focus": "shooting", "declare_early": False}})
     row = conn.execute("select ratings_prev->>'JumpShot', public_id, last_focus, declare_early from cv2_players where id = %s", [a]).fetchone()
     check("engine fills ratings_prev, public_id, last_focus", row == ("54", "p_" + a.replace("-", "")[:8], "shooting", False), str(row))
+    conn.execute("update cv2_players set height_target = 82, growth = 'giants', archetype2 = 'post' where id = %s", [b])
+    live = {r["id"]: r for r in gw.live_players()}
+    friend = player_rows.friend_from_row(live[b])
+    check("engine reads dream height, growth and second archetype", (friend["height_start"], friend["height_target"],
+          friend["growth"], friend["archetype2"]) == (76, 82, "giants", "post"), str(friend))
+    friend.update(height=79, status="active", level="prep")
+    gw.update_players({b: player_rows.player_update(friend)})
+    row = conn.execute("select height_in, height_target from cv2_players where id = %s", [b]).fetchone()
+    check("engine writes the grown height to the player row", row == (79, 82), str(row))
+    player_rows.sync_from_row(friend, dict(live[b], height_in=79), None)
+    check("a later pull keeps the starting height", friend["height_start"] == 76)
     bal = conn.execute("select balance_after from cv2_point_ledger where player_id = %s order by id", [a]).fetchall()
     check("ledger balances recorded", [r[0] for r in bal] == [17, 0], str(bal))
 

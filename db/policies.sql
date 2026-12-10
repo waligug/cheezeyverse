@@ -18,8 +18,8 @@ grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
 
 grant select (id, display_name, avatar_url) on public.cv2_profiles to anon, authenticated;
-grant select (id, profile_id, first_name, last_name, jersey, position, height_in, weight, build, avatar, archetype,
-  level, status, team, game_player_id, path, specialty, signature, college_pick, public_id, created_at)
+grant select (id, profile_id, first_name, last_name, jersey, position, height_in, height_target, growth, weight, build,
+  avatar, archetype, archetype2, level, status, team, game_player_id, path, specialty, signature, college_pick, public_id, created_at)
   on public.cv2_players to anon, authenticated;
 grant select on public.cv2_tree_meta, public.cv2_tree_nodes, public.cv2_player_nodes, public.cv2_sims, public.cv2_settings,
   public.cv2_draft_board, public.cv2_draft_picks, public.cv2_news, public.cv2_challenge_results

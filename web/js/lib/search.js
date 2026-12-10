@@ -1,6 +1,8 @@
 import { getJson, loadUniverse } from './data.js';
-import { html, mount } from './dom.js';
+import { html, mount, raw } from './dom.js';
 import { LEVELS } from './format.js';
+
+const GO = raw('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 
 const PAGES = [
   ['Standings', 'leagues.html', 'Every league table', 'standings table leagues'],
@@ -44,7 +46,7 @@ async function loadItems() {
 
 function row(it, i) {
   return html`<li role="option" id="sr-${i}" aria-selected="${i === active}"><a href="${it.href}" tabindex="-1" class="sr-row ${it.level ? 'lv-' + it.level : ''}">
-    <span class="sr-mark ${it.kind.toLowerCase()}" style="${it.color ? '--c:' + it.color : ''}">${it.kind === 'Page' ? '>' : it.label.slice(0, 1)}</span>
+    <span class="sr-mark ${it.kind.toLowerCase()}" style="${it.color ? '--c:' + it.color : ''}">${it.kind === 'Page' ? GO : it.label.slice(0, 1)}</span>
     <span class="sr-main"><b>${it.label}</b>${it.friend ? html` <span class="badge friend">Friend</span>` : ''}<small>${it.sub}</small></span>
     <span class="sr-kind">${it.level ? LEVELS[it.level] : it.kind}</span></a></li>`;
 }

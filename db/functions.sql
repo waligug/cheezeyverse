@@ -127,8 +127,14 @@ declare
   fname text := btrim(coalesce(p ->> 'first_name', ''));
   lname text := btrim(coalesce(p ->> 'last_name', ''));
   pos text := upper(coalesce(p ->> 'position', ''));
-  jersey int; h int; w int;
-  hr jsonb; wr jsonb := public.cv2_setting('weight_range');
+  jersey int; h int; w int; tgt int;
+  hr jsonb := public.cv2_setting('height_range');
+  tr jsonb := public.cv2_setting('height_target_range');
+  wr jsonb := public.cv2_setting('weight_range');
+  grow text := coalesce(nullif(btrim(p ->> 'growth'), ''), 'unknown');
+  arch text := nullif(btrim(p ->> 'archetype'), '');
+  arch2 text := nullif(btrim(p ->> 'archetype2'), '');
+  arch_ids jsonb := public.cv2_setting('archetype_ids');
   bounds jsonb := public.cv2_setting('prep_bounds');
   r jsonb := p -> 'ratings';
   out_r jsonb := '{}'::jsonb;
@@ -142,12 +148,19 @@ begin
   if fname !~ '^[A-Za-z][A-Za-z .''-]{0,19}$' then raise exception 'First name must be 1 to 20 letters.'; end if;
   if lname !~ '^[A-Za-z][A-Za-z .''-]{0,19}$' then raise exception 'Last name must be 1 to 20 letters.'; end if;
   jersey := public.cv2_int(p -> 'jersey', 'Jersey number', 0, 99);
-  hr := public.cv2_setting('position_heights') -> pos;
-  if hr is null then raise exception 'Position must be PG, SG, SF, PF or C.'; end if;
+  if pos not in ('PG', 'SG', 'SF', 'PF', 'C') then raise exception 'Position must be PG, SG, SF, PF or C.'; end if;
   h := public.cv2_int(p -> 'height_in', 'Height', (hr ->> 0)::int, (hr ->> 1)::int);
+  tgt := public.cv2_int(p -> 'height_target', 'Dream height', (tr ->> 0)::int, (tr ->> 1)::int);
+  if tgt < h then raise exception 'Dream height cannot be shorter than your height now.'; end if;
+  if not public.cv2_setting('growth_types') ? grow then raise exception 'Growth must be giants, normal, short or unknown.'; end if;
   w := public.cv2_int(p -> 'weight', 'Weight', (wr ->> 0)::int, (wr ->> 1)::int);
   if length(coalesce(p ->> 'build', '')) > 30 then raise exception 'Build name is too long.'; end if;
-  if length(coalesce(p ->> 'archetype', '')) > 40 then raise exception 'Archetype name is too long.'; end if;
+  if length(coalesce(arch, '')) > 40 then raise exception 'Archetype name is too long.'; end if;
+  if arch2 is not null then
+    if arch2 !~ '^[a-z0-9_]{1,40}$' or (jsonb_typeof(arch_ids) = 'array' and jsonb_array_length(arch_ids) > 0 and not arch_ids ? arch2) then
+      raise exception 'Second archetype is not one we know.'; end if;
+    if arch2 = arch then raise exception 'Second archetype must be different from the first.'; end if;
+  end if;
   if jsonb_typeof(coalesce(p -> 'avatar', '{}'::jsonb)) <> 'object' or length(coalesce(p -> 'avatar', '{}'::jsonb)::text) > 3000 then
     raise exception 'Avatar data is not valid.'; end if;
   if exists (select 1 from jsonb_each(coalesce(p -> 'avatar', '{}'::jsonb)) e
@@ -192,10 +205,10 @@ begin
     raise exception 'You already have a player.';
   end if;
 
-  insert into public.cv2_players (profile_id, first_name, last_name, jersey, position, height_in, weight, build,
-    avatar, answers, archetype, ratings, sliders, slider_ranges)
-  values (uid, fname, lname, jersey, pos, h, w, nullif(btrim(p ->> 'build'), ''),
-    coalesce(p -> 'avatar', '{}'::jsonb), coalesce(p -> 'answers', '{}'::jsonb), nullif(btrim(p ->> 'archetype'), ''),
+  insert into public.cv2_players (profile_id, first_name, last_name, jersey, position, height_in, height_target, growth,
+    weight, build, avatar, answers, archetype, archetype2, ratings, sliders, slider_ranges)
+  values (uid, fname, lname, jersey, pos, h, tgt, grow, w, nullif(btrim(p ->> 'build'), ''),
+    coalesce(p -> 'avatar', '{}'::jsonb), coalesce(p -> 'answers', '{}'::jsonb), arch, arch2,
     out_r, out_s, out_rng)
   returning * into newp;
   return to_jsonb(newp);

@@ -49,6 +49,7 @@ def refresh_from_save(friend, saved):
     if friend.get("save"):
         synced = friend["save"]["synced"]
         synced["ratings"] = dict(saved["ratings"])
+        synced["height"] = friend["height"]
         synced["potentials"] = {k: saved["potentials"].get(k, v) for k, v in synced["potentials"].items()}
 
 

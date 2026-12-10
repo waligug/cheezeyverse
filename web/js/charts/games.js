@@ -39,10 +39,10 @@ export function gameChart(root, { games, value, avg, label = 'Games', format = (
     if (avg.length > 1) {
       el('path', { d: 'M' + avg.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' L'), class: 'gc-avg' }, svg);
     }
-    const ticks = Math.min(games.length, Math.max(2, Math.floor(inner / 90)));
-    for (let k = 0; k < ticks; k++) {
-      const i = Math.round((k * (games.length - 1)) / Math.max(ticks - 1, 1));
-      el('text', { x: x(i), y: height - 6, 'text-anchor': k === 0 ? 'start' : k === ticks - 1 ? 'end' : 'middle', class: 'gc-x' }, svg).textContent = games[i].short;
+    const step = Math.max(1, Math.ceil(games.length / Math.max(2, Math.floor(inner / 96))));
+    for (let i = games.length - 1; i >= 0; i -= step) {
+      const at = x(i);
+      el('text', { x: at < 22 ? pad.l : at, y: height - 6, 'text-anchor': at < 22 ? 'start' : 'middle', class: 'gc-x' }, svg).textContent = games[i].short;
     }
     root.replaceChildren(svg);
   };

@@ -2,7 +2,7 @@
 .lc:focus-visible { box-shadow: var(--ring); }
 .lc-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .lc-band { fill: color-mix(in srgb, var(--lv) 9%, transparent); }
-.lc-band-label { font-family: var(--pixel); font-size: 7px; fill: color-mix(in srgb, var(--lv, var(--ink-3)) 60%, var(--ink)); letter-spacing: .5px; }
+.lc-band-label { font-family: var(--font); font-size: 10px; font-weight: 800; text-transform: uppercase; fill: color-mix(in srgb, var(--lv, var(--ink-3)) 60%, var(--ink)); letter-spacing: .5px; }
 .lc-grid { stroke: var(--hair-2); stroke-dasharray: 2 4; }
 .lc-axis { font: 700 10px var(--font); fill: var(--ink-3); }
 .lc-x { font: 800 10.5px var(--font); fill: var(--ink-3); }
