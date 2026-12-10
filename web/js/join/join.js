@@ -64,10 +64,9 @@ function reveal(scene, say) {
     scene.setMood('excited');
     setTimeout(() => scene.setMood('idle'), 1400);
   });
-  const qa = $('#qa');
-  qa.classList.add('revealing');
+  $('#qa').innerHTML = '';
+  const qa = $('#report');
   setTimeout(() => {
-    qa.classList.remove('revealing');
     renderReveal(qa, data, state, built, {
       onSubmit: async () => {
         const res = await submitPlayer(buildPayload(state.profile, state.avatar, state.answers, built));
@@ -75,6 +74,7 @@ function reveal(scene, say) {
         return res;
       },
       onRedo: () => {
+        qa.innerHTML = '';
         state.answers = {};
         save();
         showStep('interview');
@@ -82,6 +82,7 @@ function reveal(scene, say) {
       },
       onEdit: () => showStep('create'),
     });
+    setTimeout(() => qa.scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
   }, 700);
 }
 

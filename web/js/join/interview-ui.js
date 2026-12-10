@@ -13,6 +13,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   const typer = createTyper(bubbleText);
   const scene = createScene($('#scene'), { ...state.avatar, height_in: state.profile.height_in, build: state.profile.build });
   const qa = $('#qa');
+  const hud = $('#hud');
   let index = 0;
   let locked = false;
   let shown = -1;
@@ -39,26 +40,24 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   function renderQuestion() {
     const q = interview.questions[index];
     const picked = state.answers[q.id];
-    const chapter = $('#chapter-name');
-    if (chapter) chapter.textContent = q.topic;
+    const last = index === interview.questions.length - 1;
+    hud.innerHTML = `
+      <button type="button" class="back" ${index === 0 ? 'disabled' : ''} aria-label="Previous question">Back</button>
+      <div class="dots" role="img" aria-label="Question ${index + 1} of ${interview.questions.length}">${dots()}</div>
+      <span class="qnum num">${index + 1}/${interview.questions.length}</span>
+      <span class="chapter">${esc(q.topic)}</span>`;
     qa.innerHTML = `
-      <div class="win-head"><span>${esc(q.topic)}</span><span class="qnum num">Question ${index + 1} of ${interview.questions.length}</span></div>
       <div class="pane hold">
-      <div class="qa-head">
-        <button type="button" class="btn small ghost back" ${index === 0 ? 'disabled' : ''}>Back</button>
-        <div class="dots" role="img" aria-label="Question ${index + 1} of ${interview.questions.length}">${dots()}</div>
-      </div>
-      <h2 class="prompt">${esc(q.prompt)}</h2>
-      <div class="answers">
-        ${q.answers.map((a, i) => `
-          <button type="button" class="answer" data-answer="${a.id}" aria-pressed="${picked === a.id}" style="--i:${i}">
-            <span class="orb"><canvas data-icon="${a.icon}"></canvas></span>
-            <span class="answer-label">${esc(a.label)}</span>
-          </button>`).join('')}
-      </div>
-      <div class="qa-foot">
-        <button type="button" class="btn cheddar next" ${picked ? '' : 'hidden'}>${index === interview.questions.length - 1 ? 'See my report' : 'Next question'}</button>
-      </div>
+        <div class="answers" role="group" aria-label="${esc(q.prompt)}">
+          ${q.answers.map((a, i) => `
+            <button type="button" class="answer" data-answer="${a.id}" aria-pressed="${picked === a.id}" style="--i:${i}">
+              <span class="orb"><canvas data-icon="${a.icon}"></canvas></span>
+              <span class="answer-label">${esc(a.label)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="qa-foot">
+          <button type="button" class="btn cheddar next" ${picked ? '' : 'hidden'}>${last ? 'See my report' : 'Next'}</button>
+        </div>
       </div>`;
     qa.querySelectorAll('canvas[data-icon]').forEach((c) => renderIcon(c, c.dataset.icon));
     shown = index;
@@ -84,7 +83,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
       b.setAttribute('aria-pressed', String(b.dataset.answer === id));
       b.disabled = b.dataset.answer !== id;
     });
-    qa.querySelector('.dots').innerHTML = dots();
+    hud.querySelector('.dots').innerHTML = dots();
     scene.resetMarks();
     scene.setMood('scribble');
     typer.type('...', null);
@@ -98,14 +97,14 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
     }, 650);
   }
 
+  hud.addEventListener('click', (e) => {
+    if (!e.target.closest('.back') || index === 0) return;
+    index -= 1;
+    ask('Changed your mind? Sure.');
+  });
   qa.addEventListener('click', (e) => {
     const ans = e.target.closest('.answer');
     if (ans && !ans.disabled && !ans.closest('.hold')) return choose(ans.dataset.answer);
-    if (e.target.closest('.back')) {
-      if (index === 0) return;
-      index -= 1;
-      return ask('Changed your mind? Sure.');
-    }
     if (e.target.closest('.next')) {
       typer.skip();
       if (index === interview.questions.length - 1) return onFinish(scene, say);

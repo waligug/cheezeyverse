@@ -69,19 +69,19 @@
 
   <section id="step-interview" class="join-step" hidden aria-label="Interview with Colby">
     <div class="interview">
-      <div class="scene-col">
-        <div class="panel scene-panel">
-          <div class="win-head"><span>Colby's office</span><span class="muted" id="chapter-name"></span></div>
-          <div class="pane">
-            <div class="bubble" id="bubble" title="Tap to skip">
-              <p id="bubble-text" aria-hidden="true"></p>
-              <span class="sr-only" id="bubble-live" aria-live="polite"></span>
-            </div>
-            <canvas id="scene" class="scene" role="img" aria-label="You sit across a desk from Colby, a kid scout in a giant cheese-yellow cap"></canvas>
+      <div class="game">
+        <div class="hud" id="hud"></div>
+        <canvas id="scene" class="scene" role="img" aria-label="You sit across a desk from Colby, a kid scout in a giant cheese-yellow cap"></canvas>
+        <div class="dialog">
+          <span class="speaker">Colby</span>
+          <div class="bubble" id="bubble" title="Tap to skip">
+            <p id="bubble-text" aria-hidden="true"></p>
+            <span class="sr-only" id="bubble-live" aria-live="polite"></span>
           </div>
+          <div class="qa" id="qa"></div>
         </div>
       </div>
-      <div class="panel qa" id="qa"></div>
+      <div class="report" id="report"></div>
     </div>
   </section>
 </main>
