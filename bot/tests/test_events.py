@@ -77,6 +77,14 @@ def test_routing_and_pings():
         {"player_id": "p_aaaa1111", "name": "Cheddar Jones", "team": "Wheel City", "line": "30 pts"}]))
     assert posts[0].channel == "daily" and posts[0].mention_ids == [555]
 
+    posts = ann.handle(event("6", "highlight", kind="clutch", player_id="p_aaaa1111", name="Cheddar Jones",
+                             play="a game-winning three pointer at the buzzer", score="88-86", team="Wheel City",
+                             opp={"name": "Mold Town"}, title="Game winner"))
+    assert posts[0].channel == "milestones" and posts[0].mention_ids == [555] and "{" not in posts[0].embed["description"]
+    posts = ann.handle(event("7", "highlight", kind="marathon", team="Wheel City", opp="Mold Town", score="120-118",
+                             overtimes=3))
+    assert posts[0].mention_ids == [] and "Wheel City" in posts[0].embed["description"]
+
     assert ann.handle(event("5", "challenge_result", player_id="p_aaaa1111", name="Cheddar Jones", passed=False)) == []
     done = ann.handle(event("6", "challenge_result", player_id="p_aaaa1111", name="Cheddar Jones", passed=True,
                             challenge="Hit 3 threes", tier="easy", points=3))

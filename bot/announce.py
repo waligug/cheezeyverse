@@ -120,6 +120,17 @@ class Announcer:
         content, ids = self.ping("award", p)
         return [Post("milestones", content, body, ids)]
 
+    def on_highlight(self, p, ev):
+        kind = p.get("kind", "default")
+        fields = dict(scalars(p), team=team_name(p.get("team")), opp=team_name(p.get("opp")) if p.get("opp") else "")
+        text = self.book.pick("highlight", kind, **fields)
+        pid, _ = self.friend(p)
+        body = embed(title=p.get("title") or kind.replace("_", " ").title(), description=text,
+                     color=team_color(p.get("team"), CHEDDAR), url=self.links.player(pid) if pid else "",
+                     thumbnail=self.links.asset(p.get("avatar")), footer=f"{p.get('league', '')} highlights".strip())
+        content, ids = self.ping("highlight", p) if kind in ("clutch", "triple_double", "big_night") else ("", [])
+        return [Post("milestones", content, body, ids)]
+
     def on_card_dealt(self, p, ev):
         content, ids = self.ping("card_waiting", p)
         if not ids:

@@ -21,6 +21,17 @@ TOTALS = ("gp", "gs", "min", "pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "o
           "tov", "pf", "pm")
 
 
+def add_career(career, stats, players):
+    """Sum one season's regular-season totals into a career book keyed by universe id (seats get reused)."""
+    out = {uid: dict(t) for uid, t in (career or {}).items()}
+    for sid, t in stats.items():
+        uid = str(players.get(sid, {}).get("uni", f"sid:{sid}"))
+        row = out.setdefault(uid, {k: 0 for k in TOTALS})
+        for k in TOTALS:
+            row[k] = row.get(k, 0) + t.get(k, 0)
+    return out
+
+
 def rules_for(key):
     rules = json.loads(json.dumps(RULES.get(key, RULES["pro"])))
     override = os.environ.get(f"CV_ZENGM_RULES_{key.upper()}")

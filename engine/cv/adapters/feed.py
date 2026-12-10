@@ -10,7 +10,7 @@ from ..season.roles import depth_info
 from .teams import directory, team_rows
 
 EMPTY = {"games": [], "box": {}, "box_ids": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [],
-         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0}
+         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0, "highlights": []}
 
 
 def empty():
@@ -57,6 +57,10 @@ class HtmlFeed:
                     if p.get("fbpb_id"):
                         data["box_ids"].setdefault(str(p["fbpb_id"]), []).append(line)
         self._rosters(data, source, tid)
+        for h in source.highlights:
+            if h["day"] > since and h.get("team_name"):
+                data["highlights"].append(dict(h, team=tid(h["team_name"], h["team_ref"]),
+                                               opp=tid(h["opp_name"], h["opp_ref"]) if h.get("opp_name") else ""))
         data["awards"] = [{"award": a["award"], "name": a["name"], "fid": str(a.get("fbpb_id") or ""), "group": a["group"],
                            "league": league} for a in source.season_awards if a["group"] != "staff"]
         data["weekly"] = [{"award": w["award"], "name": r["name"], "fid": str(r.get("fbpb_id") or ""),

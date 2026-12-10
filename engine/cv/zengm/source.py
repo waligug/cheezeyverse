@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from ..codec.constants import POTENTIALS, RATINGS
-from .world import ranked, record
+from .world import add_career, ranked, record
 
 SOURCE_FILE = "source.json"
 GRADES = ((90, "A+"), (85, "A"), (80, "A-"), (75, "B+"), (70, "B"), (65, "B-"), (60, "C+"), (55, "C"), (50, "C-"),
@@ -128,6 +128,8 @@ def build(world, uni=None):
         team_leaders.append({"label": label, "rows": [{"rank": n, **side(t), "value": round(fn(t), 3 if "%" in label else 1)}
                                                       for n, t in enumerate(top, 1)]})
 
+    career = add_career(world.get("career"), stats, players)
+    uid = lambda sid: str(players[sid].get("uni", f"sid:{sid}"))
     rosters = {}
     by_team = {}
     for sid, p in players.items():
@@ -143,7 +145,8 @@ def build(world, uni=None):
                            "college": "", "hometown": p.get("hometown", ""),
                            "grades": {c: grade(r.get(k)) for c, k in GRADE_OF.items()},
                            "pot_grades": {c: grade(pots.get(k)) for c, k in POT_OF.items()},
-                           "season": per_game(stats[sid]) if sid in stats else {}, "career": {}, "contract": []})
+                           "season": per_game(stats[sid]) if sid in stats else {}, "career": per_game(career[uid(sid)]) if uid(sid) in career else {},
+                           "contract": []})
         hurt = [[players[s]["name"], inj["type"], str(max(1, round(inj["games"] / 3))), f"{inj['games']} games"]
                 for s, inj in sorted(world.get("injuries", {}).items()) if players.get(s, {}).get("team") == tid]
         rosters[t["ref"]] = {"team_name": t["name"], "w": rows[tid]["w"], "l": rows[tid]["l"], "players": roster,
@@ -174,10 +177,40 @@ def build(world, uni=None):
         bracket = {"season": po["season"], "rounds": [
             {"name": r["name"], "series": [{x: {"seed": s[x]["seed"], **side(s[x]["team"]), "wins": s[x]["wins"]}
                                             for x in ("a", "b")} for s in r["series"]]} for r in po["rounds"]]}
-    return {"key": world["league"], "title": world["league"].title(), "page_date": game_date(season, max(1, world["day"])),
+    return {"highlights": highlight_rows(world, who, side), "key": world["league"], "title": world["league"].title(), "page_date": game_date(season, max(1, world["day"])),
             "standings": standings, "playoff_standings": playoff_standings, "games": games, "leaders": leaders,
             "team_leaders": team_leaders, "rosters": rosters, "season_awards": award_rows, "weekly_awards": weekly,
             "champions": champions, "playoffs": bracket, "transactions": [], "boxes": boxes, "season": season}
+
+
+def highlight_rows(world, who, side):
+    games = {str(g["gid"]): g for g in world["schedule"]}
+    out = []
+    for h in world.get("highlights", []):
+        sid = (h.get("sids") or [None])[0]
+        text, kind = h.get("text", ""), h["kind"]
+        row = {"day": h["day"], "kind": kind, "rivalry": bool(h.get("rivalry")), "text": text, "phase": "allstar",
+               "fbpb_id": "", "name": "", "team_ref": "", "team_name": "", "opp_ref": "", "opp_name": "", "score": "",
+               "won": False, "overtimes": 0, "play": "", "contest": ""}
+        if sid is not None:
+            row.update(who(sid))
+        g, res = games.get(str(h.get("gid"))), world["results"].get(str(h.get("gid")))
+        if g and res:
+            win = g["home"] if res["home"] > res["away"] else g["away"]
+            box = world["boxes"].get(str(g["gid"]), {"teams": []})
+            tid = next((s["tid"] for s in box["teams"] for p in s["players"] if p["sid"] == sid), win)
+            opp = g["away"] if tid == g["home"] else g["home"]
+            line = next((p["line"] for s in box["teams"] for p in s["players"] if p["sid"] == sid), {})
+            row.update(side(tid), opp_ref=side(opp)["team_ref"], opp_name=side(opp)["team_name"], phase=g["phase"],
+                       score=f"{max(res['home'], res['away'])}-{min(res['home'], res['away'])}", won=tid == win,
+                       overtimes=res.get("ot", 0), **{k: line.get(k, 0) for k in ("pts", "reb", "ast", "stl", "blk")})
+            if kind == "clutch":
+                row["play"] = text.split(" made ", 1)[-1]
+                row["kind"] = "clutch" if "game-winning" in text else "tying"
+        elif sid is not None and world["players"].get(str(sid), {}).get("team"):
+            row.update(side(world["players"][str(sid)]["team"]), contest=text.split(" won the ", 1)[-1])
+        out.append(row)
+    return out
 
 
 def snapshot(world):

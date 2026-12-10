@@ -181,6 +181,23 @@
       "You made history in a small way, {name}, so go check the post.",
       "There's a fresh post about you, {name}, and you'll like it.",
       "Hey {name}, you just hit a milestone and we thought you should know."
+    ],
+    "highlight": [
+      "{name}, you made the highlight reel tonight.",
+      "Somebody clipped your game, {name}. Go take a look.",
+      "{name}, that one is going in the highlights channel.",
+      "You are on the highlight reel, {name}. Act natural.",
+      "{name}, your big moment just got posted.",
+      "Highlight post with your name on it, {name}.",
+      "{name}, the whole server is about to see what you did.",
+      "Go read about yourself, {name}. It is a good one.",
+      "{name}, you did something worth replaying.",
+      "Your night made the cut, {name}.",
+      "Fresh highlight for {name}, no editing needed.",
+      "{name}, that play is getting talked about.",
+      "Hey {name}, you are famous for the next few minutes.",
+      "{name}, check the highlights before somebody brags for you.",
+      "Clip of the day goes to {name}."
     ]
   }
 }

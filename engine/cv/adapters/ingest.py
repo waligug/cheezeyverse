@@ -61,7 +61,7 @@ def who(friend):
 def ingest(uni, step, feed, results):
     friends = [p for _, p in sorted(uni["players"].items()) if p.get("friend") and p["status"] == "active"]
     sim = {"games": [], "top": {}, "flags": {}, "boxes": {}, "ctx": {}, "standings": {}, "awards": [], "news": [],
-           "champion": {}, "playoff_wins": {}, "weekly": [], "notable": []}
+           "champion": {}, "playoff_wins": {}, "weekly": [], "notable": [], "highlights": []}
     for league in step.leagues:
         here = {p["id"]: who(p) for p in friends if identity(p) and p["save"]["league"] == league}
         data = feed.read(league, results[league], uni, here)
@@ -76,6 +76,9 @@ def ingest(uni, step, feed, results):
         sim["notable"] += [dict(l, name=n, league=league) for _, n, l in sorted(everyone, key=lambda t: -t[0])
                            if l["pts"] >= 30 or sum(1 for k in ("pts", "reb", "ast", "stl", "blk") if l.get(k, 0) >= 10) >= 3][:10]
         sim["awards"] += data["awards"]
+        seat = {(w["fid"], w["team"]): pid for pid, w in here.items()}
+        sim["highlights"] += [dict(h, league=league, player_id=seat.get((str(h.get("fbpb_id")), h["team"])))
+                              for h in data.get("highlights", [])]
         sim["news"] += data["news"]
         sim["weekly"] += data["weekly"]
         if data["champion"]:

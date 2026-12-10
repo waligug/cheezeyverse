@@ -23,10 +23,11 @@ TOTAL_CEILING = {"pts": 140, "reb": 70, "oreb": 30, "dreb": 50, "ast": 55, "stl"
 KNOWN_SLOTS = {"name", "team", "opp", "pts", "reb", "ast", "stl", "blk", "score", "streak",
                "friend", "friend_team", "pick", "round", "school", "pos", "hometown", "stat",
                "value", "prev", "award", "season", "level", "years", "points", "challenge",
-               "old_team", "new_team", "coach", "weeks", "injury", "from_team"}
+               "old_team", "new_team", "coach", "weeks", "injury", "from_team", "overtimes",
+               "play", "contest"}
 
 TEMPLATE_MINIMUMS = {"recap": 25, "draft_pick": 25, "signing": 25, "milestone": 25,
-                     "news": 25, "ping": 15}
+                     "news": 25, "ping": 15, "highlight": 25}
 PING_MAX_LEN = 120
 
 COLBY_MINIMUMS = {

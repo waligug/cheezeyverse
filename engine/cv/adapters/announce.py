@@ -9,6 +9,10 @@ from .phases import team_card
 
 CAREER_TOTALS = (500, 1000, 2500, 5000, 10000)
 LEAGUE_NAMES = {"prep": "Prep League", "college": "College League", "pro": "Pro League"}
+HIGHLIGHTS_PER_SIM = 3
+HIGHLIGHT_WEIGHT = {"clutch": 40, "triple_double": 30, "big_night": 25, "all_star": 20, "marathon": 10}
+HIGHLIGHT_TITLES = {"clutch": "Game winner", "triple_double": "Triple-double", "big_night": "Big night",
+                    "all_star": "All-Star Saturday", "marathon": "Marathon game"}
 
 
 def build_events(uni, hub, step, plan, sim):
@@ -17,6 +21,7 @@ def build_events(uni, hub, step, plan, sim):
     if plan.phase in ("regular", "playoffs") and sim["games"]:
         recap(uni, hub, step, plan, sim, friends, templates)
     milestones(uni, step, sim)
+    highlights(uni, step, plan, sim)
     news(uni, hub, step, sim, templates)
 
 
@@ -65,6 +70,26 @@ def milestones(uni, step, sim):
                 emit(uni, f"milestone:career_total:{pid}:{mark}", "milestone", kind="career_total", player_id=pid,
                      name=friend["name"], team=team_card(uni, friend["team"]), stat="career points", value=mark,
                      title="Career milestone")
+
+
+def highlight_score(h):
+    return (100 if h.get("player_id") else 0) + HIGHLIGHT_WEIGHT[h["kind"]] + (10 if h.get("rivalry") else 0) \
+        + (15 if h.get("phase") == "playoffs" else 0) + max(0, h.get("pts", 0) - 40)
+
+
+def highlights(uni, step, plan, sim):
+    """A few of the sim's best moments for Discord, friends first. The site keeps the rest."""
+    pool = [h for h in sim.get("highlights", []) if h["kind"] in HIGHLIGHT_WEIGHT and h.get("phase") != "preseason"]
+    pool.sort(key=lambda h: (-highlight_score(h), h["league"], h["day"], h.get("name", "")))
+    for h in pool[:HIGHLIGHTS_PER_SIM]:
+        title = HIGHLIGHT_TITLES[h["kind"]] + (" (rivalry game)" if h.get("rivalry") else "")
+        emit(uni, f"highlight:{h['league']}:{plan.season}:{h['day']}:{h['kind']}:{h.get('fbpb_id') or h['team']}",
+             "highlight", kind=h["kind"], player_id=h.get("player_id"), name=h.get("name", ""),
+             team=team_card(uni, h["team"]), opp=team_card(uni, h["opp"]) if h.get("opp") else "",
+             score=h.get("score", ""), pts=h.get("pts", 0), reb=h.get("reb", 0), ast=h.get("ast", 0),
+             overtimes=h.get("overtimes", 0), play=h.get("play", ""), contest=h.get("contest", ""),
+             rivalry=bool(h.get("rivalry")), text=h.get("text", ""), league=LEAGUE_NAMES.get(h["league"], h["league"]),
+             season=plan.season, day=h["day"], title=title)
 
 
 def news(uni, hub, step, sim, templates):

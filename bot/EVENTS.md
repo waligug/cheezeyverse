@@ -26,6 +26,7 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `recap` | daily | `sim_id`, `season`, `day`, `headline`, `situation`, `leagues`: `[{key, name, top: [{player_id, name, team, line}]}]`, `friends`: `[{player_id, name, team, line, blurb}]` |
 | `milestone` | milestones | `kind` (career_high, career_total, record, hall_of_fame, or any), `prev`, `opp`, `player_id`, `name`, `team`, `stat`, `value`, optional `text` (replaces the template), `title`, `avatar` |
 | `award` | milestones | `award`, `player_id`, `name`, `team`, `season`, `league`, `avatar` |
+| `highlight` | milestones, pings a friend for clutch, triple_double, big_night | `kind` (clutch, triple_double, big_night, all_star, marathon), `player_id` (friend or null), `name`, `team`, `opp`, `score` (winner first, "88-86"), `pts`, `reb`, `ast`, `overtimes`, `play` (clutch only, "a game-winning three pointer at the buzzer"), `contest` (all_star only, "three-point contest"), `rivalry`, `text` (plain engine line), `league`, `season`, `day`, `title` |
 | `card_dealt` | daily, ping | `player_id`, `name`, `title` |
 | `challenge_result` | daily, ping | `player_id`, `name`, `challenge`, `tier`, `passed`, `points` (only passed ones post) |
 | `signing_day_start` | draft | `season`, `count` |
@@ -52,7 +53,10 @@ plus `team` as the full team name ("City Nickname").
 - `draft_pick`: first_overall, top_five, lottery, late_first, second_round, reach, slide (from `pick`, `round`, `rank`).
 - `signing`: payload `situation` (top_recruit, sleeper, hometown, surprise), else top_recruit for `rank` 3 or better, hometown when `hometown` is set. Lines may use `{from_team}` (the prep team); they are skipped when it is missing.
 - `milestone`: payload `kind` (career_high, record, career_total, hall_of_fame) and `award`.
-- `ping`: card_waiting, challenge_done, drafted, signed, award.
+- `highlight`: payload `kind`. Marathon lines have no player, so they use `{team}`, `{opp}`, `{score}`, `{overtimes}`.
+  The engine sends at most 3 per sim (one sim a day), friends first, then clutch > triple-double > big night >
+  All-Star contest > marathon, with a bump for rivalry and playoff games. Preseason and game-tying shots never post.
+- `ping`: highlight, card_waiting, challenge_done, drafted, signed, award.
 - `news.json` is posted by the engine into the site news feed, not by the bot.
 
 ## State

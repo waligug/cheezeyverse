@@ -117,6 +117,7 @@ class ZenGMGame:
             if old:
                 self.world["champions"] = old.get("champions", [])
                 self.world["sids"] = old.get("sids", {})
+                self.world["career"] = wd.add_career(old.get("career"), old["stats"], old["players"])
                 self.world["history"] = (old.get("history", []) + [{"season": old["season"], "stats": old["stats"],
                                                                     "players": old["players"]}])[-1:]
         self.world.setdefault("sids", {})

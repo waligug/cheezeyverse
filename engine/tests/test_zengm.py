@@ -89,6 +89,39 @@ def test_source_json_loads_like_html(tmp=None):
     assert played and played[0]["date"].year == 2030 and src.boxes[played[0]["box"]]["teams"][0]["players"]
     assert src.weekly_awards[0]["rows"][0]["date"].isoformat()
     assert src.rosters["1"]["players"][0]["grades"]["ins"]
+    sid = next(iter(w["stats"]))
+    w["players"][sid]["uni"] = "u1"
+    w["career"] = {"u1": {**{k: 0 for k in wd.TOTALS}, "gp": 30, "pts": 600, "fgm": 200}}
+    row = next(p for r in build(w)["rosters"].values() for p in r["players"] if p["fbpb_id"] == sid)
+    assert row["career"]["gp"] == 30 + w["stats"][sid]["gp"] and row["career"]["fgm"] == 200 + w["stats"][sid]["fgm"]
+    assert wd.add_career(w["career"], w["stats"], w["players"])["u1"]["gp"] == row["career"]["gp"]
+
+
+def test_highlights_rows_and_rate_limit():
+    from types import SimpleNamespace
+    from cv.adapters import announce
+    w = wd.new_season("pro", 2030, TEAMS, {"preseason": 14, "regular": 60})
+    w = _play_out(w, lambda day: "preseason" if day < 15 else "regular" if day < 75 else "playoffs")
+    gid, box = next((k, b) for k, b in w["boxes"].items() if w["results"][k]["home"] != w["results"][k]["away"])
+    g = next(x for x in w["schedule"] if str(x["gid"]) == gid)
+    sid = box["teams"][1]["players"][0]["sid"]
+    w["highlights"] = [{"gid": int(gid), "day": g["day"], "kind": "clutch", "sids": [sid],
+                        "text": "Ann Lee made a game-winning layup at the buzzer"},
+                       {"gid": int(gid), "day": g["day"], "kind": "marathon", "sids": [], "text": "2 overtimes"},
+                       {"gid": None, "day": g["day"], "kind": "all_star", "sids": [sid], "text": "Ann Lee won the dunk contest"}]
+    rows = build(w)["highlights"]
+    assert rows[0]["play"] == "a game-winning layup at the buzzer" and rows[0]["fbpb_id"] == str(sid)
+    assert rows[0]["team_name"] == next(t["name"] for t in w["teams"] if t["id"] == box["teams"][1]["tid"])
+    assert rows[1]["name"] == "" and rows[1]["score"] and rows[2]["contest"] == "dunk contest"
+    uni = {"teams": {}, "events": []}
+    pool = [dict(kind=k, league="pro", day=d, team="T1", opp="T2", phase="regular", name=f"P{d}", fbpb_id=str(d), pts=p)
+            for d, (k, p) in enumerate([("big_night", 41), ("marathon", 0), ("clutch", 10), ("all_star", 0),
+                                        ("big_night", 44), ("tying", 9), ("triple_double", 20)], 1)]
+    pool[1]["player_id"] = "p_friend"
+    announce.highlights(uni, SimpleNamespace(key="s1"), SimpleNamespace(season=2030), {"highlights": pool})
+    picked = [e["payload"] for e in uni["events"]]
+    assert len(picked) == announce.HIGHLIGHTS_PER_SIM and picked[0]["kind"] == "marathon", "friends first, then by weight"
+    assert [p["kind"] for p in picked[1:]] == ["clutch", "triple_double"]
 
 
 def test_extras():
@@ -179,6 +212,8 @@ def test_seasons_through_the_runner():
         assert (cfg.web_data_dir / "leagues" / key / "standings.json").exists()
     universe = json.loads((cfg.web_data_dir / "universe.json").read_text())
     assert [l["key"] for l in universe["leagues"]] == ["prep", "college", "pro"]
+    records = json.loads((cfg.web_data_dir / "records.json").read_text())
+    assert records["all_time"][0]["rows"], "career totals feed the all-time tables"
     page = json.loads(next((cfg.web_data_dir / "players").glob("*.json")).read_text())
     assert page["ratings_kind"] == "numbers" and page["game_log"]["rows"]
     events = {e["type"] for e in hub.events.read()}

@@ -39,8 +39,17 @@ BUILTIN = {
         "signed": ["{name}, you signed."],
         "award": ["{name}, you won {award}."],
         "career_high": ["{name}, new career high."],
+        "highlight": ["{name}, you made the highlight reel."],
     },
     "news": {"default": ["{headline}"]},
+    "highlight": {
+        "default": ["{text}"],
+        "clutch": ["{name} made {play}. {team} beat {opp} {score}."],
+        "triple_double": ["Triple-double for {name}: {pts}, {reb} and {ast} against {opp}."],
+        "big_night": ["{name} scored {pts} against {opp}."],
+        "all_star": ["{name} won the {contest}."],
+        "marathon": ["{team} beat {opp} {score} after {overtimes} overtimes."],
+    },
 }
 
 
