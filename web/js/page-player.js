@@ -50,17 +50,21 @@ runPage(app, async () => {
   document.title = player.name + ' - Cheezeyverse';
 
   mount(app, html`
-    <section class="panel player-card lv-${player.level}">
-      <span id="avatar"></span>
-      <div>
+    <section class="panel player-hero lv-${player.level}" style="--team:${team?.color || 'var(--sky-4)'}">
+      <div class="ph-stage"><span id="avatar"></span></div>
+      <div class="ph-info">
+        <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
         <h1>${player.name}</h1>
-        <div class="meta">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span>` : ''}
-          <span>${teamName(teams, player.team)}</span><span>${player.pos}</span><span>${height(player.height)}, ${player.weight} lb</span>
-          <span>Age ${player.age}</span><span>${player.hometown}</span></div>
-        <p style="margin-top:var(--s-2)">${player.bio}</p>
+        <p class="ph-team">${teamName(teams, player.team)}</p>
+        <ul class="ph-facts">
+          <li><b>${player.pos}</b><span>Position</span></li>
+          <li><b>${height(player.height)}</b><span>${player.weight} lb</span></li>
+          <li><b>${player.age}</b><span>Age</span></li>
+        </ul>
+        <p class="ph-bio">${player.bio} <span class="muted">From ${player.hometown}.</span></p>
       </div>
     </section>
-    <div class="grid two" style="margin-bottom:var(--s-4)">
+    <div class="grid two player-mid">
       <section class="panel" aria-labelledby="h-path"><h2 id="h-path">Path</h2>
         <div class="path">${player.path.map((step, i) => html`${i ? html`<span class="path-arrow" aria-hidden="true">&rarr;</span>` : ''}
           <div class="path-step lv-${step.level}"><b>${LEVELS[step.level]}</b>${teams[step.team]?.nickname || step.team}<br><span class="muted num">${step.from}${step.to !== step.from ? '-' + step.to : ''}</span></div>`)}</div></section>
@@ -71,7 +75,7 @@ runPage(app, async () => {
     <section class="panel" aria-labelledby="h-rate"><h2 id="h-rate">Ratings</h2>
       ${(() => { const cells = ratingCells(player); return cells.length ? html`<div class="ratings">${cells}</div>` : html`<p class="muted">No scouting report yet.</p>`; })()}</section>`);
 
-  mountAvatar(document.getElementById('avatar'), player.avatar, { size: 112, color: team?.color, name: player.name });
+  mountAvatar(document.getElementById('avatar'), player.avatar, { size: 200, color: team?.color, name: player.name });
   const rows = [...player.seasons].sort((a, b) => b.season - a.season);
   createTable(document.getElementById('stats'), {
     caption: player.name + ' season stats', rows, sortKey: 'season', columns: statColumns(teams),

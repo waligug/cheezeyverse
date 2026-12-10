@@ -16,15 +16,25 @@ class Step:
     leagues: tuple[str, ...]
     days_left: dict = field(default_factory=dict)
     label: str = ""
+    kinds: dict = field(default_factory=dict)
+    league_days: dict = field(default_factory=dict)
+
+    def kind_for(self, league: str) -> str:
+        return self.kinds.get(league, self.kind)
+
+    def days_for(self, league: str) -> int:
+        return self.league_days.get(league, self.days)
 
     def to_json(self) -> dict:
         return {"key": self.key, "kind": self.kind, "days": self.days,
-                "leagues": list(self.leagues), "days_left": dict(self.days_left), "label": self.label}
+                "leagues": list(self.leagues), "days_left": dict(self.days_left), "label": self.label,
+                "kinds": dict(self.kinds), "league_days": dict(self.league_days)}
 
     @classmethod
     def from_json(cls, data: dict) -> "Step":
         return cls(data["key"], data["kind"], data["days"], tuple(data["leagues"]),
-                   dict(data.get("days_left") or {}), data.get("label", ""))
+                   dict(data.get("days_left") or {}), data.get("label", ""),
+                   dict(data.get("kinds") or {}), dict(data.get("league_days") or {}))
 
 
 @dataclass

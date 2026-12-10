@@ -10,7 +10,7 @@ from ..season import stories
 from ..season.seats import league_teams
 from ..season.util import rng_for
 from . import friends as fr
-from . import ingest, outbound, phases
+from . import ingest, leagueclock, outbound, phases
 from .hub import get_hub
 from .season_begin import ensure_sim_begun
 
@@ -21,25 +21,46 @@ class SeasonAdapter:
     def __init__(self, config):
         self.hub = get_hub(config)
         self.config = config
-        self.calendar = cal.CalendarConfig(config.days_per_sim, config.preseason_days, config.regular_days,
-                                           config.playoff_days, config.offseason_days)
         content = self.hub.content
         self.progress = prog.ProgressionConfig(seed=self.hub.seed, tree=content["tree"], training=content["training"],
                                                sliders=content["sliders"])
 
+    @property
+    def calendar(self):
+        """Config lengths per league, replaced by what each league's own schedule said at planning time."""
+        cfg, config = cal.CalendarConfig(self.config.days_per_sim, self.config.playoff_days, self.config.offseason_days,
+                                         tuple((l.key, self.config.preseason_for(l.key), self.config.regular_for(l.key))
+                                               for l in self.config.leagues)), self.config
+        for key, row in self.hub.uni.get("season_days", {}).items():
+            if key in cfg.keys():
+                cfg = cfg.with_lengths(key, row.get("preseason"), row.get("regular"))
+        return cfg
+
     def state(self):
         return cal.CalendarState.from_dict(self.hub.uni["calendar"])
+
+    def refresh_lengths(self, state):
+        uni = self.hub.uni
+        found = {}
+        for key, here in cal.positions(state, self.calendar).items():
+            pre, reg = leagueclock.lengths_from(leagueclock.read_clock(self.config, key), here["phase"], here["day"])
+            if pre or reg:
+                found[key] = {"preseason": pre, "regular": reg, "source": "schedule", "phase": here["phase"]}
+        uni["season_days"] = found
 
     def next_step(self, leagues):
         uni = self.hub.uni
         state = self.state()
+        self.refresh_lengths(state)
         while cal.phase_complete(state, self.calendar):
             state = cal.advance_phase(state, self.calendar)
             uni["calendar"] = state.to_dict()
         plan = cal.plan_sim(state, self.calendar)
-        left = cal.phase_length(self.calendar, plan.phase) - plan.start_day
-        step = Step(plan.sim_id, plan.phase, plan.days, tuple(leagues), {k: left for k in leagues},
-                    f"season {plan.season} {plan.phase} {plan.sim_no}")
+        acting = tuple(k for k in leagues if k in plan.legs)
+        left = {k: self.calendar.length(k, leg["phase"]) - leg["start"] for k, leg in plan.legs.items()}
+        step = Step(plan.sim_id, plan.phase, plan.days, acting, {k: left[k] for k in acting},
+                    f"season {plan.season} {plan.phase} {plan.sim_no}",
+                    {k: plan.legs[k]["phase"] for k in acting}, {k: plan.legs[k]["days"] for k in acting})
         uni["planned"] = {"key": step.key, "kind": step.kind, "number": plan.sim_no, "season": plan.season}
         self.hub.save()
         return step
@@ -124,10 +145,11 @@ class SeasonAdapter:
                 "rival": rng.choice(rivals)["name"] if rivals else "the other guy"}
 
     def _phase(self, work, step, plan, sim):
+        playoff = [k for k, leg in plan.legs.items() if leg["phase"] == "playoffs" and k in step.leagues]
         if plan.phase == "regular" and plan.completes_phase:
             phases.finish_regular(work, self.progress, self.hub)
-        elif plan.phase == "playoffs":
-            phases.finish_playoffs(work, sim)
+        if playoff:
+            phases.finish_playoffs(work, sim, playoff)
         elif plan.phase == "offseason":
             phases.run_offseason(work, self.progress, self.hub)
         return {}

@@ -4,6 +4,8 @@ import { startCountdown } from '../lib/countdown.js';
 import { renderAvatar } from '../join/avatar.js';
 import { colbyPix } from '../join/colby.js';
 import { toCanvas } from '../join/pixel.js';
+import { todoList } from './todo.js';
+import { iconUrl } from './ui.js';
 
 function teamLabel(ctx) {
   const p = ctx.me.player;
@@ -20,22 +22,35 @@ function colbyLine(ctx) {
   return line.replace(/\{(\w+)\}/g, (_, k) => fill[k]);
 }
 
+export function stripSection(ctx) {
+  const p = ctx.me.player;
+  const next = ctx.me.next_sim?.scheduled_at || ctx.universe.next_sim_at;
+  const todos = todoList(ctx.me, ctx.index);
+  return html`<div class="me-strip sticky-strip" role="region" aria-label="Summary">
+    <span class="ms-item"><b class="num" id="me-points">${p.points ?? 0}</b><span class="caption">points</span></span>
+    <span class="ms-item"><b class="num" id="me-clock">${next ? '--:--:--' : 'Not set'}</b><span class="caption">next sim</span></span>
+    <a class="ms-item ms-todo ${todos.length ? 'has' : ''}" href="#me-todo"><b class="num">${todos.length}</b><span class="caption">to do</span></a>
+  </div>`;
+}
+
 export function headerSection(ctx) {
   const p = ctx.me.player;
   const arch = ctx.data.archetypes.archetypes.find((a) => a.id === p.archetype);
-  const next = ctx.me.next_sim?.scheduled_at || ctx.universe.next_sim_at;
+  const todos = todoList(ctx.me, ctx.index);
   return html`<section class="panel me-head lv-${p.level}" aria-labelledby="me-name">
     <div class="me-id">
       <div class="me-avatar" id="me-avatar"></div>
       <div class="me-who">
         <div class="me-badges">${pixelLevel(p.level)}${arch ? html`<span class="arch-chip">${arch.name}</span>` : ''}</div>
         <h1 id="me-name">${p.first_name} ${p.last_name}</h1>
-        <p class="me-meta"><span>#${p.jersey}</span><span>${p.position}</span><span>${height(p.height_in)}</span><span>${teamLabel(ctx)}</span></p>
+        <p class="me-meta"><span>#${p.jersey}</span><span>${p.position}</span><span>${height(p.height_in)}</span></p>
+        <p class="me-team">${teamLabel(ctx)}</p>
       </div>
     </div>
-    <div class="me-tiles">
-      <div class="tile points"><span class="label">Points</span><b class="num" id="me-points">${p.points ?? 0}</b></div>
-      <div class="tile"><span class="label">Next sim in</span><b class="clock" id="me-clock">${next ? '--:--:--' : 'Not set'}</b></div>
+    <div class="me-todo" id="me-todo">
+      <p class="caption">Before the next sim</p>
+      ${todos.length ? html`<ul class="todo">${todos.map((t) => html`<li><a href="${t.href}"><img src="${iconUrl(t.icon)}" alt="" width="20" height="20"><span>${t.label}</span></a></li>`)}</ul>`
+        : html`<p class="you-done">You're all set.</p>`}
     </div>
     <div class="colby-says"><canvas class="colby-face" id="colby-face" aria-hidden="true"></canvas><p class="say"><b>Colby:</b> ${colbyLine(ctx)}</p></div>
   </section>`;

@@ -44,11 +44,15 @@ def finish_regular(uni, cfg, hub):
     state["status"] = "open"
 
 
-def finish_playoffs(uni, sim):
+def finish_playoffs(uni, sim, leagues=None):
+    """Leagues finish their playoffs on different sims; each one files its own awards and playoff wins."""
     season = str(season_of(uni))
-    uni.setdefault("season_awards", {})[season] = [a for a in sim["awards"] if a.get("group") != "staff"]
-    uni.setdefault("playoff_wins", {})[season] = dict(sim["playoff_wins"])
-    for award in uni["season_awards"][season]:
+    fresh = [a for a in sim["awards"] if a.get("group") != "staff" and (leagues is None or a.get("league") in leagues)]
+    kept = [a for a in uni.get("season_awards", {}).get(season, []) if leagues is not None and a.get("league") not in leagues]
+    uni.setdefault("season_awards", {})[season] = kept + fresh
+    wins = uni.setdefault("playoff_wins", {}).setdefault(season, {})
+    wins.update({t: n for t, n in sim["playoff_wins"].items() if leagues is None or uni["teams"].get(t, {}).get("league") in leagues})
+    for award in fresh:
         friend = next((p for p in uni["players"].values() if p.get("friend") and identity(p)
                        and identity(p) == (award.get("league"), str(award.get("fid")))), None)
         if friend:

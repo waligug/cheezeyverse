@@ -15,6 +15,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   const qa = $('#qa');
   let index = 0;
   let locked = false;
+  let shown = -1;
 
   function say(text, mood = 'talk', after) {
     live.textContent = text;
@@ -56,11 +57,12 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
         <button type="button" class="btn cheddar next" ${picked ? '' : 'hidden'}>${index === interview.questions.length - 1 ? 'See my report' : 'Next question'}</button>
       </div>`;
     qa.querySelectorAll('canvas[data-icon]').forEach((c) => renderIcon(c, c.dataset.icon));
+    shown = index;
     locked = false;
   }
 
   function ask(intro) {
-    renderQuestion();
+    if (shown !== index || locked) renderQuestion();
     const q = interview.questions[index];
     say(intro ? `${intro} ${q.prompt}` : q.prompt);
   }

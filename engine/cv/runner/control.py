@@ -22,9 +22,23 @@ class RunnerState:
         write_atomic(self.path, {**self.read(), **values})
 
 
-def today_string(config: Config) -> str:
+def local_now(config: Config, now: datetime | None = None) -> datetime:
+    """The run clock: config.timezone (America/Chicago unless CV_TZ says otherwise), never the Windows zone.
+    Needs the tzdata package on Windows."""
     from zoneinfo import ZoneInfo
-    return datetime.now(ZoneInfo(config.timezone)).date().isoformat()
+    zone = ZoneInfo(config.timezone or "America/Chicago")
+    return now.astimezone(zone) if now and now.tzinfo else (now.replace(tzinfo=zone) if now else datetime.now(zone))
+
+
+def today_string(config: Config, now: datetime | None = None) -> str:
+    return local_now(config, now).date().isoformat()
+
+
+def run_is_due(config: Config, now: datetime | None = None) -> bool:
+    """True from run_hour:00 Chicago until midnight, when today's run has not succeeded yet."""
+    local = local_now(config, now)
+    done = RunnerState(config.state_path).read().get("last_success_date")
+    return local.hour >= config.run_hour and done != local.date().isoformat()
 
 
 def is_paused(config: Config) -> bool:

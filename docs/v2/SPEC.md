@@ -37,9 +37,16 @@ game/          Pure game-rules data shared by web, db and engine: tree.json, tra
 
 - Leagues: prep (16 teams, ages 14-17), college (16, 18-22), pro (20, 19+). 15-man rosters in
   FBPB3, of which at least 3 per team are spare "reserve" seats for incoming characters.
-- One sim per day at 19:00 America/Chicago, 14 in-game days per sim, all three leagues.
-  Preseason is simmed in one go before the first regular sim. About 12 regular sims, 1 playoff
-  sim, 1 offseason sim per season.
+- One sim per day at 19:00 America/Chicago (the engine reads the Chicago clock, not the Windows zone),
+  up to 14 in-game days per sim, all three leagues.
+  Phase lengths are per league (measured on the prep save: preseason 14 days, day 1 to 15; regular season
+  172 days, day 15 to 187; playoffs from day 187; college and pro default to the same until measured).
+  They come from the league's own schedule when readable, else `CV_PRESEASON_DAYS_<LEAGUE>` and
+  `CV_REGULAR_DAYS_<LEAGUE>`. Preseason is one sim per league of its own length. The last regular sim of a
+  league is clipped to its remaining days and never crosses the end of its regular season, so leagues can be
+  in different phases on the same day (prep in the playoffs while pro still plays regular games). The playoffs
+  are one sim per league that runs until the champion is decided. The season moves to the offseason only when
+  all three leagues are done with the playoffs, then 1 offseason sim. About 13 regular sims per league.
 - Points: flat 10 per sim for every active friend, games or not (the offseason sim too). Bonuses (capped at 10 per sim total): double-double 2, triple-double
   5, career high in points 2, player of the week 4, challenge easy 3 / medium 6 / hard 10
   (challenge payout is outside the cap). Season awards and playoff wins pay in the offseason sim.

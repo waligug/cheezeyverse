@@ -9,12 +9,12 @@ initShell('players.html');
 const LIMIT = 60;
 
 function card(p, teams) {
-  return html`<a class="panel person-row" style="margin:0;text-decoration:none;color:var(--ink)" href="player.html?id=${encodeURIComponent(p.id)}">
+  return html`<a class="player-tile ${p.friend ? 'is-friend' : ''}" href="player.html?id=${encodeURIComponent(p.id)}">
     <span data-avatar="${p.id}"></span>
-    <div class="grow"><div class="name">${p.name} ${p.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
-    <div class="stat-line">${teamName(teams, p.team)} - ${p.pos}</div>
+    <div class="grow"><div class="name">${p.name}</div>
+    <div class="stat-line">${p.pos}, ${teamName(teams, p.team)}</div>
     <div class="stat-line num">${p.line}</div></div>
-    ${levelBadge(p.level)}</a>`;
+    <div class="side">${levelBadge(p.level)}${p.friend ? html`<span class="badge friend">Friend</span>` : ''}</div></a>`;
 }
 
 runPage(app, async () => {
@@ -28,8 +28,8 @@ runPage(app, async () => {
         ${Object.entries(LEVELS).map(([k, v]) => html`<option value="${k}" ${param('level') === k ? 'selected' : ''}>${v}</option>`)}</select></label>
       <label class="check"><input type="checkbox" id="friends" ${param('friends') ? 'checked' : ''}> Friends only</label>
     </form>
-    <div class="muted" id="count" role="status" style="margin-bottom:var(--s-3)"></div>
-    <div class="grid two" id="results"></div>`);
+    <p class="count-line" id="count" role="status"></p>
+    <div class="player-grid" id="results"></div>`);
 
   const draw = () => {
     const q = document.getElementById('q').value.trim().toLowerCase();
@@ -42,10 +42,10 @@ runPage(app, async () => {
     document.getElementById('count').textContent = found.length + (found.length === 1 ? ' player' : ' players')
       + (found.length > LIMIT ? ', showing the first ' + LIMIT : '');
     const results = document.getElementById('results');
-    mount(results, shown.length ? shown.map((p) => card(p, teams)) : html`<div class="panel empty">Nobody matches. Try fewer letters.</div>`);
+    mount(results, shown.length ? shown.map((p) => card(p, teams)) : html`<div class="panel empty" style="grid-column:1/-1">Nobody matches. Try fewer letters.</div>`);
     results.querySelectorAll('[data-avatar]').forEach((slot) => {
       const p = index.players.find((x) => x.id === slot.dataset.avatar);
-      mountAvatar(slot, p.avatar, { size: 56, color: teams[p.team]?.color });
+      mountAvatar(slot, p.avatar, { size: 48, color: teams[p.team]?.color });
     });
   };
   app.querySelector('form').addEventListener('input', draw);

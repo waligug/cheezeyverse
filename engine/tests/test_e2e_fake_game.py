@@ -110,8 +110,8 @@ class Writer:
         return [c.id for c in changes]
 
 
-def setup():
-    cfg = rfakes.make_config(CV_REGULAR_DAYS="28", CV_PRESEASON_DAYS="28", CV_PUBLISH="0", CV_HTML_EXPORT="0")
+def setup(**env):
+    cfg = rfakes.make_config(**{"CV_REGULAR_DAYS": "28", "CV_PRESEASON_DAYS": "28", "CV_PUBLISH": "0", "CV_HTML_EXPORT": "0", **env})
     hubmod.reset_hubs()
     clock = {"now": datetime(2030, 10, 1, 19, 30, tzinfo=timezone.utc)}
     gateway = MemoryGateway([friend_row()])
@@ -237,6 +237,29 @@ def test_seasons_end_to_end():
     assert any(s["status"] == "scheduled" and s["scheduled_at"] for s in gateway.sims.values())
 
 
+def test_leagues_in_different_phases_end_to_end():
+    cfg, hub, gateway, svc, clock = setup(CV_REGULAR_DAYS_PRO="40", CV_REGULAR_DAYS_COLLEGE="30")
+    start = hub.uni["calendar"]["season"]
+    seen = []
+    for _ in range(40):
+        assert run_once(svc, hub, gateway, clock) == 0
+        seen.append((hub.uni["calendar"]["season"], dict(hub.uni["calendar"]["leagues"])))
+        if hub.uni["calendar"]["season"] > start:
+            break
+    assert hub.uni["calendar"]["season"] == start + 1, "the season rolls over once all three leagues are done"
+    phases = [c for c in svc.game.calls if c[0] == "phase"]
+    by_league = {k: [(c[2], c[3]) for c in phases if c[1] == f"CV_{k.title()}"] for k in ("prep", "college", "pro")}
+    assert by_league["prep"][:3] == [("preseason", 28), ("regular", 14), ("regular", 14)] and by_league["prep"][3] == ("playoffs", 14)
+    assert by_league["college"][1:4] == [("regular", 14), ("regular", 14), ("regular", 2)], by_league["college"]
+    assert [d for k, d in by_league["pro"] if k == "regular"] == [14, 14, 12] and by_league["pro"][-2][0] == "playoffs"
+    assert max(d for c in phases for d in [c[3]] if c[2] == "regular") <= 14
+    mixed = [c for c in phases if c[2] == "playoffs"]
+    assert mixed and all(c[4] is not None or c[2] != "regular" for c in phases)
+    assert any(len({l["phase"] for l in leagues.values()}) > 1 for _, leagues in seen), "leagues sat in different phases"
+    assert hub.uni["calendar"]["leagues"] == {k: {"phase": "preseason", "day": 0} for k in ("prep", "college", "pro")}
+
+
 if __name__ == "__main__":
     test_seasons_end_to_end()
+    test_leagues_in_different_phases_end_to_end()
     print("ok test_e2e_fake_game")

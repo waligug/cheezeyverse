@@ -31,7 +31,7 @@ function standingsView(host, standings, teams) {
 
 function gameRow(game, league, teams) {
   const final = game.status === 'final';
-  const inner = html`<span>${teamName(teams, game.away)} at ${teamName(teams, game.home)}</span>
+  const inner = html`<span>${teamName(teams, game.away)} <span class="at">at</span> ${teamName(teams, game.home)}</span>
     <span class="sc num">${final ? game.away_score + '-' + game.home_score : 'Upcoming'}</span>`;
   return game.has_box
     ? html`<a class="game-row" href="leagues.html?league=${league}&game=${game.id}">${inner}</a>`
@@ -39,22 +39,25 @@ function gameRow(game, league, teams) {
 }
 
 function scheduleView(host, schedule, league, teams) {
-  const days = [...new Set(schedule.games.map((g) => g.day))].sort((a, b) => b - a);
-  mount(host, html`<div class="panel">${days.map((day) => html`
-    <div class="day-label">Day ${day}</div>
-    <div class="game-list">${schedule.games.filter((g) => g.day === day).map((g) => gameRow(g, league, teams))}</div>`)}
-    <p class="muted" style="margin-top:var(--s-3)">Tap a final score with a box score to open it.</p></div>`);
+  const all = [...new Set(schedule.games.map((g) => g.day))];
+  const open = (d) => schedule.games.some((g) => g.day === d && g.status !== 'final');
+  const days = [...all.filter(open).sort((a, b) => a - b), ...all.filter((d) => !open(d)).sort((a, b) => b - a)];
+  if (!days.length) return mount(host, html`<div class="panel empty">No games on the schedule yet.</div>`);
+  mount(host, html`<div class="panel"><p class="muted" style="font-size:.85rem">Tap a score to open the box score.</p>${days.map((day) => html`
+    <p class="caption day-label">Day ${day}${open(day) ? ', coming up' : ''}</p>
+    <div class="game-list">${schedule.games.filter((g) => g.day === day).map((g) => gameRow(g, league, teams))}</div>`)}</div>`);
 }
 
-function leadersView(host, leaders, teams) {
+function leadersView(host, leaders, teams, friends) {
   mount(host, html`<div class="grid two">${leaders.categories.map((cat) => html`
-    <section class="panel flush"><div class="panel-title"><h3>${cat.label}</h3><span class="muted">per game</span></div>
+    <section class="panel flush"><div class="panel-title"><h3>${cat.label}</h3><span class="muted">Per game</span></div>
     <div data-cat="${cat.key}"></div></section>`)}</div>`);
   for (const cat of leaders.categories) {
     createTable(host.querySelector('[data-cat="' + cat.key + '"]'), {
       caption: cat.label, rows: cat.rows.map((r, i) => ({ ...r, rank: i + 1 })), sortKey: null,
+      rowClass: (r) => (friends.has(r.player_id) ? 'mine' : ''),
       columns: [
-        { key: 'name', label: 'Player', render: (r) => html`${r.rank}. ${playerLink(r.player_id, r.name)}` },
+        { key: 'name', label: 'Player', render: (r) => html`<span class="rank-n">${r.rank}</span>${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
         { key: 'team', label: 'Team', left: true, render: (r) => teams[r.team]?.abbrev || r.team },
         { key: 'value', label: cat.label.slice(0, 3).toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
       ],
@@ -67,7 +70,7 @@ function boxTable(host, rows, label) {
   const foot = { name: 'Team', min: '', pts: total('pts'), reb: total('reb'), ast: total('ast'), stl: total('stl'), blk: total('blk'),
     tov: total('tov'), pf: total('pf'), fg: total('fgm') + '-' + total('fga'), tp: total('tpm') + '-' + total('tpa'), ft: total('ftm') + '-' + total('fta') };
   createTable(host, {
-    caption: label, rows, footRow: foot,
+    caption: label, rows, footRow: foot, rowClass: (r) => (r.friend ? 'mine' : ''),
     columns: [
       { key: 'name', label: 'Player', sortable: false, render: (r) => r.player_id !== undefined && r.pos ? html`${playerLink(r.player_id, r.name, r.friend)} <span class="muted">${r.pos}</span>` : r.name },
       { key: 'min', label: 'Min', sortable: false }, { key: 'pts', label: 'Pts', sortable: false, strong: true },
@@ -92,13 +95,13 @@ async function boxView(gameId, league, teams) {
   mount(app, html`
     <a class="back-link" href="leagues.html?league=${league}&tab=schedule">Back to ${LEVELS[league]} schedule</a>
     <section class="panel" aria-label="Final score">
-      <div class="muted" style="text-align:center">Day ${game.day}, final</div>
+      <p class="caption" style="text-align:center">Day ${game.day}, final</p>
       <div class="score-card">
-        <div><div class="team">${teamName(teams, game.away)}</div><div class="pts ${homeWon ? '' : 'winner'}">${game.away_score}</div></div>
+        <div><div class="team">${teamCell(teams, game.away)}</div><div class="pts ${homeWon ? '' : 'winner'}">${game.away_score}</div></div>
         <div class="muted">at</div>
-        <div><div class="team">${teamName(teams, game.home)}</div><div class="pts ${homeWon ? 'winner' : ''}">${game.home_score}</div></div>
+        <div><div class="team">${teamCell(teams, game.home)}</div><div class="pts ${homeWon ? 'winner' : ''}">${game.home_score}</div></div>
       </div>
-      <div class="table-wrap quarters" style="margin-top:var(--s-3)"><table class="data"><thead><tr><th class="left">Team</th>${game.quarters.home.map((_, i) => html`<th>${i < 4 ? 'Q' + (i + 1) : 'OT'}</th>`)}<th>T</th></tr></thead>
+      <div class="table-wrap quarters"><table class="data"><thead><tr><th class="left">Team</th>${game.quarters.home.map((_, i) => html`<th>${i < 4 ? 'Q' + (i + 1) : 'OT'}</th>`)}<th>T</th></tr></thead>
       <tbody>${quarterRow('away')}${quarterRow('home')}</tbody></table></div>
     </section>
     <section class="panel flush"><div class="panel-title"><h2>${teamName(teams, game.away)}</h2></div><div id="box-away"></div></section>
@@ -108,13 +111,14 @@ async function boxView(gameId, league, teams) {
 }
 
 runPage(app, async () => {
-  const { universe, teams } = await loadUniverse();
+  const [{ universe, teams }, index] = await Promise.all([loadUniverse(), getJson('players/index.json').catch(() => ({ players: [] }))]);
+  const friends = new Set(index.players.filter((p) => p.friend).map((p) => p.id));
   const keys = universe.leagues.map((l) => l.key);
   const league = keys.includes(param('league')) ? param('league') : keys[0];
   if (param('game')) return boxView(param('game'), league, teams);
 
   mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}.</p></div>
-    <div id="league-tabs"></div><div id="view-tabs"></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
+    <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
   const view = document.getElementById('view');
   let current = { league, tab: ['standings', 'schedule', 'leaders'].includes(param('tab')) ? param('tab') : 'standings' };
 
@@ -124,10 +128,10 @@ runPage(app, async () => {
     const file = { standings: 'standings', schedule: 'schedule', leaders: 'leaders' }[current.tab];
     const data = await getJson('leagues/' + current.league + '/' + file + '.json');
     if (current.tab === 'standings') {
-      mount(view, html`<section class="panel flush"><div class="panel-title"><h2>Standings</h2><span class="muted">${LEVELS[current.league]}</span></div><div id="st"></div></section>`);
+      mount(view, html`<section class="panel flush"><div class="panel-title"><h2>${LEVELS[current.league]} standings</h2></div><div id="st"></div></section>`);
       standingsView(document.getElementById('st'), data, teams);
     } else if (current.tab === 'schedule') scheduleView(view, data, current.league, teams);
-    else leadersView(view, data, teams);
+    else leadersView(view, data, teams, friends);
   };
 
   const leagueTabs = universe.leagues.map((l) => ({ id: l.key, label: LEVELS[l.key], className: 'lv-' + l.key }));

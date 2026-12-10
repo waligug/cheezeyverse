@@ -86,10 +86,10 @@ def test_at_most_checks_need_a_game_played():
 
 
 def test_calendar_flow():
-    cfg = cal.CalendarConfig(regular_days=30, preseason_days=28)
+    cfg = cal.CalendarConfig(leagues=(("prep", 14, 30), ("pro", 14, 30)))
     state = cal.CalendarState(season=1)
     plan = cal.plan_sim(state, cfg)
-    assert plan.days == 28 and plan.completes_phase
+    assert plan.days == 14 and plan.completes_phase and set(plan.legs) == {"prep", "pro"}
     state = cal.apply_sim(state, plan)
     try:
         cal.plan_sim(state, cfg)
@@ -116,8 +116,7 @@ def test_calendar_flow():
         assert state.phase == expected
         if expected != "preseason":
             state = cal.apply_sim(state, cal.plan_sim(state, cfg))
-            state = cal.apply_sim(state, cal.plan_sim(state, cfg)) if not cal.phase_complete(state, cfg) else state
-    assert state.season == 2 and state.sims_in_season == 0
+    assert state.season == 2 and state.sims_in_season == 0 and cal.league_phases(state, cfg) == {"prep": "preseason", "pro": "preseason"}
 
 
 def test_journal_resume():

@@ -17,18 +17,18 @@ const LINKS = [
   ['records.html', 'Records', 'records'],
   ['draft.html', 'Draft', 'draft'],
   ['join.html', 'Join', 'join'],
-  ['me.html', 'My Player', 'me'],
+  ['me.html', 'My Player', 'me', 'Me'],
 ];
 
 export function initShell(active) {
-  const links = LINKS.map(([href, label, icon]) => html`
+  const links = LINKS.map(([href, label, icon, short]) => html`
     <a href="${href}" ${href === active ? raw('aria-current="page"') : ''}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">${raw(ICONS[icon])}</svg><span>${label}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">${raw(ICONS[icon])}</svg>${short ? html`<span class="long">${label}</span><span class="short">${short}</span>` : html`<span>${label}</span>`}
     </a>`);
   const header = document.createElement('header');
   header.className = 'site-head';
   mount(header, html`
-    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">Cheezeyverse <small>a basketball universe</small></a>
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36">Cheezeyverse</a>
     <nav class="nav" aria-label="Main">${links}</nav>
     <div class="auth-slot" id="auth-slot"></div>`);
   document.body.prepend(header);

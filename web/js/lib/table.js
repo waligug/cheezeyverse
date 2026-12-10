@@ -23,7 +23,7 @@ export function createTable(container, { columns, rows, sortKey = null, sortDir 
   const state = { all: false, sortKey, sortDir };
   const hasExtra = columns.some((c) => c.extra);
 
-  const draw = () => {
+  let draw = () => {
     const shown = columns.filter((c) => state.all || !c.extra);
     const column = columns.find((c) => c.key === state.sortKey);
     const sorted = column ? [...rows].sort(compare(column, state.sortDir)) : rows;
@@ -48,6 +48,16 @@ export function createTable(container, { columns, rows, sortKey = null, sortDir 
         </table>
       </div>`);
   };
+
+  const fit = () => {
+    const wrap = container.querySelector('.table-wrap');
+    if (!wrap) return;
+    wrap.classList.remove('scrolls');
+    wrap.classList.toggle('scrolls', wrap.scrollWidth > wrap.clientWidth + 1);
+  };
+  const redraw = draw;
+  draw = () => { redraw(); requestAnimationFrame(fit); };
+  addEventListener('resize', fit);
 
   container.onclick = (event) => {
     const sortButton = event.target.closest('[data-sort]');

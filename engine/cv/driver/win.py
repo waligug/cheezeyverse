@@ -22,7 +22,7 @@ class WinSurface:
         self.main = None
         self._hwnd = None
         self._clicker = None
-        self._reader = ButtonReader(lambda box: self.grab(self.button_box(box)))
+        self._reader = ButtonReader(lambda box: self.grab(box))
 
     @staticmethod
     def button_box(point) -> Box:

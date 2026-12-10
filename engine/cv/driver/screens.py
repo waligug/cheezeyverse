@@ -36,6 +36,10 @@ TOOLS_HTML_OUTPUT = Point(264, 174)
 
 HOTSEAT_SIM_DAY = Point(794, 585)
 HOTSEAT_SIM_PRESEASON = Point(910, 585)
+# SIM TO PLAYOFFS was seen to stop on the first playoff day without simming a playoff game, but no real
+# "finished" signal for a multi-day button is confirmed yet (to be confirmed on SERVERPC). Until it is, the
+# runner waits on no multi-day completion: every regular-season day is a SIM DAY click, the last regular sim
+# of each league is clipped to its remaining days, and SIM MONTH is never used (it crosses the season end).
 HOTSEAT_SIM_TO_GAME = Point(794, 651)
 HOTSEAT_SIM_TO_PLAYOFFS = Point(910, 651)
 # The offseason panel replaces the sim buttons once the season is over, one row higher.

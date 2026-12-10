@@ -1,3 +1,7 @@
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/nunito-latin.woff2) format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 600 800; font-display: swap; src: url(../fonts/baloo2-latin.woff2) format("woff2"); }
+@font-face { font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/press-start-2p-latin.woff2) format("woff2"); }
+
 :root {
   --sky-0: #f4fbff;
   --sky-1: #dff3ff;
@@ -5,9 +9,11 @@
   --sky-3: #7cc8f0;
   --sky-4: #3a9fd8;
   --sky-5: #1b6fa8;
+  --sky-6: #0f4f80;
   --aqua-1: #c9f5ee;
   --aqua-3: #5fd6c4;
   --aqua-5: #1a9c8c;
+  --grass-1: #e4f8d4;
   --grass-3: #8fd66a;
   --grass-5: #3f9a2e;
   --cheddar-1: #fff4d6;
@@ -16,7 +22,7 @@
   --cheddar-5: #c27a0e;
   --ink: #12324a;
   --ink-2: #3d5a70;
-  --ink-3: #6f8799;
+  --ink-3: #5f7789;
   --white: #ffffff;
   --good: #2c9a4b;
   --bad: #d6453d;
@@ -24,21 +30,44 @@
   --prep: #5fb0e0;
   --college: #46b38a;
   --pro: #f5a623;
+  --prep-hi: #c4e8fb;
+  --college-hi: #c3f0dc;
+  --pro-hi: #ffe6a6;
 
-  --glass: linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.72) 100%);
-  --glass-edge: rgba(255,255,255,.95);
-  --glass-shadow: 0 10px 30px rgba(27,111,168,.18), 0 2px 6px rgba(27,111,168,.12);
-  --gloss: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.15) 48%, rgba(255,255,255,0) 50%);
-  --page-bg: radial-gradient(1200px 600px at 20% -10%, #ffffff 0%, transparent 60%),
-             linear-gradient(180deg, var(--sky-2) 0%, var(--sky-1) 45%, var(--aqua-1) 100%);
+  --glass-bg: rgba(255,255,255,.55);
+  --glass-strong: rgba(255,255,255,.72);
+  --glass-solid: rgba(250,253,255,.94);
+  --glass-blur: blur(20px) saturate(1.4);
+  --glass-line: rgba(255,255,255,.7);
+  --glass-rim: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.35);
+  --glass-shadow: 0 1px 2px rgba(16,58,92,.05), 0 10px 30px -12px rgba(16,58,92,.22);
+  --glass: rgba(255,255,255,.72);
+  --glass-soft: rgba(255,255,255,.5);
+  --glass-edge: rgba(255,255,255,.7);
+  --hair: rgba(18,50,74,.08);
+  --hair-2: rgba(18,50,74,.12);
+  --row-alt: rgba(18,50,74,.025);
+  --tint: rgba(58,159,216,.1);
+  --shadow-sm: 0 1px 2px rgba(16,58,92,.08), 0 2px 6px rgba(16,58,92,.06);
+  --shadow-md: 0 6px 18px -6px rgba(16,58,92,.22);
+  --shadow-lg: 0 18px 40px -16px rgba(16,58,92,.3);
+  --gloss: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 48%, rgba(255,255,255,0) 52%);
+  --bounce: radial-gradient(90% 60% at 50% 115%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%);
+  --ring: 0 0 0 3px rgba(95,214,196,.45);
 
-  --btn-blue: linear-gradient(180deg, #8fd3ff 0%, #3a9fd8 55%, #2a86c2 100%);
-  --btn-cheddar: linear-gradient(180deg, #ffe08a 0%, #f5a623 55%, #e0901a 100%);
-  --btn-green: linear-gradient(180deg, #b6ec8e 0%, #5cbf3a 55%, #3f9a2e 100%);
+  --page-bg: linear-gradient(180deg, #d4ecfb 0%, #e3f3fc 38%, #e6f7f6 72%, #e2f6ee 100%);
 
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  --btn-blue: linear-gradient(180deg, #7cc4f0 0%, #3d9fdc 50%, #2a8acb 51%, #1f78b8 100%);
+  --btn-cheddar: linear-gradient(180deg, #ffe9a6 0%, #ffc54a 50%, #f8b131 51%, #efa021 100%);
+  --btn-green: linear-gradient(180deg, #c6efa0 0%, #79cf4f 50%, #5bbc37 51%, #48a52c 100%);
+  --orb-blue: radial-gradient(circle at 50% 118%, var(--aqua-3) 0%, var(--sky-3) 52%, var(--sky-4) 86%, var(--sky-5) 100%);
+  --orb-cheddar: radial-gradient(circle at 50% 118%, #fff3c4 0%, var(--cheddar-3) 45%, var(--cheddar) 80%, var(--cheddar-5) 100%);
+  --orb-pale: radial-gradient(circle at 50% 118%, var(--sky-1) 0%, var(--white) 72%);
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 28px;
   --r-pill: 999px;
 
   --s-1: 4px;
@@ -50,10 +79,13 @@
   --s-7: 48px;
 
   --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --display: "Baloo 2", "Nunito", "Segoe UI", system-ui, sans-serif;
   --pixel: "Press Start 2P", ui-monospace, monospace;
   --num: "Nunito", ui-monospace, monospace;
 
-  --lift: translateY(-2px);
+  --lift: translateY(-1px);
+  --head-h: 52px;
+  --squish: translateY(1px) scale(.97);
   --ease: cubic-bezier(.2,.8,.2,1);
+  --spring: cubic-bezier(.3,1.5,.5,1);
 }

@@ -1,2 +1,3 @@
 # codec and export use the standard library only (Python 3.12)
 # other engine packages may add their own lines
+tzdata; sys_platform == "win32"

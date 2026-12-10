@@ -15,7 +15,7 @@ function allTime(view, records) {
     createTable(view.querySelector('[data-cat="' + cat.key + '"]'), {
       caption: cat.label, rows: cat.rows.map((r, i) => ({ ...r, rank: i + 1 })),
       columns: [
-        { key: 'name', label: 'Player', sortable: false, render: (r) => html`${r.rank}. ${playerLink(r.player_id, r.name)}` },
+        { key: 'name', label: 'Player', sortable: false, render: (r) => html`<span class="rank-n">${r.rank}</span>${playerLink(r.player_id, r.name)}` },
         { key: 'span', label: 'Years', sortable: false, left: true },
         { key: 'value', label: 'Total', sortable: false, strong: true, render: (r) => r.value.toLocaleString() },
       ],
@@ -39,8 +39,8 @@ function seasonRecords(view, records) {
 
 function hallOfFame(view, records) {
   mount(view, html`<div class="grid two">${records.hall_of_fame.map((m) => html`
-    <section class="panel"><span class="level-badge lv-pro">CLASS ${m.class}</span>
-    <h3 style="margin-top:var(--s-2)">${playerLink(m.player_id, m.name)}</h3><p class="muted" style="margin:0">${m.blurb}</p></section>`)}</div>`);
+    <section class="panel hof"><p class="caption">Class of ${m.class}</p>
+    <h3>${playerLink(m.player_id, m.name)}</h3><p class="muted">${m.blurb}</p></section>`)}</div>`);
 }
 
 runPage(app, async () => {

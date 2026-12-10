@@ -137,14 +137,14 @@ class Execution:
         started = time.monotonic()
         j.begin("sim", key)
         game.load(self.cfg.league(key).save_name)
-        days = game.run_phase(step.kind, step.days, step.days_left.get(key))
+        days = game.run_phase(step.kind_for(key), step.days_for(key), step.days_left.get(key))
         j.begin("save", key, days=days)
         path = game.save()
         j.done("save", key, days=days, seconds=round(time.monotonic() - started, 1),
                mark=list(file_mark(path)))
 
     def html(self, key: str) -> None:
-        if not self.cfg.html_export or self.step.kind == "offseason" or self.j.is_done("html", key):
+        if not self.cfg.html_export or self.step.kind_for(key) == "offseason" or self.j.is_done("html", key):
             return
         self.j.begin("html", key)
         self.svc.game.load(self.cfg.league(key).save_name)

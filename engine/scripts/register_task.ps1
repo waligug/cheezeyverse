@@ -1,14 +1,14 @@
 param(
     [string]$Repo = "C:\claude\cheezeyverse",
-    [string]$Time = "19:00",
+    [string]$Time = "18:00",
     [string]$TaskName = "Cheezeyverse Daily Sim"
 )
 
 $ErrorActionPreference = "Stop"
 
 $zone = (tzutil /g).Trim()
-if ($zone -ne "Central Standard Time") {
-    Write-Warning "This PC is on '$zone'. The task fires on the PC's clock, so 19:00 will not be 19:00 Chicago. Fix with: tzutil /s 'Central Standard Time'"
+if ($zone -ne "Mountain Standard Time" -and $Time -eq "18:00") {
+    Write-Warning "This PC is on '$zone'. 18:00 is 19:00 Chicago only on Mountain time. Pass -Time for this zone, or use 'run.py watch', which checks the Chicago clock itself."
 }
 
 $script = Join-Path $Repo "engine\scripts\run_daily.cmd"

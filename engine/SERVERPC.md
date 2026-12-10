@@ -10,8 +10,11 @@ clicks and a service has no desktop.
 git clone <repo> C:\claude\cheezeyverse
 cd C:\claude\cheezeyverse
 python -m pip install pywinauto pywin32 pillow winrt-Windows.Media.Ocr winrt-Windows.Globalization winrt-Windows.Graphics.Imaging winrt-Windows.Foundation winrt-Windows.Foundation.Collections tzdata
-tzutil /s "Central Standard Time"
 ```
+
+The PC may stay on Mountain time. The engine never reads the Windows zone: it decides "is it time" and "did
+today's run happen" from `America/Chicago` through `zoneinfo`, which needs the `tzdata` package on Windows
+(installed above).
 
 The session keeper task from `docs/SERVER.md` must be installed so closing Remote Desktop hands the
 session to the console. Do not minimize the Remote Desktop window while a sim runs.
@@ -27,7 +30,9 @@ Put them in `C:\claude\cheezeyverse\.env` (gitignored). Real environment variabl
 | `CV_SUPABASE_ANON_KEY` | public anon key, written into the published site's `config.js` | empty (placeholder config) |
 | `CV_SEASON`, `CV_STORE`, `CV_SAVE_WRITER`, `CV_GUARD`, `CV_EXPORTER` | adapters as `module:attr`; `off` disables one | `cv.adapters.*` (set) |
 | `CV_REHEARSED_DEPTH` | `1` allows depth chart, lineup, sign and release writes on the 20 team pro save once rehearsed. At 0 a friend is stamped onto a pro seat and marked active, and the game's coach sets the depth chart | 0 |
-| `CV_PRESEASON_DAYS`, `CV_REGULAR_DAYS`, `CV_PLAYOFF_DAYS`, `CV_OFFSEASON_DAYS` | calendar length; must match the real FBPB3 schedule | see `cv/config.py` |
+| `CV_PRESEASON_DAYS_<LEAGUE>`, `CV_REGULAR_DAYS_<LEAGUE>` (`PREP`, `COLLEGE`, `PRO`) | per-league fallback lengths, used when the league's own schedule cannot be read. `CV_PRESEASON_DAYS` and `CV_REGULAR_DAYS` set all three | preseason 14, regular 172 for every league (prep measured; college and pro not yet) |
+| `CV_PLAYOFF_DAYS`, `CV_OFFSEASON_DAYS` | planned length of the playoff and offseason sims (the driver sims until END SEASON, whatever this says) | 14, 14 |
+| `CV_TZ`, `CV_RUN_HOUR` | run clock zone and hour | `America/Chicago`, 19 |
 | `CV_DATA_DIR` | journal, lock, backups, events, the built site | `<repo>\var` |
 | `CV_WEB_DATA_DIR` | where the engine writes site JSON (the bot reads the same name) | `<repo>\web\data` |
 | `CV_DOCS_DIR` | FBPB3 documents folder holding `leaguedata` | `C:\Users\Public\Documents\GDS\Fast Break Pro Basketball 3` |
@@ -46,24 +51,51 @@ after it, and Task Scheduler may need a log off and on to see it, so prefer `.en
 
 GitHub access for the push: `gh auth login` then `gh auth setup-git`, as in `docs/SERVER.md`.
 
-## Schedule it (19:00 Chicago, daily)
+## Schedule it (19:00 Chicago = 18:00 Mountain, daily)
 
-The task fires on the PC's clock, so the PC must be on Central time (`tzutil /g` should say
-`Central Standard Time`). Then, in PowerShell:
+19:00 Central is 18:00 Mountain all year (both zones change on the same dates). Two ways to fire the run; use
+one, not both.
 
-```
-powershell -ExecutionPolicy Bypass -File engine\scripts\register_task.ps1
-```
-
-or, the plain command:
+Preferred, `run.py watch` owns the schedule. Run it as the logged-in user at logon (it polls the admin page
+every minute and also starts the daily run the first minute the Chicago clock reads 19:00 or later, once per
+Chicago day, skipping a day that already succeeded and respecting `PAUSED`). The Windows time zone does not matter:
 
 ```
-schtasks /Create /TN "Cheezeyverse Daily Sim" /TR "C:\claude\cheezeyverse\engine\scripts\run_daily.cmd daily" /SC DAILY /ST 19:00 /RU "%USERDOMAIN%\%USERNAME%" /IT /F
+schtasks /Create /TN "Cheezeyverse Watch" /TR "C:\claude\cheezeyverse\engine\scripts\run_daily.cmd watch" /SC ONLOGON /RU "%USERDOMAIN%\%USERNAME%" /IT /F
 ```
+
+A failed daily run is not retried by `watch` the same day; fix it and run `run.py daily` (it resumes the journal).
+
+Or Task Scheduler alone, firing on the PC clock, which is Mountain:
+
+```
+schtasks /Create /TN "Cheezeyverse Daily Sim" /TR "C:\claude\cheezeyverse\engine\scripts\run_daily.cmd daily" /SC DAILY /ST 18:00 /RU "%USERDOMAIN%\%USERNAME%" /IT /F
+```
+
+or `powershell -ExecutionPolicy Bypass -File engine\scripts\register_task.ps1` (18:00 local, warns when the PC
+is not on Mountain time). `daily` itself only skips a day that already ran, by the Chicago date.
 
 `/IT` makes it run only while that user is logged in, which is what we want. Check it with
 `schtasks /Query /TN "Cheezeyverse Daily Sim" /V /FO LIST`, run it now with
 `schtasks /Run /TN "Cheezeyverse Daily Sim"`. Output goes to `var\logs\runner.log`.
+
+## Season calendar
+
+Each league has its own phase and day. The runner reads the day a save sits on (`league.dat`) and the end of the
+regular season from the league's `html\schedule.htm` (first playoff day, or the day after the last regular game
+when playoff games are not listed yet), and falls back to the per-league settings above. A regular sim is up to
+14 days and the last one is clipped to the days left, so a league never sims into its playoffs by accident.
+Leagues may end the regular season on different sims; the one in the playoffs then plays them (one sim, day by
+day until END SEASON appears) while the others keep playing regular games. The season goes to the offseason when
+all three leagues have a champion.
+
+SIM DAY is the only multi-day-capable click used. SIM TO PLAYOFFS stopped safely on the first playoff day in the
+one test, but there is no confirmed "finished" signal for a multi-day button yet (to confirm here with
+`run.py probe`), so fast paths stay off. SIM MONTH is never used: it crosses the season end.
+
+To confirm on SERVERPC: college and pro preseason and regular season lengths, whether the schedule lists playoff
+games before the regular season ends, and the lengths the runner derived (kept in the engine
+state as `season_days`, one row per league).
 
 ## Running by hand
 
@@ -74,7 +106,7 @@ python engine\run.py now         run a step now, even if today already ran
 python engine\run.py preseason   sim the preseason in one go (refuses if the calendar says otherwise)
 python engine\run.py backup      copy the three saves into var\backups
 python engine\run.py pause       stop daily runs      (resume lifts it)
-python engine\run.py watch       poll the admin page switches (sims_paused, run_now_requested); --once for one check
+python engine\run.py watch       every minute: admin page switches (sims_paused, run_now_requested) and the 19:00 Chicago daily run; --once for one check
 python engine\run.py publish     build the whole site and push it to gh-pages
 python engine\run.py repair --discard-journal    only if status says the journal is corrupt
 ```

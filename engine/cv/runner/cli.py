@@ -30,7 +30,7 @@ def _parser() -> argparse.ArgumentParser:
                        ("preseason", "sim the preseason in one go (refuses if the calendar disagrees)"),
                        ("status", "print runner state as JSON"), ("resume", "lift the pause"),
                        ("backup", "copy the three saves now"),
-                       ("watch", "poll the admin settings every minute; runs `now` when a run is requested"),
+                       ("watch", "every minute: run `now` when the admin page asks, and the daily run once the Chicago clock passes 19:00"),
                        ("publish", "build the site and push it to gh-pages (normally spawned by a run)")):
         q = sub.add_parser(name, help=text)
         if name == "publish":
@@ -82,7 +82,8 @@ def main(argv=None, config=None) -> int:
 
 
 def _watch(args, config) -> int:
-    return remote.watch(config, lambda: main(["now"], config), once=args.once, interval=args.interval)
+    return remote.watch(config, lambda: main(["now"], config), once=args.once, interval=args.interval,
+                        daily=lambda: main(["daily"], config))
 
 
 def _status(args, config) -> int:

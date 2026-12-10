@@ -4,7 +4,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 
-from .control import RunnerState
+from .control import RunnerState, is_paused, run_is_due, today_string
 
 EXIT_BUSY = 3
 
@@ -66,10 +66,28 @@ def tick(config, run, gateway=None, log=print) -> bool:
     return True
 
 
-def watch(config, run, once=False, interval=60.0, sleep=time.sleep, gateway=None, log=print) -> int:
+def daily_tick(config, daily, now=None, log=print) -> bool:
+    """Start today's run once the Chicago clock passes run_hour. One attempt per Chicago day: a failed run
+    raises its own alert and the journal waits for `run.py daily`, it is not retried every minute."""
+    if is_paused(config) or not run_is_due(config, now):
+        return False
+    state, today = RunnerState(config.state_path), today_string(config, now)
+    if state.read().get("watch_attempt_date") == today:
+        return False
+    state.update(watch_attempt_date=today)
+    log(f"daily run due ({config.run_hour}:00 {config.timezone})")
+    code = daily()
+    if code == EXIT_BUSY:
+        state.update(watch_attempt_date=None)
+    return code == 0
+
+
+def watch(config, run, once=False, interval=60.0, sleep=time.sleep, gateway=None, log=print, daily=None, now=None) -> int:
     while True:
         try:
             tick(config, run, gateway, log)
+            if daily is not None:
+                daily_tick(config, daily, now() if now else None, log)
         except Exception as exc:
             log(f"watch: {exc!r}")
         if once:

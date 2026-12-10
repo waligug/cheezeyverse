@@ -12,6 +12,9 @@ DEFAULT_GAME_DIR = r"C:\Program Files (x86)\GDS\Fast Break Pro Basketball 3"
 DEFAULT_DOCS = r"C:\Users\Public\Documents\GDS\Fast Break Pro Basketball 3"
 
 
+DEFAULT_PRESEASON = {"prep": 14, "college": 14, "pro": 14}
+DEFAULT_REGULAR = {"prep": 172, "college": 172, "pro": 172}
+
 DEFAULT_ADAPTERS = {
     "season": "cv.adapters.season:SeasonAdapter",
     "store": "cv.adapters.store:EngineStore",
@@ -67,8 +70,8 @@ class Config:
     timezone: str = "America/Chicago"
     run_hour: int = 19
     days_per_sim: int = 14
-    preseason_days: int = 28
-    regular_days: int = 168
+    preseason_days: dict = field(default_factory=lambda: dict(DEFAULT_PRESEASON))
+    regular_days: dict = field(default_factory=lambda: dict(DEFAULT_REGULAR))
     playoff_days: int = 14
     offseason_days: int = 14
     rehearsed_depth: bool = False
@@ -114,6 +117,12 @@ class Config:
     def fast_path_record(self) -> Path:
         return self.data_dir / "fast_paths.json"
 
+    def preseason_for(self, key: str) -> int:
+        return self.preseason_days.get(key, 14)
+
+    def regular_for(self, key: str) -> int:
+        return self.regular_days.get(key, 172)
+
     def league(self, key: str) -> League:
         for league in self.leagues:
             if league.key == key:
@@ -122,6 +131,15 @@ class Config:
 
     def save_dir(self, key: str) -> Path:
         return self.leaguedata / self.league(key).save_name
+
+
+def _days(get, name, leagues, defaults):
+    shared = get(name)
+    out = {}
+    for league in leagues:
+        value = get(f"{name}_{league.key.upper()}") or shared
+        out[league.key] = int(value) if value else defaults.get(league.key, next(iter(defaults.values())))
+    return out
 
 
 def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config:
@@ -144,8 +162,8 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
         timezone=get("CV_TZ") or "America/Chicago",
         run_hour=int(get("CV_RUN_HOUR") or 19),
         days_per_sim=int(get("CV_DAYS_PER_SIM") or 14),
-        preseason_days=int(get("CV_PRESEASON_DAYS") or 28),
-        regular_days=int(get("CV_REGULAR_DAYS") or 168),
+        preseason_days=_days(get, "CV_PRESEASON_DAYS", leagues, DEFAULT_PRESEASON),
+        regular_days=_days(get, "CV_REGULAR_DAYS", leagues, DEFAULT_REGULAR),
         playoff_days=int(get("CV_PLAYOFF_DAYS") or 14),
         offseason_days=int(get("CV_OFFSEASON_DAYS") or 14),
         rehearsed_depth=_flag(get("CV_REHEARSED_DEPTH"), False),

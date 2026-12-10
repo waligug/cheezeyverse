@@ -25,23 +25,26 @@ export function freshDraft(me) {
 }
 
 function focusCards(ctx, locked) {
-  const carry = !ctx.me.week?.training_focus && carryFocus(ctx.me);
   return ctx.data.training.focuses.map((f) => html`
-    <button type="button" class="pick focus" data-focus="${f.id}" aria-pressed="${ctx.draft.focus === f.id}" ${locked ? raw('disabled') : ''}>
-      <img src="${iconUrl(FOCUS_ICON[f.id] || 'star')}" alt="" width="32" height="32">
-      <span class="pick-name">${f.name}</span>
-      <span class="pick-blurb">${f.blurb}</span>
-      ${carry === f.id ? html`<span class="tag">Carries over</span>` : ''}
+    <button type="button" class="focus" data-focus="${f.id}" aria-pressed="${ctx.draft.focus === f.id}" title="${f.blurb}" ${locked ? raw('disabled') : ''}>
+      <img src="${iconUrl(FOCUS_ICON[f.id] || 'star')}" alt="" width="28" height="28"><span>${f.name}</span>
     </button>`);
+}
+
+function focusNote(ctx) {
+  const f = ctx.data.training.focuses.find((x) => x.id === ctx.draft.focus);
+  if (!f) return html`<p class="focus-note muted">Pick one thing to work on this week.</p>`;
+  const carry = !ctx.me.week?.training_focus && carryFocus(ctx.me) === f.id;
+  return html`<p class="focus-note"><b>${f.name}.</b> ${f.blurb}${carry ? html` <span class="tag">Carried over from last week</span>` : ''}</p>`;
 }
 
 function challengeCards(ctx, locked) {
   const offers = [...ctx.me.challenge_offers].sort((a, b) => CHALLENGE_PAY[a.tier] - CHALLENGE_PAY[b.tier]);
   if (!offers.length) return html`<p class="muted">No challenges yet. They show up after the next sim is scheduled.</p>`;
-  return offers.map((o) => html`
-    <button type="button" class="pick challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
-      <span class="tier">${o.tier}</span><span class="pick-text">${o.text}</span><span class="pay">+${CHALLENGE_PAY[o.tier] || 0}</span>
-    </button>`);
+  return html`<div class="challenge-list">${offers.map((o) => html`
+    <button type="button" class="challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
+      <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}</span><span class="pay num">+${CHALLENGE_PAY[o.tier] || 0}</span>
+    </button>`)}</div>`;
 }
 
 function sliderRows(ctx, locked) {
@@ -54,8 +57,9 @@ function sliderRows(ctx, locked) {
         aria-pressed="${n === value}" aria-label="${s.name} ${n > 0 ? '+' + n : n}${shut ? ', locked' : ''}" ${shut ? raw('title="Unlock this in the skill tree"') : ''} ${locked ? raw('disabled') : ''}>${shut ? raw(LOCK) : ''}</button>`;
     });
     return html`<div class="slider-row">
-      <div class="slider-top"><span class="sname">${s.name}</span><span class="steps" role="group" aria-label="${s.name}">${steps}</span></div>
-      <div class="slider-ends"><small>${s.low}</small><small class="now">${s.steps[String(value)] || ''}</small><small>${s.high}</small></div>
+      <div class="slider-top"><span class="sname">${s.name}</span><span class="now">${s.steps[String(value)] || ''}</span></div>
+      <div class="track" role="group" aria-label="${s.name}">${steps}</div>
+      <div class="slider-ends"><small>${s.low}</small><small>${s.high}</small></div>
     </div>`;
   });
 }
@@ -67,8 +71,9 @@ export function weekSection(ctx) {
     <div class="panel-title"><h2 id="h-week">This week</h2><span class="muted">${locked ? 'Locked for this sim' : 'Locks in at ' + at}</span></div>
     <h3 class="sub-h">Training focus</h3>
     <div class="focus-grid">${focusCards(ctx, locked)}</div>
+    ${focusNote(ctx)}
     <h3 class="sub-h">Weekly challenge</h3>
-    <div class="challenge-list">${challengeCards(ctx, locked)}</div>
+    ${challengeCards(ctx, locked)}
     <h3 class="sub-h">How you play</h3>
     <div class="slider-list">${sliderRows(ctx, locked)}</div>
     <div class="save-row">

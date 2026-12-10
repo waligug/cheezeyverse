@@ -9,7 +9,7 @@ import { toCanvas } from '../join/pixel.js';
 import { indexTree } from './rules.js';
 import { createDemo } from './demo.js';
 import { confirmSheet, toast } from './ui.js';
-import { headerSection, wireHeader } from './header-ui.js';
+import { headerSection, stripSection, wireHeader } from './header-ui.js';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js';
 import { cardsSection, collegeSection, declareSection, respecSection } from './cards-ui.js';
 import { treeSection, wireTree } from './tree-ui.js';
@@ -56,6 +56,7 @@ function render() {
   ctx.timers = [];
   mount(app, html`
     ${ctx.mode === 'demo' ? html`<p class="demo-note">Demo mode. Everything you do here is saved in this browser only.</p>` : ''}
+    ${stripSection(ctx)}
     ${respecSection(ctx)}
     ${declareSection(ctx)}
     ${headerSection(ctx)}
