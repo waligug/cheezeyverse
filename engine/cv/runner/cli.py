@@ -13,10 +13,17 @@ from .lock import SaveLock
 from .notify import EventLog
 
 
-def build_services(config, lock: SaveLock, strict: bool = True) -> adapters.Services:
+def make_game(config, lock: SaveLock):
+    if config.engine == "zengm":
+        from ..zengm.game import ZenGMGame
+        return ZenGMGame(config)
     from ..driver.game import Game
+    return Game.for_windows(config.game_dir, config.leaguedata, lock.held)
+
+
+def build_services(config, lock: SaveLock, strict: bool = True) -> adapters.Services:
     parts = adapters.resolve(config, strict)
-    game = Game.for_windows(config.game_dir, config.leaguedata, lock.held)
+    game = make_game(config, lock)
     return adapters.Services(config, parts["season"], parts["store"], parts["save_writer"],
                              parts["exporter"], EventLog(config.events_path), game,
                              publish.spawn_background, parts["guard"])
@@ -141,8 +148,7 @@ def _rehearse(args, config, lock, game=None) -> int:
         print(refused, file=sys.stderr)
         return EXIT_FATAL
     if game is None:
-        from ..driver.game import Game
-        game = Game.for_windows(config.game_dir, config.leaguedata, lock.held)
+        game = make_game(config, lock)
     return rehearsal.rehearse(rehearsal.services(config, game), args.sims)
 
 

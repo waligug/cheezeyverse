@@ -15,6 +15,11 @@ DEFAULT_DOCS = r"C:\Users\Public\Documents\GDS\Fast Break Pro Basketball 3"
 DEFAULT_PRESEASON = {"prep": 14, "college": 14, "pro": 14}
 DEFAULT_REGULAR = {"prep": 172, "college": 172, "pro": 172}
 
+ZENGM_ADAPTERS = {
+    "save_writer": "cv.zengm.writer:UniWriter",
+    "guard": "off",
+}
+
 DEFAULT_ADAPTERS = {
     "season": "cv.adapters.season:SeasonAdapter",
     "store": "cv.adapters.store:EngineStore",
@@ -24,7 +29,9 @@ DEFAULT_ADAPTERS = {
 }
 
 
-def _adapter(value, name):
+def _adapter(value, name, engine="fbpb3"):
+    if not value and engine == "zengm":
+        value = ZENGM_ADAPTERS.get(name, "")
     if value in ("off", "none", "-"):
         return ""
     return value or DEFAULT_ADAPTERS[name]
@@ -84,10 +91,15 @@ class Config:
     backups_keep: int = 14
     retry_wait_seconds: float = 30.0
     adapters: dict = field(default_factory=dict)
+    engine: str = "fbpb3"
 
     @property
     def leaguedata(self) -> Path:
-        return self.docs_dir / "leaguedata"
+        return self.data_dir / "world" if self.engine == "zengm" else self.docs_dir / "leaguedata"
+
+    @property
+    def save_file(self) -> str:
+        return "world.json" if self.engine == "zengm" else "league.dat"
 
     @property
     def journal_path(self) -> Path:
@@ -148,6 +160,7 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
     get = merged.get
     data_dir = Path(get("CV_DATA_DIR") or REPO / "var")
     leagues = Config.leagues
+    engine = (get("CV_ENGINE") or "fbpb3").strip().lower()
     if get("CV_LEAGUES"):
         pairs = [item.split(":", 1) for item in get("CV_LEAGUES").split(",")]
         leagues = tuple(League(k.strip(), s.strip()) for k, s in pairs)
@@ -175,5 +188,6 @@ def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config
         publish=_flag(get("CV_PUBLISH"), True),
         backups_keep=int(get("CV_BACKUPS_KEEP") or 14),
         retry_wait_seconds=float(get("CV_RETRY_WAIT") or 30),
-        adapters={name: _adapter(get(f"CV_{name.upper()}"), name) for name in DEFAULT_ADAPTERS},
+        adapters={name: _adapter(get(f"CV_{name.upper()}"), name, engine) for name in DEFAULT_ADAPTERS},
+        engine=engine,
     )

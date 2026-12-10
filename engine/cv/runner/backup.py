@@ -16,15 +16,16 @@ def backup_save(save_dir: Path, dest_root: Path) -> Path:
     dest = Path(dest_root) / Path(save_dir).name
     if dest.exists():
         shutil.rmtree(dest)
+    Path(save_dir).mkdir(parents=True, exist_ok=True)
     shutil.copytree(save_dir, dest, ignore=_ignore)
     return dest
 
 
 def snapshot_prepared(save_dir: Path, dest_root: Path) -> Path:
-    """Only what a sim changes: league.dat and saveinfo.dat, as they stand after changes were applied."""
+    """Only what a sim changes: league.dat and saveinfo.dat (world.json for ZenGM), as they stand after changes were applied."""
     dest = Path(dest_root) / Path(save_dir).name
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("league.dat", "saveinfo.dat"):
+    for name in ("league.dat", "saveinfo.dat", "world.json"):
         source = Path(save_dir) / name
         if source.exists():
             shutil.copy2(source, dest / name)

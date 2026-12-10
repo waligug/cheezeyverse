@@ -1,5 +1,7 @@
+import json
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from .htmltables import read_page
@@ -66,9 +68,25 @@ def mark_exhibitions(source):
             game["phase"] = "allstar"
 
 
+def _from_json(path, key, season):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for game in data["games"]:
+        game["date"] = date.fromisoformat(game["date"])
+    for weekly in data["weekly_awards"]:
+        for row in weekly["rows"]:
+            row["date"] = date.fromisoformat(row["date"])
+    for row in data["transactions"]:
+        row["date"] = date.fromisoformat(row["date"])
+    source = LeagueSource(**{k: v for k, v in data.items() if k in LeagueSource.__dataclass_fields__})
+    source.key, source.season = key, season or source.season
+    return source
+
+
 def load_league_folder(folder, key, season=None):
-    """Parse an FBPB3 HTML Output folder. Missing pages stay empty; the fixtures hold no box pages."""
+    """Parse an FBPB3 HTML Output folder (or the source.json a ZenGM sim leaves). Missing pages stay empty."""
     folder = Path(folder)
+    if (folder / "source.json").exists():
+        return _from_json(folder / "source.json", key, season)
     source = LeagueSource(key=key, title=_league_title(folder), page_date=_page_date(folder))
     loaders = (("standings.htm", "standings", parse_standings), ("playoffstandings.htm", "playoff_standings", parse_standings),
                ("leaders.htm", "leaders", parse_leaders), ("teamleaders.htm", "team_leaders", parse_team_leaders),

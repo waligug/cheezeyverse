@@ -44,6 +44,9 @@ class SiteExporter:
             path = self.config.save_dir(source.key) / "league.dat"
             if path.exists():
                 codec[source.key] = snapshot(LeagueDat.open(path))
+            elif (path.parent / "world.json").exists():
+                from ..zengm import source as zsource, world as zworld
+                codec[source.key] = zsource.snapshot(zworld.load(path.parent))
         export_site(sources, out, state, teams={s.key: self.rows[s.key] for s in sources}, friends=friends, codec=codec,
                     next_sim_at=uni["db"].get("next_sim_at"))
         self._depth(sources, out, state)

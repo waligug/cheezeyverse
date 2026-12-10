@@ -35,7 +35,7 @@ class Execution:
         return self.cfg.save_dir(key)
 
     def dat(self, key):
-        return self.save_dir(key) / "league.dat"
+        return self.save_dir(key) / getattr(self.cfg, "save_file", "league.dat")
 
     def recover(self) -> dict:
         plans = {}
@@ -60,6 +60,9 @@ class Execution:
 
     def prepare(self, key: str) -> None:
         j = self.j
+        ready = getattr(self.svc.game, "prepare_save", None)
+        if ready:
+            ready(key)
         if not j.is_done("backup", key):
             j.begin("backup", key)
             dest = backup.backup_save(self.save_dir(key), self.run_dir)

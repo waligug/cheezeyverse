@@ -53,9 +53,14 @@ def read_league(uni, league, path, rows, year):
     return lg.season_day()
 
 
+def fbpb3_save(config, key):
+    """Where FBPB3 keeps a league, whichever engine runs now (ZenGM copies its rosters from here once)."""
+    return config.docs_dir / "leaguedata" / config.league(key).save_name / "league.dat"
+
+
 def save_year(config):
     for league in reversed(config.leagues):
-        path = config.save_dir(league.key) / "league.dat"
+        path = fbpb3_save(config, league.key)
         day = LeagueDat.open(path).season_day() if path.exists() else None
         if day:
             return day[1]
@@ -71,7 +76,7 @@ def new_universe(config, rows=None):
     for league in config.leagues:
         for row in rows[league.key]:
             uni["teams"][row["id"]] = team_record(row, league.key)
-        path = config.save_dir(league.key) / "league.dat"
+        path = fbpb3_save(config, league.key)
         if path.exists():
             read_league(uni, league.key, path, rows, year)
         else:

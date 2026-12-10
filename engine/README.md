@@ -30,6 +30,22 @@ HTML by their FBPB3 id, never by name alone. `cv/season` holds the rules on a pl
 the REST gateway to the `cv2_*` tables, and `cv/adapters` connects them to the saves and the site (defaults in
 `cv/config.py`). `python engine/run.py watch` honours the admin switches in `cv2_settings`.
 
+## cv/zengm (CV_ENGINE=zengm)
+
+ZenGM's game sim in place of FBPB3. The universe holds every roster (friends and CPU), so moves between leagues
+are just universe edits. Each league keeps its season in `<CV_DATA_DIR>/world/<save>/world.json` (schedule, results,
+box scores, totals, playoffs, awards). A sim day sends that day's games to the private runner
+(`node $CV_SIM_DIR/dist/run.mjs`, repo waligug/cheezeyverse-sim, never in this public repo) with a per-game seed,
+so a retry replays the same games. `export_html()` writes `html/source.json` in the shape `cv.export` reads from
+FBPB3's HTML, so the feed, exporter, site and bot are unchanged.
+
+- `world.py` schedule + standings, `playoffs.py` bracket, `awards.py` weekly + season awards, `mapping.py` our
+  ratings and sliders to ZenGM ratings and tendencies, `game.py` the driver, `source.py` the export shape.
+- Rules per league in `world.RULES` (quarter length, round robins, playoff size, series lengths); override with
+  `CV_ZENGM_RULES_PREP='{"round_robins": 3}'` and so on.
+- Friends play under their seat id (`save.fid`); the driver keeps 4 open seats per team. CPU ids start at 100000.
+- The first universe still copies rosters from the FBPB3 saves in `CV_DOCS_DIR` once.
+
 ## Tests
 
     python engine/tests/test_codec_synthetic.py
@@ -40,3 +56,4 @@ the REST gateway to the `cv2_*` tables, and `cv/adapters` connects them to the s
     python engine/tests/test_adapter_savewriter.py
     python db/tests/run_engine.py
     CV_TEST_SAVE=path/to/league.dat python engine/tests/test_codec_parity.py
+    CV_SIM_DIR=path/to/cheezeyverse-sim python engine/tests/test_zengm.py

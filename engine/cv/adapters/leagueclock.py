@@ -59,6 +59,9 @@ def read_clock(config, league):
     out = {}
     try:
         folder = config.save_dir(league)
+        if getattr(config, "engine", "fbpb3") == "zengm":
+            from ..zengm.world import clock
+            return clock(folder)
         day = read_day(folder / "league.dat")
         if day:
             out["day"] = day
