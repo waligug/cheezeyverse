@@ -12,7 +12,7 @@ function ratingRows(creator, ratings) {
       ${creator.ratings.filter((r) => r.group === g).map((r) => {
         const v = ratings[r.id];
         const pct = Math.round(((v - 15) / 50) * 100);
-        const tier = v >= 50 ? 'hi' : v >= 38 ? 'mid' : 'lo';
+        const tier = v >= 50 ? 'hi gold' : v >= 44 ? 'mid silver' : v >= 38 ? 'mid bronze' : 'lo';
         return `<div class="rrow"><span>${esc(r.label)}</span><span class="bar ${tier}"><i style="width:${pct}%"></i></span><b class="num">${v}</b></div>`;
       }).join('')}
     </div>`).join('');
@@ -37,6 +37,7 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
   qa.innerHTML = `
     <article class="clipboard" aria-labelledby="arch-name">
       <div class="clip" aria-hidden="true"></div>
+      <div class="win-head"><span>Scouting report</span><span>by Colby, head scout</span></div>
       <div class="paper">
         <header class="report-head">
           <span class="stamp">Scouting report</span>
@@ -61,6 +62,7 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
         <p class="report">${esc(built.report)}</p>
         <p class="note"><b>Colby's note:</b> ${esc(built.note)}</p>
         <h3 class="sub">Starting ratings</h3>
+        <p class="tier-key"><span><i class="g"></i>50+ gold</span><span><i class="s"></i>44+ silver</span><span><i class="b"></i>38+ bronze</span></p>
         <div class="ratings">${ratingRows(creator, built.ratings)}</div>
         <h3 class="sub">How he plays</h3>
         <div class="sliders">${sliderRows(creator, built.sliders)}</div>

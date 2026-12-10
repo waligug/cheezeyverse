@@ -39,13 +39,15 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   function renderQuestion() {
     const q = interview.questions[index];
     const picked = state.answers[q.id];
+    const chapter = $('#chapter-name');
+    if (chapter) chapter.textContent = q.topic;
     qa.innerHTML = `
+      <div class="win-head"><span>${esc(q.topic)}</span><span class="qnum num">Question ${index + 1} of ${interview.questions.length}</span></div>
+      <div class="pane">
       <div class="qa-head">
         <button type="button" class="btn small ghost back" ${index === 0 ? 'disabled' : ''}>Back</button>
         <div class="dots" role="img" aria-label="Question ${index + 1} of ${interview.questions.length}">${dots()}</div>
-        <span class="qnum num">${index + 1}/${interview.questions.length}</span>
       </div>
-      <p class="topic">${esc(q.topic)}</p>
       <h2 class="prompt">${esc(q.prompt)}</h2>
       <div class="answers">
         ${q.answers.map((a, i) => `
@@ -56,6 +58,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
       </div>
       <div class="qa-foot">
         <button type="button" class="btn cheddar next" ${picked ? '' : 'hidden'}>${index === interview.questions.length - 1 ? 'See my report' : 'Next question'}</button>
+      </div>
       </div>`;
     qa.querySelectorAll('canvas[data-icon]').forEach((c) => renderIcon(c, c.dataset.icon));
     shown = index;
