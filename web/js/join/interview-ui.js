@@ -43,7 +43,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
     if (chapter) chapter.textContent = q.topic;
     qa.innerHTML = `
       <div class="win-head"><span>${esc(q.topic)}</span><span class="qnum num">Question ${index + 1} of ${interview.questions.length}</span></div>
-      <div class="pane">
+      <div class="pane hold">
       <div class="qa-head">
         <button type="button" class="btn small ghost back" ${index === 0 ? 'disabled' : ''}>Back</button>
         <div class="dots" role="img" aria-label="Question ${index + 1} of ${interview.questions.length}">${dots()}</div>
@@ -68,7 +68,9 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   function ask(intro) {
     if (shown !== index || locked) renderQuestion();
     const q = interview.questions[index];
-    say(intro ? `${intro} ${q.prompt}` : q.prompt);
+    const pane = qa.querySelector('.pane');
+    pane.classList.add('hold');
+    say(intro ? `${intro} ${q.prompt}` : q.prompt, 'talk', () => pane.classList.remove('hold'));
   }
 
   function choose(id) {
@@ -98,7 +100,7 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
 
   qa.addEventListener('click', (e) => {
     const ans = e.target.closest('.answer');
-    if (ans && !ans.disabled) return choose(ans.dataset.answer);
+    if (ans && !ans.disabled && !ans.closest('.hold')) return choose(ans.dataset.answer);
     if (e.target.closest('.back')) {
       if (index === 0) return;
       index -= 1;
