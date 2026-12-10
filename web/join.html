@@ -32,13 +32,22 @@
           <div class="stage">
             <div class="spot" aria-hidden="true"></div>
             <canvas id="preview" class="sprite"></canvas>
+            <div class="pose-ctl">
+              <button type="button" class="pose-btn" data-pose-step="-1" aria-label="Previous pose">&lsaquo;</button>
+              <span id="pose-name" class="pose-name" aria-live="polite"></span>
+              <button type="button" class="pose-btn" data-pose-step="1" aria-label="Next pose">&rsaquo;</button>
+            </div>
           </div>
           <div class="tag">
             <h1 id="create-title" class="tag-name"><span id="tag-name">New kid</span></h1>
             <p id="tag-line" class="tag-line num"></p>
-            <button type="button" id="randomize" class="btn small ghost dice">Randomize</button>
+            <div class="tag-btns">
+              <button type="button" id="randomize" class="btn small ghost dice">Randomize</button>
+              <button type="button" id="undo" class="btn small ghost" disabled>Undo</button>
+            </div>
           </div>
         </div>
+        <div class="tabs-bar" id="creator-tabs" role="tablist" aria-label="Creator sections"></div>
       </div>
       <div class="controls">
         <div id="creator-controls"></div>

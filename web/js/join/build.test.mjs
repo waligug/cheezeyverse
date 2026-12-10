@@ -52,6 +52,7 @@ for (let i = 0; i < 4000; i++) {
   ok(built.report && built.note, 'report and note picked');
   const payload = buildPayload(profile, { number: 5 }, answers, built);
   ok(payload.archetype === built.archetype.id && payload.answers.q1 && payload.avatar.height_in === profile.height_in, 'payload shape');
+  ok(Number.isInteger(payload.weight) && payload.weight >= 120 && payload.weight <= 320, 'payload has a weight the db accepts');
 }
 ok(inBand / total > 0.85, `most ratings land in 25..55 (${(inBand / total).toFixed(3)})`);
 for (const a of archetypes.archetypes) ok(seen.has(a.id), `archetype ${a.id} is reachable`);

@@ -20,6 +20,12 @@ export function formatHeight(inches) {
   return `${Math.floor(inches / 12)}'${inches % 12}"`;
 }
 
+const BUILD_WEIGHT = { lean: -18, athletic: 0, strong: 28 };
+
+export function weightFor(heightIn, build) {
+  return clamp(Math.round(190 + ((heightIn || 74) - 74) * 6.5 + (BUILD_WEIGHT[build] ?? 0)), 120, 320);
+}
+
 export function chosenAnswers(interview, answers) {
   return interview.questions
     .map((q) => q.answers.find((a) => a.id === answers?.[q.id]))
@@ -130,6 +136,7 @@ export function buildPayload(profile, avatar, answers, built) {
     jersey: avatar.number,
     position: profile.position,
     height_in: profile.height_in,
+    weight: weightFor(profile.height_in, profile.build),
     build: profile.build,
     avatar: { ...avatar, height_in: profile.height_in, build: profile.build },
     answers: { ...answers },

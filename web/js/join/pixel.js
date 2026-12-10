@@ -10,6 +10,10 @@ export class Pix {
     this.c[y * this.w + x] = col;
   }
 
+  clear(x, y) {
+    if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.c[y * this.w + x] = null;
+  }
+
   get(x, y) {
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return null;
     return this.c[y * this.w + x];

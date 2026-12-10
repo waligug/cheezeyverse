@@ -82,6 +82,17 @@ def good_payload(**over):
     return p
 
 
+FULL_AVATAR = {
+    "skin": "s17", "face_shape": "heart", "eyes": "happy", "eye_color": "hazel", "brows": "cocky", "nose": "round", "ears": "big",
+    "mouth": "guard", "marks": "eyeblack", "face": "smile", "hair": "locknot", "hair_color": "hotpink", "facial_hair": "strapstache",
+    "facial_hair_color": "match", "headwear": "tied", "headwear_color": "red", "eyewear": "sport", "earrings": "gold-hoops",
+    "chain": "cheese", "undershirt": "tee", "undershirt_color": "black", "sleeve": "both", "sleeve_color": "navy",
+    "wristband": "right", "wristband_color": "cheddar", "tape": "left", "leg_sleeve": "left", "leg_sleeve_color": "black",
+    "knee_pad": "both", "knee_pad_color": "white", "socks": "tall-stripe", "sock_color": "white", "shoe_style": "laced",
+    "shoes": "magenta", "shoe_accent": "lime", "jersey_color": "royal", "number": 0, "height_in": 84, "build": "strong", "pose": "flex",
+}
+
+
 def call(conn, fn, *args):
     marks = ",".join(["%s"] * len(args))
     return conn.execute(f"select public.{fn}({marks})", [psycopg.types.json.Jsonb(a) if isinstance(a, (dict, list)) else a for a in args]).fetchone()[0]
@@ -193,6 +204,10 @@ def run_tests(conn, fixture):
         ("slider out of range", "Slider", good_payload(sliders={"threes": 2})),
         ("unknown slider", "Unknown slider", good_payload(sliders={"dribble": 1})),
         ("rating not whole", "whole", good_payload(ratings={**good_payload()["ratings"], "Passing": 50.5})),
+        ("avatar that is a list", "Avatar", good_payload(avatar=["s1"])),
+        ("avatar with nested data", "Avatar", good_payload(avatar={**FULL_AVATAR, "hair": {"style": "afro"}})),
+        ("avatar with a huge value", "Avatar", good_payload(avatar={**FULL_AVATAR, "hair": "x" * 41})),
+        ("avatar that is too big", "Avatar", good_payload(avatar={f"k{i}": "y" * 40 for i in range(80)})),
     ]
     for name, needle, payload in bad:
         expect_error(conn, f"create_player refuses {name}", needle, "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(payload)])
@@ -205,8 +220,9 @@ def run_tests(conn, fixture):
     except psycopg.Error as e:
         check("anon cannot call create_player", isinstance(e, errors.InsufficientPrivilege), str(e))
     as_user(conn, bob, {"user_name": "bob", "email": "b@x.com"})
-    pb = call(conn, "cv2_create_player", good_payload(first_name="Bob", jersey=0, position="C", height_in=84))
+    pb = call(conn, "cv2_create_player", good_payload(first_name="Bob", jersey=0, position="C", height_in=84, avatar=FULL_AVATAR))
     check("second user can create a player (profile ensured)", pb["jersey"] == 0)
+    check("create_player keeps every creator avatar field", pb["avatar"] == FULL_AVATAR, str(pb["avatar"]))
     as_admin(conn)
     conn.execute("select cv2_ledger_add(%s, 50, 'test')", [pb["id"]])
     nodes = load_nodes(conn)

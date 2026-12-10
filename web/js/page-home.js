@@ -1,14 +1,15 @@
 import { getJson, loadUniverse } from './lib/data.js';
-import { html, mount, runPage } from './lib/dom.js';
-import { initShell } from './lib/shell.js';
+import { html, mount, raw, runPage } from './lib/dom.js';
+import { initShell, openSearch } from './lib/shell.js';
 import { startCountdown } from './lib/countdown.js';
 import { renderTabs } from './lib/tabs.js';
-import { LEVELS, levelBadge, oneDecimal, playerLink, teamCell } from './lib/format.js';
+import { LEVELS, levelBadge, oneDecimal, plural } from './lib/format.js';
 import { mountAvatar } from './lib/avatar-slot.js';
 
 const app = document.getElementById('app');
 initShell('index.html');
-const CATS = [['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists']];
+const CATS = [['pts', 'PTS'], ['reb', 'REB'], ['ast', 'AST']];
+const ARROW = raw('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
 
 async function mine() {
   try {
@@ -21,11 +22,53 @@ async function mine() {
   }
 }
 
+const ptsOf = (line) => Number(/(\d+)\s*pts/.exec(line || '')?.[1] || 0);
+const restOf = (line) => String(line || '').replace(/^\s*\d+\s*pts,?\s*/, '');
+const abbr = (teams, id) => teams[id]?.abbrev || id;
+const nick = (teams, id) => teams[id]?.nickname || id;
+const rise = (i) => raw('style="--i:' + i + '"');
+
+function when(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const now = new Date();
+  const tmrw = new Date(now.getTime() + 864e5);
+  const late = d.getHours() < 5 || d.getHours() >= 17;
+  const day = d.toDateString() === now.toDateString() ? (late ? 'Tonight' : 'Today')
+    : d.toDateString() === tmrw.toDateString() ? (d.getHours() < 5 ? 'Late tonight' : 'Tomorrow') : d.toLocaleDateString(undefined, { weekday: 'long' });
+  return day + ' at ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' your time';
+}
+
+function hero(universe, home, games) {
+  const best = home.top_performers[0];
+  const close = games.filter((g) => g.margin > 0).sort((a, b) => a.margin - b.margin)[0];
+  return html`<section class="h-hero rise" ${rise(0)} aria-labelledby="h-clock-label">
+    <span class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <p class="caption h-kicker">Season ${universe.season}<span class="dotsep"></span>Day ${universe.day}${universe.phase && universe.phase !== 'regular' ? html`<span class="dotsep"></span>${universe.phase}` : ''}</p>
+    <h1 id="h-clock-label" class="h-title">Next sim in</h1>
+    <p class="h-clock num" id="clock" role="timer" aria-live="off">--:--:--</p>
+    <p class="h-when">${when(universe.next_sim_at)}</p>
+    <div class="h-meter" aria-hidden="true"><span id="sim-meter"></span></div>
+    <ul class="h-facts">
+      <li><b class="num">${games.length}</b><span>games last sim</span></li>
+      ${best ? html`<li><b class="num">${ptsOf(best.line)}</b><span>${best.name.split(' ')[0]} dropped the most</span></li>` : ''}
+      ${close ? html`<li><b class="num">${close.margin}</b><span>${close.margin === 1 ? 'point' : 'points'} in the closest one</span></li>` : ''}
+    </ul>
+    <div class="h-cta">
+      <button type="button" class="btn ghost" data-find><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find a player</button>
+      <a class="btn glassy" href="#standings">Standings</a>
+    </div>
+  </section>`;
+}
+
 function joinCard() {
-  return html`<section class="panel you join-cta" aria-labelledby="h-you">
-    <div class="jc-text"><p class="caption">New here?</p><h2 id="h-you">Make your player</h2>
-    <p class="muted">Build a kid, sit down with Colby the scout, and he plays in tonight's sim.</p></div>
-    <a class="btn cheddar" href="join.html">Make my player</a></section>`;
+  return html`<section class="panel h-you h-join rise" ${rise(1)} aria-labelledby="h-you">
+    <div class="h-join-art" aria-hidden="true"><img src="img/logo.svg" alt="" width="64" height="64"></div>
+    <p class="caption">New here?</p><h2 id="h-you">Get your guy in the league</h2>
+    <p class="muted">Build a kid, sit down with Colby the scout, and he suits up in the next sim. Takes about five minutes. Colby talks a lot.</p>
+    <a class="btn cheddar" href="join.html">Make my player</a>
+    <a class="h-sub-link" href="me.html">Already have one? Open My Player</a>
+  </section>`;
 }
 
 function youCard(got, index, teams) {
@@ -33,7 +76,7 @@ function youCard(got, index, teams) {
   const want = (p.first_name + ' ' + p.last_name).toLowerCase();
   const pub = index.players.find((x) => x.id === p.public_id) || index.players.find((x) => x.name.toLowerCase() === want);
   const team = teams[p.team];
-  return html`<section class="panel you" aria-labelledby="h-you">
+  return html`<section class="panel h-you rise" ${rise(1)} aria-labelledby="h-you">
     <div class="you-head">
       <div class="you-avatar" id="you-avatar"></div>
       <div class="grow"><p class="caption">Your player</p><h2 id="h-you">${p.first_name} ${p.last_name}</h2>
@@ -48,65 +91,141 @@ function youCard(got, index, teams) {
   </section>`;
 }
 
-function friendRow(e, teams) {
-  return html`<li class="friend-row"><span data-avatar="${e.player_id}"></span>
-    <div class="grow"><div class="name">${playerLink(e.player_id, e.name)}</div>
-    <div class="stat-line">${levelBadge(e.league)} ${teams[e.team]?.nickname || e.team}</div></div>
-    <span class="fline num">${e.line}</span></li>`;
+function gameChip(g, teams) {
+  const side = (id, pts, won) => html`<span class="gc-team ${won ? 'won' : ''}"><i class="team-dot" style="background:${teams[id]?.color || '#999'}"></i><span>${abbr(teams, id)}</span><b class="num">${pts}</b></span>`;
+  const inner = html`<span class="gc-lv">${LEVELS[g.league]}</span>${side(g.away, g.away_score, g.away_score > g.home_score)}${side(g.home, g.home_score, g.home_score > g.away_score)}`;
+  return g.has_box
+    ? html`<li><a class="gchip lv-${g.league}" href="leagues.html?league=${g.league}&game=${g.id}" aria-label="${teams[g.away]?.nickname} ${g.away_score}, ${teams[g.home]?.nickname} ${g.home_score}. Box score">${inner}<span class="gc-box">Box</span></a></li>`
+    : html`<li><div class="gchip lv-${g.league}">${inner}</div></li>`;
 }
 
-function leagueCard(league, standings, leaders, teams) {
-  const top = standings.teams.slice(0, 4);
-  const cats = CATS.map(([key, label]) => [label, leaders?.categories.find((c) => c.key === key)]).filter(([, c]) => c);
-  return html`<section class="panel league-card lv-${league.key}" data-league="${league.key}" aria-labelledby="lg-${league.key}">
-    <div class="panel-title"><h2 id="lg-${league.key}"><span class="lg-dot"></span>${LEVELS[league.key] || league.name}</h2><a href="leagues.html?league=${league.key}">Full table</a></div>
-    <table class="mini"><caption class="sr-only">Top four in ${league.name}</caption>
-      <thead><tr><th class="left">Team</th><th>W-L</th><th>Strk</th></tr></thead>
-      <tbody>${top.map((row, i) => html`<tr><td class="left"><span class="rk">${i + 1}</span>${teamCell(teams, row.team)}</td><td class="num">${row.w}-${row.l}</td><td class="num muted">${row.streak}</td></tr>`)}</tbody></table>
-    ${cats.length ? html`<div class="leaders">${cats.map(([label, cat]) => html`<div class="lead-cat"><p class="caption">${label}</p>
-      <ol>${cat.rows.slice(0, 3).map((r) => html`<li><span class="ln">${playerLink(r.player_id, r.name)}</span><span class="lt">${teams[r.team]?.abbrev || r.team}</span><b class="num">${oneDecimal(r.value)}</b></li>`)}</ol></div>`)}</div>` : ''}
+function scores(games, teams, day) {
+  if (!games.length) return '';
+  return html`<section class="h-scores rise" ${rise(2)} aria-labelledby="h-scores">
+    <div class="h-row"><h2 id="h-scores" class="h-h">Last sim scores</h2><span class="caption">Day ${day}</span><a class="h-more" href="leagues.html?tab=schedule">Schedule ${ARROW}</a></div>
+    <div class="h-strip-wrap"><ul class="h-strip" tabindex="0" aria-label="Final scores">${games.map((g) => gameChip(g, teams))}</ul></div>
   </section>`;
+}
+
+function friendsCard(home, teams, byId) {
+  return html`<section class="panel h-friends rise" ${rise(3)} aria-labelledby="h-friends">
+    <div class="panel-title"><h2 id="h-friends">The crew</h2><a href="players.html?friends=1">All friends</a></div>
+    ${home.friends.length ? html`<ul class="h-list">${home.friends.map((e) => html`<li><a class="h-prow" href="player.html?id=${encodeURIComponent(e.player_id)}">
+      <span data-avatar="${e.player_id}"></span>
+      <span class="grow"><b class="name">${e.name}</b><span class="stat-line">${levelBadge(e.league)} ${nick(teams, e.team)}${byId[e.player_id]?.pos ? ' · ' + byId[e.player_id].pos : ''}</span></span>
+      <span class="h-line"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span>${ARROW}</a></li>`)}</ul>`
+      : html`<p class="empty">No friend games yet. Go make some friends. In the game.</p>`}
+  </section>`;
+}
+
+function performers(home, teams) {
+  const list = home.top_performers.slice(0, 6);
+  if (!list.length) return '';
+  return html`<section class="panel h-perf rise" ${rise(4)} aria-labelledby="h-perf">
+    <div class="panel-title"><h2 id="h-perf">Who cooked</h2><span class="muted">Best lines, Day ${home.day}</span></div>
+    <ol class="h-perf-grid">${list.map((e, i) => html`<li><a class="h-pcard lv-${e.league}" href="player.html?id=${encodeURIComponent(e.player_id)}">
+      <span class="h-rank">${i + 1}</span><span data-avatar="${e.player_id}"></span>
+      <span class="grow"><b class="name">${e.name}</b><span class="stat-line"><i class="h-lv">${LEVELS[e.league]}</i> ${nick(teams, e.team)} · ${restOf(e.line)}</span></span>
+      <span class="h-big"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span></a></li>`)}</ol>
+  </section>`;
+}
+
+function leagueCard(league, standings, leaders, teams, friendTeams, i) {
+  const rows = standings.teams.slice(0, 5);
+  const lead = standings.teams[0];
+  const gb = (r) => { const v = ((lead.w - r.w) + (r.l - lead.l)) / 2; return v <= 0 ? '-' : String(v); };
+  const cats = CATS.map(([key, label]) => [label, leaders?.categories.find((c) => c.key === key)?.rows[0]]).filter(([, r]) => r);
+  return html`<section class="panel h-league lv-${league.key} rise" ${rise(5 + i)} data-league="${league.key}" aria-labelledby="lg-${league.key}">
+    <div class="panel-title"><h2 id="lg-${league.key}"><span class="lg-dot"></span>${LEVELS[league.key] || league.name}</h2><a href="leagues.html?league=${league.key}">Full table</a></div>
+    <table class="h-table"><caption class="sr-only">Top five in ${league.name}</caption>
+      <thead><tr><th class="left" scope="col">Team</th><th scope="col">W-L</th><th scope="col">GB</th><th scope="col">Strk</th></tr></thead>
+      <tbody>${rows.map((r, n) => html`<tr class="${friendTeams.has(r.team) ? 'has-friend' : ''}"><td class="left"><span class="tcell"><span class="rk">${n + 1}</span><i class="team-dot" style="background:${teams[r.team]?.color || '#999'}"></i><span class="tn">${teams[r.team] ? teams[r.team].city + ' ' + teams[r.team].nickname : r.team}</span>${friendTeams.has(r.team) ? html`<img class="h-cheese" src="img/logo.svg" width="16" height="16" alt="A friend plays here" title="A friend plays here">` : ''}</span></td>
+        <td class="num">${r.w}-${r.l}</td><td class="num muted">${gb(r)}</td><td class="num ${String(r.streak).startsWith('W') ? 'hot' : 'cold'}">${r.streak}</td></tr>`)}</tbody></table>
+    ${cats.length ? html`<ul class="h-leaders">${cats.map(([label, r]) => html`<li><span class="caption">${label}</span>${r.player_id ? html`<a href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}</a>` : html`<span class="nl">${r.name}</span>`}<b class="num">${oneDecimal(r.value)}</b></li>`)}</ul>` : ''}
+    <a class="h-foot-link" href="leagues.html?league=${league.key}&tab=leaders">All ${LEVELS[league.key] || league.name} leaders ${ARROW}</a>
+  </section>`;
+}
+
+function news(home) {
+  return html`<section class="panel h-news rise" ${rise(8)} aria-labelledby="h-news">
+    <div class="panel-title"><h2 id="h-news">Around the league</h2><span class="muted">Day ${home.day}</span></div>
+    ${home.headlines.length ? html`<ul class="h-heads">${home.headlines.map((h) => html`<li class="lv-${h.league}"><span class="h-hl-dot"></span><p>${h.text}</p>${levelBadge(h.league)}</li>`)}</ul>`
+      : html`<p class="empty">Quiet night. Nobody did anything wild.</p>`}
+  </section>`;
+}
+
+function teasers(draft, records) {
+  const board = draft?.big_board?.slice(0, 3) || [];
+  const hof = [...(records?.hall_of_fame || [])].sort((a, b) => b.class - a.class)[0];
+  const rec = records?.season_records?.[0];
+  return html`<div class="h-teasers">
+    ${board.length ? html`<a class="h-tease h-draft rise" ${rise(9)} href="draft.html">
+      <p class="caption">Draft ${draft.season} big board</p><h3>Scouts are drooling over</h3>
+      <ol>${board.map((b) => html`<li><span class="h-rank">${b.rank}</span><b>${b.name}</b><small>${b.pos}</small>${b.grade ? html`<span class="h-grade">${b.grade}</span>` : ''}</li>`)}</ol>
+      <span class="h-go">Full board${draft.signing_day?.length ? ' and ' + plural(draft.signing_day.length, 'signing') : ''} ${ARROW}</span></a>` : ''}
+    ${hof ? html`<a class="h-tease h-hof rise" ${rise(10)} href="records.html?tab=hof">
+      <p class="caption">Hall of Fame class of ${hof.class}</p><h3>${hof.name}</h3>
+      ${hof.blurb ? html`<p class="h-quote">${hof.blurb}</p>` : ''}
+      ${hof.honors?.length ? html`<ul class="h-honors">${hof.honors.slice(0, 3).map((x) => html`<li>${x}</li>`)}</ul>` : ''}
+      <span class="h-go">Visit the wall ${ARROW}</span></a>` : ''}
+    ${rec ? html`<a class="h-tease h-rec rise" ${rise(11)} href="records.html?tab=season">
+      <p class="caption">${rec.label}</p><p class="h-rec-val num">${rec.value}</p><p class="h-rec-who">${rec.name}, ${rec.season}</p>
+      <span class="h-go">All records ${ARROW}</span></a>` : ''}
+  </div>`;
+}
+
+function lastGames(keys, schedules, day) {
+  return keys.flatMap((k, i) => (schedules[i]?.games || [])
+    .filter((g) => g.day === day && g.status === 'final' && g.home_score != null)
+    .map((g) => ({ ...g, league: k, margin: Math.abs(g.home_score - g.away_score) })));
+}
+
+function meter(universe, home) {
+  const bar = document.getElementById('sim-meter');
+  const start = new Date(home.ran_at).getTime();
+  const end = new Date(universe.next_sim_at).getTime();
+  if (!bar || !(end > start)) return;
+  const tick = () => { bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (Date.now() - start) / (end - start))).toFixed(4) + ')'; };
+  tick();
+  setInterval(tick, 30000);
 }
 
 runPage(app, async () => {
   const minePending = mine();
   const [{ universe, teams }, home, index] = await Promise.all([loadUniverse(), getJson('home.json'), getJson('players/index.json')]);
   const keys = universe.leagues.map((l) => l.key);
-  const [standings, leaders, got] = await Promise.all([
+  const soft = (p) => getJson(p).catch(() => null);
+  const [standings, leaders, schedules, draft, records, got] = await Promise.all([
     Promise.all(keys.map((k) => getJson('leagues/' + k + '/standings.json'))),
-    Promise.all(keys.map((k) => getJson('leagues/' + k + '/leaders.json').catch(() => null))),
-    minePending,
+    Promise.all(keys.map((k) => soft('leagues/' + k + '/leaders.json'))),
+    Promise.all(keys.map((k) => soft('leagues/' + k + '/schedule.json'))),
+    soft('draft.json'), soft('records.json'), minePending,
   ]);
   const byId = Object.fromEntries(index.players.map((p) => [p.id, p]));
+  const friendTeams = new Set(index.players.filter((p) => p.friend).map((p) => p.team));
+  const games = lastGames(keys, schedules, home.day);
 
   mount(app, html`
-    <h1 class="sr-only">Cheezeyverse</h1>
-    <section class="status-bar glass" aria-label="Season status">
-      <span class="sb-day"><b>Day ${universe.day}</b><span class="sep" aria-hidden="true"></span>Season ${universe.season}</span>
-      <span class="sb-sim"><span class="caption">Next sim</span><b class="num" id="clock">--:--:--</b></span>
-    </section>
-    <div class="home-top ${got ? 'has-you' : ''}">
+    <div class="h-top">
+      ${hero(universe, home, games)}
       ${got ? youCard(got, index, teams) : joinCard()}
-      <section class="panel friends-panel" aria-labelledby="h-friends">
-        <div class="panel-title"><h2 id="h-friends">Friends last sim</h2><a href="players.html?friends=1">All friends</a></div>
-        ${home.friends.length ? html`<ul class="list friends">${home.friends.map((e) => friendRow(e, teams))}</ul>` : html`<p class="empty">No friend games yet.</p>`}
-      </section>
-    <section class="panel news" aria-labelledby="h-news">
-      <div class="panel-title"><h2 id="h-news">Headlines</h2><span class="muted">Day ${home.day}</span></div>
-      <ul class="list headlines">${home.headlines.map((h) => html`<li>${levelBadge(h.league)}<span>${h.text}</span></li>`)}</ul>
-    </section>
     </div>
-    <div class="section-row"><h2 class="section-h">Leagues</h2><div id="league-pick"></div></div>
-    <div class="league-grid" id="league-grid">${universe.leagues.map((l, i) => leagueCard(l, standings[i], leaders[i], teams))}</div>
-`);
+    ${scores(games, teams, home.day)}
+    <div class="h-mid">${friendsCard(home, teams, byId)}${performers(home, teams)}</div>
+    <div class="h-row h-row-lg" id="standings"><h2 class="h-h">Standings</h2><div id="league-pick"></div></div>
+    <div class="h-leagues" id="league-grid">${universe.leagues.map((l, i) => leagueCard(l, standings[i], leaders[i], teams, friendTeams, i))}</div>
+    <div class="h-bottom">${news(home)}${teasers(draft, records)}</div>
+  `);
 
   startCountdown(document.getElementById('clock'), universe.next_sim_at);
+  meter(universe, home);
+  app.querySelector('[data-find]')?.addEventListener('click', () => openSearch());
   const grid = document.getElementById('league-grid');
   renderTabs(document.getElementById('league-pick'), keys.map((k) => ({ id: k, label: LEVELS[k] || k, className: 'lv-' + k })), keys[0],
     (id) => { grid.dataset.show = id; }, { label: 'League', panelId: 'league-grid' });
   app.querySelectorAll('[data-avatar]').forEach((slot) => {
     const player = byId[slot.dataset.avatar];
-    mountAvatar(slot, player?.avatar, { size: 40, color: teams[player?.team]?.color, name: '' });
+    mountAvatar(slot, player?.avatar, { size: 44, color: teams[player?.team]?.color, name: '' });
   });
   if (got) {
     const p = got.me.player;

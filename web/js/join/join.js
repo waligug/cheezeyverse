@@ -1,5 +1,5 @@
 import { loadGameData } from './data.js';
-import { DEFAULT_AVATAR, randomAvatar } from './avatar.js';
+import { DEFAULT_AVATAR, randomAvatar, normalizeAvatar } from './avatar.js';
 import { mountCreator } from './creator-ui.js';
 import { mountInterview } from './interview-ui.js';
 import { renderReveal } from './reveal-ui.js';
@@ -25,7 +25,7 @@ function freshState() {
 function loadDraft() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(DRAFT));
-    if (saved?.profile && saved?.avatar) return { ...freshState(), ...saved };
+    if (saved?.profile && saved?.avatar) return { ...freshState(), ...saved, avatar: normalizeAvatar(saved.avatar) };
   } catch {}
   return freshState();
 }

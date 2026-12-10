@@ -150,6 +150,10 @@ begin
   if length(coalesce(p ->> 'archetype', '')) > 40 then raise exception 'Archetype name is too long.'; end if;
   if jsonb_typeof(coalesce(p -> 'avatar', '{}'::jsonb)) <> 'object' or length(coalesce(p -> 'avatar', '{}'::jsonb)::text) > 3000 then
     raise exception 'Avatar data is not valid.'; end if;
+  if exists (select 1 from jsonb_each(coalesce(p -> 'avatar', '{}'::jsonb)) e
+             where length(e.key) > 30 or jsonb_typeof(e.value) not in ('string', 'number', 'boolean', 'null')
+                or (jsonb_typeof(e.value) = 'string' and length(e.value #>> '{}') > 40)) then
+    raise exception 'Avatar data is not valid.'; end if;
   if length(coalesce(p -> 'answers', '{}'::jsonb)::text) > 6000 then raise exception 'Interview answers are too long.'; end if;
   if r is null or jsonb_typeof(r) <> 'object' then raise exception 'Ratings are missing.'; end if;
   if sl is null or jsonb_typeof(sl) <> 'object' then raise exception 'Sliders must be an object.'; end if;

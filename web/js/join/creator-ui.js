@@ -1,91 +1,114 @@
-import { renderAvatar, randomAvatar, COLORS } from './avatar.js';
-import { positionOf, clampHeight, formatHeight } from './build.js';
+import { renderAvatar, randomAvatar, COLORS, POSE_FRAMES } from './avatar.js';
+import { positionOf, clampHeight, formatHeight, weightFor } from './build.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const NAME_OK = /^[A-Za-z][A-Za-z .'-]*$/;
+const PALETTE = { skin: COLORS.skin, hair_color: COLORS.hair_color, eye_color: COLORS.eye_color, gear_color: COLORS.gear };
+const PROFILE_KEYS = new Set(['position', 'build']);
+const BARE = {
+  hair: { headwear: 'none' }, hair_color: { headwear: 'none' }, eyes: { eyewear: 'none' }, brows: { eyewear: 'none' },
+  eye_color: { eyewear: 'none' }, earrings: { headwear: 'none' }, face_shape: { eyewear: 'none' },
+};
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function swatchColor(group, id) {
-  if (group === 'skin') return COLORS.skin[id];
-  if (group === 'hair_color') return COLORS.hair_color[id];
-  return COLORS.gear[id];
+function options(creator, f) {
+  const extra = f.extra ? creator.parts[f.extra] || [] : [];
+  return [...extra, ...(creator.parts[f.list] || [])];
 }
 
-function chips(group, items, kind) {
-  return items.map((it) => `
-    <button type="button" class="chip ${kind}" data-group="${group}" data-value="${esc(it.id)}" aria-pressed="false" title="${esc(it.label)}">
-      ${kind === 'swatch' ? `<span class="dot" style="--c:${swatchColor(group, it.id)}"></span>` : '<canvas class="thumb"></canvas>'}
-      <span class="chip-label">${esc(it.label)}</span>
-    </button>`).join('');
+function chip(f, it) {
+  const attrs = `data-group="${f.key}" data-value="${esc(it.id)}" aria-pressed="false" title="${esc(it.label)}"`;
+  if (f.kind === 'swatch') {
+    const col = PALETTE[f.list]?.[it.id] || '#ffffff';
+    const match = it.id === 'match' ? ' match' : '';
+    return `<button type="button" class="chip swatch${match}" ${attrs}><span class="dot" style="--c:${col}"></span><span class="chip-label">${esc(it.label)}</span></button>`;
+  }
+  if (f.kind === 'thumb') {
+    return `<button type="button" class="chip pic" ${attrs} data-crop="${f.crop || 'head'}"><canvas class="thumb"></canvas><span class="chip-label">${esc(it.label)}</span></button>`;
+  }
+  return `<button type="button" class="pill" ${attrs}>${esc(it.label)}</button>`;
 }
 
-function field(title, body, extra = '') {
-  return `<div class="field ${extra}"><h3>${title}</h3>${body}</div>`;
+function fieldHtml(creator, f) {
+  const wrap = f.kind === 'swatch' ? 'chips' : f.kind === 'thumb' ? 'chips thumbs' : f.kind === 'seg' ? 'seg small-seg' : 'pills';
+  const off = f.off ? ` data-off="${esc(JSON.stringify(f.off))}"` : '';
+  return `<div class="field"${off}><h3>${esc(f.label)}</h3><div class="${wrap}">${options(creator, f).map((it) => chip(f, it)).join('')}</div></div>`;
 }
 
-export function creatorMarkup(creator) {
-  const P = creator.parts;
+function basicsHtml(creator) {
   return `
-    <div class="panel ctl-panel">
-      <h2>Who is he?</h2>
-      <div class="name-row">
-        <label class="input"><span>First name</span><input id="first-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Chip"></label>
-        <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Wedgeworth"></label>
-      </div>
-      <div class="jersey-row">
-        <span class="lbl">Jersey number</span>
-        <div class="stepper">
-          <button type="button" class="round" data-jersey="-1" aria-label="Lower number">-</button>
-          <input id="jersey" type="number" inputmode="numeric" min="${creator.jersey.min}" max="${creator.jersey.max}" aria-label="Jersey number">
-          <button type="button" class="round" data-jersey="1" aria-label="Higher number">+</button>
-        </div>
-      </div>
-      <p class="err" id="name-err" hidden></p>
+    <div class="name-row">
+      <label class="input"><span>First name</span><input id="first-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Chip"></label>
+      <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Wedgeworth"></label>
     </div>
-    <div class="panel ctl-panel">
-      <h2>Position and size</h2>
+    <p class="err" id="name-err" hidden></p>
+    <div class="jersey-row">
+      <span class="lbl">Jersey number</span>
+      <div class="stepper">
+        <button type="button" class="round" data-jersey="-1" aria-label="Lower number">-</button>
+        <input id="jersey" type="number" inputmode="numeric" min="${creator.jersey.min}" max="${creator.jersey.max}" aria-label="Jersey number">
+        <button type="button" class="round" data-jersey="1" aria-label="Higher number">+</button>
+      </div>
+    </div>
+    <div class="field"><h3>Position</h3>
       <div class="seg pos-seg" role="group" aria-label="Position">
         ${creator.positions.map((p) => `<button type="button" data-group="position" data-value="${p.id}" aria-pressed="false"><b>${p.id}</b><small>${esc(p.name)}</small></button>`).join('')}
       </div>
-      <div class="height-row">
-        <div class="height-top"><span class="lbl">Height</span><b id="height-label" class="num"></b></div>
-        <input id="height" type="range" step="1" aria-label="Height in inches">
-        <div class="height-ends muted"><span id="height-min"></span><span id="height-max"></span></div>
-        <p class="hint muted">Taller: more boards and blocks. Shorter: quicker, better handles.</p>
-      </div>
-      <div class="builds" role="group" aria-label="Build">
-        ${creator.builds.map((b) => `<button type="button" class="build" data-group="build" data-value="${b.id}" aria-pressed="false"><b>${esc(b.name)}</b><small>${esc(b.blurb)}</small></button>`).join('')}
-      </div>
     </div>
-    <div class="panel ctl-panel">
-      <h2>Look</h2>
-      ${field('Skin', `<div class="chips">${chips('skin', P.skin, 'swatch')}</div>`)}
-      ${field('Face', `<div class="chips thumbs">${chips('face', P.face, 'pic')}</div>`)}
-      ${field('Hair', `<div class="chips thumbs">${chips('hair', P.hair, 'pic')}</div>`)}
-      ${field('Hair color', `<div class="chips">${chips('hair_color', P.hair_color, 'swatch')}</div>`)}
-      ${field('Facial hair', `<div class="chips thumbs">${chips('facial_hair', P.facial_hair, 'pic')}</div>`)}
+    <div class="height-row">
+      <div class="height-top"><span class="lbl">Height</span><b id="height-label" class="num"></b></div>
+      <input id="height" type="range" step="1" aria-label="Height in inches">
+      <div class="height-ends muted"><span id="height-min"></span><span id="height-max"></span></div>
+      <p class="hint muted">Taller: more boards and blocks. Shorter: quicker, better handles.</p>
     </div>
-    <div class="panel ctl-panel">
-      <h2>Gear</h2>
-      ${field('Headwear', `<div class="chips thumbs">${chips('headwear', P.headwear, 'pic')}</div>`)}
-      ${field('Jersey', `<div class="chips">${chips('jersey_color', P.jersey_color, 'swatch')}</div>`)}
-      ${field('Arm sleeve', `<div class="seg small-seg">${P.sleeve.map((s) => `<button type="button" data-group="sleeve" data-value="${s.id}" aria-pressed="false">${esc(s.label)}</button>`).join('')}</div>
-        <div class="chips sleeve-colors">${chips('sleeve_color', P.sleeve_color, 'swatch')}</div>`)}
-      ${field('Shoes', `<div class="chips">${chips('shoes', P.shoes, 'swatch')}</div>`)}
+    <div class="builds" role="group" aria-label="Build">
+      ${creator.builds.map((b) => `<button type="button" class="build" data-group="build" data-value="${b.id}" aria-pressed="false"><b>${esc(b.name)}</b><small>${esc(b.blurb)}</small></button>`).join('')}
     </div>`;
+}
+
+export function creatorMarkup(creator) {
+  return creator.tabs.map((t, i) => `
+    <section class="panel ctl-panel" role="tabpanel" id="tab-${t.id}" aria-labelledby="tabbtn-${t.id}" ${i ? 'hidden' : ''}>
+      <div class="ctl-head">
+        <h2>${t.id === 'basics' ? 'Who is he?' : esc(t.label)}</h2>
+        <button type="button" class="btn small ghost shuffle" data-shuffle="${t.id}">Shuffle ${t.id === 'basics' ? 'size' : esc(t.label.toLowerCase())}</button>
+      </div>
+      ${t.id === 'basics' ? basicsHtml(creator) : ''}
+      ${t.fields.map((f) => fieldHtml(creator, f)).join('')}
+    </section>`).join('');
+}
+
+function tabsMarkup(creator) {
+  return creator.tabs.map((t, i) => `<button type="button" role="tab" class="tab" id="tabbtn-${t.id}" data-tab="${t.id}" aria-controls="tab-${t.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${esc(t.label)}</button>`).join('');
 }
 
 export function mountCreator(root, data, state, { onChange, onDone }) {
   const { creator } = data;
   const $ = (sel) => root.querySelector(sel);
   $('#creator-controls').innerHTML = creatorMarkup(creator);
+  $('#creator-tabs').innerHTML = tabsMarkup(creator);
   const preview = $('#preview');
   const first = $('#first-name');
   const last = $('#last-name');
   const jersey = $('#jersey');
   const height = $('#height');
   const err = $('#name-err');
+  const undoBtn = $('#undo');
+  const poses = creator.parts.pose.map((p) => p.id);
+  const history = [];
+  let activeTab = creator.tabs[0].id;
+  let frame = 0;
+  let blink = false;
   first.value = state.profile.first_name;
   last.value = state.profile.last_name;
+  if (!poses.includes(state.avatar.pose)) state.avatar.pose = 'stand';
+
+  const snapshot = () => JSON.stringify({ avatar: state.avatar, profile: state.profile });
+  function remember() {
+    history.push(snapshot());
+    if (history.length > 60) history.shift();
+    undoBtn.disabled = false;
+  }
 
   function syncHeightRange() {
     const pos = positionOf(creator, state.profile.position);
@@ -97,32 +120,108 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     $('#height-max').textContent = formatHeight(pos.max);
   }
 
+  function drawPreview() {
+    renderAvatar(preview, state.avatar, 0, { crop: 'full', label: 'Your player', pose: state.avatar.pose, frame, blink });
+  }
+
+  function paintThumbs() {
+    const a = state.avatar;
+    const panel = $(`#tab-${activeTab}`);
+    panel.querySelectorAll('.chip.pic').forEach((btn) => {
+      const g = btn.dataset.group;
+      const c = renderAvatar(btn.querySelector('canvas'), { ...a, ...BARE[g], [g]: btn.dataset.value }, 0, { crop: btn.dataset.crop, pose: 'stand' });
+      const k = Math.max(1, Math.round(58 / Math.max(c.width, c.height)));
+      c.style.width = c.width * k + 'px';
+      c.style.height = c.height * k + 'px';
+    });
+    panel.querySelectorAll('.chip.match .dot').forEach((dot) => dot.style.setProperty('--c', COLORS.hair_color[a.hair_color] || '#1f1a17'));
+  }
+
   function paint() {
     const a = state.avatar;
     a.height_in = state.profile.height_in;
     a.build = state.profile.build;
-    renderAvatar(preview, a, 0, { crop: 'full', label: 'Your player' });
+    drawPreview();
     jersey.value = a.number;
     $('#height-label').textContent = formatHeight(state.profile.height_in);
     root.querySelectorAll('[data-group]').forEach((btn) => {
       const g = btn.dataset.group;
-      const cur = g === 'position' || g === 'build' ? state.profile[g] : a[g];
+      const cur = PROFILE_KEYS.has(g) ? state.profile[g] : a[g];
       btn.setAttribute('aria-pressed', String(cur === btn.dataset.value));
-      const thumb = btn.querySelector('canvas.thumb');
-      if (thumb) renderAvatar(thumb, { ...a, [g]: btn.dataset.value }, 0, { crop: 'head' });
     });
-    root.querySelector('.sleeve-colors').classList.toggle('off', a.sleeve === 'none');
+    root.querySelectorAll('.field[data-off]').forEach((el) => {
+      const off = JSON.parse(el.dataset.off);
+      el.classList.toggle('off', Object.entries(off).every(([k, v]) => a[k] === v));
+    });
+    paintThumbs();
     const pos = positionOf(creator, state.profile.position);
     const name = `${state.profile.first_name} ${state.profile.last_name}`.trim();
+    const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
     $('#tag-name').textContent = name || 'New kid';
-    $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} · ${creator.builds.find((b) => b.id === state.profile.build)?.name || ''}`;
+    $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} · ${weightFor(state.profile.height_in, state.profile.build)} lb · ${buildName}`;
+    $('#pose-name').textContent = creator.parts.pose.find((p) => p.id === a.pose)?.label || '';
     onChange();
   }
 
+  function pop() {
+    preview.classList.remove('pop');
+    void preview.offsetWidth;
+    preview.classList.add('pop');
+  }
+
+  function showTab(id, focus) {
+    activeTab = id;
+    root.querySelectorAll('[role="tab"]').forEach((b) => {
+      const on = b.dataset.tab === id;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    root.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== `tab-${id}`; });
+    paintThumbs();
+  }
+
+  function shuffleSize() {
+    const pos = creator.positions[Math.floor(Math.random() * creator.positions.length)];
+    state.profile.position = pos.id;
+    state.profile.build = creator.builds[Math.floor(Math.random() * creator.builds.length)].id;
+    state.profile.height_in = pos.min + Math.floor(Math.random() * (pos.max - pos.min + 1));
+    state.avatar.number = Math.floor(Math.random() * 100);
+    state.avatar.pose = poses[Math.floor(Math.random() * poses.length)];
+    syncHeightRange();
+  }
+
+  function shuffle(tabId) {
+    remember();
+    const tab = creator.tabs.find((t) => t.id === tabId);
+    if (tabId === 'basics') shuffleSize();
+    else for (const group of tab.shuffle || []) Object.assign(state.avatar, randomAvatar(Date.now() + Math.random(), group));
+    paint();
+    pop();
+  }
+
+  function setPose(step) {
+    remember();
+    const i = poses.indexOf(state.avatar.pose);
+    state.avatar.pose = poses[(i + step + poses.length) % poses.length];
+    frame = 0;
+    paint();
+  }
+
   root.addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) return showTab(tab.dataset.tab);
+    const shuf = e.target.closest('[data-shuffle]');
+    if (shuf) return shuffle(shuf.dataset.shuffle);
+    const ps = e.target.closest('[data-pose-step]');
+    if (ps) return setPose(Number(ps.dataset.poseStep));
     const btn = e.target.closest('[data-group]');
     if (btn && root.contains(btn)) {
       const g = btn.dataset.group;
+      const cur = PROFILE_KEYS.has(g) ? state.profile[g] : state.avatar[g];
+      if (cur === btn.dataset.value) return;
+      remember();
       if (g === 'position') {
         const prev = positionOf(creator, state.profile.position);
         state.profile.position = btn.dataset.value;
@@ -131,21 +230,36 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
         state.profile.height_in = Math.round(next.min + t * (next.max - next.min));
         syncHeightRange();
       } else if (g === 'build') state.profile.build = btn.dataset.value;
-      else state.avatar[g] = btn.dataset.value;
+      else {
+        state.avatar[g] = btn.dataset.value;
+        if (g === 'pose') frame = 0;
+      }
       return paint();
     }
     const step = e.target.closest('[data-jersey]');
     if (step) {
+      remember();
       state.avatar.number = (state.avatar.number + Number(step.dataset.jersey) + 100) % 100;
       paint();
     }
   });
 
+  $('#creator-tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const ids = creator.tabs.map((t) => t.id);
+    const i = ids.indexOf(activeTab) + (e.key === 'ArrowRight' ? 1 : -1);
+    showTab(ids[(i + ids.length) % ids.length], true);
+    e.preventDefault();
+  });
+
   jersey.addEventListener('change', () => {
     const n = parseInt(jersey.value, 10);
+    remember();
     state.avatar.number = Number.isFinite(n) ? Math.max(0, Math.min(99, n)) : state.avatar.number;
     paint();
   });
+  height.addEventListener('pointerdown', remember);
+  height.addEventListener('keydown', remember);
   height.addEventListener('input', () => { state.profile.height_in = Number(height.value); paint(); });
   [first, last].forEach((input) => input.addEventListener('input', () => {
     state.profile.first_name = first.value;
@@ -154,18 +268,23 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     paint();
   }));
 
-  $('#randomize').addEventListener('click', () => {
-    const r = randomAvatar(Date.now());
-    const pos = creator.positions[Math.floor(Math.random() * creator.positions.length)];
-    Object.assign(state.avatar, r);
-    state.profile.position = pos.id;
-    state.profile.build = r.build;
-    state.profile.height_in = pos.min + Math.floor(Math.random() * (pos.max - pos.min + 1));
+  undoBtn.addEventListener('click', () => {
+    const prev = history.pop();
+    if (!prev) return;
+    const { avatar, profile } = JSON.parse(prev);
+    Object.assign(state.avatar, avatar);
+    Object.assign(state.profile, profile, { first_name: state.profile.first_name, last_name: state.profile.last_name });
+    undoBtn.disabled = !history.length;
     syncHeightRange();
     paint();
-    preview.classList.remove('pop');
-    void preview.offsetWidth;
-    preview.classList.add('pop');
+  });
+
+  $('#randomize').addEventListener('click', () => {
+    remember();
+    Object.assign(state.avatar, randomAvatar(Date.now()));
+    shuffleSize();
+    paint();
+    pop();
   });
 
   $('#to-interview').addEventListener('click', () => {
@@ -175,6 +294,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     if (!f || !l) msg = 'He needs a first and last name. Colby will ask.';
     else if (!NAME_OK.test(f) || !NAME_OK.test(l)) msg = 'Letters only, please. Spaces, dashes and apostrophes are fine.';
     if (msg) {
+      showTab('basics');
       err.textContent = msg;
       err.hidden = false;
       (f ? last : first).focus();
@@ -185,8 +305,18 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     onDone();
   });
 
+  let tick = 0;
+  setInterval(() => {
+    if (reduceMotion() || document.hidden || !preview.offsetParent) return;
+    tick++;
+    const frames = POSE_FRAMES[state.avatar.pose] || 1;
+    const wasBlink = blink;
+    blink = tick % 26 === 0;
+    const next = frames > 1 && tick % 2 === 0 ? (frame + 1) % frames : frame;
+    if (next !== frame || blink !== wasBlink) { frame = next; drawPreview(); }
+  }, 140);
+
   syncHeightRange();
   paint();
   return { paint };
 }
-
