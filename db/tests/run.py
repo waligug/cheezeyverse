@@ -76,7 +76,7 @@ def good_payload(**over):
     ratings = {k: 50 for k in ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness",
                "PostDefense", "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping", "Strength", "Stamina"]}
     p = {"first_name": "Marcus", "last_name": "Cheezey-Jones", "jersey": 7, "position": "SG", "height_in": 76,
-         "height_target": 86, "growth": "normal", "archetype2": "slasher",
+         "height_target": 86, "growth": "normal", "archetype2": "slasher", "nationality": "ng",
          "weight": 190, "build": "wing", "avatar": {"skin": 2}, "answers": {"q1": "a"}, "archetype": "sharpshooter",
          "ratings": ratings, "sliders": {"threes": 1, "physical": -1}}
     p.update(over)
@@ -185,6 +185,7 @@ def run_tests(conn, fixture):
     p = call(conn, "cv2_create_player", good_payload())
     check("create_player happy path", p["first_name"] == "Marcus" and p["status"] == "pending" and p["level"] == "prep" and p["slider_ranges"]["threes"] == {"lo": -1, "hi": 1})
     check("create_player normalizes sliders", p["sliders"]["threes"] == 1 and p["sliders"]["pass_first"] == 0)
+    check("create_player stores nationality", p.get("nationality") == "NG")
     check("create_player stores dream height, growth and second archetype",
           (p["height_in"], p["height_target"], p["growth"], p["archetype2"]) == (76, 86, "normal", "slasher"), str(p))
     expect_error(conn, "second player refused", "already have a player", "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(good_payload())])

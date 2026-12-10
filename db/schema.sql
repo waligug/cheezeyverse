@@ -114,6 +114,10 @@ alter table public.cv2_players add constraint cv2_players_growth_check
 alter table public.cv2_players drop constraint if exists cv2_players_height_target_check;
 alter table public.cv2_players add constraint cv2_players_height_target_check
   check (height_target is null or height_target between 62 and 90);
+alter table public.cv2_players add column if not exists nationality text;
+alter table public.cv2_players drop constraint if exists cv2_players_nationality_check;
+alter table public.cv2_players add constraint cv2_players_nationality_check
+  check (nationality is null or nationality ~ '^[A-Z]{2}$');
 
 create table if not exists public.cv2_challenge_offers (
   sim_id bigint not null references public.cv2_sims(id) on delete cascade,
