@@ -132,6 +132,7 @@ declare
   tr jsonb := public.cv2_setting('height_target_range');
   wr jsonb := public.cv2_setting('weight_range');
   grow text := coalesce(nullif(btrim(p ->> 'growth'), ''), 'unknown');
+  nat text := upper(nullif(btrim(p ->> 'nationality'), ''));
   arch text := nullif(btrim(p ->> 'archetype'), '');
   arch2 text := nullif(btrim(p ->> 'archetype2'), '');
   arch_ids jsonb := public.cv2_setting('archetype_ids');
@@ -153,6 +154,7 @@ begin
   tgt := public.cv2_int(p -> 'height_target', 'Dream height', (tr ->> 0)::int, (tr ->> 1)::int);
   if tgt < h then raise exception 'Dream height cannot be shorter than your height now.'; end if;
   if not public.cv2_setting('growth_types') ? grow then raise exception 'Growth must be giants, normal, short or unknown.'; end if;
+  if nat is not null and nat !~ '^[A-Z]{2}$' then raise exception 'Nationality must be a two letter country code.'; end if;
   w := public.cv2_int(p -> 'weight', 'Weight', (wr ->> 0)::int, (wr ->> 1)::int);
   if length(coalesce(p ->> 'build', '')) > 30 then raise exception 'Build name is too long.'; end if;
   if length(coalesce(arch, '')) > 40 then raise exception 'Archetype name is too long.'; end if;
@@ -206,10 +208,10 @@ begin
   end if;
 
   insert into public.cv2_players (profile_id, first_name, last_name, jersey, position, height_in, height_target, growth,
-    weight, build, avatar, answers, archetype, archetype2, ratings, sliders, slider_ranges)
+    weight, build, avatar, answers, archetype, archetype2, ratings, sliders, slider_ranges, nationality)
   values (uid, fname, lname, jersey, pos, h, tgt, grow, w, nullif(btrim(p ->> 'build'), ''),
     coalesce(p -> 'avatar', '{}'::jsonb), coalesce(p -> 'answers', '{}'::jsonb), arch, arch2,
-    out_r, out_s, out_rng)
+    out_r, out_s, out_rng, nat)
   returning * into newp;
   return to_jsonb(newp);
 end;
