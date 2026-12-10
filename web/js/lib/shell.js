@@ -122,8 +122,4 @@ export function initShell(active) {
     }
   });
   import('./auth.js').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
-  const foot = document.createElement('footer');
-  foot.className = 'site-foot';
-  foot.textContent = 'Cheezeyverse. Made for friends. Every player is made up, the cheese is real.';
-  document.body.append(foot);
 }
