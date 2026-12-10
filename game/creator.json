@@ -165,11 +165,11 @@
     ]
   },
   "positions": [
-    {"id": "PG", "name": "Point Guard", "min": 66, "max": 75, "default": 70},
-    {"id": "SG", "name": "Shooting Guard", "min": 68, "max": 77, "default": 72},
-    {"id": "SF", "name": "Small Forward", "min": 71, "max": 80, "default": 75},
-    {"id": "PF", "name": "Power Forward", "min": 73, "max": 82, "default": 78},
-    {"id": "C", "name": "Center", "min": 75, "max": 86, "default": 80}
+    {"id": "PG", "name": "Point Guard", "min": 66, "max": 75, "default": 70, "dream": 73},
+    {"id": "SG", "name": "Shooting Guard", "min": 68, "max": 77, "default": 72, "dream": 76},
+    {"id": "SF", "name": "Small Forward", "min": 71, "max": 80, "default": 75, "dream": 79},
+    {"id": "PF", "name": "Power Forward", "min": 73, "max": 82, "default": 78, "dream": 81},
+    {"id": "C", "name": "Center", "min": 75, "max": 86, "default": 80, "dream": 84}
   ],
   "builds": [
     {"id": "lean", "name": "Lean", "blurb": "Quick and light. Gets pushed around a bit.", "ratings": {"Quickness": 4, "Stamina": 3, "Handling": 2, "PerimeterDefense": 1, "Strength": -5, "PostDefense": -2, "InsideScoring": -1}},
@@ -217,6 +217,11 @@
     {"id": "physical", "label": "Physical", "low": "Finesse", "high": "Bumps everybody"}
   ],
   "slider_range": {"min": -2, "max": 2},
+  "dream_height": {"min": 66, "max": 88, "gaps": [[73, 4], [79, 5], [83, 6], [99, 7]]},
+  "weight": {
+    "min": 120, "max": 320, "below": 30, "above": 60,
+    "per_10_over": {"Strength": 1.5, "PostDefense": 0.5, "OReb": 0.4, "DReb": 0.4, "Quickness": -1, "Stamina": -0.6}
+  },
   "jersey": {"min": 0, "max": 99},
   "name_max": 16,
   "tabs": [

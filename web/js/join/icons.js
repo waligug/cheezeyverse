@@ -103,6 +103,17 @@ export const ICONS = {
     '............', '.ff......ff.', 'ffff.ff.ffff', 'ffffffffffff', '.ff.ffff.ff.', 'BBBB.ff.BBBB',
     'BBBBYYYYBBBB', 'BBBYYYYYYBBB', 'BBBYYYYYYBBB', '...YYYYYY...', '............', '............'], 0, 1),
   dunk: (p) => { ball(p, 6, 3, 2); p.rect(1, 6, 11, 1, K.r); p.art(2, 7, ['wwwwwwwww', '.w.w.w.w.', '..w.w.w..', '...www...'], K); p.art(0, 0, ['y', '.', 'y'], K); p.art(11, 0, ['y', '.', 'y'], K); },
+  hoop: (p) => { p.rect(1, 0, 10, 6, K.w); p.rect(1, 0, 10, 1, K.s); p.rect(4, 2, 4, 3, K.r); p.rect(5, 3, 2, 1, K.w); p.rect(3, 6, 6, 1, K.r); p.art(3, 7, ['wwwwww', '.w..w.', '..ww..'], K); p.rect(5, 10, 2, 3, K.S); },
+  tv: art([
+    '...k...k....', '....k.k.....', '.SSSSSSSSSS.', '.SBBBBBBBBS.', '.SBbbbbbBBS.', '.SBbooobBBS.',
+    '.SBboOobBBS.', '.SBbooobBBS.', '.SBBBBBBBBS.', '.SSSSSSSSSS.', '..S......S..', '............']),
+  ball: (p) => { ball(p, 6, 6, 5); },
+  ruler: art([
+    '....yyyy....', '....ykyy....', '....yyyy....', '....ykkk....', '....yyyy....', '....ykyy....',
+    '....yyyy....', '....ykkk....', '....yyyy....', '....ykyy....', '....yyyy....', '....nnnn....']),
+  question: art([
+    '...BBBBBB...', '..BBBBBBBB..', '..BB....BB..', '........BB..', '.......BBB..', '.....BBBB...',
+    '.....BB.....', '.....BB.....', '............', '.....BB.....', '.....BB.....', '............']),
 };
 
 export function iconPix(id) {

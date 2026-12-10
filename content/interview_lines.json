@@ -1,0 +1,446 @@
+{
+  "greetings": [
+    "Hi {first}, I'm Colby, the head scout, and also the only scout. Sixteen questions, four little chapters, and then I tell you what you are.",
+    "{first}! Welcome to my office, which is a closet, but it's my closet. Sixteen questions and no wrong answers, just some funny ones.",
+    "Oh good, you're {first}. I've heard nothing about you, which means you're a secret. Sixteen questions, let's find out what kind of secret.",
+    "Hey {first}, my mom says I can do one more interview before dinner and you're it. Sixteen questions, I'll go fast.",
+    "Sit anywhere, {first}, well, sit there, that's the only chair. I've got sixteen questions and a brand new pencil."
+  ],
+  "next_lines": [
+    "Okay, next one.", "Next question. This one's good.", "Okay okay. Next.", "Moving on. I'm so focused right now.",
+    "Got it. Next one.", "Writing that down. Next question."
+  ],
+  "chapters": {
+    "Defense and boards": [
+      "Chapter two is defense, which is my favorite chapter, don't tell offense.",
+      "Okay, part two. The other team has the ball now, so let's talk about stopping them."
+    ],
+    "Clutch": [
+      "Chapter three is the clutch stuff, so imagine a scoreboard and a lot of yelling.",
+      "Halfway done! Now the scary part, the last two minutes of a close game."
+    ],
+    "Body and story": [
+      "Last chapter, the you stuff. Almost there, I promise.",
+      "Final chapter. These ones are about you, not just basketball."
+    ]
+  },
+  "replies": {
+    "q1": {
+      "a": [
+        "From WAY out there? I'm writing 'range' and underlining it three times.",
+        "A shooter! My mom says no screaming indoors. I'm screaming on the inside.",
+        "Threes are worth more than twos. I checked. You're basically doing math out there.",
+        "Do you hold the follow through like a goose neck? Please say yes. Don't answer. I know it's yes.",
+        "Every team needs a guy the defense is scared to leave open. That's you now. I decided."
+      ],
+      "b": [
+        "Straight to the hoop. No sightseeing. I respect it.",
+        "Layups are the best shot in basketball and nobody can tell me different.",
+        "So you just run at tall people on purpose? That's brave. That's so brave.",
+        "I drew a little arrow pointing at the rim. That's your whole scouting report. Kidding. Kind of."
+      ],
+      "c": [
+        "Back to the basket! Old school! My grandpa is going to love you.",
+        "Bump, bump, spin, layup. I can see it. I'm doing the spin under the desk right now.",
+        "Nobody posts up anymore, so nobody knows how to guard it. Sneaky. I like sneaky.",
+        "You're going to be so annoying to guard. That's a compliment. Biggest one I have."
+      ],
+      "d": [
+        "The midrange! Everybody forgot about it except you and me. We're the last two.",
+        "Two dribbles, stop, splash. That's my favorite shot ever. We're friends now. Sorry, it's decided.",
+        "Pull-up guys are scary because you never know when it's coming. I wrote 'scary.' Good scary.",
+        "Elbow jumper? Bank or no bank? Doesn't matter. Both count. I asked a ref once."
+      ]
+    },
+    "q4": {
+      "a": [
+        "No hesitation. Ball goes up. I wrote 'confident.' Then I wrote 'maybe too confident.' Then I erased it.",
+        "If you're open, shoot it. If you're not open, also shoot it? Got it. Noted.",
+        "Your teammate might get a little mad. He'll get over it when it goes in.",
+        "Shooters shoot. That's the rule. I didn't make it up. I would have though."
+      ],
+      "b": [
+        "An assist guy! Do you know how rare you are? You're basically a unicorn.",
+        "You'd rather set up a bucket than score one? Whoever raised you did a great job.",
+        "Two points for him, an assist for you, and a whole lot of respect from me.",
+        "Passers make everybody better. That's not my opinion. I looked it up."
+      ],
+      "c": [
+        "Read the defense and take what they give you. I'm writing 'high IQ.' In capitals.",
+        "That's the right answer. I'm not supposed to say that. Forget I said that.",
+        "Do you see the game in slow motion? I bet you see it in slow motion.",
+        "Coaches are going to trust you so fast. Trust is huge. It's like the whole thing."
+      ],
+      "d": [
+        "The pump fake! The most disrespectful move in basketball! I love it so much.",
+        "Make 'em jump, then do whatever you want. That's the cheat code.",
+        "Somebody is going to fly right past you into the third row. I want a seat in the third row.",
+        "Pump fake, side step, they're confused, you're happy. Perfect basketball."
+      ]
+    },
+    "q9": {
+      "a": [
+        "A driveway hoop with a crooked rim is the best coach in the world because it never lets you get away with anything.",
+        "I bet you shot until the streetlights came on and somebody yelled your full name from the porch.",
+        "Driveway kids always have one weird spot they never miss from, and I want to know where yours is.",
+        "Did the ball roll into the street a lot? Mine did, and now I look both ways like a professional."
+      ],
+      "b": [
+        "Playing grown-ups at the park means you got bumped by a guy named Big Mike and you kept coming back, which is honestly heroic.",
+        "Park ball teaches you to call your own fouls and also when not to, and that second part is the hard one.",
+        "You've been posterized by a dad in jeans, haven't you? It's okay, it builds character.",
+        "Next game at the park is a war, so you're already used to playoff basketball. That's a head start."
+      ],
+      "c": [
+        "A camp kid! You probably know what a closeout is and you say it like it's a normal word, which it is now.",
+        "Coaches drilled the boring stuff into you, and the boring stuff is secretly what wins, so you're welcome in advance.",
+        "I went to one camp and got a shirt that said CAMP on it. You clearly got more out of yours than I did.",
+        "Fundamentals kid. Jump stops, pivots, the whole thing. Grown-up scouts are going to love that."
+      ],
+      "d": [
+        "You learned from highlights, so I'm guessing you've tried a move from a video that definitely should not work, and sometimes it does.",
+        "Watching highlights is studying, I keep telling my mom that, and now I have you as proof.",
+        "Do you practice the celebration too? You do, I can tell, and I respect the preparation.",
+        "Highlight kids always have one crazy move saved up for exactly the wrong moment, and I can't wait to see yours."
+      ]
+    },
+    "q10": {
+      "a": [
+        "Five hundred? I can't even count to five hundred without losing my place, so that is serious dedication.",
+        "The rebounding part is the worst part of shooting alone, and you do it anyway, which tells me everything.",
+        "I can hear the swishes from here and they sound like money.",
+        "You're the kid the janitor has to kick out at night, aren't you? Good. Be that kid."
+      ],
+      "b": [
+        "Between the legs, behind the back, and probably off your foot a few times, which is all part of the process.",
+        "Tight handles mean you can go wherever you want on the court, and that's basically a superpower.",
+        "I tried a crossover once and crossed myself over, so please go easy on whoever guards you.",
+        "That bounce-bounce-bounce sound in an empty gym is the best sound there is, and you get it."
+      ],
+      "c": [
+        "Drop step on the chair, up and under on the chair, and the chair never scores once. You're undefeated against furniture.",
+        "Footwork in an empty gym is the most underrated thing a kid can do, and you're doing it.",
+        "Chairs are tough defenders actually, they never get tired and they never bite on fakes.",
+        "A big who practices footwork on purpose? You're going to embarrass so many people who only practice dunks."
+      ],
+      "d": [
+        "You'd rather play two on two with strangers than shoot alone, so you're a gamer, which is my favorite kind of player.",
+        "Pickup teaches you to play with anyone, even the kid who never passes, and that's a real skill.",
+        "I love that you turned an empty gym into a game, that's like turning homework into recess.",
+        "Whoever shows up is now on your team for life. That's how friendships work, I think."
+      ]
+    },
+    "q2": {
+      "a": [
+        "You WANT the best guy? Most people hide. Gold star. A real one, I have stickers.",
+        "Stay in front, hands up, no fouls. I can feel coaches loving you from here.",
+        "Their best guy is going to have a really bad night and he doesn't even know it yet.",
+        "Defense wins championships. My dad says it every game. Now I get to say it to someone."
+      ],
+      "b": [
+        "A thief! A basketball thief! The only kind of stealing you're allowed to do.",
+        "Steal, run, layup. Easiest two points in the world. Why doesn't everybody do that?",
+        "Sometimes you'll guess wrong and give up a layup. That's fine. That's the fun part.",
+        "I'm writing 'sticky hands.' Is that weird? It's staying."
+      ],
+      "c": [
+        "Swat! Get that weak stuff out of here! Sorry. I got excited. I'm fine.",
+        "Blocking shots is the coolest thing in sports. I'm not even going to argue about it.",
+        "Guys will see you in the paint and just pass it back out. That counts as a win too.",
+        "If you block one into the crowd, point at me. I'll be front row. I'll bring a sign."
+      ],
+      "d": [
+        "Ha! At least you're honest. I'm writing 'honest' instead of the other word.",
+        "Resting on D so you can cook on offense? That's a strategy. A bad one. But a strategy.",
+        "Your coach is going to yell. Like, a lot. I'll get you earplugs.",
+        "I respect a guy who knows who he is. You're a buckets guy. Defense is just a rumor."
+      ]
+    },
+    "q11": {
+      "a": [
+        "You want the guy who just cooked you? That's the bravest sentence anyone has said in this closet.",
+        "Getting scored on and asking for more is the whole recipe for a lockdown defender, so you're already halfway there.",
+        "He's going to see you jog over and his face is going to go all worried, and I want a picture of it.",
+        "Revenge on defense is the best revenge because nobody sees it coming."
+      ],
+      "b": [
+        "A hard foul says no more layups please, and refs mostly understand, mostly.",
+        "Okay, a little physical, I'm writing it in pencil so I can erase it if your coach asks.",
+        "Nobody likes getting bumped and you know it, so you've turned it into a strategy.",
+        "That's playoff basketball and it's not even the playoffs yet, so pace yourself."
+      ],
+      "c": [
+        "Short memory is a real skill and most grown-ups don't have it, so you're ahead of most grown-ups.",
+        "Next play, next play, next play. You say that in your head, don't you? I can tell.",
+        "Shaking it off is so calm that it's actually a little scary, in a good way.",
+        "Some players stay mad for three possessions, and you'll be back in the play before they're done being mad."
+      ],
+      "d": [
+        "You scored on me? Cool, I'm scoring on you. That's basically a conversation, and I love it.",
+        "Trash talk is only allowed if you back it up, so I'm writing this down and expecting results.",
+        "Please keep it clean though, my mom reads these reports sometimes.",
+        "You and that guy are going to have a rivalry for years, and I'm going to be there for all of it."
+      ]
+    },
+    "q12": {
+      "a": [
+        "Butt out, arms wide, find a body. Boxing out is the most boring thing that wins the most games.",
+        "Nobody makes highlight videos of boxing out, but every coach in the world secretly watches it.",
+        "You're the reason the other team only gets one shot, and that's a big deal even if nobody claps.",
+        "Hit first, then go get it. That's the rule, and you already live by it."
+      ],
+      "b": [
+        "Flying in from nowhere for a putback is the most fun play in basketball and I will not be taking questions.",
+        "The bigs are boxing each other out and you just sneak in over the top, which is so rude and so great.",
+        "Somebody's going to get a tip dunk on their head, and I hope it's on a Friday night.",
+        "Running jump, two hands, ball's yours. I'm drawing it on the report right now."
+      ],
+      "c": [
+        "Halfway down the court before the ball hits the rim? That's cheating, but the legal kind.",
+        "Your bigs are going to grab that rebound and throw it to you for a layup, and they'll be thrilled about it, probably.",
+        "Coaches either love this or hate this, so make the layups and they'll love it.",
+        "Fast break points are the easiest points, and you've figured that out at like fourteen."
+      ],
+      "d": [
+        "Getting back on defense is so responsible that I feel like I should ask you to babysit.",
+        "Nobody's beating you down the floor, and that means no easy layups for them, ever.",
+        "That's a coach's favorite answer, I'm almost sure of it, I can feel it.",
+        "You're the safety net. Every team needs one, and they never get enough high fives."
+      ]
+    },
+    "q5": {
+      "a": [
+        "Floor burns! You're going to have SO many floor burns. Badge of honor.",
+        "Loose ball guys win the games nobody can explain afterwards. That's you.",
+        "My knees hurt just hearing that. In a good way. I think.",
+        "I wrote 'hustle' and then I wrote it again because once wasn't enough."
+      ],
+      "b": [
+        "Running when everybody's tired is just free layups. Free!",
+        "You must have the best lungs on earth. Can I see them? No. That's gross. Forget it.",
+        "Track star energy. The other team is going to hate the fourth quarter.",
+        "Beat everybody down the floor and wave for the ball. Simple. I love simple."
+      ],
+      "c": [
+        "Battery saver mode. Like my tablet. It works! Mostly.",
+        "Coast, coast, coast, then BOOM. Very dramatic. I respect drama.",
+        "As long as you show up at the end, I won't tell anyone. Except this clipboard.",
+        "Smart. Nobody remembers the first quarter anyway. I don't even watch it."
+      ],
+      "d": [
+        "A talker! Calling screens! Telling people where to go! You're a coach with legs.",
+        "Loud teams win. I don't know why. They just do.",
+        "I also talk a lot. People say it's a lot. You'll fit right in here.",
+        "Defense is easier when somebody yells SCREEN LEFT. Be that guy. You already are that guy."
+      ]
+    },
+    "q3": {
+      "a": [
+        "You want the last shot. I knew it the second you sat down. I didn't, but now I do.",
+        "Clear out, everybody! He's got it! I'm doing the arm wave thing.",
+        "Some people hide when it's close. You walk toward it. That's rare. Like, holographic card rare.",
+        "If you hit a buzzer beater I'm running on the court. They'll have to carry me off."
+      ],
+      "b": [
+        "The right play! Ugh, I love the right play. Nobody ever makes the right play.",
+        "Defense jumps you, you kick it out, splash, everybody hugs. You get the assist. Beautiful.",
+        "That's what the smart ones do. I read about it in a book. A real one with pages.",
+        "Your teammates are going to love you. Like, bring-you-snacks love you."
+      ],
+      "c": [
+        "The miss IS the plan. That's genius. That's evil genius.",
+        "Everybody watches the shot. You watch where it's going to bounce. Sneaky!",
+        "A putback at the buzzer is the best ending. Better than a three. Don't tell the shooters.",
+        "Writing 'goes and gets it.' Underlined. With a little drawing of a ball. It's a good drawing."
+      ],
+      "d": [
+        "Go to the line and ice it? Cold. Freezer cold. Back of the freezer cold.",
+        "Get hit, make both, walk away like nothing happened. Scariest thing you can do.",
+        "Refs can't ignore you if you keep running into people. That's science.",
+        "Do you have a free throw routine? Get one. Spin it, three dribbles, breathe. Free advice."
+      ]
+    },
+    "q7": {
+      "a": [
+        "Cold blooded. Not like a lizard. Like a closer. I wrote it down so it's true now.",
+        "They yell louder, you shoot better. That's the dream setup.",
+        "Does your heart even speed up? Mine did just hearing about it.",
+        "Shush the crowd. Not with your finger. With your jumper. Way cooler."
+      ],
+      "b": [
+        "The louder they get, the madder you get? Oh no. Oh no for them.",
+        "You're like a video game guy who gets a power-up from booing. Incredible.",
+        "They're going to regret making that sign. Whatever the sign is.",
+        "Energy guy! You flex after an and-one, don't you. It's okay. I would too."
+      ],
+      "c": [
+        "In your own world. Calm. Like a monk. A basketball monk.",
+        "Nothing gets to you? That's a superpower. Do you have other ones? You can tell me.",
+        "Some guys get rattled. You don't even hear it. Writing 'unbothered.'",
+        "No reaction is the most annoying thing you can do to a crowd. Perfect."
+      ],
+      "d": [
+        "Everybody gets nervous. The good ones play hard anyway. That's literally the whole thing.",
+        "Honest AND tough. I'm drawing a little heart on the report. Don't tell anyone.",
+        "Butterflies mean you care. I have them right now and I'm just holding a clipboard.",
+        "Nervous is just excited with a stomach ache. You'll be fine."
+      ]
+    },
+    "q13": {
+      "a": [
+        "The screen is the real play, everybody knows it, and the shooter owes you dinner.",
+        "Big screens make big shots happen, and you'll get the high five that matters, the one from your teammate.",
+        "Somebody running into your screen at full speed is going to bounce right off, and I want that on video.",
+        "You're unselfish in the coolest way, which is the way where someone gets knocked over."
+      ],
+      "b": [
+        "A little sulk is allowed as long as it's quick, like a sneeze.",
+        "You wanted that shot, which means you believe in yourself, which is good, mostly.",
+        "I'll write that you're competitive instead of the other word, because I'm nice.",
+        "Pout for one second and then go get the rebound, deal? Deal."
+      ],
+      "c": [
+        "Smart, because when they double the star, guess who's wide open in the corner? You, that's who.",
+        "Being ready is a skill, feet set, hands up, and you're already a step ahead of the defense.",
+        "The star gets the play and you get the shot, which might be the best deal in basketball.",
+        "Corner three at the buzzer is my favorite way for a game to end, and I've thought about it a lot."
+      ],
+      "d": [
+        "If it goes in, great, and if it doesn't, it's yours. You literally can't lose.",
+        "Planning for the miss is the most backup-plan thing a person can do, and I respect it so much.",
+        "Putbacks at the buzzer are the loudest gyms I've ever heard, and I've heard a lot of gyms.",
+        "That's like bringing an umbrella just in case, except the umbrella is your whole body."
+      ]
+    },
+    "q14": {
+      "a": [
+        "Shooters shoot, cold or not, and the next one is always going in. That's math. I think.",
+        "Your coach might squint a little, but when the fourth one finally falls, everybody forgets the first three.",
+        "Confidence like that can't be taught, and believe me, I've tried to teach my little brother.",
+        "Zero for six means you're due, that's how I think about it and nobody can stop me."
+      ],
+      "b": [
+        "When the jumper's off, free throws are still free, it's right there in the name.",
+        "Attack the rim, get hit, make two, and suddenly you're warm again. That's grown-up basketball.",
+        "That's a veteran answer and you're like fourteen, so I'm writing old soul.",
+        "Watching the ball go through the net from the line probably fixes your whole shot anyway."
+      ],
+      "c": [
+        "If you're cold, find the hot guy. Simple, smart, and your teammates will love you for it.",
+        "Getting ten assists on a night you can't hit anything is a sneaky great game, and the box score will prove it.",
+        "That's the most unselfish answer I've heard all week, and this has been a long week.",
+        "You make everybody better when you're struggling, and that's how you know you're good."
+      ],
+      "d": [
+        "Defense never has an off night, so if your shot quits, you just ruin their night instead.",
+        "That's how you stay on the floor when you're cold, and coaches notice it every time.",
+        "I like that you take it out on the other team instead of the rim.",
+        "A steal and a layup is the best cure for a cold shooting night. Doctor Colby says so."
+      ]
+    },
+    "q15": {
+      "a": [
+        "Giants! So doorways are a problem at your house and ceiling fans are a danger, got it.",
+        "Tall family means you might still be growing, so don't get too comfortable with your shoes.",
+        "I'm putting a little arrow pointing up next to your name, which means more inches coming. Probably.",
+        "Your grandma is taller than our coach, isn't she? I knew it."
+      ],
+      "b": [
+        "Normal-ish is a great family height, nobody bumps their head and everybody fits in the car.",
+        "So you'll probably grow right about how you'd expect, which is honestly the least stressful answer.",
+        "Average height families make the best point guards and the best middle seats.",
+        "Normal-ish is my favorite kind of ish."
+      ],
+      "c": [
+        "Short family but you're the exception? That's the plot of every great sports movie.",
+        "Maybe you grow a ton, maybe you don't, but either way you've got the attitude of a giant.",
+        "I believe you, but I'm also measuring you again next year just in case.",
+        "Small family, big dreams. I'm putting that on a poster."
+      ],
+      "d": [
+        "No idea? A mystery! You could end up any height at all, and that's honestly exciting.",
+        "Wild card growth chart, I love it, we're all going to find out together.",
+        "Maybe you'll shoot up like a weed, maybe you'll stay put, it's a surprise party for your legs.",
+        "I'm writing a question mark, but a hopeful one."
+      ]
+    },
+    "q16": {
+      "a": [
+        "You LOVE running? You might be the first person in history to say that and mean it.",
+        "Fourth quarter legs come from days like that, so you're basically storing energy for later.",
+        "I get tired walking to the cafeteria, so I'm honestly amazed by you.",
+        "Conditioning kids are the last ones standing, and the last ones standing usually win."
+      ],
+      "b": [
+        "Surviving counts, every sprint you finish is a sprint you finished.",
+        "Nobody loves suicides, the ones who finish them anyway are the ones who get better.",
+        "Honest answer, solid answer, and I'm writing tough in big letters.",
+        "Your legs might be jelly after, but jelly legs still count."
+      ],
+      "c": [
+        "Complaining while running is actually extra cardio, so technically you're working harder than everyone.",
+        "You're going to be so funny in the locker room, and you're also going to be so tired.",
+        "I'll put that you have a lot of opinions about running, which is fine, I do too.",
+        "As long as you finish, you can complain as much as you want. That's my rule."
+      ],
+      "d": [
+        "A ball hidden under your shirt during conditioning? That's sneaky and it's also exactly what I would do.",
+        "You just love the ball too much to leave it alone, and honestly that's a good problem.",
+        "If coach catches you, I never heard this answer, okay?",
+        "Dribbling while running is still running, so I think you found a loophole."
+      ]
+    },
+    "q6": {
+      "a": [
+        "Hook shots! Drop steps! Elbows a little bit out! The classics never die.",
+        "Those guys were so strong you couldn't move them with a truck. Be the truck.",
+        "Paint guys never miss layups because they're basically standing next to the rim. Smart.",
+        "Old school is still cool. Cool never dies. That's from a shirt I have."
+      ],
+      "b": [
+        "The skinny shooter! Everyone thinks he's not scary until it's 15 to 2.",
+        "Those guys never miss in practice. Then they treat the game like practice. Easy. Not easy.",
+        "Pure form. I can tell you shoot in the driveway until your parents turn the lights off.",
+        "They don't even watch the ball go in. They just turn around. I want to see that."
+      ],
+      "c": [
+        "No-look passes! Behind the back! I have chills. Actual chills.",
+        "Always the smallest guy out there and always the smartest. Love it.",
+        "Sees everything. Like a hawk. A basketball hawk. That's going in the report.",
+        "Crafty is my favorite word for a basketball player. You're crafty now. It's official."
+      ],
+      "d": [
+        "Do-it-all guys are your favorite player's favorite player.",
+        "Guards one through five? That's like getting an A in every class. Even gym. Wait, this is gym.",
+        "A little bit of everything is way more useful than people think. Trust the clipboard.",
+        "If the coach doesn't know where to put you, that's good. It means everywhere."
+      ]
+    },
+    "q8": {
+      "a": [
+        "Ever? Like EVER ever? Big goals. I love big goals.",
+        "Some kid in a driveway is going to pretend to be you. Weird to think about. Cool though.",
+        "I'm writing that down with today's date. When it happens, I called it.",
+        "Best shooter ever. That's a shirt. I'm making the shirt."
+      ],
+      "b": [
+        "A defense legacy! The coolest kind. Ask any coach. Actually don't, they talk forever.",
+        "Imagine being so good at defense it's the first thing people say about you. Wow.",
+        "Twenty years and nobody scored? Okay, you can give up like one bucket. Maybe two.",
+        "Defense guys get the most respect from other players. That's the secret nobody tells you."
+      ],
+      "c": [
+        "Okay, that one got me. I'm not crying. It's dusty in here.",
+        "Every great team has one of those, and they never get enough credit. I'll give you credit.",
+        "Teammates who make you better are the best teammates. Science again.",
+        "That's a captain answer. I'm putting a little C next to your name."
+      ],
+      "d": [
+        "POSTERS! Somebody's grandkids are going to see a picture of their grandpa getting dunked on.",
+        "You dunk on someone, I'm buying the poster. Two. One for my wall, one for backup.",
+        "Can you even dunk yet? Wait, don't answer. Answer on the court.",
+        "Most fun answer anyone has ever given me. And I've done like nine of these."
+      ]
+    }
+  }
+}

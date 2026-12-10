@@ -1,9 +1,11 @@
 {
   "archetypes": [
     {
-      "id": "sniper", "name": "Splash Merchant", "icon": "target",
+      "id": "sniper",
+      "name": "Splash Merchant",
+      "icon": "target",
       "blurb": "Shoots it from anywhere and expects it to go in.",
-      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -3}, "builds": {"lean": 1}},
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {"lean": 1}, "size": "small"},
       "reports": [
         "Pure shooter. Gets his feet set fast and lets it go before the defense shows up. Leave him open once and you will not do it again.",
         "Range for days. Not the biggest or the fastest, but the ball goes in a lot, and that tends to matter.",
@@ -11,9 +13,11 @@
       ]
     },
     {
-      "id": "slasher", "name": "Downhill Express", "icon": "bolt",
+      "id": "slasher",
+      "name": "Downhill Express",
+      "icon": "bolt",
       "blurb": "Gets to the rim. Every time. On purpose.",
-      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -2}, "builds": {"athletic": 2}},
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -1}, "builds": {"athletic": 2}},
       "reports": [
         "Attacks the basket like it owes him money. Gets to the line a lot and doesn't mind contact.",
         "First step is a problem for defenders. The jumper is a work in progress, so for now he just goes right at you.",
@@ -21,9 +25,11 @@
       ]
     },
     {
-      "id": "post", "name": "Paint Landlord", "icon": "house",
+      "id": "post",
+      "name": "Paint Landlord",
+      "icon": "house",
       "blurb": "The paint is his house. You are just visiting.",
-      "fit": {"positions": {"PG": -4, "SG": -3, "SF": 0, "PF": 2, "C": 3}, "builds": {"strong": 2}},
+      "fit": {"positions": {"PG": -2, "SG": -2, "SF": 0, "PF": 2, "C": 3}, "builds": {"strong": 2}, "size": "big"},
       "reports": [
         "Old school low post game. Wants the ball on the block and knows what to do with it. Hard to move.",
         "Backs guys down, turns, scores. Not flashy. Doesn't need to be.",
@@ -31,9 +37,11 @@
       ]
     },
     {
-      "id": "midrange", "name": "Elbow Wizard", "icon": "pullup",
+      "id": "midrange",
+      "name": "Elbow Wizard",
+      "icon": "pullup",
       "blurb": "Two dribbles, pull up, splash. Every time.",
-      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {}},
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -1}, "builds": {}},
       "reports": [
         "Lives in the midrange. Stops on a dime and rises up. Defenders know it's coming and still can't stop it.",
         "Crafty scorer with a smooth pull-up. Not the fastest kid out there, but he gets to his spot.",
@@ -41,9 +49,11 @@
       ]
     },
     {
-      "id": "floor_general", "name": "Court Professor", "icon": "brain",
+      "id": "floor_general",
+      "name": "Court Professor",
+      "icon": "brain",
       "blurb": "Sees the play before it happens. Kind of spooky.",
-      "fit": {"positions": {"PG": 3, "SG": 1, "SF": 0, "PF": -1, "C": -2}, "builds": {"lean": 1}},
+      "fit": {"positions": {"PG": 3, "SG": 1, "SF": 0, "PF": 0, "C": -1}, "builds": {"lean": 1}, "size": "small"},
       "reports": [
         "Pass-first guard who actually likes passing. Makes the easy play and sometimes the hard one.",
         "Runs the offense like he's been doing it for years. Keeps everybody happy and fed.",
@@ -51,9 +61,11 @@
       ]
     },
     {
-      "id": "lockdown", "name": "The Padlock", "icon": "lock",
+      "id": "lockdown",
+      "name": "The Padlock",
+      "icon": "lock",
       "blurb": "Their best player is having a bad night.",
-      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -2}, "builds": {"athletic": 1}},
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -1}, "builds": {"athletic": 1}},
       "reports": [
         "Defense first, second and third. Stays in front, plays without fouling and never stops moving his feet.",
         "Takes the other team's best scorer personally. Offense will come. The defense is already here.",
@@ -61,9 +73,15 @@
       ]
     },
     {
-      "id": "pickpocket", "name": "Pocket Picker", "icon": "steal",
+      "id": "pickpocket",
+      "name": "Pocket Picker",
+      "icon": "steal",
       "blurb": "If you hold the ball loose, it's his now.",
-      "fit": {"positions": {"PG": 2, "SG": 2, "SF": 1, "PF": -1, "C": -3}, "builds": {"lean": 1, "athletic": 1}},
+      "fit": {
+        "positions": {"PG": 2, "SG": 2, "SF": 1, "PF": 0, "C": -2},
+        "builds": {"lean": 1, "athletic": 1},
+        "size": "small"
+      },
       "reports": [
         "Quick hands and a gambler's brain. Jumps passing lanes and turns steals into layups.",
         "Will get burned sometimes going for the steal. Will also swing a couple of games with it.",
@@ -71,9 +89,15 @@
       ]
     },
     {
-      "id": "rim_protector", "name": "No Fly Zone", "icon": "block",
+      "id": "rim_protector",
+      "name": "No Fly Zone",
+      "icon": "block",
       "blurb": "Shots near the rim go back where they came from.",
-      "fit": {"positions": {"PG": -4, "SG": -3, "SF": -1, "PF": 2, "C": 3}, "builds": {"athletic": 1, "strong": 1}},
+      "fit": {
+        "positions": {"PG": -2, "SG": -2, "SF": 0, "PF": 2, "C": 3},
+        "builds": {"athletic": 1, "strong": 1},
+        "size": "big"
+      },
       "reports": [
         "Shot blocker. Changes shots even when he doesn't block them. Guards think twice before driving.",
         "Protects the paint and cleans up mistakes. The offense is raw, but nobody minds yet.",
@@ -81,9 +105,11 @@
       ]
     },
     {
-      "id": "glass_cleaner", "name": "Rebound Vacuum", "icon": "board",
+      "id": "glass_cleaner",
+      "name": "Rebound Vacuum",
+      "icon": "board",
       "blurb": "Missed shots belong to him. All of them.",
-      "fit": {"positions": {"PG": -3, "SG": -2, "SF": 0, "PF": 2, "C": 2}, "builds": {"strong": 1}},
+      "fit": {"positions": {"PG": -2, "SG": -1, "SF": 0, "PF": 2, "C": 2}, "builds": {"strong": 1}, "size": "big"},
       "reports": [
         "Goes after every rebound like it's the last one on earth. Second chance points machine.",
         "Not pretty, very useful. Boxes out, grabs it, and gives it to a guard.",
@@ -91,7 +117,9 @@
       ]
     },
     {
-      "id": "hustle", "name": "Floor Burn Kid", "icon": "sweat",
+      "id": "hustle",
+      "name": "Floor Burn Kid",
+      "icon": "sweat",
       "blurb": "Dives for everything. Has the scabs to prove it.",
       "fit": {"positions": {"PG": 0, "SG": 0, "SF": 1, "PF": 1, "C": 0}, "builds": {"athletic": 1}},
       "reports": [
@@ -101,9 +129,11 @@
       ]
     },
     {
-      "id": "microwave", "name": "Heat Check Hero", "icon": "flame",
+      "id": "microwave",
+      "name": "Heat Check Hero",
+      "icon": "flame",
       "blurb": "Two makes in a row and he's shooting from the parking lot.",
-      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": -1, "C": -3}, "builds": {}},
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {}},
       "reports": [
         "Pure bucket getter. Can score in bunches and wants the ball when it matters.",
         "Confident to a fault. Will take a bad shot and then make it, which only makes it worse.",
@@ -111,9 +141,11 @@
       ]
     },
     {
-      "id": "swiss_army", "name": "Swiss Army Wing", "icon": "star",
+      "id": "swiss_army",
+      "name": "Swiss Army Wing",
+      "icon": "star",
       "blurb": "Does a bit of everything. Holes included.",
-      "fit": {"positions": {"PG": 0, "SG": 1, "SF": 3, "PF": 1, "C": -2}, "builds": {"athletic": 1}},
+      "fit": {"positions": {"PG": 0, "SG": 1, "SF": 3, "PF": 1, "C": -1}, "builds": {"athletic": 1}},
       "reports": [
         "Does a little of everything. Guards multiple spots, makes the right pass, hits the open shot.",
         "Not the best at any one thing yet, but solid at most things. That's rarer than it sounds.",
@@ -121,14 +153,65 @@
       ]
     },
     {
-      "id": "stretch_big", "name": "Pick-and-Pop Tart", "icon": "three",
+      "id": "stretch_big",
+      "name": "Pick-and-Pop Tart",
+      "icon": "three",
       "blurb": "A big who shoots threes. Centers hate this.",
-      "fit": {"positions": {"PG": -5, "SG": -4, "SF": 0, "PF": 3, "C": 3}, "builds": {}},
+      "fit": {"positions": {"PG": -2, "SG": -2, "SF": 0, "PF": 3, "C": 3}, "builds": {}, "size": "big"},
       "reports": [
         "Big who can shoot. Pulls the other center out of the paint and opens everything up.",
         "Sets the screen, pops out, lets it fly. Bigs who have to guard him are not happy.",
         "Size plus range is a rare mix. Needs to get tougher inside, but the shot is legit."
       ]
+    },
+    {
+      "id": "point_forward",
+      "name": "Point Forward",
+      "icon": "brain",
+      "blurb": "Big enough to post you, smart enough to pass out of it.",
+      "fit": {"positions": {"PG": 0, "SG": 0, "SF": 2, "PF": 2, "C": 1}, "builds": {"strong": 1}, "size": "big"},
+      "reports": [
+        "A big who sees the floor like a guard. Grabs the board, brings it up himself, and finds the cutter before the defense turns around.",
+        "Passing from the high post is his thing. Teams double him and regret it about two seconds later.",
+        "Tall, unselfish and calm with the ball. Coaches can run the whole offense through him once he grows into it."
+      ]
+    },
+    {
+      "id": "two_way",
+      "name": "Two-Way Menace",
+      "icon": "shield",
+      "blurb": "Scores on you, then stops you. Rude both ways.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 1, "C": 0}, "builds": {"athletic": 2}},
+      "reports": [
+        "Plays both ends for real. Guards the best scorer and still gets his own buckets on the other end.",
+        "No off switch. The offense is good, the defense is better, and he never seems tired of either.",
+        "The kind of player who makes a coach's job easy. Put him on the floor and stop worrying."
+      ]
+    },
+    {
+      "id": "bully",
+      "name": "Bully Ball",
+      "icon": "muscle",
+      "blurb": "Smaller than you. Stronger than you. Sorry.",
+      "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 1, "C": 0}, "builds": {"strong": 2}, "size": "small"},
+      "reports": [
+        "Plays through contact like it isn't there. Puts a shoulder into bigger guys and finishes anyway.",
+        "Lives at the free throw line. Defenders bounce off him and the refs keep noticing.",
+        "Built like a little truck. Not the tallest, but nobody pushes him anywhere he doesn't want to go."
+      ]
+    },
+    {
+      "id": "unicorn",
+      "name": "The Unicorn",
+      "icon": "star",
+      "blurb": "Seven feet tall, shoots threes, blocks shots. Not fair.",
+      "fit": {"positions": {"PG": 0, "SG": 0, "SF": 0, "PF": 2, "C": 2}, "builds": {}, "size": "big"},
+      "reports": [
+        "A big who can shoot from deep and still protect the rim. There aren't many of these and every team wants one.",
+        "Pulls his man out to the arc on offense, then sends shots into the stands on defense. Rare mix.",
+        "Raw right now, but the ceiling is silly. If the shot and the size both grow up, look out."
+      ]
     }
-  ]
+  ],
+  "hybrid": {"within": 1.5, "joiner": "with a side of"}
 }

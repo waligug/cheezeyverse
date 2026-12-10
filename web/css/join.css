@@ -185,6 +185,8 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .pdot { width: 8px; height: 8px; border-radius: 50%; background: rgba(18,50,74,.12); transition: transform .2s var(--ease); }
 .pdot.done { background: var(--cheddar); }
 .pdot.now { background: var(--sky-4); transform: scale(1.3); }
+.pdot.gap { margin-left: 6px; }
+@media (max-width: 520px) { .pdot { width: 6px; height: 6px; } }
 .qnum { font-weight: 800; color: var(--ink-3); font-size: .85rem; min-width: 2.6em; text-align: right; }
 .topic { margin: 0; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--cheddar-5); }
 .prompt { font-size: 1.35rem; margin: 2px 0 var(--s-3); }
@@ -233,7 +235,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .arch-name { margin: 0; font-size: 1.7rem; color: var(--sky-5); line-height: 1.05; }
 .arch-blurb { margin: 2px 0 0; font-weight: 700; color: var(--ink-2); font-size: .92rem; }
 .report { margin: var(--s-3) 0 var(--s-2); }
-.note { padding: 8px 12px; border-left: 3px solid var(--cheddar); background: rgba(240,248,253,.8); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: .95rem; }
+.note { padding: 8px 12px; background: rgba(240,248,253,.8); border-radius: var(--r-sm); font-size: .95rem; }
 .sub { margin: var(--s-4) 0 var(--s-2); font-size: 1.05rem; }
 .ratings { display: grid; gap: var(--s-2) var(--s-4); }
 .rgroup h4 { margin: 0 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }

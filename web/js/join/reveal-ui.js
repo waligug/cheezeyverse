@@ -46,15 +46,16 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
           <canvas id="reveal-bust"></canvas>
           <div>
             <h2 class="who-name">${esc(state.profile.first_name)} ${esc(state.profile.last_name)}</h2>
-            <p class="muted">#${state.avatar.number} · ${pos.name} · ${formatHeight(state.profile.height_in)} · ${esc(build?.name || '')}</p>
+            <p class="muted">#${state.avatar.number} · ${pos.name} · ${esc(build?.name || '')}</p>
+            <p class="muted">${formatHeight(built.size.height_in)} now, growing toward ${formatHeight(built.size.dream_in)} · ${built.size.weight} lb</p>
           </div>
         </div>
         <div class="arch">
           <span class="orb big"><canvas id="arch-icon"></canvas></span>
           <div>
             <p class="arch-kicker">He's a</p>
-            <h3 id="arch-name" class="arch-name">${esc(built.archetype.name)}</h3>
-            <p class="arch-blurb">${esc(built.archetype.blurb)}</p>
+            <h3 id="arch-name" class="arch-name">${esc(built.title)}</h3>
+            <p class="arch-blurb">${esc(built.archetype.blurb)}${built.secondary ? ` ${esc(built.secondary.blurb)}` : ''}</p>
           </div>
         </div>
         <p class="report">${esc(built.report)}</p>

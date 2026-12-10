@@ -31,7 +31,8 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
   function dots() {
     return interview.questions.map((q, i) => {
       const cls = i === index ? 'now' : state.answers[q.id] ? 'done' : '';
-      return `<span class="pdot ${cls}" aria-hidden="true"></span>`;
+      const gap = i > 0 && q.topic !== interview.questions[i - 1].topic ? ' gap' : '';
+      return `<span class="pdot ${cls}${gap}" aria-hidden="true"></span>`;
     }).join('');
   }
 
@@ -104,7 +105,9 @@ export function mountInterview(root, data, state, { onFinish, onSave }) {
       typer.skip();
       if (index === interview.questions.length - 1) return onFinish(scene, say);
       index += 1;
-      ask(Math.random() < 0.45 ? pick(interview.next_lines) : '');
+      const topic = interview.questions[index].topic;
+      const lines = topic !== interview.questions[index - 1].topic && interview.chapters?.[topic];
+      ask(lines ? pick(lines) : Math.random() < 0.4 ? pick(interview.next_lines) : '');
     }
   });
   $('#bubble').addEventListener('click', () => typer.skip());

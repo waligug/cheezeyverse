@@ -1,5 +1,5 @@
 import { renderAvatar, randomAvatar, COLORS, POSE_FRAMES } from './avatar.js';
-import { positionOf, clampHeight, formatHeight, weightFor } from './build.js';
+import { positionOf, formatHeight, sizeOf, weightRange } from './build.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const NAME_OK = /^[A-Za-z][A-Za-z .'-]*$/;
@@ -56,10 +56,16 @@ function basicsHtml(creator) {
       </div>
     </div>
     <div class="height-row">
-      <div class="height-top"><span class="lbl">Height</span><b id="height-label" class="num"></b></div>
-      <input id="height" type="range" step="1" aria-label="Height in inches">
-      <div class="height-ends muted"><span id="height-min"></span><span id="height-max"></span></div>
-      <p class="hint muted">Taller: more boards and blocks. Shorter: quicker, better handles.</p>
+      <div class="height-top"><span class="lbl">Dream height</span><b id="height-label" class="num"></b></div>
+      <input id="height" type="range" step="1" min="${creator.dream_height.min}" max="${creator.dream_height.max}" aria-label="Dream height in inches">
+      <div class="height-ends muted"><span>${formatHeight(creator.dream_height.min)}</span><span>${formatHeight(creator.dream_height.max)}</span></div>
+      <p class="hint muted" id="height-hint"></p>
+    </div>
+    <div class="height-row">
+      <div class="height-top"><span class="lbl">Weight</span><b id="weight-label" class="num"></b></div>
+      <input id="weight" type="range" step="1" aria-label="Weight in pounds">
+      <div class="height-ends muted"><span id="weight-min"></span><span id="weight-max"></span></div>
+      <p class="hint muted">Heavier means strength, post D and boards. Lighter means quicker with more gas.</p>
     </div>
     <div class="builds" role="group" aria-label="Build">
       ${creator.builds.map((b) => `<button type="button" class="build" data-group="build" data-value="${b.id}" aria-pressed="false"><b>${esc(b.name)}</b><small>${esc(b.blurb)}</small></button>`).join('')}
@@ -92,6 +98,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   const last = $('#last-name');
   const jersey = $('#jersey');
   const height = $('#height');
+  const weight = $('#weight');
   const err = $('#name-err');
   const undoBtn = $('#undo');
   const poses = creator.parts.pose.map((p) => p.id);
@@ -111,29 +118,46 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   }
 
   function syncHeightRange() {
-    const pos = positionOf(creator, state.profile.position);
-    height.min = pos.min;
-    height.max = pos.max;
-    state.profile.height_in = clampHeight(creator, pos.id, state.profile.height_in);
-    height.value = state.profile.height_in;
-    $('#height-min').textContent = formatHeight(pos.min);
-    $('#height-max').textContent = formatHeight(pos.max);
+    const prof = state.profile;
+    if (!prof.weight_set) prof.weight = 0;
+    Object.assign(prof, sizeOf(creator, prof));
+    const [lo, hi] = weightRange(creator, prof.height_in);
+    weight.min = lo;
+    weight.max = hi;
+    height.value = prof.dream_in;
+    weight.value = prof.weight;
+    $('#weight-min').textContent = `${lo} lb`;
+    $('#weight-max').textContent = `${hi} lb`;
   }
 
   function drawPreview() {
     renderAvatar(preview, state.avatar, 0, { crop: 'full', label: 'Your player', pose: state.avatar.pose, frame, blink });
   }
 
+  let thumbJob = 0;
   function paintThumbs() {
     const a = state.avatar;
     const panel = $(`#tab-${activeTab}`);
-    panel.querySelectorAll('.chip.pic').forEach((btn) => {
+    const todo = [...panel.querySelectorAll('.chip.pic')].map((btn) => {
       const g = btn.dataset.group;
-      const c = renderAvatar(btn.querySelector('canvas'), { ...a, ...BARE[g], [g]: btn.dataset.value }, 0, { crop: btn.dataset.crop, pose: 'stand' });
-      const k = Math.max(1, Math.round(58 / Math.max(c.width, c.height)));
-      c.style.width = c.width * k + 'px';
-      c.style.height = c.height * k + 'px';
-    });
+      const spec = { ...a, ...BARE[g], [g]: btn.dataset.value };
+      return { btn, spec, key: JSON.stringify(spec) + btn.dataset.crop };
+    }).filter((t) => t.btn.dataset.key !== t.key);
+    const job = ++thumbJob;
+    const run = () => {
+      if (job !== thumbJob) return;
+      const end = performance.now() + 6;
+      while (todo.length && performance.now() < end) {
+        const { btn, spec, key } = todo.shift();
+        const c = renderAvatar(btn.querySelector('canvas'), spec, 0, { crop: btn.dataset.crop, pose: 'stand' });
+        const k = Math.max(1, Math.round(58 / Math.max(c.width, c.height)));
+        c.style.width = c.width * k + 'px';
+        c.style.height = c.height * k + 'px';
+        btn.dataset.key = key;
+      }
+      if (todo.length) requestAnimationFrame(run);
+    };
+    run();
     panel.querySelectorAll('.chip.match .dot').forEach((dot) => dot.style.setProperty('--c', COLORS.hair_color[a.hair_color] || '#1f1a17'));
   }
 
@@ -143,7 +167,9 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     a.build = state.profile.build;
     drawPreview();
     jersey.value = a.number;
-    $('#height-label').textContent = formatHeight(state.profile.height_in);
+    $('#height-label').textContent = formatHeight(state.profile.dream_in);
+    $('#height-hint').textContent = `Starts at ${formatHeight(state.profile.height_in)} and grows through Prep. Taller means boards and blocks, shorter means quicker hands and feet.`;
+    $('#weight-label').textContent = `${state.profile.weight} lb`;
     root.querySelectorAll('[data-group]').forEach((btn) => {
       const g = btn.dataset.group;
       const cur = PROFILE_KEYS.has(g) ? state.profile[g] : a[g];
@@ -158,7 +184,7 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     const name = `${state.profile.first_name} ${state.profile.last_name}`.trim();
     const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
     $('#tag-name').textContent = name || 'New kid';
-    $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} · ${weightFor(state.profile.height_in, state.profile.build)} lb · ${buildName}`;
+    $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} now, ${formatHeight(state.profile.dream_in)} dream · ${state.profile.weight} lb · ${buildName}`;
     $('#pose-name').textContent = creator.parts.pose.find((p) => p.id === a.pose)?.label || '';
     onChange();
   }
@@ -186,7 +212,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     const pos = creator.positions[Math.floor(Math.random() * creator.positions.length)];
     state.profile.position = pos.id;
     state.profile.build = creator.builds[Math.floor(Math.random() * creator.builds.length)].id;
-    state.profile.height_in = pos.min + Math.floor(Math.random() * (pos.max - pos.min + 1));
+    state.profile.dream_in = pos.dream + Math.floor(Math.random() * 7) - 3;
+    state.profile.weight_set = false;
     state.avatar.number = Math.floor(Math.random() * 100);
     state.avatar.pose = poses[Math.floor(Math.random() * poses.length)];
     syncHeightRange();
@@ -223,13 +250,13 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
       if (cur === btn.dataset.value) return;
       remember();
       if (g === 'position') {
-        const prev = positionOf(creator, state.profile.position);
         state.profile.position = btn.dataset.value;
-        const next = positionOf(creator, btn.dataset.value);
-        const t = (state.profile.height_in - prev.min) / (prev.max - prev.min);
-        state.profile.height_in = Math.round(next.min + t * (next.max - next.min));
+        if (!state.profile.dream_set) state.profile.dream_in = positionOf(creator, btn.dataset.value).dream;
         syncHeightRange();
-      } else if (g === 'build') state.profile.build = btn.dataset.value;
+      } else if (g === 'build') {
+        state.profile.build = btn.dataset.value;
+        syncHeightRange();
+      }
       else {
         state.avatar[g] = btn.dataset.value;
         if (g === 'pose') frame = 0;
@@ -260,7 +287,10 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   });
   height.addEventListener('pointerdown', remember);
   height.addEventListener('keydown', remember);
-  height.addEventListener('input', () => { state.profile.height_in = Number(height.value); paint(); });
+  height.addEventListener('input', () => { state.profile.dream_in = Number(height.value); state.profile.dream_set = true; syncHeightRange(); paint(); });
+  weight.addEventListener('pointerdown', remember);
+  weight.addEventListener('keydown', remember);
+  weight.addEventListener('input', () => { state.profile.weight = Number(weight.value); state.profile.weight_set = true; paint(); });
   [first, last].forEach((input) => input.addEventListener('input', () => {
     state.profile.first_name = first.value;
     state.profile.last_name = last.value;

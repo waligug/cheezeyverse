@@ -1,3 +1,4 @@
+import { withLines } from './build.js';
 const GAME = [
   new URL('../../data/game/', import.meta.url),
   new URL('../../../game/', import.meta.url),
@@ -52,6 +53,8 @@ export const loadContentFile = (name) => cached(CONTENT, name);
 
 export async function loadGameData() {
   const names = ['creator', 'interview', 'archetypes'];
-  const parts = await Promise.all(names.map(loadGameFile));
-  return Object.fromEntries(names.map((name, i) => [name, parts[i]]));
+  const [parts, lines] = await Promise.all([Promise.all(names.map(loadGameFile)), loadContentFile('interview_lines')]);
+  const out = Object.fromEntries(names.map((name, i) => [name, parts[i]]));
+  out.interview = withLines(out.interview, lines);
+  return out;
 }
