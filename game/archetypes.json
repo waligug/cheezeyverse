@@ -7,9 +7,9 @@
       "blurb": "Shoots it from anywhere and expects it to go in.",
       "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {"lean": 1}, "size": "small"},
       "reports": [
-        "Pure shooter. Gets his feet set fast and lets it go before the defense shows up. Leave him open once and you will not do it again.",
-        "Range for days. Not the biggest or the fastest, but the ball goes in a lot, and that tends to matter.",
-        "Lives behind the arc. Needs to keep working on the rest of his game, but the jumper is already real."
+        "Pure shooter who gets his feet set fast and lets it go before the defense shows up. Leave him open once and you won't do it again.",
+        "Range for days. He isn't the biggest or the fastest, but the ball goes in a lot, and that tends to matter.",
+        "Lives behind the arc. The rest of his game needs work, but the jumper is already real."
       ]
     },
     {
@@ -19,9 +19,9 @@
       "blurb": "Gets to the rim. Every time. On purpose.",
       "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -1}, "builds": {"athletic": 2}},
       "reports": [
-        "Attacks the basket like it owes him money. Gets to the line a lot and doesn't mind contact.",
-        "First step is a problem for defenders. The jumper is a work in progress, so for now he just goes right at you.",
-        "All gas. Finishes through bumps and keeps the defense backing up. Will make some wild decisions and some great ones."
+        "Attacks the basket like it owes him money, gets to the line a lot and doesn't mind contact.",
+        "His first step is a problem for defenders, and since the jumper is still a work in progress he just goes right at you.",
+        "All gas. He finishes through bumps and keeps the defense backing up, with some wild decisions and some great ones."
       ]
     },
     {
@@ -31,9 +31,9 @@
       "blurb": "The paint is his house. You are just visiting.",
       "fit": {"positions": {"PG": -2, "SG": -2, "SF": 0, "PF": 2, "C": 3}, "builds": {"strong": 2}, "size": "big"},
       "reports": [
-        "Old school low post game. Wants the ball on the block and knows what to do with it. Hard to move.",
-        "Backs guys down, turns, scores. Not flashy. Doesn't need to be.",
-        "Big body, soft touch around the rim. If he gets deep position, it's two points and maybe a foul."
+        "Old school low post game. He wants the ball on the block, knows what to do with it, and is hard to move.",
+        "Backs guys down, turns and scores. It isn't flashy and it doesn't need to be.",
+        "Big body with a soft touch around the rim. If he gets deep position it's two points and maybe a foul."
       ]
     },
     {
@@ -43,9 +43,9 @@
       "blurb": "Two dribbles, pull up, splash. Every time.",
       "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -1}, "builds": {}},
       "reports": [
-        "Lives in the midrange. Stops on a dime and rises up. Defenders know it's coming and still can't stop it.",
-        "Crafty scorer with a smooth pull-up. Not the fastest kid out there, but he gets to his spot.",
-        "Every team needs a guy who can get a decent shot when the play breaks down. That's him."
+        "Lives in the midrange, stops on a dime and rises up. Defenders know it's coming and still can't stop it.",
+        "Crafty scorer with a smooth pull-up who isn't the fastest kid out there but always gets to his spot.",
+        "Every team needs a guy who can get a decent shot when the play breaks down, and that's him."
       ]
     },
     {
@@ -55,9 +55,9 @@
       "blurb": "Sees the play before it happens. Kind of spooky.",
       "fit": {"positions": {"PG": 3, "SG": 1, "SF": 0, "PF": 0, "C": -1}, "builds": {"lean": 1}, "size": "small"},
       "reports": [
-        "Pass-first guard who actually likes passing. Makes the easy play and sometimes the hard one.",
-        "Runs the offense like he's been doing it for years. Keeps everybody happy and fed.",
-        "Great feel. Knows where everyone is supposed to be, and tells them, loudly."
+        "Pass-first guard who actually likes passing. He makes the easy play and sometimes the hard one.",
+        "Runs the offense like he's been doing it for years and keeps everybody happy and fed.",
+        "Great feel for the game. He knows where everyone is supposed to be and tells them, loudly."
       ]
     },
     {
@@ -67,9 +67,9 @@
       "blurb": "Their best player is having a bad night.",
       "fit": {"positions": {"PG": 1, "SG": 2, "SF": 2, "PF": 0, "C": -1}, "builds": {"athletic": 1}},
       "reports": [
-        "Defense first, second and third. Stays in front, plays without fouling and never stops moving his feet.",
-        "Takes the other team's best scorer personally. Offense will come. The defense is already here.",
-        "Annoying to play against in the best way. Coaches trust him on day one."
+        "Defense first, second and third. He stays in front without fouling and never stops moving his feet.",
+        "Takes the other team's best scorer personally. The offense will come, and the defense is already here.",
+        "Annoying to play against in the best way, and coaches trust him on day one."
       ]
     },
     {
@@ -83,9 +83,9 @@
         "size": "small"
       },
       "reports": [
-        "Quick hands and a gambler's brain. Jumps passing lanes and turns steals into layups.",
-        "Will get burned sometimes going for the steal. Will also swing a couple of games with it.",
-        "Always looking for the ball. Guards hate dribbling near him."
+        "Quick hands and a gambler's brain. He jumps passing lanes and turns steals into layups.",
+        "He'll get burned sometimes going for the steal, and he'll also swing a couple of games with it.",
+        "Always hunting the ball, so guards hate dribbling anywhere near him."
       ]
     },
     {
@@ -99,9 +99,9 @@
         "size": "big"
       },
       "reports": [
-        "Shot blocker. Changes shots even when he doesn't block them. Guards think twice before driving.",
+        "Shot blocker who changes shots even when he doesn't block them, so guards think twice before driving.",
         "Protects the paint and cleans up mistakes. The offense is raw, but nobody minds yet.",
-        "Long, active and always in the way. Opponents start shooting floaters out of fear."
+        "Long, active and always in the way, until opponents start shooting floaters out of fear."
       ]
     },
     {
@@ -111,9 +111,9 @@
       "blurb": "Missed shots belong to him. All of them.",
       "fit": {"positions": {"PG": -2, "SG": -1, "SF": 0, "PF": 2, "C": 2}, "builds": {"strong": 1}, "size": "big"},
       "reports": [
-        "Goes after every rebound like it's the last one on earth. Second chance points machine.",
-        "Not pretty, very useful. Boxes out, grabs it, and gives it to a guard.",
-        "Every miss is a chance for him. Coaches love a kid who does the dirty work."
+        "Goes after every rebound like it's the last one on earth, which makes him a second chance points machine.",
+        "Not pretty, very useful. He boxes out, grabs it and hands it to a guard.",
+        "Every miss is a chance for him, and coaches love a kid who does the dirty work."
       ]
     },
     {
@@ -123,9 +123,9 @@
       "blurb": "Dives for everything. Has the scabs to prove it.",
       "fit": {"positions": {"PG": 0, "SG": 0, "SF": 1, "PF": 1, "C": 0}, "builds": {"athletic": 1}},
       "reports": [
-        "Pure energy. Dives on loose balls, takes charges, runs the floor. Every team needs one.",
-        "Skills are still catching up to the motor, but the motor never stops.",
-        "The kind of player who wins games nobody can explain afterwards. Plays hard every single minute."
+        "Pure energy. He dives on loose balls, takes charges and runs the floor, and every team needs one.",
+        "The skills are still catching up to the motor, but the motor never stops.",
+        "The kind of player who wins games nobody can explain afterwards, because he plays hard every single minute."
       ]
     },
     {
@@ -135,8 +135,8 @@
       "blurb": "Two makes in a row and he's shooting from the parking lot.",
       "fit": {"positions": {"PG": 1, "SG": 2, "SF": 1, "PF": 0, "C": -2}, "builds": {}},
       "reports": [
-        "Pure bucket getter. Can score in bunches and wants the ball when it matters.",
-        "Confident to a fault. Will take a bad shot and then make it, which only makes it worse.",
+        "Pure bucket getter who can score in bunches and wants the ball when it matters.",
+        "Confident to a fault. He'll take a bad shot and then make it, which only makes it worse.",
         "Instant offense. Defense is optional in his mind, and coaches will have opinions about that."
       ]
     },
@@ -147,8 +147,8 @@
       "blurb": "Does a bit of everything. Holes included.",
       "fit": {"positions": {"PG": 0, "SG": 1, "SF": 3, "PF": 1, "C": -1}, "builds": {"athletic": 1}},
       "reports": [
-        "Does a little of everything. Guards multiple spots, makes the right pass, hits the open shot.",
-        "Not the best at any one thing yet, but solid at most things. That's rarer than it sounds.",
+        "Does a little of everything. He guards multiple spots, makes the right pass and hits the open shot.",
+        "Not the best at any one thing yet but solid at most things, which is rarer than it sounds.",
         "Glue guy with real upside. Coaches can put him anywhere and he figures it out."
       ]
     },
@@ -159,9 +159,9 @@
       "blurb": "A big who shoots threes. Centers hate this.",
       "fit": {"positions": {"PG": -2, "SG": -2, "SF": 0, "PF": 3, "C": 3}, "builds": {}, "size": "big"},
       "reports": [
-        "Big who can shoot. Pulls the other center out of the paint and opens everything up.",
-        "Sets the screen, pops out, lets it fly. Bigs who have to guard him are not happy.",
-        "Size plus range is a rare mix. Needs to get tougher inside, but the shot is legit."
+        "A big who can shoot, so he pulls the other center out of the paint and opens everything up.",
+        "Sets the screen, pops out and lets it fly, and the bigs who have to guard him are not happy.",
+        "Size plus range is a rare mix. He needs to get tougher inside, but the shot is legit."
       ]
     },
     {
