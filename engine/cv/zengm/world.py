@@ -9,9 +9,9 @@ WORLD_FILE = "world.json"
 FIRST_DAY = 1
 
 RULES = {
-    "prep": {"zengm": {"quarterLength": 8}, "round_robins": 2, "preseason_games": 4,
+    "prep": {"zengm": {"quarterLength": 8, "pace": 88}, "round_robins": 2, "preseason_games": 4,
              "playoff_teams": 8, "series": [3, 3, 3], "series_gap": 2},
-    "college": {"zengm": {"numPeriods": 2, "quarterLength": 20}, "round_robins": 2, "preseason_games": 4,
+    "college": {"zengm": {"numPeriods": 2, "quarterLength": 20, "pace": 84}, "round_robins": 2, "preseason_games": 4,
                 "playoff_teams": 8, "series": [1, 1, 1], "series_gap": 3},
     "pro": {"zengm": {"quarterLength": 12}, "round_robins": 3, "preseason_games": 4,
             "playoff_teams": 8, "series": [7, 7, 7], "series_gap": 1},

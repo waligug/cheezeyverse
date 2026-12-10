@@ -5,7 +5,9 @@ from . import height as height_mod
 from .constants import LEAGUE_YEARS
 from . import journal as jr
 from . import placement
-from .generate import new_player, overall
+from .generate import develop_ai, new_player, overall
+from .audit import rating_audit
+from .names import taken_names
 from .seats import Seats, season_of, seat_room
 from .training import apply_sim_training
 from .util import clamp, rng_for, stable_hash
@@ -88,20 +90,6 @@ def step_age_up(uni, cfg):
     return {}
 
 
-def develop_ai(player, rng):
-    age = player["age"]
-    for name in player["ratings"]:
-        if age <= 21:
-            delta = rng.randint(0, 3)
-        elif age <= 28:
-            delta = rng.randint(0, 1)
-        elif age <= 31:
-            delta = rng.randint(-1, 0)
-        else:
-            delta = -rng.randint(0, 2)
-        player["ratings"][name] = int(clamp(player["ratings"][name] + delta, 10, 110))
-
-
 GAME_DECLINE = {34: 2, 35: 3, 36: 4}
 GAME_DECLINE_LATE = 5
 
@@ -144,7 +132,7 @@ def _fill_from_pool(uni, cfg, seats, tid, rng, target):
             seats.place(pool.pop(0), tid)
         else:
             age = {"prep": 14, "college": 18, "pro": 22}[level]
-            p = new_player(rng, level, age, 1, quality=rng.gauss(0, 3))
+            p = new_player(rng, level, age, 1, taken=taken_names(uni), season=season_of(uni))
             uni["players"][p["id"]] = p
             seats.place(p, tid)
         added += 1
@@ -205,6 +193,11 @@ def verify(uni, cfg):
 
 def step_verify(uni, cfg):
     result = verify(uni, cfg)
+    warnings = rating_audit(uni)
+    if warnings:
+        result["warnings"] = warnings[:20]
+        uni.setdefault("events", []).append({"id": f"audit:offseason:{season_of(uni)}", "type": "audit",
+                                             "payload": {"sim_id": f"offseason {season_of(uni)}", "problems": warnings[:20]}})
     uni["offseason_done"] = season_of(uni)
     return result
 

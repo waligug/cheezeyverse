@@ -74,6 +74,8 @@ class SiteExporter:
                     if friend and friend["save"]["team"] == tid:
                         found[f"{source.key}:{p['fbpb_id']}"] = {"avatar": friend.get("avatar") or None, "bio": None}
                         idmap.entries[idmap.key(source.key, p["fbpb_id"], p["name"])] = friend["id"]
+                        idmap.dirty = True
+        carry_by_universe(idmap, sources)
         idmap._used = set(idmap.entries.values())
         idmap.save()
         return found
@@ -94,6 +96,20 @@ class SiteExporter:
                         friend = self.hub.uni["players"].get(pid) or {}
                         data["recent_games"] = (friend.get("depth") or {}).get("recent_games", data.get("recent_games", []))
                         write_json(path, data)
+
+
+def carry_by_universe(idmap, sources):
+    """ZenGM rosters name each player's universe id: one site page per person, whichever league he is in now."""
+    for source in sources:
+        for roster in source.rosters.values():
+            for p in roster["players"]:
+                if not p.get("uni"):
+                    continue
+                key, ukey = idmap.key(source.key, p["fbpb_id"], p["name"]), f"uni|{p['uni']}"
+                pid = idmap.entries.get(ukey) or idmap.get(source.key, p["fbpb_id"], p["name"])
+                if idmap.entries.get(key) != pid or idmap.entries.get(ukey) != pid:
+                    idmap.entries[key] = idmap.entries[ukey] = pid
+                    idmap.dirty = True
 
 
 def copy_rules(repo, out):

@@ -10,11 +10,17 @@ from ..season.roles import depth_info
 from .teams import directory, team_rows
 
 EMPTY = {"games": [], "box": {}, "box_ids": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [],
-         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0, "highlights": []}
+         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0, "highlights": [], "audit": []}
 
 
 def empty():
     return {k: (v.copy() if hasattr(v, "copy") else v) for k, v in EMPTY.items()}
+
+
+def last_day(uni, league):
+    """The last game day already read for this league, this season. Days start over every season."""
+    same = uni.get("last_day_season", {}).get(league) == uni["calendar"]["season"]
+    return uni.get("last_day", {}).get(league, 0) if same else 0
 
 
 class HtmlFeed:
@@ -32,7 +38,7 @@ class HtmlFeed:
     def _from_html(self, data, league, result, uni):
         source = load_league_folder(result.html_dir, league, uni["calendar"]["season"])
         teams = directory(self.rows, league)
-        since = uni.get("last_day", {}).get(league, 0)
+        since = last_day(uni, league)
         tid = lambda name, ref="": teams.resolve(name, ref)["id"]
         for row in source.standings:
             data["standings"][tid(row["team_name"], row["team_ref"])] = {
@@ -57,6 +63,7 @@ class HtmlFeed:
                     if p.get("fbpb_id"):
                         data["box_ids"].setdefault(str(p["fbpb_id"]), []).append(line)
         self._rosters(data, source, tid)
+        data["audit"] = list(source.audit)
         for h in source.highlights:
             if h["day"] > since and h.get("team_name"):
                 data["highlights"].append(dict(h, team=tid(h["team_name"], h["team_ref"]),

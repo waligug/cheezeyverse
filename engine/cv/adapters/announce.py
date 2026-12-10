@@ -22,6 +22,8 @@ def build_events(uni, hub, step, plan, sim):
         recap(uni, hub, step, plan, sim, friends, templates)
     milestones(uni, step, sim)
     highlights(uni, step, plan, sim)
+    if sim.get("audit"):
+        emit(uni, f"audit:{step.key}", "audit", sim_id=step.key, problems=sim["audit"][:20])
     news(uni, hub, step, sim, templates)
 
 

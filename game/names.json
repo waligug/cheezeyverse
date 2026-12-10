@@ -1,0 +1,1943 @@
+{
+ "avoid": [
+  "Aaron Gordon",
+  "Anthony Davis",
+  "Anthony Edwards",
+  "Bennett Davis",
+  "Brandon Clarke",
+  "Brandon Miller",
+  "Caleb Martin",
+  "Cameron Johnson",
+  "Christian Wood",
+  "Cody Martin",
+  "Damian Jones",
+  "Derrick Rose",
+  "Dwayne Bacon",
+  "Eric Gordon",
+  "Evan Turner",
+  "Gavin Grant",
+  "Grant Hill",
+  "Isaiah Jackson",
+  "Isaiah Thomas",
+  "Jalen Brown",
+  "Jalen Brunson",
+  "Jalen Green",
+  "Jalen Johnson",
+  "Jalen Williams",
+  "Jamal Crawford",
+  "Jaylen Brown",
+  "Jerome Robinson",
+  "Jordan Bell",
+  "Jordan Hill",
+  "Josiah Jordan",
+  "Justin Holiday",
+  "Justin Jackson",
+  "Kendrick Perkins",
+  "Kevin Johnson",
+  "Kevin Martin",
+  "Kevin Porter",
+  "Kobe Bryant",
+  "Kyle Anderson",
+  "Lamar Stevens",
+  "Malik Beasley",
+  "Malik Monk",
+  "Marcus Morris",
+  "Marcus Thompson",
+  "Mason Plumlee",
+  "Miles Bridges",
+  "Reggie Jackson",
+  "Reggie Miller",
+  "Ryan Anderson",
+  "Trey Burke",
+  "Trey Murphy",
+  "Tyler Johnson",
+  "Tyrese Martin"
+ ],
+ "nations": {
+  "US": {
+   "weight": [
+    80,
+    70,
+    60
+   ],
+   "first": [
+    "Aaron",
+    "Adrian",
+    "Aiden",
+    "Alonzo",
+    "Amari",
+    "Andre",
+    "Anthony",
+    "Antoine",
+    "Armani",
+    "Austin",
+    "Avery",
+    "Bennett",
+    "Blake",
+    "Brandon",
+    "Brayden",
+    "Brennan",
+    "Brice",
+    "Bryce",
+    "Caleb",
+    "Calvin",
+    "Cameron",
+    "Carter",
+    "Cedric",
+    "Chase",
+    "Christian",
+    "Cody",
+    "Colby",
+    "Colin",
+    "Connor",
+    "Cooper",
+    "Corey",
+    "DaQuan",
+    "Dalton",
+    "Damian",
+    "Damon",
+    "Dante",
+    "Darius",
+    "Darnell",
+    "Davion",
+    "Dawson",
+    "Deandre",
+    "Derrick",
+    "Desmond",
+    "Devin",
+    "Dominic",
+    "Donovan",
+    "Drew",
+    "Dwayne",
+    "Elijah",
+    "Emmett",
+    "Eric",
+    "Ethan",
+    "Evan",
+    "Garrett",
+    "Gavin",
+    "Grant",
+    "Grayson",
+    "Hunter",
+    "Isaac",
+    "Isaiah",
+    "Jabari",
+    "Jace",
+    "Jackson",
+    "Jalen",
+    "Jamal",
+    "Jamison",
+    "Jared",
+    "Jarrett",
+    "Javon",
+    "Jayden",
+    "Jaylen",
+    "Jermaine",
+    "Jerome",
+    "Jordan",
+    "Josiah",
+    "Julian",
+    "Justin",
+    "Kameron",
+    "Keegan",
+    "Kendrick",
+    "Keon",
+    "Kevin",
+    "Khalil",
+    "Kobe",
+    "Kyle",
+    "Lamar",
+    "Landon",
+    "Lawrence",
+    "Logan",
+    "Malik",
+    "Marcus",
+    "Mason",
+    "Maurice",
+    "Micah",
+    "Miles",
+    "Nathan",
+    "Nolan",
+    "Omari",
+    "Owen",
+    "Parker",
+    "Quentin",
+    "Raymond",
+    "Reggie",
+    "Ricky",
+    "Riley",
+    "Rodney",
+    "Ryan",
+    "Sean",
+    "Shane",
+    "Spencer",
+    "Terrance",
+    "Trent",
+    "Trey",
+    "Tristan",
+    "Tyler",
+    "Tyrese",
+    "Tyson",
+    "Wesley",
+    "Xavier",
+    "Zachary",
+    "Zion"
+   ],
+   "last": [
+    "Adams",
+    "Allen",
+    "Anderson",
+    "Armstrong",
+    "Bailey",
+    "Baker",
+    "Banks",
+    "Barnes",
+    "Bell",
+    "Bennett",
+    "Bishop",
+    "Boyd",
+    "Bradley",
+    "Brooks",
+    "Brown",
+    "Bryant",
+    "Burke",
+    "Butler",
+    "Caldwell",
+    "Campbell",
+    "Carter",
+    "Chambers",
+    "Coleman",
+    "Collins",
+    "Cook",
+    "Cooper",
+    "Crawford",
+    "Cunningham",
+    "Daniels",
+    "Davis",
+    "Dawson",
+    "Dixon",
+    "Douglas",
+    "Dunn",
+    "Edwards",
+    "Ellis",
+    "Evans",
+    "Ferguson",
+    "Fisher",
+    "Fleming",
+    "Ford",
+    "Foster",
+    "Franklin",
+    "Freeman",
+    "Gaines",
+    "Gibson",
+    "Graham",
+    "Grant",
+    "Graves",
+    "Gray",
+    "Green",
+    "Griffin",
+    "Hall",
+    "Hamilton",
+    "Harper",
+    "Harris",
+    "Hayes",
+    "Henderson",
+    "Hill",
+    "Holmes",
+    "Howard",
+    "Hudson",
+    "Hughes",
+    "Jackson",
+    "James",
+    "Jenkins",
+    "Johnson",
+    "Jordan",
+    "Kennedy",
+    "King",
+    "Knight",
+    "Lawson",
+    "Lewis",
+    "Mack",
+    "Marshall",
+    "Martin",
+    "Mathis",
+    "McCoy",
+    "McDaniel",
+    "Miller",
+    "Mitchell",
+    "Moore",
+    "Morgan",
+    "Morris",
+    "Murphy",
+    "Nelson",
+    "Owens",
+    "Palmer",
+    "Parker",
+    "Patterson",
+    "Payne",
+    "Perkins",
+    "Perry",
+    "Peterson",
+    "Pierce",
+    "Porter",
+    "Powell",
+    "Price",
+    "Reed",
+    "Reynolds",
+    "Rhodes",
+    "Richardson",
+    "Riley",
+    "Roberts",
+    "Robinson",
+    "Rogers",
+    "Ross",
+    "Russell",
+    "Sanders",
+    "Simmons",
+    "Smith",
+    "Spencer",
+    "Stewart",
+    "Sullivan",
+    "Taylor",
+    "Thomas",
+    "Thompson",
+    "Tucker",
+    "Turner",
+    "Walker",
+    "Wallace",
+    "Ward",
+    "Warren",
+    "Washington",
+    "Watkins",
+    "Watson",
+    "Webb",
+    "Wells",
+    "Wheeler",
+    "White",
+    "Williams",
+    "Wilson",
+    "Woods",
+    "Wright",
+    "Young"
+   ],
+   "cities": [
+    "Atlanta, GA",
+    "Baltimore, MD",
+    "Birmingham, AL",
+    "Boston, MA",
+    "Charlotte, NC",
+    "Chicago, IL",
+    "Cincinnati, OH",
+    "Cleveland, OH",
+    "Columbus, OH",
+    "Dallas, TX",
+    "Denver, CO",
+    "Detroit, MI",
+    "Durham, NC",
+    "Flint, MI",
+    "Fresno, CA",
+    "Gary, IN",
+    "Houston, TX",
+    "Indianapolis, IN",
+    "Jackson, MS",
+    "Kansas City, MO",
+    "Las Vegas, NV",
+    "Lexington, KY",
+    "Little Rock, AR",
+    "Los Angeles, CA",
+    "Louisville, KY",
+    "Memphis, TN",
+    "Miami, FL",
+    "Milwaukee, WI",
+    "Minneapolis, MN",
+    "Nashville, TN",
+    "New Orleans, LA",
+    "New York, NY",
+    "Newark, NJ",
+    "Oakland, CA",
+    "Oklahoma City, OK",
+    "Omaha, NE",
+    "Orlando, FL",
+    "Philadelphia, PA",
+    "Phoenix, AZ",
+    "Pittsburgh, PA",
+    "Portland, OR",
+    "Raleigh, NC",
+    "Richmond, VA",
+    "Rochester, NY",
+    "Sacramento, CA",
+    "Saginaw, MI",
+    "San Antonio, TX",
+    "San Diego, CA",
+    "Seattle, WA",
+    "Shreveport, LA",
+    "St. Louis, MO",
+    "Syracuse, NY",
+    "Tampa, FL",
+    "Toledo, OH",
+    "Tulsa, OK",
+    "Washington, DC",
+    "Wichita, KS"
+   ]
+  },
+  "CA": {
+   "weight": [
+    3,
+    4,
+    4
+   ],
+   "first": [
+    "Andrew",
+    "Brandon",
+    "Cole",
+    "Cory",
+    "Dillon",
+    "Dwight",
+    "Emmanuel",
+    "Jamal",
+    "Kevin",
+    "Kyle",
+    "Liam",
+    "Luguentz",
+    "Mitchell",
+    "Nickeil",
+    "Owen",
+    "Shai",
+    "Tristan",
+    "Zach"
+   ],
+   "last": [
+    "Belanger",
+    "Bergeron",
+    "Bouchard",
+    "Boucher",
+    "Cote",
+    "Fortin",
+    "Gagne",
+    "Gagnon",
+    "Gauthier",
+    "Girard",
+    "Lavoie",
+    "Leblanc",
+    "Levesque",
+    "Morin",
+    "Ouellet",
+    "Paquette",
+    "Pelletier",
+    "Roy",
+    "Simard",
+    "Tremblay"
+   ],
+   "cities": [
+    "Toronto",
+    "Montreal",
+    "Vancouver",
+    "Mississauga",
+    "Brampton",
+    "Hamilton",
+    "Ottawa",
+    "Winnipeg"
+   ]
+  },
+  "GB": {
+   "weight": [
+    1,
+    1.5,
+    1.5
+   ],
+   "first": [
+    "Ben",
+    "Callum",
+    "Daniel",
+    "Gabe",
+    "Jamell",
+    "Joel",
+    "Jordan",
+    "Kieron",
+    "Luol",
+    "Myles",
+    "Ovie",
+    "Tarik"
+   ],
+   "last": [
+    "Carter",
+    "Clarke",
+    "Edwards",
+    "Green",
+    "Hall",
+    "Harris",
+    "Hughes",
+    "Lewis",
+    "Okoye",
+    "Patel",
+    "Robinson",
+    "Thompson",
+    "Turner",
+    "Walker",
+    "Wood",
+    "Wright"
+   ],
+   "cities": [
+    "London",
+    "Manchester",
+    "Birmingham",
+    "Leeds",
+    "Bristol",
+    "Glasgow"
+   ]
+  },
+  "FR": {
+   "weight": [
+    1,
+    2,
+    3
+   ],
+   "first": [
+    "Alexandre",
+    "Bilal",
+    "Evan",
+    "Frank",
+    "Guerschon",
+    "Hugo",
+    "Killian",
+    "Mathis",
+    "Moussa",
+    "Nicolas",
+    "Olivier",
+    "Rudy",
+    "Theo",
+    "Vincent",
+    "Yanis",
+    "Zaccharie"
+   ],
+   "last": [
+    "Bernard",
+    "Camara",
+    "Diallo",
+    "Dubois",
+    "Durand",
+    "Garcia",
+    "Kone",
+    "Laurent",
+    "Lefebvre",
+    "Leroy",
+    "Martin",
+    "Mendy",
+    "Michel",
+    "Moreau",
+    "Petit",
+    "Richard",
+    "Robert",
+    "Simon",
+    "Thomas",
+    "Traore"
+   ],
+   "cities": [
+    "Paris",
+    "Lyon",
+    "Marseille",
+    "Lille",
+    "Nantes",
+    "Strasbourg",
+    "Bordeaux"
+   ]
+  },
+  "ES": {
+   "weight": [
+    0.5,
+    1.5,
+    2
+   ],
+   "first": [
+    "Alberto",
+    "Alex",
+    "Dario",
+    "Guillem",
+    "Jaime",
+    "Juancho",
+    "Marc",
+    "Pablo",
+    "Rudy",
+    "Santi",
+    "Sergio",
+    "Usman"
+   ],
+   "last": [
+    "Alvarez",
+    "Diaz",
+    "Fernandez",
+    "Garcia",
+    "Gomez",
+    "Gonzalez",
+    "Hernandez",
+    "Jimenez",
+    "Lopez",
+    "Martin",
+    "Martinez",
+    "Moreno",
+    "Perez",
+    "Rodriguez",
+    "Ruiz",
+    "Sanchez"
+   ],
+   "cities": [
+    "Madrid",
+    "Barcelona",
+    "Valencia",
+    "Malaga",
+    "Bilbao",
+    "Sevilla"
+   ]
+  },
+  "DE": {
+   "weight": [
+    0.5,
+    1.5,
+    2
+   ],
+   "first": [
+    "Daniel",
+    "Dennis",
+    "Franz",
+    "Isaac",
+    "Johannes",
+    "Jonas",
+    "Leon",
+    "Maodo",
+    "Max",
+    "Moritz",
+    "Niklas",
+    "Tibor"
+   ],
+   "last": [
+    "Becker",
+    "Braun",
+    "Fischer",
+    "Hoffmann",
+    "Klein",
+    "Koch",
+    "Meyer",
+    "Muller",
+    "Neumann",
+    "Richter",
+    "Schmidt",
+    "Schneider",
+    "Schulz",
+    "Wagner",
+    "Weber",
+    "Wolf"
+   ],
+   "cities": [
+    "Berlin",
+    "Munich",
+    "Hamburg",
+    "Cologne",
+    "Frankfurt",
+    "Bamberg"
+   ]
+  },
+  "IT": {
+   "weight": [
+    0.3,
+    1,
+    1.5
+   ],
+   "first": [
+    "Achille",
+    "Alessandro",
+    "Danilo",
+    "Gabriele",
+    "Lorenzo",
+    "Marco",
+    "Matteo",
+    "Nicolo",
+    "Simone",
+    "Stefano"
+   ],
+   "last": [
+    "Bianchi",
+    "Bruno",
+    "Colombo",
+    "Conti",
+    "Costa",
+    "Esposito",
+    "Ferrari",
+    "Gallo",
+    "Greco",
+    "Mancini",
+    "Marino",
+    "Ricci",
+    "Rizzo",
+    "Romano",
+    "Rossi",
+    "Russo"
+   ],
+   "cities": [
+    "Milan",
+    "Rome",
+    "Bologna",
+    "Venice",
+    "Naples",
+    "Turin"
+   ]
+  },
+  "RS": {
+   "weight": [
+    0.3,
+    1.5,
+    3
+   ],
+   "first": [
+    "Aleksa",
+    "Bogdan",
+    "Dejan",
+    "Filip",
+    "Marko",
+    "Milos",
+    "Nemanja",
+    "Nikola",
+    "Ognjen",
+    "Stefan",
+    "Uros",
+    "Vasilije"
+   ],
+   "last": [
+    "Djordjevic",
+    "Ilic",
+    "Jovanovic",
+    "Kostic",
+    "Lazic",
+    "Markovic",
+    "Milosevic",
+    "Nikolic",
+    "Pavlovic",
+    "Petrovic",
+    "Popovic",
+    "Savic",
+    "Stankovic",
+    "Stojanovic"
+   ],
+   "cities": [
+    "Belgrade",
+    "Novi Sad",
+    "Nis",
+    "Kragujevac",
+    "Sombor"
+   ]
+  },
+  "HR": {
+   "weight": [
+    0.2,
+    1,
+    1.5
+   ],
+   "first": [
+    "Ante",
+    "Bojan",
+    "Dario",
+    "Ivica",
+    "Kresimir",
+    "Luka",
+    "Mario",
+    "Roko",
+    "Toni",
+    "Zvonimir"
+   ],
+   "last": [
+    "Babic",
+    "Horvat",
+    "Juric",
+    "Knezevic",
+    "Kovacevic",
+    "Kovacic",
+    "Maric",
+    "Markovic",
+    "Matic",
+    "Novak",
+    "Pavic",
+    "Petrovic",
+    "Tomic",
+    "Vukovic"
+   ],
+   "cities": [
+    "Zagreb",
+    "Split",
+    "Zadar",
+    "Rijeka",
+    "Osijek"
+   ]
+  },
+  "SI": {
+   "weight": [
+    0.1,
+    0.5,
+    1
+   ],
+   "first": [
+    "Goran",
+    "Jaka",
+    "Klemen",
+    "Luka",
+    "Mike",
+    "Vlatko",
+    "Ziga",
+    "Zoran"
+   ],
+   "last": [
+    "Horvat",
+    "Kos",
+    "Kovac",
+    "Kovacic",
+    "Krajnc",
+    "Mlakar",
+    "Novak",
+    "Potocnik",
+    "Vidmar",
+    "Zupancic"
+   ],
+   "cities": [
+    "Ljubljana",
+    "Maribor",
+    "Koper"
+   ]
+  },
+  "GR": {
+   "weight": [
+    0.2,
+    1,
+    1.5
+   ],
+   "first": [
+    "Dimitris",
+    "Georgios",
+    "Giannis",
+    "Ioannis",
+    "Kostas",
+    "Nick",
+    "Nikos",
+    "Thanasis",
+    "Vasilis"
+   ],
+   "last": [
+    "Alexiou",
+    "Dimitriou",
+    "Georgiou",
+    "Ioannou",
+    "Karagiannis",
+    "Konstantinidis",
+    "Makris",
+    "Nikolaidis",
+    "Oikonomou",
+    "Papadopoulos",
+    "Pappas",
+    "Vlachos"
+   ],
+   "cities": [
+    "Athens",
+    "Thessaloniki",
+    "Patras",
+    "Piraeus"
+   ]
+  },
+  "TR": {
+   "weight": [
+    0.2,
+    0.8,
+    1.5
+   ],
+   "first": [
+    "Alperen",
+    "Cedi",
+    "Ercan",
+    "Furkan",
+    "Hedo",
+    "Mehmet",
+    "Omer",
+    "Sertac",
+    "Shane",
+    "Tarik"
+   ],
+   "last": [
+    "Arslan",
+    "Aslan",
+    "Aydin",
+    "Celik",
+    "Demir",
+    "Dogan",
+    "Kaya",
+    "Kilic",
+    "Ozturk",
+    "Sahin",
+    "Yildiz",
+    "Yilmaz"
+   ],
+   "cities": [
+    "Istanbul",
+    "Ankara",
+    "Izmir",
+    "Bursa"
+   ]
+  },
+  "LT": {
+   "weight": [
+    0.2,
+    1,
+    1.5
+   ],
+   "first": [
+    "Arnas",
+    "Arvydas",
+    "Deividas",
+    "Domantas",
+    "Donatas",
+    "Jonas",
+    "Mindaugas",
+    "Rokas",
+    "Sarunas",
+    "Tadas"
+   ],
+   "last": [
+    "Butkus",
+    "Jankauskas",
+    "Kavaliauskas",
+    "Kazlauskas",
+    "Paulauskas",
+    "Petrauskas",
+    "Stankevicius",
+    "Urbonas",
+    "Vasiliauskas",
+    "Zukauskas"
+   ],
+   "cities": [
+    "Vilnius",
+    "Kaunas",
+    "Klaipeda",
+    "Siauliai"
+   ]
+  },
+  "LV": {
+   "weight": [
+    0.1,
+    0.6,
+    1
+   ],
+   "first": [
+    "Andrejs",
+    "Arturs",
+    "Davis",
+    "Janis",
+    "Kristaps",
+    "Rodions",
+    "Rolands"
+   ],
+   "last": [
+    "Balodis",
+    "Berzins",
+    "Jansons",
+    "Kalnins",
+    "Krumins",
+    "Liepins",
+    "Ozolins",
+    "Zarins"
+   ],
+   "cities": [
+    "Riga",
+    "Liepaja",
+    "Ventspils"
+   ]
+  },
+  "NG": {
+   "weight": [
+    1.5,
+    2.5,
+    3
+   ],
+   "first": [
+    "Ade",
+    "Chimezie",
+    "Chukwuma",
+    "Chuma",
+    "Ekpe",
+    "Emeka",
+    "Femi",
+    "Ike",
+    "Josh",
+    "Kelechi",
+    "Michael",
+    "Nnamdi",
+    "Obi",
+    "Precious",
+    "Tobi",
+    "Udoka"
+   ],
+   "last": [
+    "Adeyemi",
+    "Afolabi",
+    "Balogun",
+    "Bello",
+    "Chukwu",
+    "Ekwueme",
+    "Eze",
+    "Ibekwe",
+    "Nwachukwu",
+    "Nwosu",
+    "Obi",
+    "Ogunleye",
+    "Ojo",
+    "Okafor",
+    "Okeke",
+    "Okonkwo",
+    "Onyeka",
+    "Uche"
+   ],
+   "cities": [
+    "Lagos",
+    "Abuja",
+    "Ibadan",
+    "Enugu",
+    "Port Harcourt",
+    "Kano"
+   ]
+  },
+  "SN": {
+   "weight": [
+    0.5,
+    1,
+    1.5
+   ],
+   "first": [
+    "Babacar",
+    "Cheikh",
+    "Gorgui",
+    "Ibou",
+    "Khalifa",
+    "Mamadou",
+    "Mouhamed",
+    "Moussa",
+    "Pape",
+    "Tacko"
+   ],
+   "last": [
+    "Ba",
+    "Cisse",
+    "Diallo",
+    "Diop",
+    "Fall",
+    "Faye",
+    "Gueye",
+    "Mbaye",
+    "Ndiaye",
+    "Sarr",
+    "Sow",
+    "Sy"
+   ],
+   "cities": [
+    "Dakar",
+    "Thies",
+    "Saint-Louis",
+    "Kaolack"
+   ]
+  },
+  "CM": {
+   "weight": [
+    0.3,
+    1,
+    1.5
+   ],
+   "first": [
+    "Christian",
+    "Hugues",
+    "Jean",
+    "Joel",
+    "Luc",
+    "Pascal",
+    "Ruben",
+    "Yves"
+   ],
+   "last": [
+    "Atangana",
+    "Essomba",
+    "Fotso",
+    "Kamga",
+    "Mbarga",
+    "Ngono",
+    "Nkoulou",
+    "Tchoupo"
+   ],
+   "cities": [
+    "Yaounde",
+    "Douala",
+    "Bafoussam"
+   ]
+  },
+  "CD": {
+   "weight": [
+    0.3,
+    0.8,
+    1
+   ],
+   "first": [
+    "Bismack",
+    "Christian",
+    "Emmanuel",
+    "Jonathan",
+    "Oscar",
+    "Patrick",
+    "Serge"
+   ],
+   "last": [
+    "Ilunga",
+    "Kabila",
+    "Kalala",
+    "Lukusa",
+    "Mbuyi",
+    "Mukendi",
+    "Mulamba",
+    "Tshibangu"
+   ],
+   "cities": [
+    "Kinshasa",
+    "Lubumbashi",
+    "Goma"
+   ]
+  },
+  "GH": {
+   "weight": [
+    0.3,
+    0.6,
+    0.6
+   ],
+   "first": [
+    "Akwasi",
+    "Kofi",
+    "Kojo",
+    "Kwame",
+    "Kwesi",
+    "Yaw"
+   ],
+   "last": [
+    "Agyeman",
+    "Ansah",
+    "Appiah",
+    "Asante",
+    "Boateng",
+    "Mensah",
+    "Osei",
+    "Owusu"
+   ],
+   "cities": [
+    "Accra",
+    "Kumasi",
+    "Tamale"
+   ]
+  },
+  "SS": {
+   "weight": [
+    0.3,
+    0.6,
+    0.8
+   ],
+   "first": [
+    "Bol",
+    "Luol",
+    "Majok",
+    "Manute",
+    "Nuni",
+    "Thon",
+    "Wenyen"
+   ],
+   "last": [
+    "Ajak",
+    "Akol",
+    "Chol",
+    "Deng",
+    "Garang",
+    "Kuol",
+    "Mabior",
+    "Majok"
+   ],
+   "cities": [
+    "Juba",
+    "Wau",
+    "Malakal"
+   ]
+  },
+  "AU": {
+   "weight": [
+    0.8,
+    2,
+    2.5
+   ],
+   "first": [
+    "Aron",
+    "Ben",
+    "Dante",
+    "Dyson",
+    "Jock",
+    "Joe",
+    "Josh",
+    "Lachlan",
+    "Matisse",
+    "Mitch",
+    "Patty",
+    "Thon",
+    "Will",
+    "Xavier"
+   ],
+   "last": [
+    "Anderson",
+    "Brown",
+    "Campbell",
+    "Jones",
+    "Kelly",
+    "Kennedy",
+    "Murphy",
+    "OBrien",
+    "Ryan",
+    "Smith",
+    "Taylor",
+    "Walsh",
+    "Williams",
+    "Wilson"
+   ],
+   "cities": [
+    "Melbourne",
+    "Sydney",
+    "Brisbane",
+    "Perth",
+    "Adelaide",
+    "Cairns"
+   ]
+  },
+  "NZ": {
+   "weight": [
+    0.2,
+    0.5,
+    0.6
+   ],
+   "first": [
+    "Corey",
+    "Finn",
+    "Shea",
+    "Steven",
+    "Tai",
+    "Taine"
+   ],
+   "last": [
+    "Clarke",
+    "Harris",
+    "Ngata",
+    "Parata",
+    "Smith",
+    "Tane",
+    "Walker",
+    "Wilson"
+   ],
+   "cities": [
+    "Auckland",
+    "Wellington",
+    "Rotorua"
+   ]
+  },
+  "BR": {
+   "weight": [
+    0.5,
+    1,
+    1.5
+   ],
+   "first": [
+    "Anderson",
+    "Bruno",
+    "Cristiano",
+    "Gui",
+    "Leandro",
+    "Marcelo",
+    "Nene",
+    "Raul",
+    "Tiago",
+    "Yago"
+   ],
+   "last": [
+    "Almeida",
+    "Carvalho",
+    "Costa",
+    "Ferreira",
+    "Lima",
+    "Nascimento",
+    "Oliveira",
+    "Pereira",
+    "Rodrigues",
+    "Santos",
+    "Silva",
+    "Souza"
+   ],
+   "cities": [
+    "Sao Paulo",
+    "Rio de Janeiro",
+    "Brasilia",
+    "Franca",
+    "Belo Horizonte"
+   ]
+  },
+  "AR": {
+   "weight": [
+    0.3,
+    0.8,
+    1.2
+   ],
+   "first": [
+    "Andres",
+    "Carlos",
+    "Fabricio",
+    "Facundo",
+    "Gabriel",
+    "Leandro",
+    "Luis",
+    "Manu",
+    "Nicolas",
+    "Pablo"
+   ],
+   "last": [
+    "Alvarez",
+    "Benitez",
+    "Fernandez",
+    "Gonzalez",
+    "Lopez",
+    "Martinez",
+    "Perez",
+    "Rodriguez",
+    "Romero",
+    "Ruiz",
+    "Sosa",
+    "Torres"
+   ],
+   "cities": [
+    "Buenos Aires",
+    "Cordoba",
+    "Rosario",
+    "Bahia Blanca"
+   ]
+  },
+  "PR": {
+   "weight": [
+    0.5,
+    0.8,
+    0.8
+   ],
+   "first": [
+    "Angel",
+    "Carlos",
+    "Emmanuel",
+    "Gian",
+    "Ismael",
+    "Javier",
+    "Jose",
+    "Tremont"
+   ],
+   "last": [
+    "Colon",
+    "Cruz",
+    "Ortiz",
+    "Rivera",
+    "Rodriguez",
+    "Rosado",
+    "Santiago",
+    "Torres",
+    "Vega",
+    "Velez"
+   ],
+   "cities": [
+    "San Juan",
+    "Bayamon",
+    "Ponce",
+    "Carolina"
+   ]
+  },
+  "DO": {
+   "weight": [
+    0.5,
+    0.8,
+    0.8
+   ],
+   "first": [
+    "Al",
+    "Andres",
+    "Chris",
+    "Eloy",
+    "Felipe",
+    "Francisco",
+    "Karl",
+    "Victor"
+   ],
+   "last": [
+    "Almonte",
+    "Batista",
+    "Feliz",
+    "Guzman",
+    "Mejia",
+    "Pena",
+    "Polanco",
+    "Reyes",
+    "Santana",
+    "Vargas"
+   ],
+   "cities": [
+    "Santo Domingo",
+    "Santiago",
+    "La Romana"
+   ]
+  },
+  "MX": {
+   "weight": [
+    0.8,
+    1,
+    0.8
+   ],
+   "first": [
+    "Diego",
+    "Francisco",
+    "Gabriel",
+    "Gustavo",
+    "Hector",
+    "Jorge",
+    "Juan",
+    "Luis",
+    "Paul"
+   ],
+   "last": [
+    "Cruz",
+    "Flores",
+    "Garcia",
+    "Gonzalez",
+    "Hernandez",
+    "Lopez",
+    "Martinez",
+    "Morales",
+    "Ortega",
+    "Ramirez"
+   ],
+   "cities": [
+    "Mexico City",
+    "Guadalajara",
+    "Monterrey",
+    "Tijuana"
+   ]
+  },
+  "JP": {
+   "weight": [
+    0.3,
+    0.5,
+    0.6
+   ],
+   "first": [
+    "Kai",
+    "Kosuke",
+    "Makoto",
+    "Rui",
+    "Ryo",
+    "Takuma",
+    "Yudai",
+    "Yuta"
+   ],
+   "last": [
+    "Ito",
+    "Kato",
+    "Kobayashi",
+    "Nakamura",
+    "Sato",
+    "Suzuki",
+    "Takahashi",
+    "Tanaka",
+    "Watanabe",
+    "Yamamoto"
+   ],
+   "cities": [
+    "Tokyo",
+    "Osaka",
+    "Toyama",
+    "Sendai"
+   ]
+  },
+  "CN": {
+   "weight": [
+    0.2,
+    0.5,
+    0.6
+   ],
+   "first": [
+    "Hao",
+    "Jun",
+    "Kai",
+    "Lei",
+    "Ming",
+    "Wei",
+    "Yi",
+    "Zhou"
+   ],
+   "last": [
+    "Chen",
+    "Huang",
+    "Li",
+    "Liu",
+    "Wang",
+    "Wu",
+    "Yang",
+    "Zhang",
+    "Zhao",
+    "Zhou"
+   ],
+   "cities": [
+    "Shanghai",
+    "Beijing",
+    "Guangzhou",
+    "Shenzhen"
+   ]
+  },
+  "PH": {
+   "weight": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "first": [
+    "AJ",
+    "Carl",
+    "Dwight",
+    "Jordan",
+    "Kai",
+    "Kiefer",
+    "Thirdy"
+   ],
+   "last": [
+    "Bautista",
+    "Cruz",
+    "Garcia",
+    "Mendoza",
+    "Reyes",
+    "Santos",
+    "Tolentino",
+    "Torres"
+   ],
+   "cities": [
+    "Manila",
+    "Cebu",
+    "Davao"
+   ]
+  },
+  "KR": {
+   "weight": [
+    0.2,
+    0.3,
+    0.3
+   ],
+   "first": [
+    "Ha",
+    "Hyun",
+    "Jae",
+    "Jin",
+    "Min",
+    "Seung"
+   ],
+   "last": [
+    "Cho",
+    "Choi",
+    "Jung",
+    "Kang",
+    "Kim",
+    "Lee",
+    "Park",
+    "Yoon"
+   ],
+   "cities": [
+    "Seoul",
+    "Busan",
+    "Incheon"
+   ]
+  },
+  "BS": {
+   "weight": [
+    0.3,
+    0.5,
+    0.5
+   ],
+   "first": [
+    "Buddy",
+    "Chavano",
+    "Deandre",
+    "Eric",
+    "Kai",
+    "Rick"
+   ],
+   "last": [
+    "Bain",
+    "Cartwright",
+    "Ferguson",
+    "Johnson",
+    "Knowles",
+    "Moss",
+    "Rolle",
+    "Smith"
+   ],
+   "cities": [
+    "Nassau",
+    "Freeport"
+   ]
+  },
+  "JM": {
+   "weight": [
+    0.4,
+    0.6,
+    0.5
+   ],
+   "first": [
+    "Kemar",
+    "Patrick",
+    "Rashawn",
+    "Romaine",
+    "Samardo",
+    "Tyrone"
+   ],
+   "last": [
+    "Brown",
+    "Campbell",
+    "Clarke",
+    "Grant",
+    "Morgan",
+    "Reid",
+    "Walker",
+    "Williams"
+   ],
+   "cities": [
+    "Kingston",
+    "Montego Bay",
+    "Spanish Town"
+   ]
+  },
+  "IL": {
+   "weight": [
+    0.1,
+    0.4,
+    0.5
+   ],
+   "first": [
+    "Deni",
+    "Gal",
+    "Lior",
+    "Omri",
+    "Tamir",
+    "Yam"
+   ],
+   "last": [
+    "Azulay",
+    "Biton",
+    "Cohen",
+    "Friedman",
+    "Katz",
+    "Levi",
+    "Mizrahi",
+    "Peretz"
+   ],
+   "cities": [
+    "Tel Aviv",
+    "Jerusalem",
+    "Haifa"
+   ]
+  },
+  "FI": {
+   "weight": [
+    0.1,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Aleksi",
+    "Elias",
+    "Lauri",
+    "Mikael",
+    "Olivier",
+    "Sasu"
+   ],
+   "last": [
+    "Hamalainen",
+    "Heikkinen",
+    "Korhonen",
+    "Koskinen",
+    "Laine",
+    "Makinen",
+    "Nieminen",
+    "Virtanen"
+   ],
+   "cities": [
+    "Helsinki",
+    "Tampere",
+    "Espoo"
+   ]
+  },
+  "SE": {
+   "weight": [
+    0.1,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Jeffery",
+    "Jonas",
+    "Ludvig",
+    "Marcus",
+    "Oscar",
+    "Viktor"
+   ],
+   "last": [
+    "Andersson",
+    "Eriksson",
+    "Johansson",
+    "Karlsson",
+    "Larsson",
+    "Nilsson",
+    "Olsson",
+    "Persson"
+   ],
+   "cities": [
+    "Stockholm",
+    "Gothenburg",
+    "Uppsala"
+   ]
+  },
+  "ME": {
+   "weight": [
+    0.1,
+    0.4,
+    0.6
+   ],
+   "first": [
+    "Bojan",
+    "Kenan",
+    "Marko",
+    "Nikola",
+    "Zoran"
+   ],
+   "last": [
+    "Bulatovic",
+    "Djurovic",
+    "Kaludjerovic",
+    "Perovic",
+    "Popovic",
+    "Radovic",
+    "Vujovic"
+   ],
+   "cities": [
+    "Podgorica",
+    "Niksic",
+    "Bar"
+   ]
+  },
+  "UA": {
+   "weight": [
+    0.1,
+    0.4,
+    0.5
+   ],
+   "first": [
+    "Alex",
+    "Artem",
+    "Kyrylo",
+    "Oleksandr",
+    "Svi",
+    "Viacheslav"
+   ],
+   "last": [
+    "Bondarenko",
+    "Boyko",
+    "Kovalenko",
+    "Kravchenko",
+    "Melnyk",
+    "Oliynyk",
+    "Shevchenko",
+    "Tkachenko"
+   ],
+   "cities": [
+    "Kyiv",
+    "Kharkiv",
+    "Odesa",
+    "Dnipro"
+   ]
+  },
+  "PL": {
+   "weight": [
+    0.1,
+    0.4,
+    0.5
+   ],
+   "first": [
+    "Aleksander",
+    "Jakub",
+    "Jeremy",
+    "Marcin",
+    "Mateusz",
+    "Michal"
+   ],
+   "last": [
+    "Kaminski",
+    "Kowalczyk",
+    "Kowalski",
+    "Lewandowski",
+    "Nowak",
+    "Wisniewski",
+    "Wojcik",
+    "Zielinski"
+   ],
+   "cities": [
+    "Warsaw",
+    "Krakow",
+    "Gdansk"
+   ]
+  },
+  "CZ": {
+   "weight": [
+    0.1,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Jakub",
+    "Jan",
+    "Martin",
+    "Ondrej",
+    "Tomas",
+    "Vit"
+   ],
+   "last": [
+    "Cerny",
+    "Dvorak",
+    "Kucera",
+    "Novak",
+    "Novotny",
+    "Prochazka",
+    "Svoboda",
+    "Vesely"
+   ],
+   "cities": [
+    "Prague",
+    "Brno",
+    "Ostrava"
+   ]
+  },
+  "NL": {
+   "weight": [
+    0.1,
+    0.4,
+    0.5
+   ],
+   "first": [
+    "Henk",
+    "Jito",
+    "Kees",
+    "Mohamed",
+    "Rik",
+    "Sam"
+   ],
+   "last": [
+    "Bakker",
+    "DeJong",
+    "DeVries",
+    "Jansen",
+    "Meijer",
+    "Mulder",
+    "Smit",
+    "Visser"
+   ],
+   "cities": [
+    "Amsterdam",
+    "Rotterdam",
+    "Utrecht"
+   ]
+  },
+  "BE": {
+   "weight": [
+    0.1,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Emmanuel",
+    "Ismael",
+    "Retin",
+    "Toumani",
+    "Vincent"
+   ],
+   "last": [
+    "Claes",
+    "Goossens",
+    "Jacobs",
+    "Janssens",
+    "Maes",
+    "Mertens",
+    "Peeters",
+    "Willems"
+   ],
+   "cities": [
+    "Brussels",
+    "Antwerp",
+    "Ostend"
+   ]
+  },
+  "VE": {
+   "weight": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Greivis",
+    "Heissler",
+    "Michael",
+    "Nestor",
+    "Oscar"
+   ],
+   "last": [
+    "Diaz",
+    "Garcia",
+    "Gonzalez",
+    "Hernandez",
+    "Lopez",
+    "Martinez",
+    "Perez",
+    "Rodriguez"
+   ],
+   "cities": [
+    "Caracas",
+    "Maracaibo",
+    "Valencia"
+   ]
+  },
+  "ML": {
+   "weight": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "first": [
+    "Amadou",
+    "Boubacar",
+    "Cheick",
+    "Ibrahim",
+    "Mamadou"
+   ],
+   "last": [
+    "Coulibaly",
+    "Diarra",
+    "Keita",
+    "Konate",
+    "Sangare",
+    "Sidibe",
+    "Toure",
+    "Traore"
+   ],
+   "cities": [
+    "Bamako",
+    "Sikasso",
+    "Mopti"
+   ]
+  }
+ }
+}
