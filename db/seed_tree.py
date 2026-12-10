@@ -33,12 +33,12 @@ def build_sql(tree, training=None, archetypes=None):
     meta += [{"kind": "specialty", "id": s["id"], "path": s.get("path"), "name": s["name"],
               "blurb": s.get("blurb"), "icon": s.get("icon")} for s in tree.get("specialties", [])]
 
-    out = ["begin;"]
+    out = ["drop table if exists public.cv2_seed_nodes;"]
     out.append(f"""insert into public.cv2_tree_meta (kind, id, path, name, blurb, icon)
 select m.kind, m.id, m.path, m.name, m.blurb, m.icon
 from jsonb_to_recordset({literal(meta)}) as m(kind text, id text, path text, name text, blurb text, icon text)
 on conflict (kind, id) do update set path = excluded.path, name = excluded.name, blurb = excluded.blurb, icon = excluded.icon;""")
-    out.append(f"""create temporary table cv2_seed_nodes on commit drop as
+    out.append(f"""create table public.cv2_seed_nodes as
 select n.id, n.kind, n.level, n.path, n.specialty, n.name, n.text, n.cost,
   coalesce(array(select jsonb_array_elements_text(n.requires)), '{{}}') as requires,
   coalesce(array(select jsonb_array_elements_text(n.excludes)), '{{}}') as excludes,
@@ -46,12 +46,13 @@ select n.id, n.kind, n.level, n.path, n.specialty, n.name, n.text, n.cost,
 from jsonb_to_recordset({literal(nodes)}) as n(id text, kind text, level text, path text, specialty text, name text,
   text text, cost int, requires jsonb, excludes jsonb, effects jsonb, sort int);""")
     out.append("""insert into public.cv2_tree_nodes (id, kind, level, path, specialty, name, text, cost, requires, excludes, effects, active, sort)
-select id, kind, level, path, specialty, name, text, cost, requires, excludes, effects, true, sort from cv2_seed_nodes
+select id, kind, level, path, specialty, name, text, cost, requires, excludes, effects, true, sort from public.cv2_seed_nodes
 on conflict (id) do update set kind = excluded.kind, level = excluded.level, path = excluded.path,
   specialty = excluded.specialty, name = excluded.name, text = excluded.text, cost = excluded.cost,
   requires = excluded.requires, excludes = excluded.excludes, effects = excluded.effects,
   active = true, sort = excluded.sort;
-update public.cv2_tree_nodes set active = false where id not in (select id from cv2_seed_nodes);""")
+update public.cv2_tree_nodes set active = false where id not in (select id from public.cv2_seed_nodes);
+drop table public.cv2_seed_nodes;""")
     settings = {}
     if "respec_cost" in tree:
         settings["respec_cost"] = tree["respec_cost"]
@@ -64,7 +65,6 @@ update public.cv2_tree_nodes set active = false where id not in (select id from 
     for key, value in settings.items():
         out.append(f"""insert into public.cv2_settings (key, value) values ('{key}', {literal(value)})
 on conflict (key) do update set value = excluded.value, updated_at = now();""")
-    out.append("commit;")
     return "\n".join(out) + "\n"
 
 
