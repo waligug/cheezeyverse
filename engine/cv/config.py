@@ -155,7 +155,11 @@ def _days(get, name, leagues, defaults):
 
 
 def load(env: dict | None = None, dotenv: Path | None = REPO / ".env") -> Config:
-    merged = dict(read_dotenv(dotenv)) if dotenv else {}
+    pairs = read_dotenv(dotenv) if dotenv else {}
+    if env is None:
+        for key, value in pairs.items():
+            os.environ.setdefault(key, value)
+    merged = dict(pairs)
     merged.update(os.environ if env is None else env)
     get = merged.get
     data_dir = Path(get("CV_DATA_DIR") or REPO / "var")
