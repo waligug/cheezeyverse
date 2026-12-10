@@ -13,6 +13,7 @@ import { headerSection, stripSection, wireHeader } from './header-ui.js';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js';
 import { cardsSection, declareSection, respecSection } from './cards-ui.js';
 import { collegeSection, wireOffers } from './offers-ui.js';
+import { contractSection } from './contracts-ui.js';
 import { loadSpot, spotSection } from './spot-ui.js';
 import { treeSection, wireTree } from './tree-ui.js';
 import { ratingsSection } from './ratings-ui.js';
@@ -67,6 +68,7 @@ function render() {
     ${cardsSection(ctx)}
     ${weekSection(ctx)}
     ${collegeSection(ctx)}
+    ${contractSection(ctx)}
     ${treeSection(ctx)}
     <div class="grid two me-bottom">${ratingsSection(ctx)}${spotSection(ctx)}</div>`);
   wireHeader(app, ctx);
@@ -134,6 +136,12 @@ app.addEventListener('click', async (e) => {
   if (offer) {
     const yes = await confirmSheet({ title: 'Commit to ' + offer.dataset.team + '?', text: 'The other offers go away for good. This is where you play next year.', yes: 'Yes, commit', no: 'Not yet' });
     if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
+    return;
+  }
+  const deal = e.target.closest('[data-contract]');
+  if (deal) {
+    const yes = await confirmSheet({ title: 'Sign with ' + deal.dataset.team + '?', text: 'You can still switch until free agency runs.', yes: 'Sign it', no: 'Not yet' });
+    if (yes) act('cv2_pick_contract', { offer_id: Number(deal.dataset.contract) }, 'Deal picked. Pen is ready.');
     return;
   }
   const declare = e.target.closest('[data-declare]');

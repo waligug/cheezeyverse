@@ -12,6 +12,8 @@ export function todoList(me, index) {
   if (cards.length) items.push({ label: cards.length > 1 ? 'Answer your ' + cards.length + ' cards' : 'Answer your card', href: '#cards', icon: 'megaphone', sub: 'Gone after the sim', tone: 'hot' });
   const college = me.college_offers || [];
   if (me.player.level === 'prep' && college.length && !college.some((o) => o.status === 'picked')) items.push({ label: 'Pick a college', href: '#college', icon: 'house', sub: 'This one is for keeps', tone: 'hot' });
+  const deals = me.contract_offers || [];
+  if (me.player.level === 'pro' && deals.length && !deals.some((o) => o.status === 'picked')) items.push({ label: 'Pick a contract', href: '#contracts', icon: 'star', sub: 'Your deal is up', tone: 'hot' });
   if (!weekLocked(me)) {
     if (!me.week?.challenge_id && (me.challenge_offers || []).length) items.push({ label: 'Pick a challenge', href: '#week', icon: 'target', sub: 'Free bonus points', tone: 'sky' });
     if (!me.week) items.push({ label: 'Save your week', href: '#week', icon: 'whistle', sub: 'Focus and how you play', tone: 'sky' });
