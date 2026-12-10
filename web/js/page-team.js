@@ -238,4 +238,4 @@ runPage(app, async () => {
     box.addEventListener('toggle', () => { if (box.open) build(id); });
     if (box.open) whenNear(box, () => build(id), '300px');
   }
-});
+}, { empty: 'The teams are still picking out jerseys, so check back after the first sim.' });

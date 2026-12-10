@@ -138,4 +138,4 @@ runPage(app, async () => {
     if (id === 'combine') showCombine(view, draft); else showList(view, draft, id);
     syncAll();
   }, { label: 'Draft sections', panelId: 'view' });
-});
+}, { empty: 'No draft board yet because the scouts are still stretching.' });

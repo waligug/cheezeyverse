@@ -1,4 +1,4 @@
-import { getJson, loadUniverse, param } from './lib/data.js';
+import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { createTable } from './lib/table.js';
@@ -179,6 +179,7 @@ function wireSprite(stage, sprite) {
 
 runPage(app, async () => {
   const id = param('id');
+  await hasUniverse().then((ok) => { if (!ok) throw new NoDataError(); });
   const player = id ? await getJson('players/' + id + '.json').catch(() => null) : null;
   if (!player) {
     mount(app, html`<div class="panel empty">No player found. <a href="players.html">Browse players</a></div>`);
@@ -324,4 +325,4 @@ runPage(app, async () => {
   details?.addEventListener('toggle', () => {
     if (details.open && !tableBuilt) buildTable();
   });
-});
+}, { empty: "Nobody has played a game yet, so there's no player card to show." });

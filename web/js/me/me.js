@@ -27,7 +27,7 @@ async function loadData(demo) {
   const [g, c, uni, pitches] = await Promise.all([
     Promise.all(game.map(loadGameFile)),
     Promise.all(content.map(loadContentFile)),
-    loadUniverse(),
+    loadUniverse({ orEmpty: true }),
     loadContentFile('college_pitches').catch(() => ({})),
   ]);
   const data = Object.fromEntries(game.map((k, i) => [k, g[i]]));

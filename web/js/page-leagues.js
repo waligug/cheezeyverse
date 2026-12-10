@@ -143,4 +143,4 @@ runPage(app, async () => {
   const viewTabs = [{ id: 'standings', label: 'Standings' }, { id: 'schedule', label: 'Schedule' }, { id: 'leaders', label: 'Leaders' }];
   renderTabs(document.getElementById('league-tabs'), leagueTabs, current.league, (id) => { current.league = id; show(); }, { label: 'League', panelId: 'view' });
   renderTabs(document.getElementById('view-tabs'), viewTabs, current.tab, (id) => { current.tab = id; show(); }, { label: 'View', panelId: 'view', className: 'sub' });
-});
+}, { empty: 'Standings show up after the first night of games, so hang tight.' });

@@ -30,11 +30,20 @@ export function errorMessage(target, text = 'Could not load this page. Try again
   mount(target, html`<div class="panel empty" role="alert">${text}</div>`);
 }
 
-export async function runPage(target, work) {
+export function noDataMessage(target, text = 'Nothing here yet. The first season tips off soon.') {
+  mount(target, html`<section class="panel pregame-empty" role="status">
+    <img src="img/logo.svg" alt="" width="44" height="44">
+    <p>${text}</p>
+    <div class="pe-links"><a class="btn go small" href="join.html">Make your player</a><a class="btn ghost small" href="index.html">Back home</a></div>
+  </section>`);
+}
+
+export async function runPage(target, work, { empty } = {}) {
   loadingMessage(target);
   try {
     await work();
   } catch (error) {
+    if (error?.name === 'NoDataError') return noDataMessage(target, empty);
     console.error(error);
     errorMessage(target);
   }

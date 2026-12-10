@@ -14,7 +14,7 @@ export async function loadMine() {
       loadGameFile('tree'),
       fresh ? loadContentFile('choice_cards') : null,
       fresh ? loadContentFile('challenges') : null,
-      loadUniverse(),
+      loadUniverse({ orEmpty: true }),
     ]);
     const me = await createDemo({ tree, cards, challenges, universe: uni.universe }).me();
     return { me, index: indexTree(tree), mode: 'demo' };

@@ -30,7 +30,7 @@ function score(hay, q) {
 }
 
 async function loadItems() {
-  const [{ universe, teams }, index] = await Promise.all([loadUniverse(), getJson('players/index.json').catch(() => ({ players: [] }))]);
+  const [{ universe, teams }, index] = await Promise.all([loadUniverse({ orEmpty: true }), getJson('players/index.json').catch(() => ({ players: [] }))]);
   const players = index.players.map((p) => {
     const t = teams[p.team];
     return { kind: 'Player', label: p.name, sub: [p.pos, t ? t.city + ' ' + t.nickname : p.team].filter(Boolean).join(' · '),

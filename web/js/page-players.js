@@ -55,4 +55,4 @@ runPage(app, async () => {
     pending = requestAnimationFrame(draw);
   });
   draw();
-});
+}, { empty: 'Nobody has signed up yet, so make yours and grab the first spot on the list.' });

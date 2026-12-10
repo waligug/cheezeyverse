@@ -1,4 +1,4 @@
-import { getJson, loadUniverse } from './lib/data.js';
+import { getJson, hasUniverse, loadUniverse } from './lib/data.js';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js';
 import { initShell, openSearch } from './lib/shell.js';
 import { startCountdown } from './lib/countdown.js';
@@ -20,6 +20,40 @@ async function mine() {
     console.warn(error);
     return null;
   }
+}
+
+async function signedIn() {
+  try {
+    const { initAuth } = await import('./lib/auth.js');
+    return Boolean((await initAuth()).session);
+  } catch {
+    return false;
+  }
+}
+
+const STEPS = [
+  ['1', 'Make your player', 'Sit down with Colby the scout and build your hooper. It takes about five minutes, mostly because Colby will not stop talking.'],
+  ['2', 'Train every week', 'Pick what to work on, spend your points and set your week. Skipping leg day is allowed but everyone will know.'],
+  ['3', 'Climb the ladder', 'Games sim every night at 7 PM Chicago time. Play well and you go from Prep to College to the Pros.'],
+];
+
+function pregame(got, signed) {
+  return html`<div class="pg">
+    <section class="h-hero pg-hero rise" ${rise(0)} aria-labelledby="pg-title">
+      <span class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <div class="pg-art" aria-hidden="true"><img src="img/logo.svg" alt="" width="96" height="96"></div>
+      <p class="caption h-kicker">Preseason</p>
+      <h1 id="pg-title" class="pg-title">The new Cheezeyverse tips off soon</h1>
+      <p class="pg-lede">${got ? 'Your player is ready and stretching on the sideline. Now we just wait for the first tip.'
+        : 'We wiped the floor and started over, so nobody has a head start. Make your player now and you will be on the court for the very first game.'}</p>
+      <div class="h-cta pg-cta">
+        ${got ? html`<a class="btn go" href="me.html">Open My Player</a>` : html`<a class="btn go" href="join.html">Make your player</a>`}
+        ${signed && !got ? html`<a class="btn glassy" href="me.html">My Player</a>` : ''}
+      </div>
+    </section>
+    <ol class="pg-steps" aria-label="How it works">${STEPS.map(([n, title, text], i) => html`<li class="panel pg-step rise" ${rise(i + 1)}>
+      <span class="pg-num" aria-hidden="true">${n}</span><h2>${title}</h2><p>${text}</p></li>`)}</ol>
+  </div>`;
 }
 
 const ptsOf = (line) => Number(/(\d+)\s*pts/.exec(line || '')?.[1] || 0);
@@ -190,6 +224,11 @@ function meter(universe, home) {
 
 runPage(app, async () => {
   const minePending = mine();
+  if (!(await hasUniverse())) {
+    const [got, signed] = await Promise.all([minePending, signedIn()]);
+    mount(app, pregame(got, signed));
+    return;
+  }
   const [{ universe, teams }, home, index] = await Promise.all([loadUniverse(), getJson('home.json'), getJson('players/index.json')]);
   const keys = universe.leagues.map((l) => l.key);
   const soft = (p) => getJson(p).catch(() => null);

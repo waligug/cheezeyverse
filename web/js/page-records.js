@@ -149,4 +149,4 @@ runPage(app, async () => {
     view.onclick = null;
     views[id](view, records);
   }, { label: 'Records', panelId: 'view' });
-});
+}, { empty: 'Nobody has set any records yet, which means the first one could be yours.' });

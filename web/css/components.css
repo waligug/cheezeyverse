@@ -256,3 +256,8 @@ input[type="search"]:focus, input[type="text"]:focus, select:focus { outline: no
 }
 a.tlink { color: inherit; }
 a.tlink:hover { color: var(--sky-6); }
+.pregame-empty { display: grid; justify-items: center; gap: var(--s-3); max-width: 520px; margin: var(--s-6) auto; padding: var(--s-6) var(--s-5); text-align: center; }
+.pregame-empty img { width: 44px; height: 44px; transform: rotate(-10deg); }
+.pregame-empty p { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.pe-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.pe-links .btn { min-height: 44px; }

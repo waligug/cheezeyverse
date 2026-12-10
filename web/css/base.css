@@ -87,6 +87,7 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 .head-me { display: none; }
 .site-head .auth-slot:empty { display: none; }
 .site-head .auth-slot .who-pill { max-width: 34vw; }
+@media (max-width: 1399px) { .site-head .auth-slot .btn .long { display: none; } }
 
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0 8px calc(8px + env(safe-area-inset-bottom)); pointer-events: none; }
 .tb-in { position: relative; display: flex; max-width: 520px; margin: 0 auto; padding: 4px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.93), rgba(226,242,255,.88)); border: 1px solid var(--chrome-edge); box-shadow: 0 0 0 1px rgba(60,120,170,.25), 0 10px 24px -10px rgba(0,25,45,.5); pointer-events: auto; }
