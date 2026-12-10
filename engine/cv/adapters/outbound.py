@@ -76,6 +76,19 @@ def push_college_offers(hub, sim_db_id):
     hub.gateway.put_college_offers(out)
 
 
+def push_contract_offers(hub, sim_db_id):
+    uni, out = hub.uni, []
+    for pid, offer in uni.get("contract_offers", {}).items():
+        friend = uni["players"].get(pid)
+        if not friend or offer.get("pushed") or not friend.get("db_id"):
+            continue
+        out += [{"player_id": friend["db_id"], "season": offer["season"], "team": o["team"], "salary": o["salary"],
+                 "years": o["years"], "sim_id": sim_db_id} for o in offer["options"]]
+        offer["pushed"] = True
+    if out:
+        hub.gateway.put_contract_offers(out)
+
+
 def push_draft(hub):
     uni, ids = hub.uni, db_ids(hub.uni)
     for season, state in uni.get("draft_state", {}).items():
@@ -142,6 +155,7 @@ def sync_out(hub, step, next_plan, summary):
     push_ledger(hub, sim_db_id)
     push_offers_and_deals(hub, sim_db_id, next_id, step.key, next_plan["key"])
     push_college_offers(hub, sim_db_id)
+    push_contract_offers(hub, sim_db_id)
     push_draft(hub)
     push_news(hub, sim_db_id)
     push_players(hub)

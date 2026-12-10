@@ -54,6 +54,10 @@ def pull_friends(hub):
         offer = uni["offers"].get(pid)
         if pick and offer and any(o["team"] == pick for o in offer["options"]):
             offer["pick"] = pick
+        want = friend.get("contract_pick") or {}
+        deal = uni.get("contract_offers", {}).get(pid)
+        if deal and want.get("season") == deal["season"] and any(o["team"] == want.get("team") for o in deal["options"]):
+            deal["pick"] = want["team"]
     uni["declares"] = sorted(p["id"] for p in friends_of(uni, level="college") if p.get("declare_early"))
     for friend in place_new_friends(uni):
         alert(hub, f"unplaced:{friend['id']}", friend, "every prep team is out of reserve seats, so "

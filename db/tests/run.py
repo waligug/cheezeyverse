@@ -370,6 +370,21 @@ def run_tests(conn, fixture):
     check("other offers declined", st == "declined")
     expect_error(conn, "second pick refused", "no longer open", "select public.cv2_pick_college(%s)", [other])
 
+    as_admin(conn)
+    c1 = conn.execute("insert into cv2_contract_offers (player_id, season, team, salary, years, sim_id) values (%s, 2030, 'Bulls', 9000000, 3, %s) returning id", [p["id"], sim]).fetchone()[0]
+    c2 = conn.execute("insert into cv2_contract_offers (player_id, season, team, salary, years, sim_id) values (%s, 2030, 'Hawks', 7000000, 4, %s) returning id", [p["id"], sim]).fetchone()[0]
+    as_user(conn, bob)
+    expect_error(conn, "contract offer of another player refused", "not yours", "select public.cv2_pick_contract(%s)", [c1])
+    as_user(conn, alice)
+    r = call(conn, "cv2_pick_contract", c1)
+    r = call(conn, "cv2_pick_contract", c2)
+    check("pick_contract can change its mind", r["team"] == "Hawks" and r["years"] == 4)
+    st = dict(conn.execute("select team, status from cv2_contract_offers where player_id = %s", [p["id"]]).fetchall())
+    pick = conn.execute("select contract_pick from cv2_players where id = %s", [p["id"]]).fetchone()[0]
+    check("one contract picked at a time", st == {"Bulls": "offered", "Hawks": "picked"} and pick == {"season": 2030, "team": "Hawks"})
+    me = call(conn, "cv2_me")
+    check("me lists contract offers", [o["team"] for o in me["contract_offers"]] == ["Bulls", "Hawks"])
+
     as_user(conn, alice)
     expect_error(conn, "respec refused outside window", "short time", "select public.cv2_respec()")
     as_admin(conn)

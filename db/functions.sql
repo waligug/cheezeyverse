@@ -374,6 +374,28 @@ begin
 end;
 $fn$;
 
+create or replace function public.cv2_pick_contract(offer_id bigint) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+#variable_conflict use_variable
+declare
+  uid uuid := public.cv2_uid();
+  oid bigint := offer_id;
+  pl public.cv2_players;
+  o public.cv2_contract_offers;
+begin
+  select * into pl from public.cv2_players where profile_id = uid and status in ('pending','active') for update;
+  if not found then raise exception 'You do not have a player yet.'; end if;
+  select * into o from public.cv2_contract_offers where id = oid and player_id = pl.id for update;
+  if not found then raise exception 'That offer is not yours.'; end if;
+  if o.status not in ('offered','picked') then raise exception 'That offer is no longer open.'; end if;
+  update public.cv2_contract_offers set status = 'picked', picked_at = now() where id = o.id;
+  update public.cv2_contract_offers set status = 'offered', picked_at = null
+    where player_id = pl.id and season = o.season and status = 'picked' and id <> o.id;
+  update public.cv2_players set contract_pick = jsonb_build_object('season', o.season, 'team', o.team) where id = pl.id;
+  return jsonb_build_object('offer_id', o.id, 'team', o.team, 'salary', o.salary, 'years', o.years);
+end;
+$fn$;
+
 create or replace function public.cv2_respec() returns jsonb
 language plpgsql security definer set search_path = public as $fn$
 declare
@@ -458,6 +480,8 @@ begin
     'open_cards', coalesce((select jsonb_agg(to_jsonb(d) order by d.id) from public.cv2_choice_card_deals d
         where d.player_id = pl.id and not d.resolved), '[]'::jsonb),
     'college_offers', coalesce((select jsonb_agg(to_jsonb(c) order by c.id) from public.cv2_college_offers c
+        where c.player_id = pl.id and c.status in ('offered','picked')), '[]'::jsonb),
+    'contract_offers', coalesce((select jsonb_agg(to_jsonb(c) order by c.salary desc) from public.cv2_contract_offers c
         where c.player_id = pl.id and c.status in ('offered','picked')), '[]'::jsonb),
     'ledger', coalesce((select jsonb_agg(to_jsonb(l)) from (select * from public.cv2_point_ledger
         where player_id = pl.id order by id desc limit 20) l), '[]'::jsonb)

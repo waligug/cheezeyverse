@@ -118,6 +118,22 @@ alter table public.cv2_players add column if not exists nationality text;
 alter table public.cv2_players drop constraint if exists cv2_players_nationality_check;
 alter table public.cv2_players add constraint cv2_players_nationality_check
   check (nationality is null or nationality ~ '^[A-Z]{2}$');
+alter table public.cv2_players add column if not exists contract_pick jsonb;
+
+create table if not exists public.cv2_contract_offers (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  season int not null,
+  team text not null,
+  salary bigint not null check (salary > 0),
+  years int not null check (years between 1 and 5),
+  sim_id bigint references public.cv2_sims(id),
+  status text not null default 'offered' check (status in ('offered','picked','declined','expired')),
+  picked_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (player_id, season, team)
+);
+create index if not exists cv2_contract_offers_player_idx on public.cv2_contract_offers (player_id, season);
 
 create table if not exists public.cv2_challenge_offers (
   sim_id bigint not null references public.cv2_sims(id) on delete cascade,

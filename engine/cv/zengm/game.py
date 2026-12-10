@@ -154,7 +154,7 @@ class ZenGMGame:
                 "rookie": (p.get("class_year") or 1) == 1, "exp": max(0, (p.get("class_year") or 1) - 1),
                 "ratings": {**p.get("ratings", {}), **p.get("tendencies", {})}, "potentials": dict(p.get("potentials", {})),
                 "dob": p.get("dob") or (p.get("save") or {}).get("dob"), "hometown": p.get("hometown", ""),
-                "nationality": p.get("nationality") or "",
+                "nationality": p.get("nationality") or "", "contract": list(p.get("contract") or []),
                 "last_eff": awards.eff(prior) / max(1, prior["gp"]) if prior and prior.get("gp") else None}
         for tid in out:
             out[tid].sort(key=lambda ps: (-overall(ps[0]), ps[1]))

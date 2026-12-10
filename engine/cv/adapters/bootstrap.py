@@ -8,6 +8,7 @@ from ..codec import LeagueDat, POTENTIALS, RATINGS
 from ..season.calendar import CalendarState
 from ..season.constants import POTENTIAL_OF
 from ..season.populate import populate
+from ..season.contracts import seed_contracts
 from .teams import team_rows
 
 RESERVE_CEILING = 15
@@ -86,6 +87,7 @@ def new_universe(config, rows=None, seed="cv"):
             uni["slots"][league.key] = {row["id"]: [] for row in rows[league.key]}
     if fresh:
         populate(uni, seed)
+        seed_contracts(uni, seed)
     return uni
 
 

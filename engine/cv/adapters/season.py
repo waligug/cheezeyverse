@@ -23,7 +23,8 @@ class SeasonAdapter:
         self.config = config
         content = self.hub.content
         self.progress = prog.ProgressionConfig(seed=self.hub.seed, tree=content["tree"], training=content["training"],
-                                               sliders=content["sliders"], height_per_inch=content.get("height_per_inch"))
+                                               sliders=content["sliders"], height_per_inch=content.get("height_per_inch"),
+                                               contracts=getattr(config, "engine", "fbpb3") == "zengm")
 
     @property
     def calendar(self):

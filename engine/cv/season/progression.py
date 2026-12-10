@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+from . import contracts as money
 from . import draft as draft_mod
 from . import height as height_mod
 from .constants import LEAGUE_YEARS
@@ -8,7 +9,7 @@ from . import placement
 from .generate import develop_ai, new_player, overall
 from .audit import rating_audit
 from .names import taken_names
-from .seats import Seats, season_of, seat_room
+from .seats import Seats, league_teams, season_of, seat_room
 from .training import apply_sim_training
 from .util import clamp, rng_for, stable_hash
 
@@ -35,6 +36,7 @@ class ProgressionConfig:
     training: dict | None = None
     sliders: dict | None = None
     height_per_inch: dict | None = None
+    contracts: bool = False
 
     def fingerprint(self):
         return {k: v for k, v in self.__dict__.items() if k not in ("tree", "training", "sliders", "height_per_inch")}
@@ -49,10 +51,11 @@ def _live(uni, level=None):
 def step_pro_retirements(uni, cfg):
     seats = Seats(uni, cfg)
     retired = []
-    for p in _live(uni, "pro"):
+    jobless = sorted((p for p in uni["players"].values() if p["status"] == "fa" and p["level"] == "pro"), key=lambda p: p["id"])
+    for p in _live(uni, "pro") + jobless:
         if p["friend"]:
             continue
-        chance = clamp((p["age"] - cfg.retire_age) * 0.2 + (55 - overall(p)) * 0.01, 0, 0.95)
+        chance = clamp((p["age"] - cfg.retire_age) * 0.2 + (55 - overall(p)) * 0.01 + (0.4 if p["status"] == "fa" else 0), 0, 0.95)
         if p["age"] >= 40 or rng_for(cfg.seed, "retire", season_of(uni), p["id"]).random() < chance:
             seats.release(p, "retired")
             retired.append(p["id"])
@@ -71,7 +74,20 @@ def step_draft(uni, cfg):
     seats = Seats(uni, cfg)
     log, remaining, _ = draft_mod.run_draft(uni, cfg, seats)
     cleared = draft_mod.clear_undrafted(uni, cfg, seats, remaining)
+    if cfg.contracts:
+        teams = len(league_teams(uni, "pro"))
+        for row in log:
+            p = uni["players"][row["player"]]
+            p["contract"] = money.rookie_deal(season_of(uni) + 1, (row["round"] - 1) * teams + row["pick"], teams)
+        for pid in cleared["udfa_friends"]:
+            money.sign(uni["players"][pid], season_of(uni) + 1, money.MIN_SALARY, 2)
     return {"picks": len(log), **{k: len(v) for k, v in cleared.items()}}
+
+
+def step_free_agency(uni, cfg):
+    if not cfg.contracts:
+        return {}
+    return money.free_agency(uni, cfg)
 
 
 def step_place_prep(uni, cfg):
@@ -129,12 +145,15 @@ def _fill_from_pool(uni, cfg, seats, tid, rng, target):
     added = 0
     while seats.count(tid) < target:
         if pool:
-            seats.place(pool.pop(0), tid)
+            p = pool.pop(0)
+            seats.place(p, tid)
         else:
             age = {"prep": 14, "college": 18, "pro": 22}[level]
             p = new_player(rng, level, age, 1, taken=taken_names(uni), season=season_of(uni))
             uni["players"][p["id"]] = p
             seats.place(p, tid)
+        if cfg.contracts:
+            money.give_minimum(p, season_of(uni) + 1)
         added += 1
     return added
 
@@ -193,7 +212,7 @@ def verify(uni, cfg):
 
 def step_verify(uni, cfg):
     result = verify(uni, cfg)
-    warnings = rating_audit(uni)
+    warnings = rating_audit(uni) + (money.contract_audit(uni, season_of(uni) + 1) if cfg.contracts else [])
     if warnings:
         result["warnings"] = warnings[:20]
         uni.setdefault("events", []).append({"id": f"audit:offseason:{season_of(uni)}", "type": "audit",
@@ -207,6 +226,7 @@ STEPS = (
     ("college_offers", step_college_offers),
     ("draft_declare", step_declare),
     ("draft", step_draft),
+    ("free_agency", step_free_agency),
     ("place_prep_grads", step_place_prep),
     ("age_up", step_age_up),
     ("growth", step_growth),
@@ -236,4 +256,8 @@ def run_offseason(uni, cfg, save, stop_before=None):
 def prepare_offers(uni, cfg, save):
     run_id = f"offers:{season_of(uni)}"
     inputs = {"season": season_of(uni), "step": "college_offers"}
-    return jr.run_step(uni, run_id, "college_offers", inputs, lambda w: step_college_offers(w, cfg), save)
+    out = jr.run_step(uni, run_id, "college_offers", inputs, lambda w: step_college_offers(w, cfg), save)
+    if cfg.contracts:
+        jr.run_step(uni, run_id, "contract_offers", dict(inputs, step="contract_offers"),
+                    lambda w: {"made": money.make_offers(w, cfg)}, save)
+    return out

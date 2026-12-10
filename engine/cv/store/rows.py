@@ -74,6 +74,7 @@ def sync_from_row(friend, row, week, season_sim_db_id=None):
     friend["sliders"] = {k: int(v) for k, v in sliders.items()}
     friend["week"] = {"focus": focus, "challenge_pick": challenge}
     friend["college_pick"] = row.get("college_pick")
+    friend["contract_pick"] = row.get("contract_pick")
     if not friend.get("last_focus"):
         friend["last_focus"] = row.get("last_focus") or focus_for(row)
     body_from_row(friend, row)

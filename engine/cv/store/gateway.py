@@ -17,6 +17,7 @@ class MemoryGateway:
         self.players = {p["id"]: dict(p) for p in (players or [])}
         self.nodes, self.weeks, self.deals, self.sims = {}, {}, {}, {}
         self.ledger, self.offers, self.results, self.college = {}, {}, {}, {}
+        self.contracts = {}
         self.draft, self.news, self.settings_data, self.updates = {}, {}, {}, []
         self.balances = {p["id"]: p.get("points", 0) for p in (players or [])}
         self._ids = {"sim": 0, "deal": 0}
@@ -105,6 +106,10 @@ class MemoryGateway:
     def put_college_offers(self, rows):
         for r in rows:
             self.college.setdefault((r["player_id"], r["team"], r["sim_id"]), dict(r, status="offered"))
+
+    def put_contract_offers(self, rows):
+        for r in rows:
+            self.contracts.setdefault((r["player_id"], r["season"], r["team"]), dict(r, status="offered"))
 
     def put_draft(self, season, level, board, picks):
         self.draft[(season, level)] = {"board": list(board), "picks": list(picks)}
@@ -200,6 +205,9 @@ class RestGateway:
 
     def put_college_offers(self, rows):
         self.rest.insert("cv2_college_offers", rows, conflict="player_id,team,sim_id", ignore=True)
+
+    def put_contract_offers(self, rows):
+        self.rest.insert("cv2_contract_offers", rows, conflict="player_id,season,team", ignore=True)
 
     def put_draft(self, season, level, board, picks):
         self.rest.insert("cv2_draft_board", [dict(b, season=season, level=level) for b in board], conflict="season,level,rank")

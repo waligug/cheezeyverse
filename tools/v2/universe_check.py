@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 from cv import config as cfgmod  # noqa: E402
 from cv.adapters.bootstrap import new_universe  # noqa: E402
 from cv.season import progression as prog  # noqa: E402
+from cv.season import contracts as money  # noqa: E402
 from cv.season.audit import rating_audit  # noqa: E402
 from cv.season.generate import overall  # noqa: E402
 
@@ -65,7 +66,7 @@ def main():
     ap.add_argument("--seasons", type=int, default=15)
     args = ap.parse_args()
     uni = quiet_universe()
-    cfg = prog.ProgressionConfig()
+    cfg = prog.ProgressionConfig(contracts=True)
     first = uni["calendar"]["season"]
     names = Counter(p["name"].split(" ")[0] for p in uni["players"].values())
     nations = Counter((p["level"], p.get("nationality")) for p in uni["players"].values())
@@ -82,7 +83,11 @@ def main():
         if n in (0, args.seasons):
             for key in sorted(k for k in rows if isinstance(k, tuple)):
                 print(f"    {key[0]:8s} {'class' if key[0] != 'pro' else 'age'} {key[1]:2d}", line(rows[key]))
-        found = rating_audit(uni)
+        season = uni["calendar"]["season"]
+        pays = [money.payroll([p for p in uni["players"].values() if p.get("team") == t and p["status"] == "active"], season) / 1e6
+                for t in money.league_teams(uni, "pro")]
+        print(f"  payroll  mean {st.mean(pays):5.1f}M min {min(pays):5.1f}M max {max(pays):5.1f}M | pro fa {sum(1 for p in uni['players'].values() if p['status'] == 'fa' and p['level'] == 'pro')}")
+        found = rating_audit(uni) + money.contract_audit(uni)
         problems += [f"season {uni['calendar']['season']}: {p}" for p in found]
         if n < args.seasons:
             offseason(uni, cfg)
