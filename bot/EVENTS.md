@@ -29,7 +29,7 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `card_dealt` | daily, ping | `player_id`, `name`, `title` |
 | `challenge_result` | daily, ping | `player_id`, `name`, `challenge`, `tier`, `passed`, `points` (only passed ones post) |
 | `signing_day_start` | draft | `season`, `count` |
-| `signing` | draft | `rank`, `hometown`, `situation`, `player_id`, `name`, `school`, `team`, `pos`, `team_color`, `avatar` |
+| `signing` | draft | `rank`, `hometown`, `situation`, `player_id`, `name`, `school`, `team` (the college, same as `school`), `from_team` (his prep team's full name, missing when unknown), `pos`, `team_color`, `avatar` |
 | `draft_start` | draft (paced) | `season`, `league`, `picks_total` |
 | `draft_pick` | draft (paced) | `rank` (board rank), `slot`, `pick`, `round`, `team`, `team_color`, `player_id`, `name`, `pos`, `school`, `line`, `avatar` |
 | `draft_end` | draft (paced) | `season` |
@@ -50,7 +50,7 @@ plus `team` as the full team name ("City Nickname").
 
 - `recap`: `headline` (payload headline), `default`.
 - `draft_pick`: first_overall, top_five, lottery, late_first, second_round, reach, slide (from `pick`, `round`, `rank`).
-- `signing`: payload `situation` (top_recruit, sleeper, hometown, surprise), else top_recruit for `rank` 3 or better, hometown when `hometown` is set.
+- `signing`: payload `situation` (top_recruit, sleeper, hometown, surprise), else top_recruit for `rank` 3 or better, hometown when `hometown` is set. Lines may use `{from_team}` (the prep team); they are skipped when it is missing.
 - `milestone`: payload `kind` (career_high, record, career_total, hall_of_fame) and `award`.
 - `ping`: card_waiting, challenge_done, drafted, signed, award.
 - `news.json` is posted by the engine into the site news feed, not by the bot.

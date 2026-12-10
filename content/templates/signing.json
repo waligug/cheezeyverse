@@ -4,7 +4,8 @@
     "school",
     "team",
     "hometown",
-    "pos"
+    "pos",
+    "from_team"
   ],
   "situations": {
     "top_recruit": [
@@ -32,7 +33,8 @@
       "{name} signs with {school}, so go ahead and book the highlight reel now.",
       "{school} coach after landing {name}: \"I'm going to sleep for a week.\"",
       "Top dog {name} picks {school} over a long list of very sad schools.",
-      "{name} is going to {school}, and the rest of the conference just got a little nervous."
+      "{name} is going to {school}, and the rest of the conference just got a little nervous.",
+      "{name} leaves {from_team} as the top recruit in the class and signs with {school}."
     ],
     "sleeper": [
       "{school} sign {name}, and you might not know him yet, but you will.",
@@ -59,7 +61,8 @@
       "{name} signs with {school} after a lot of quiet nights in the gym.",
       "{school} got {name} for the price of a phone call, which is a bargain.",
       "{name} wasn't a big name in prep, and {school} couldn't care less about big names.",
-      "{school} add {name}, so mark this one down and remember who called it."
+      "{school} add {name}, so mark this one down and remember who called it.",
+      "Barely anyone outside {from_team} knew {name}, and now {school} have him."
     ],
     "hometown": [
       "{name} is staying home, and {school} get the {hometown} kid.",
@@ -86,7 +89,8 @@
       "{hometown} loves {name} and {name} loves {hometown}, so {school} it is.",
       "{name} picks {school}, and it might be so his mom can keep doing his laundry.",
       "{name} won't have to learn any new roads now that he's staying home at {school}.",
-      "{name} picks the hometown school, and {hometown} picks him right back."
+      "{name} picks the hometown school, and {hometown} picks him right back.",
+      "{name} goes from {from_team} to {school} without ever leaving {hometown}."
     ],
     "surprise": [
       "Here's a big plot twist, because {name} just picked {school}.",
@@ -113,7 +117,8 @@
       "Twist ending: {name} lands at {school}.",
       "{name} is going to {school}, and every recruiting guru just deleted a post.",
       "{name} signs with {school} and the favorites are left holding flowers.",
-      "Hands up if you had {school}. Put them down, liars."
+      "Hands up if you had {school}. Put them down, liars.",
+      "Nobody at {from_team} saw it coming, but {name} picks {school}."
     ],
     "default": [
       "{name} signs with {school}.",
@@ -140,7 +145,9 @@
       "{name} signs on with {school} and can't wait to get started.",
       "{name} said yes to {school}, and his phone hasn't stopped buzzing since.",
       "{name} has picked {school}, so the recruiting calls can finally stop.",
-      "{school} added a good one today, and his name is {name}."
+      "{school} added a good one today, and his name is {name}.",
+      "{name} trades his {from_team} jersey for {school} colors.",
+      "From {from_team} to {school}: {name} is signed."
     ]
   }
 }

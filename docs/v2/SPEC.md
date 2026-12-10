@@ -198,7 +198,8 @@ Player ids are stable strings `p_<uuid8>` across leagues.
 One JSON line per event in `var/events.jsonl`: `{id, type, at, payload}`. Ids are deterministic
 (`<sim>:<type>`), so re-emitting is harmless. Types: sim_started, sim_finished, sim_failed, recap,
 milestone, award, card_dealt, challenge_result, signing_day_start, signing, draft_start, draft_pick,
-draft_end. Payloads are listed in `bot/EVENTS.md`.
+draft_end. Payloads are listed in `bot/EVENTS.md`. A `signing` carries `school` and `team` (the college) and
+`from_team` (the prep team he leaves, from the pre-offseason school snapshot), so templates can name both.
 
 ## Engine layout
 

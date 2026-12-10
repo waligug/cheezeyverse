@@ -43,7 +43,9 @@ class RehearsalSeason:
         if phase == "regular":
             playoff = lc.read_clock(self.config, key).get("first_playoff") or lc.FIRST_PLAYOFF
             left = playoff - day
-            return phase, min(self.config.days_per_sim, left), left, day
+            if left > 0:
+                return phase, min(self.config.days_per_sim, left), left, day
+            phase = "playoffs"
         days = {"preseason": lc.PRESEASON_DAYS, "playoffs": lc.PLAYOFF_DAYS}.get(phase, 0)
         return phase, days, days, day
 

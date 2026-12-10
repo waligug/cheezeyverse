@@ -84,6 +84,26 @@ def test_routing_and_pings():
     assert ann.handle(event("7", "unknown_type")) == []
 
 
+def test_signing_can_name_the_prep_team():
+    tmp = tempfile.mkdtemp()
+    cfg, store, feed, ann, queue = make(tmp)
+    templates = Path(tmp) / "tpl"
+    templates.mkdir()
+    (templates / "signing.json").write_text(json.dumps({"placeholders": ["name", "school", "from_team"], "situations": {
+        "default": ["{name} goes from {from_team} to {school}."]}}))
+    ann.book = TemplateBook(templates, store)
+    college = {"name": "Brie University", "color": "#2255cc"}
+    posts = ann.handle(event("1", "signing", player_id="p_zzzz", name="Gouda Smith", school="Brie University",
+                             team=college, from_team="Wheel City Prep", rank=9))
+    assert posts[0].embed["description"] == "Gouda Smith goes from Wheel City Prep to Brie University."
+    posts = ann.handle(event("3", "signing", player_id="p_zzzz", name="Gouda Smith", school="Brie University",
+                             team=college, from_team={"name": "Wheel City Prep"}, rank=9))
+    assert posts[0].embed["description"] == "Gouda Smith goes from Wheel City Prep to Brie University."
+    posts = ann.handle(event("2", "signing", player_id="p_zzzz", name="Gouda Smith", school="Brie University",
+                             team=college, rank=9))
+    assert "{" not in posts[0].embed["description"] and "Brie University" in posts[0].embed["description"]
+
+
 def test_draft_events_are_queued_not_posted():
     tmp = tempfile.mkdtemp()
     cfg, store, feed, ann, queue = make(tmp)

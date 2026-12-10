@@ -124,6 +124,7 @@ def test_measured_calendar_fills_in_without_a_schedule():
     assert lc.lengths_from({"day": 101}, "regular", 86) == (None, 172)
     assert lc.lengths_from({"day": 101}, "preseason", 0) == (None, None), "a save in another phase says nothing"
     assert lc.lengths_from({"day": 15, "first_playoff": 190}, "regular", 0) == (None, 175), "the schedule wins"
+    assert lc.lengths_from({"day": 190}, "regular", 160) == (None, 160), "a save past the regular season ends it"
     assert cal.CalendarConfig().length("prep", "playoffs") == 58
 
 

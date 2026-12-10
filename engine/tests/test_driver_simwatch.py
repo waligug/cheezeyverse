@@ -170,6 +170,21 @@ def test_no_click_while_stop_simming_shows(clock):
     assert len(s.clicks) == 2
 
 
+def test_guard_holds_on_ocr_slips(clock):
+    class Reads:
+        def __init__(self, text):
+            self.text = text
+
+        def button_text(self, point):
+            return self.text
+
+    for slip in ("STOPSIMWNG", "STOP SIMMING", "ST0P SIMMING", "SIOP SIMMING", "STOPSLMMING", "STOP SIMMIN"):
+        assert simwatch.sim_running(Reads(slip)), slip
+        raises(SimRunning, simwatch.refuse_if_simming, Reads(slip), screens.HOTSEAT_SIM_DAY)
+    for label in ("SIM TO PLAYOFFS", "SIMTOPLAYOFFS", "FREE AGENCY", "TRAINING CAMPS", "SIM MONTH", ""):
+        assert not simwatch.sim_running(Reads(label)), label
+
+
 def test_preseason_and_probe_use_the_finish_rule(clock):
     s = SimSurface(clock, length=10.0)
     watch = phases.sim_preseason(s)

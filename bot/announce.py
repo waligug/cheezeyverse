@@ -148,7 +148,8 @@ class Announcer:
         rank = p.get("rank")
         situation = p.get("situation") or ("top_recruit" if isinstance(rank, int) and rank <= 3 else
                                            "hometown" if p.get("hometown") else "default")
-        text = self.book.pick("signing", situation, **dict(scalars(p), team=team_name(p.get("team"))))
+        text = self.book.pick("signing", situation, **dict(scalars(p), team=team_name(p.get("team")),
+                                                            from_team=team_name(p.get("from_team"))))
         content, ids = self.ping("signed", p)
         body = embed(title=f"{p.get('name', '?')} signs with {p.get('school', '?')}" if did else "", description=text,
                      color=team_color(p.get("team"), color_value(p.get('team_color'))), url=self.links.player(pid) if pid else "",

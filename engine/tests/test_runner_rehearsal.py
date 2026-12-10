@@ -82,6 +82,20 @@ def test_last_regular_sim_is_clipped_and_offseason_waits_for_all():
         assert "day 401" in str(exc)
 
 
+def test_a_schedule_that_ends_early_goes_to_the_playoffs_not_a_zero_day_sim():
+    cfg = copies_config()
+    days = {"prep": 183, "college": 100, "pro": 100}
+    season = rehearsal.RehearsalSeason(cfg, read_day=days.get, log=lambda *_: None)
+    real = rehearsal.lc.read_clock
+    rehearsal.lc.read_clock = lambda config, key: {"first_playoff": 181 if key == "prep" else 187}
+    try:
+        step = season.next_step(tuple(COPIES))
+    finally:
+        rehearsal.lc.read_clock = real
+    assert step.kinds == {"prep": "playoffs", "college": "regular", "pro": "regular"}
+    assert step.league_days["prep"] == 58 and all(d > 0 for d in step.league_days.values())
+
+
 def test_refuses_live_saves_and_the_live_data_dir():
     args = argparse.Namespace(sims=1)
     live = rfakes.make_config()

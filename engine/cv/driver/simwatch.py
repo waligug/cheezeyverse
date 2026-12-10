@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from . import screens
 from .errors import DriverError, SimRunning, SimTimeout
-from .ocr import normalize
+from .ocr import close, normalize
 from .waits import CLOCK
 
 IDLE_CORES = 0.15
@@ -58,7 +58,10 @@ def psutil_seconds():
 
 
 def sim_running(surface) -> bool:
-    return normalize(surface.button_text(screens.HOTSEAT_SIM_TO_PLAYOFFS)).startswith(screens.SIM_RUNNING_PREFIX)
+    """Leans to "running": a one-letter OCR slip in STOP SIMMING must not open the click guard."""
+    text = normalize(surface.button_text(screens.HOTSEAT_SIM_TO_PLAYOFFS))
+    return (text.startswith(screens.SIM_RUNNING_PREFIX) or "STOP" in text or "MMING" in text
+            or close(text, "STOPSIMMING"))
 
 
 def refuse_if_simming(surface, point) -> None:

@@ -93,8 +93,10 @@ def announce_offseason(uni, season, state):
         if not p["friend"] and rank > 10:
             break
         team = team_card(uni, p["team"])
+        prep = uni.get("schools", {}).get(p["id"])
         emit(uni, f"{season}:signing:{p['id']}", "signing", player_id=p["id"], name=p["name"], school=team["name"],
-             team=team, pos=p["pos"], team_color=team["color"], rank=rank)
+             team=team, from_team=team_card(uni, prep)["name"] if prep in uni["teams"] else None, pos=p["pos"],
+             team_color=team["color"], rank=rank)
     picks = uni.get("draft", {}).get(str(season), [])
     board = {b["name"]: b["rank"] for b in state.get("board", {}).get("college", [])}
     per_round = max((p["pick"] for p in picks), default=0)

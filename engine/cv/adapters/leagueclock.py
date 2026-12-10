@@ -70,9 +70,10 @@ def read_clock(config, league):
 
 def lengths_from(clock, phase, day_in_phase):
     """(preseason, regular) lengths this clock implies for a league now in `phase`; None where unknown. The
-    league's schedule wins; without one the measured calendar fills in for a save on a day it covers."""
+    league's schedule wins; without one the measured calendar fills in for a save on a day it covers, and a save
+    already in the playoffs ends the regular season instead of being simmed on with SIM DAY."""
     day, first, playoff = clock.get("day"), clock.get("first_regular"), clock.get("first_playoff")
-    if day and phase_at(day) == phase:
+    if day and (phase_at(day) == phase or (phase == "regular" and phase_at(day) == "playoffs")):
         first = first or FIRST_REGULAR
         playoff = playoff or FIRST_PLAYOFF
     if not day or day > MAX_DAY:

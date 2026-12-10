@@ -124,6 +124,29 @@ def test_five_seasons():
         next_season(uni)
 
 
+def test_signing_names_the_prep_team_he_leaves():
+    from cv.adapters import phases as adapter_phases
+
+    class Hub:
+        def save(self, state=None):
+            pass
+
+    uni, _ = build_universe()
+    uni["declares"] = []
+    for team in uni["teams"].values():
+        team["name"] = f"Team {team['id']}"
+    play_season(uni)
+    prog.prepare_offers(uni, CFG, lambda s: None)
+    leaving = {p["id"]: p["team"] for p in uni["players"].values() if p["level"] == "prep" and p["class_year"] == 4}
+    assert adapter_phases.run_offseason(uni, CFG, Hub())["ok"]
+    signings = [e["payload"] for e in uni["events"] if e["type"] == "signing"]
+    assert signings and any(s["player_id"] == "p_friend0" for s in signings)
+    for s in signings:
+        moved = uni["players"][s["player_id"]]
+        assert s["school"] == s["team"]["name"] == f"Team {moved['team']}" and moved["level"] == "college"
+        assert s["from_team"] == f"Team {leaving[s['player_id']]}" and s["from_team"] != s["school"]
+
+
 def test_resume_equals_uninterrupted():
     base, plan = build_universe()
     straight = clone(base)
