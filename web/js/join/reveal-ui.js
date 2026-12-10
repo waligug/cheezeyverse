@@ -52,12 +52,12 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
           </div>
         </div>
         <div class="arch">
+          <span class="seal" aria-hidden="true">Colby<br>approved</span>
           <span class="orb big"><canvas id="arch-icon"></canvas></span>
-          <div>
-            <p class="arch-kicker">He's a</p>
-            <h3 id="arch-name" class="arch-name">${esc(built.title)}</h3>
-            <p class="arch-blurb">${esc(built.archetype.blurb)}${built.secondary ? ` ${esc(built.secondary.blurb)}` : ''}</p>
-          </div>
+          <p class="arch-kicker">He's a</p>
+          <h3 id="arch-name" class="arch-name" aria-label="${esc(built.title)}">${esc(built.archetype.name)}</h3>
+          ${built.secondary ? `<p class="arch-side"><span>with a side of</span> ${esc(built.secondary.name)}</p>` : ''}
+          <p class="arch-blurb">${esc(built.archetype.blurb)}${built.secondary ? ` ${esc(built.secondary.blurb)}` : ''}</p>
         </div>
         <p class="report">${esc(built.report)}</p>
         <p class="note"><b>Colby's note:</b> ${esc(built.note)}</p>

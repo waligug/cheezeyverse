@@ -101,10 +101,20 @@
 .aero .report-head { display: none; }
 .aero .who canvas { border-radius: 8px; padding: 4px; background: linear-gradient(180deg, #9fd9ff, #e6f6ff); box-shadow: 0 4px 12px rgba(0,20,40,.3), 0 0 0 3px rgba(255,255,255,.85); }
 .aero .who p { font-weight: 600; color: var(--a-muted); }
-.aero .arch { background: var(--a-sel); border: 1px solid var(--a-sel-edge); border-radius: 6px; }
-.aero .arch-kicker { color: #0a5fb0; }
-.aero .arch-name { color: #0b2e52; font-weight: 700; }
-.aero .arch-blurb { color: var(--a-muted); font-weight: 600; }
+.aero .arch { position: relative; display: block; text-align: center; padding: 18px 16px 16px; border-radius: 12px; border: 1px solid #8ec3e8;
+  background: radial-gradient(90% 70% at 50% 0%, #fff 0, rgba(255,255,255,0) 70%), linear-gradient(180deg, #d9efff, #eef8ff 60%, #fff); box-shadow: inset 0 1px 0 #fff; }
+.aero .arch .orb.big { margin: 0 auto 8px; width: 78px; height: 78px; }
+.aero .arch-kicker { color: #0a5fb0; margin: 0; }
+.aero .arch-name { color: #0b2e52; font-weight: 800; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.1; margin: 2px 0 0; }
+.aero .arch-side { display: inline-block; margin: 8px 0 0; padding: 4px 12px; border-radius: 999px; font-weight: 800; color: #1c2833; font-size: .95rem;
+  background: linear-gradient(180deg, #fff, #e9eef2 50%, #d3dbe2 51%, #eef2f5); border: 1px solid #aab6c1; box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(0,30,60,.15); }
+.aero .arch-side span { font-weight: 600; color: #4a5a68; }
+.aero .arch-blurb { color: var(--a-muted); font-weight: 600; margin: 10px auto 0; max-width: 34em; }
+.aero .seal { position: absolute; top: 10px; right: 10px; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%;
+  font: 800 .62rem/1.1 var(--a-font); text-transform: uppercase; letter-spacing: .04em; color: #2f8a10; border: 2px dashed #5fcf2e;
+  background: rgba(255,255,255,.7); transform: rotate(12deg); animation: seal-in .5s cubic-bezier(.3,1.6,.5,1) .9s both; }
+@keyframes seal-in { from { opacity: 0; transform: rotate(-20deg) scale(1.8); } to { opacity: 1; transform: rotate(12deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .aero .seal { animation: none; } }
 .aero .note { background: #f4fbff; border: 1px solid #d3e8f7; }
 .aero .rgroup h4 { color: #0a5fb0; }
 .aero .rrow { font-weight: 600; }
@@ -136,14 +146,15 @@
 }
 .aero .qa:has(.clipboard) { background: none; border: 0; box-shadow: none; padding: 0; }
 
-.aero .go-row { position: sticky; z-index: 30; bottom: calc(84px + env(safe-area-inset-bottom)); margin-top: 12px; padding: 8px; border-radius: 999px;
-  background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 22px rgba(0,40,80,.22); }
-
-.aero .go-row .btn { width: 100%; }
+.aero .go-row { position: sticky; z-index: 30; bottom: calc(88px + env(safe-area-inset-bottom)); margin-top: 14px; display: flex; justify-content: flex-end; pointer-events: none; }
+.aero .go-row .btn { pointer-events: auto; width: 100%; box-shadow: 0 6px 18px rgba(30,110,10,.35), 0 0 0 3px rgba(255,255,255,.85); }
 @media (min-width: 900px) {
-  .aero .go-row { bottom: 16px; }
+  .aero .go-row { bottom: 18px; }
+  .aero .go-row .btn { width: auto; min-width: 280px; }
   .aero .stage { height: clamp(230px, 38vh, 400px); }
-  .aero .tabs-bar { grid-template-columns: repeat(6, 1fr); }
-  .aero .tab { padding: 0 4px; font-size: .86rem; }
+  .aero .tabs-bar { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 10px; }
+  .aero .tab { min-height: 40px; padding: 0 6px; font-size: .95rem; border-radius: 6px; text-align: center; justify-content: center; }
+  .aero .tab:not([aria-selected="true"]) { background: linear-gradient(180deg, #fff, #eef6fc 50%, #e2eef8 51%, #f1f7fc); box-shadow: inset 0 0 0 1px #b9d4ea; }
+  .aero .tab:not([aria-selected="true"]):hover { background: linear-gradient(180deg, #f2fbff, #dff1fd 50%, #c9e6fa 51%, #e4f4fe); box-shadow: inset 0 0 0 1px #6fb6e8; }
 }
 .aero .interview:has(.report:not(:empty)) .hud .back { visibility: hidden; }
