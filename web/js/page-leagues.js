@@ -118,7 +118,7 @@ runPage(app, async () => {
   const league = keys.includes(param('league')) ? param('league') : keys[0];
   if (param('game')) return boxView(param('game'), league, teams);
 
-  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}.</p></div>
+  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}. <a href="stats.html">Full stat index</a></p></div>
     <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
   const view = document.getElementById('view');
   let current = { league, tab: ['standings', 'schedule', 'leaders'].includes(param('tab')) ? param('tab') : 'standings' };
