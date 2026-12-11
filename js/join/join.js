@@ -4,14 +4,14 @@ import { mountCreator } from './creator-ui.js?v=76480315dd';
 import { mountInterview } from './interview-ui.js?v=e7c5ac0152';
 import { renderReveal } from './reveal-ui.js?v=b6bc5285fd';
 import { buildPlayer, buildPayload } from './build.js?v=b0dbe701a1';
-import { submitPlayer } from './submit.js?v=d0d8acf323';
+import { submitPlayer } from './submit.js?v=807059ee1a';
 
 const DRAFT = 'cv_join_draft';
 const root = document.getElementById('join');
 const $ = (sel) => root.querySelector(sel);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-import('../lib/shell.js?v=50f97f476d').then((m) => m.initShell?.('join.html')).catch(() => {});
+import('../lib/shell.js?v=2aab274c0b').then((m) => m.initShell?.('join.html')).catch(() => {});
 
 function freshState() {
   return {

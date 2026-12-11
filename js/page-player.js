@@ -1,12 +1,12 @@
 import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=50f97f476d';
+import { initShell } from './lib/shell.js?v=2aab274c0b';
 import { createTable } from './lib/table.js?v=3dd900454b';
 import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=33de6c4aba';
 import { mountSprite } from './lib/avatar-slot.js?v=8857675254';
 import { lineChart } from './charts/line.js?v=0742c00362';
 import { delta, meter, sparkline } from './charts/mini.js?v=cc09425040';
-import { deepShell, wireDeep } from './stats/player-deep.js?v=5e88704232';
+import { deepShell, wireDeep } from './stats/player-deep.js?v=3e500add77';
 import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js?v=cefd8bcfd5';
 
 const app = document.getElementById('app');

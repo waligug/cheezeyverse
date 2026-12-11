@@ -125,5 +125,5 @@ export function initShell(active) {
       openSearch();
     }
   });
-  import('./auth.js?v=a1eaae4bca').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
+  import('./auth.js?v=7751058f57').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
 }

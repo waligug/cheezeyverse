@@ -9,6 +9,8 @@ const STYLE = `
 .auth-slot .btn svg { width: 18px; height: 18px; position: relative; }
 .auth-slot .who-pill { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
 .auth-slot img { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--white); position: relative; }
+.auth-slot .who-pill { padding: 4px 8px; }
+.auth-name { margin: 2px 4px 8px; font-weight: 800; white-space: nowrap; color: var(--ink); }
 .auth-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; padding: 6px; border-radius: var(--r-md); background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
 @media (max-width: 819px) { .site-head .brand { font-size: 1.1rem; } .auth-slot .btn .long { display: none; } }
 `;
@@ -57,8 +59,10 @@ export async function renderAuth(slot) {
     return;
   }
   const pic = session.user?.user_metadata?.avatar_url;
-  slot.innerHTML = `<button type="button" class="btn small ghost who-pill" aria-expanded="false">${pic ? `<img src="${esc(pic)}" alt="">` : DISCORD}<span>${esc(displayName(session))}</span></button>
-    <div class="auth-menu" hidden><button type="button" class="btn small" data-signout>Sign out</button></div>`;
+  const name = esc(displayName(session));
+  slot.innerHTML = `<button type="button" class="btn small ghost who-pill" aria-expanded="false" title="${name}" aria-label="Account: ${name}">${pic ? `<img src="${esc(pic)}" alt="">` : DISCORD}</button>
+    <div class="auth-menu" hidden><p class="auth-name">${name}</p><button type="button" class="btn small" data-signout>Sign out</button></div>`;
+  rpc('cv2_my_player_ids').then((ids) => { if (Array.isArray(ids) && ids.length) document.documentElement.dataset.player = 'yes'; }).catch(() => null);
   const pill = slot.querySelector('.who-pill');
   const menu = slot.querySelector('.auth-menu');
   pill.addEventListener('click', () => {

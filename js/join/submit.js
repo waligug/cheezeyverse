@@ -1,5 +1,5 @@
 import { getConfig, rpc, signIn } from '../lib/supabase.js?v=ecf5a7fe9a';
-import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
+import { initAuth } from '../lib/auth.js?v=7751058f57';
 
 function askToSignIn() {
   return new Promise((resolve) => {

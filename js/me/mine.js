@@ -1,4 +1,4 @@
-import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
+import { initAuth } from '../lib/auth.js?v=7751058f57';
 import { rpc } from '../lib/supabase.js?v=ecf5a7fe9a';
 import { loadUniverse } from '../lib/data.js?v=852d1f1cae';
 import { loadContentFile, loadGameFile } from '../join/data.js?v=662bc2f0fb';

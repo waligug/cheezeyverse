@@ -2,7 +2,7 @@ import { html, mount, raw, whenNear } from '../lib/dom.js?v=fe694eb2db';
 import { createTable } from '../lib/table.js?v=3dd900454b';
 import { LEVELS, levelBadge, teamAbbr, teamLink } from '../lib/format.js?v=33de6c4aba';
 import { delta } from '../charts/mini.js?v=cc09425040';
-import { gameChart, stackBar } from '../charts/games.js?v=123544be00';
+import { gameChart, stackBar } from '../charts/games.js?v=b87a8d9202';
 import { advanced, decode, gameScore, per36, perGame, rolling, seasonAdvanced, splitGroups, sum } from './calc.js?v=ecbfbfb59a';
 
 const pct1 = (v) => (v == null ? '-' : (v * 100).toFixed(1) + '%');
@@ -182,7 +182,7 @@ function wireLog(body, player, games, teams) {
   const draw = () => {
     const value = stat.key === 'gmsc' ? gameScore : (g) => g[stat.key] || 0;
     gameChart(chartBox, {
-      games: labeled, value, avg: rolling(labeled.map(value)), label: stat.long + ' by game, with 5 game average',
+      games: labeled, value, avg: rolling(labeled.map(value)), label: stat.long + ' by game, with 5 game average', name: stat.label,
       format: stat.key === 'gmsc' ? (v) => v.toFixed(0) : (v) => String(Math.round(v)),
       high: (g) => stat.key !== 'gmsc' && isHigh(player, g, stat.key),
     });

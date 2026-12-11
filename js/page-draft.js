@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=852d1f1cae';
 import { html, mount, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=50f97f476d';
+import { initShell } from './lib/shell.js?v=2aab274c0b';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { createTable } from './lib/table.js?v=3dd900454b';
 import { height, oneDecimal, rankMark, ratingLabel, teamHref, teamLink } from './lib/format.js?v=33de6c4aba';
