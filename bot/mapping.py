@@ -9,13 +9,25 @@ from pathlib import Path
 REFRESH_SECONDS = 600
 
 
+def discord_id(user: dict) -> int | None:
+    for ident in user.get("identities") or []:
+        if ident.get("provider") == "discord":
+            raw = (ident.get("identity_data") or {}).get("provider_id") or (ident.get("identity_data") or {}).get("sub") or ident.get("provider_id") or ident.get("id")
+            if str(raw or "").isdigit():
+                return int(raw)
+    meta = user.get("user_metadata") or {}
+    raw = meta.get("provider_id") or meta.get("sub")
+    return int(raw) if str(raw or "").isdigit() else None
+
+
 class Mapping:
-    def __init__(self, supabase_url="", supabase_key="", fallback_file="", clock=time.monotonic, fetch=None):
+    def __init__(self, supabase_url="", supabase_key="", fallback_file="", clock=time.monotonic, fetch=None, fetch_users=None):
         self.url = supabase_url
         self.key = supabase_key
         self.fallback = Path(fallback_file) if fallback_file else None
         self.clock = clock
         self.fetch = fetch or self._fetch
+        self.fetch_users = fetch_users or self._fetch_users
         self.loaded_at: float | None = None
         self.by_discord: dict[int, str] = {}
         self.by_player: dict[str, int] = {}
@@ -28,11 +40,29 @@ class Mapping:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
+    def _fetch_users(self) -> list[dict]:
+        users, page = [], 1
+        while True:
+            req = urllib.request.Request(
+                f"{self.url}/auth/v1/admin/users?page={page}&per_page=200",
+                headers={"apikey": self.key, "Authorization": f"Bearer {self.key}"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                batch = json.loads(resp.read().decode("utf-8")).get("users", [])
+            users += batch
+            if len(batch) < 200:
+                return users
+            page += 1
+
     def _from_supabase(self) -> list[tuple[int, str]]:
-        profiles = self.fetch("cv2_profiles", "select=id,discord_id&discord_id=not.is.null")
-        players = self.fetch("cv2_players", "select=id,profile_id&active=eq.true")
-        discord_by_profile = {p["id"]: int(p["discord_id"]) for p in profiles if p.get("discord_id")}
-        return [(discord_by_profile[p["profile_id"]], p["id"]) for p in players if p.get("profile_id") in discord_by_profile]
+        discord_by_user = {u["id"]: d for u in self.fetch_users() if (d := discord_id(u))}
+        players = self.fetch("cv2_players", "select=id,profile_id,public_id&status=in.(pending,active)")
+        pairs = []
+        for p in players:
+            d = discord_by_user.get(p.get("profile_id"))
+            if d:
+                pairs += [(d, pid) for pid in (p.get("public_id"), p["id"]) if pid]
+        return pairs
 
     def _from_file(self) -> list[tuple[int, str]]:
         rows = json.loads(self.fallback.read_text(encoding="utf-8"))
@@ -54,7 +84,9 @@ class Mapping:
                 pairs = None
         if pairs is None:
             return False
-        self.by_discord = {d: p for d, p in pairs}
+        self.by_discord = {}
+        for d, p in pairs:
+            self.by_discord.setdefault(d, p)
         self.by_player = {p: d for d, p in pairs}
         self.loaded_at = self.clock()
         return True
