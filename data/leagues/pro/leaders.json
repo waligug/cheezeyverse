@@ -1,0 +1,908 @@
+{
+ "league": "pro",
+ "season": 2026,
+ "categories": [
+  {
+   "key": "min",
+   "label": "Minutes",
+   "rows": []
+  },
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": []
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": []
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": []
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": []
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": []
+  },
+  {
+   "key": "tov",
+   "label": "Turnovers",
+   "rows": []
+  },
+  {
+   "key": "fg_pct",
+   "label": "FG%",
+   "rows": []
+  },
+  {
+   "key": "ft_pct",
+   "label": "FT%",
+   "rows": []
+  },
+  {
+   "key": "tp_pct",
+   "label": "3P%",
+   "rows": []
+  }
+ ],
+ "team_categories": [
+  {
+   "label": "Points",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Points Allowed",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Rebounds",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Assists",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steals",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Blocks",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Turnovers",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FG%",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "3P%",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FT%",
+   "rows": [
+    {
+     "team": "ASI",
+     "value": 0.0
+    },
+    {
+     "team": "CHD",
+     "value": 0.0
+    },
+    {
+     "team": "CHE",
+     "value": 0.0
+    },
+    {
+     "team": "COL",
+     "value": 0.0
+    },
+    {
+     "team": "EDM",
+     "value": 0.0
+    },
+    {
+     "team": "FER",
+     "value": 0.0
+    },
+    {
+     "team": "GOR",
+     "value": 0.0
+    },
+    {
+     "team": "GOU",
+     "value": 0.0
+    },
+    {
+     "team": "LCH",
+     "value": 0.0
+    },
+    {
+     "team": "MNR",
+     "value": 0.0
+    },
+    {
+     "team": "MNS",
+     "value": 0.0
+    },
+    {
+     "team": "MTY",
+     "value": 0.0
+    },
+    {
+     "team": "PAR",
+     "value": 0.0
+    },
+    {
+     "team": "PET",
+     "value": 0.0
+    },
+    {
+     "team": "PLY",
+     "value": 0.0
+    },
+    {
+     "team": "ROQ",
+     "value": 0.0
+    },
+    {
+     "team": "SON",
+     "value": 0.0
+    },
+    {
+     "team": "STL",
+     "value": 0.0
+    },
+    {
+     "team": "THP",
+     "value": 0.0
+    },
+    {
+     "team": "TIL",
+     "value": 0.0
+    }
+   ]
+  }
+ ]
+}

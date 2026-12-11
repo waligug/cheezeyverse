@@ -1,0 +1,748 @@
+{
+ "league": "college",
+ "season": 2026,
+ "categories": [
+  {
+   "key": "min",
+   "label": "Minutes",
+   "rows": []
+  },
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": []
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": []
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": []
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": []
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": []
+  },
+  {
+   "key": "tov",
+   "label": "Turnovers",
+   "rows": []
+  },
+  {
+   "key": "fg_pct",
+   "label": "FG%",
+   "rows": []
+  },
+  {
+   "key": "ft_pct",
+   "label": "FT%",
+   "rows": []
+  },
+  {
+   "key": "tp_pct",
+   "label": "3P%",
+   "rows": []
+  }
+ ],
+ "team_categories": [
+  {
+   "label": "Points",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Points Allowed",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Rebounds",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Assists",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steals",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Blocks",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Turnovers",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FG%",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "3P%",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FT%",
+   "rows": [
+    {
+     "team": "CAN",
+     "value": 0.0
+    },
+    {
+     "team": "FLN",
+     "value": 0.0
+    },
+    {
+     "team": "HEL",
+     "value": 0.0
+    },
+    {
+     "team": "KZO",
+     "value": 0.0
+    },
+    {
+     "team": "MJW",
+     "value": 0.0
+    },
+    {
+     "team": "MUN",
+     "value": 0.0
+    },
+    {
+     "team": "OKE",
+     "value": 0.0
+    },
+    {
+     "team": "OPK",
+     "value": 0.0
+    },
+    {
+     "team": "OSH",
+     "value": 0.0
+    },
+    {
+     "team": "POC",
+     "value": 0.0
+    },
+    {
+     "team": "SHB",
+     "value": 0.0
+    },
+    {
+     "team": "WAH",
+     "value": 0.0
+    },
+    {
+     "team": "WKW",
+     "value": 0.0
+    },
+    {
+     "team": "WWA",
+     "value": 0.0
+    },
+    {
+     "team": "YAZ",
+     "value": 0.0
+    },
+    {
+     "team": "YPS",
+     "value": 0.0
+    }
+   ]
+  }
+ ]
+}

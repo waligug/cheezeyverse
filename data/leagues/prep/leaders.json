@@ -1,0 +1,748 @@
+{
+ "league": "prep",
+ "season": 2026,
+ "categories": [
+  {
+   "key": "min",
+   "label": "Minutes",
+   "rows": []
+  },
+  {
+   "key": "pts",
+   "label": "Points",
+   "rows": []
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "rows": []
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "rows": []
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "rows": []
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "rows": []
+  },
+  {
+   "key": "tov",
+   "label": "Turnovers",
+   "rows": []
+  },
+  {
+   "key": "fg_pct",
+   "label": "FG%",
+   "rows": []
+  },
+  {
+   "key": "ft_pct",
+   "label": "FT%",
+   "rows": []
+  },
+  {
+   "key": "tp_pct",
+   "label": "3P%",
+   "rows": []
+  }
+ ],
+ "team_categories": [
+  {
+   "label": "Points",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Points Allowed",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Rebounds",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Assists",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Steals",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Blocks",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "Turnovers",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FG%",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "3P%",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "label": "FT%",
+   "rows": [
+    {
+     "team": "ALB",
+     "value": 0.0
+    },
+    {
+     "team": "ARI",
+     "value": 0.0
+    },
+    {
+     "team": "DAL",
+     "value": 0.0
+    },
+    {
+     "team": "FLE",
+     "value": 0.0
+    },
+    {
+     "team": "JAC",
+     "value": 0.0
+    },
+    {
+     "team": "JER",
+     "value": 0.0
+    },
+    {
+     "team": "LIN",
+     "value": 0.0
+    },
+    {
+     "team": "LIT",
+     "value": 0.0
+    },
+    {
+     "team": "LOU",
+     "value": 0.0
+    },
+    {
+     "team": "MEM",
+     "value": 0.0
+    },
+    {
+     "team": "MTL",
+     "value": 0.0
+    },
+    {
+     "team": "PIE",
+     "value": 0.0
+    },
+    {
+     "team": "QUA",
+     "value": 0.0
+    },
+    {
+     "team": "REN",
+     "value": 0.0
+    },
+    {
+     "team": "SAS",
+     "value": 0.0
+    },
+    {
+     "team": "WET",
+     "value": 0.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "league": "college",
+ "season": 2026,
+ "team_games": 0,
+ "cols": ["id", "name", "team", "pos", "friend", "gp", "gs", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta"],
+ "rows": []
+}

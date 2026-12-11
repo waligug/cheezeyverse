@@ -1,0 +1,80 @@
+{
+ "all_time": [
+  {
+   "key": "pts",
+   "label": "Career points",
+   "rows": []
+  },
+  {
+   "key": "reb",
+   "label": "Career rebounds",
+   "rows": []
+  },
+  {
+   "key": "ast",
+   "label": "Career assists",
+   "rows": []
+  },
+  {
+   "key": "stl",
+   "label": "Career steals",
+   "rows": []
+  },
+  {
+   "key": "blk",
+   "label": "Career blocks",
+   "rows": []
+  }
+ ],
+ "season_records": [
+  {
+   "label": "Points in a game",
+   "value": 38,
+   "name": "Cedric Crawford",
+   "player_id": null,
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Rebounds in a game",
+   "value": 20,
+   "name": "Justin Hamilton",
+   "player_id": null,
+   "season": 2026,
+   "league": "college"
+  },
+  {
+   "label": "Steals in a game",
+   "value": 6,
+   "name": "Matisse Brown",
+   "player_id": null,
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Threes in a game",
+   "value": 11,
+   "name": "Arvydas Jankauskas",
+   "player_id": null,
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Assists in a game",
+   "value": 20,
+   "name": "Jerome Gibson",
+   "player_id": null,
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Blocks in a game",
+   "value": 6,
+   "name": "Sean Thomas",
+   "player_id": null,
+   "season": 2026,
+   "league": "pro"
+  }
+ ],
+ "hall_of_fame": []
+}

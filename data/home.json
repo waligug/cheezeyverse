@@ -1,0 +1,64 @@
+{
+ "season": 2026,
+ "day": 10,
+ "ran_at": "2026-12-11T02:33:15Z",
+ "headlines": [
+  {
+   "text": "Saskatoon Berries beat Dallas Derricks 70-42 in the biggest win of the last day.",
+   "league": "prep"
+  },
+  {
+   "text": "Walla Walla Onions beat Opelika Owls 74-62 in the biggest win of the last day.",
+   "league": "college"
+  },
+  {
+   "text": "Petaluma Leghorns beat Monterey Jacks 120-96 in the biggest win of the last day.",
+   "league": "pro"
+  }
+ ],
+ "top_performers": [
+  {
+   "player_id": null,
+   "name": "Eric Caldwell",
+   "team": "ARI",
+   "league": "prep",
+   "line": "21 pts, 8 reb, 2 ast"
+  },
+  {
+   "player_id": null,
+   "name": "Mouhamed Ba",
+   "team": "MEM",
+   "league": "prep",
+   "line": "20 pts, 3 reb, 4 ast"
+  },
+  {
+   "player_id": null,
+   "name": "Dennis Muller",
+   "team": "MTL",
+   "league": "prep",
+   "line": "20 pts, 3 reb, 5 ast"
+  },
+  {
+   "player_id": null,
+   "name": "Nathan Adams",
+   "team": "POC",
+   "league": "college",
+   "line": "28 pts, 6 reb, 5 ast"
+  },
+  {
+   "player_id": null,
+   "name": "Evan Palmer",
+   "team": "YAZ",
+   "league": "college",
+   "line": "25 pts, 7 reb, 7 ast"
+  },
+  {
+   "player_id": null,
+   "name": "Gabriel Flores",
+   "team": "WKW",
+   "league": "college",
+   "line": "24 pts, 4 reb, 3 ast"
+  }
+ ],
+ "friends": []
+}
