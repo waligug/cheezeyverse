@@ -10,6 +10,7 @@ from .events import EventFeed
 from .handlers import Handlers
 from .links import Links
 from .mapping import Mapping
+from .newplayers import NewPlayerWatch
 from .sitedata import SiteData
 from .store import Store
 from .templates import TemplateBook
@@ -29,6 +30,8 @@ class Runtime:
         self.announcer = Announcer(cfg, self.book, self.mapping, self.links, self.queue)
         self.feed = EventFeed(cfg.events_dir, self.store)
         self.handlers = Handlers(cfg, self.site, self.mapping, self.links)
+        self.newplayers = NewPlayerWatch(cfg.supabase_url, cfg.supabase_key, self.store, self.book,
+                                         every=cfg.new_player_seconds)
 
     def process_new_events(self) -> list[Post]:
         self.mapping.ensure_fresh()
@@ -40,6 +43,10 @@ class Runtime:
                 log.exception("event %s failed", event.get("id"))
                 posts.append(Post("ops", f"Bot could not process event {event.get('id')} ({event.get('type')})."))
             self.feed.mark(event)
+        try:
+            posts.extend(self.newplayers.poll())
+        except Exception:
+            log.exception("new player poll failed")
         self.store.save()
         return posts
 

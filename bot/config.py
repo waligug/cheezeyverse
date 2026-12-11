@@ -37,6 +37,7 @@ class Config:
     channel_draft: int = 0
     channel_milestones: int = 0
     channel_ops: int = 0
+    channel_players: int = 0
     commissioner_id: int = 0
     admin_ids: frozenset[int] = frozenset()
     site_url: str = ""
@@ -51,8 +52,11 @@ class Config:
     state_file: str = str(ROOT / "bot" / "state" / "state.json")
     draft_pick_seconds: float = 20.0
     poll_seconds: float = 5.0
+    new_player_seconds: float = 30.0
 
     def channel(self, name: str) -> int:
+        if name == "players" and not self.channel_players:
+            return self.channel_draft  # new players are prospects, so they land with signings and picks
         return getattr(self, f"channel_{name}", 0)
 
     @classmethod
@@ -66,6 +70,7 @@ class Config:
             channel_draft=_int(g("CV_CHANNEL_DRAFT")),
             channel_milestones=_int(g("CV_CHANNEL_MILESTONES")),
             channel_ops=_int(g("CV_CHANNEL_OPS")),
+            channel_players=_int(g("CV_CHANNEL_PLAYERS")),
             commissioner_id=_int(g("CV_COMMISSIONER_ID")),
             admin_ids=_ids(g("CV_ADMIN_IDS")),
             site_url=(g("CV_SITE_URL", "") or "").rstrip("/"),
@@ -80,6 +85,7 @@ class Config:
             state_file=g("CV_STATE_FILE") or str(ROOT / "bot" / "state" / "state.json"),
             draft_pick_seconds=float(g("CV_DRAFT_PICK_SECONDS") or 20),
             poll_seconds=float(g("CV_POLL_SECONDS") or 5),
+            new_player_seconds=float(g("CV_NEW_PLAYER_SECONDS") or 30),
         )
 
 

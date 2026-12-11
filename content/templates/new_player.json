@@ -1,0 +1,30 @@
+{
+  "placeholders": [
+    "mention",
+    "name",
+    "pos",
+    "height",
+    "jersey",
+    "comp"
+  ],
+  "situations": {
+    "linked": [
+      "{mention} just made **{name}**, a {height} {pos}. Shades of {comp}.",
+      "New player alert: {mention} built **{name}** ({height} {pos}). Shades of {comp}.",
+      "{mention} just dropped **{name}** into the Cheezeyverse. {height} {pos}, shades of {comp}.",
+      "Fresh cheese on the board: **{name}**, a {height} {pos} made by {mention}. Shades of {comp}.",
+      "{mention} has a new kid in the gym. **{name}**, {height} {pos}, wearing #{jersey}. Shades of {comp}."
+    ],
+    "unlinked": [
+      "New player: **{name}**, a {height} {pos}. Shades of {comp}.",
+      "**{name}** just joined the Cheezeyverse. {height} {pos}, shades of {comp}.",
+      "Fresh cheese on the board: **{name}**, a {height} {pos}. Shades of {comp}."
+    ],
+    "linked_plain": [
+      "{mention} just made **{name}**, a {height} {pos}."
+    ],
+    "default": [
+      "New player: **{name}**, a {height} {pos}."
+    ]
+  }
+}

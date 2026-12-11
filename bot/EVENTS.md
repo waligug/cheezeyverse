@@ -72,9 +72,17 @@ Site JSON from `CV_WEB_DATA_DIR` (folder; `CV_WEB_DATA` still works) or `CV_SITE
 `draft.json`. Field names are read loosely: `teams` or `rows` for standings, `categories` for
 leaders, `games` for schedule, `board` for the draft board.
 
-Supabase (PostgREST, service key): `cv2_profiles(id, discord_id)` and
-`cv2_players(id, profile_id, active)`. Fallback file `CV_MAPPING_FILE`:
+Supabase (service key): Discord ids from the auth admin API (`/auth/v1/admin/users`, the Discord
+identity), and `cv2_players(id, profile_id, public_id)` with status pending or active. Fallback file `CV_MAPPING_FILE`:
 `[{"discord_id": "123", "player_id": "p_abcd1234"}]`.
+New players are not engine events. Every `CV_NEW_PLAYER_SECONDS` (default 30) the bot reads
+`cv2_players(id, profile_id, first_name, last_name, jersey, position, height_in, ratings, created_at)`
+and posts each row it has not seen to `CV_CHANNEL_PLAYERS` (default: the draft channel), with the
+creator pinged (Discord id from `/auth/v1/admin/users/<profile_id>`) and "Shades of X": the NBA
+player at the same position whose rating shape is closest (`commissioner/archetypes.py`,
+`site/data/nba-archetypes.json`). Lines come from `content/templates/new_player.json` (situations
+linked, unlinked, linked_plain, default). The first poll marks every existing player as seen and
+posts nothing. State: `new_players` in the state file.
 Site links used: `player.html?id=`, `league.html?league=&view=`, `draft.html`, `tree.html`, `me.html`
 (all in `bot/links.py`).
 

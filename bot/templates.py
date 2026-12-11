@@ -42,6 +42,12 @@ BUILTIN = {
         "highlight": ["{name}, you made the highlight reel."],
     },
     "news": {"default": ["{headline}"]},
+    "new_player": {
+        "linked": ["{mention} just made **{name}**, a {height} {pos}. Shades of {comp}."],
+        "unlinked": ["New player: **{name}**, a {height} {pos}. Shades of {comp}."],
+        "linked_plain": ["{mention} just made **{name}**, a {height} {pos}."],
+        "default": ["New player: **{name}**, a {height} {pos}."],
+    },
     "highlight": {
         "default": ["{text}"],
         "clutch": ["{name} made {play}. {team} beat {opp} {score}."],
