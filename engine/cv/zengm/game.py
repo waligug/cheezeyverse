@@ -67,12 +67,7 @@ class ZenGMGame:
         return out
 
     def teams(self, key):
-        uni = self.hub.uni
-        order = [t["id"] for t in team_rows(self.config.repo).get(key, [])]
-        mine = [t for t in uni["teams"].values() if t["league"] == key]
-        mine.sort(key=lambda t: (order.index(t["id"]) if t["id"] in order else len(order), t["id"]))
-        return [{"id": t["id"], "name": t["name"], "division": t.get("division", 0), "ref": str(n + 1)}
-                for n, t in enumerate(mine)]
+        return league_teams(self.hub, key)
 
     def prepare_save(self, key):
         """A league's world.json must exist before the runner backs it up and marks it, and every team keeps a few
@@ -86,21 +81,7 @@ class ZenGMGame:
             self.close()
 
     def ensure_seats(self, key, wanted=SEATS):
-        uni = self.hub.uni
-        slots = uni.setdefault("slots", {}).setdefault(key, {})
-        taken = {s.get("fid") for seats in uni["slots"].values() for team in seats.values() for s in team}
-        fid = max([SEAT_FID_START - 1, *(f for f in taken if isinstance(f, int) and f >= SEAT_FID_START)]) + 1
-        added = False
-        for t in self.teams(key):
-            seats = slots.setdefault(t["id"], [])
-            while len(seats) < wanted:
-                n = len(seats) + 1
-                seats.append({"fid": fid, "name": f"Open Seat {t['id']}{n}", "first": "Open", "last": f"Seat {t['id']}{n}",
-                              "dob": f"1/{n}/2000", "height": 74, "weight": 185, "claimed_by": None})
-                fid += 1
-                added = True
-        if added:
-            self.hub.save()
+        ensure_seats(self.hub, key, wanted)
 
     def current_world(self, key):
         uni = self.hub.uni
@@ -292,3 +273,34 @@ class ZenGMGame:
         for k in wd.TOTALS:
             if k != "gp":
                 t[k] += line.get(k, 0)
+
+
+
+def league_teams(hub, key):
+    uni = hub.uni
+    order = [t["id"] for t in team_rows(hub.config.repo).get(key, [])]
+    mine = [t for t in uni["teams"].values() if t["league"] == key]
+    mine.sort(key=lambda t: (order.index(t["id"]) if t["id"] in order else len(order), t["id"]))
+    return [{"id": t["id"], "name": t["name"], "division": t.get("division", 0), "ref": str(n + 1)}
+            for n, t in enumerate(mine)]
+
+
+def ensure_seats(hub, key, wanted=SEATS):
+    """Every team in `key` keeps `wanted` reserve seats. Friends are seated from these, so they must exist before
+    pull_friends places anybody - on the very first run they did not, and every new friend bounced."""
+    uni = hub.uni
+    slots = uni.setdefault("slots", {}).setdefault(key, {})
+    taken = {s.get("fid") for seats in uni["slots"].values() for team in seats.values() for s in team}
+    fid = max([SEAT_FID_START - 1, *(f for f in taken if isinstance(f, int) and f >= SEAT_FID_START)]) + 1
+    added = False
+    for t in league_teams(hub, key):
+        seats = slots.setdefault(t["id"], [])
+        while len(seats) < wanted:
+            n = len(seats) + 1
+            seats.append({"fid": fid, "name": f"Open Seat {t['id']}{n}", "first": "Open", "last": f"Seat {t['id']}{n}",
+                          "dob": f"1/{n}/2000", "height": 74, "weight": 185, "claimed_by": None})
+            fid += 1
+            added = True
+    if added:
+        hub.save()
+    return added

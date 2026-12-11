@@ -59,6 +59,9 @@ def pull_friends(hub):
         if deal and want.get("season") == deal["season"] and any(o["team"] == want.get("team") for o in deal["options"]):
             deal["pick"] = want["team"]
     uni["declares"] = sorted(p["id"] for p in friends_of(uni, level="college") if p.get("declare_early"))
+    if getattr(hub.config, "engine", "") == "zengm":
+        from ..zengm.game import ensure_seats  # the prep seats must exist before anyone is seated in one
+        ensure_seats(hub, "prep")
     for friend in place_new_friends(uni):
         alert(hub, f"unplaced:{friend['id']}", friend, "every prep team is out of reserve seats, so "
               f"{friend['name']} is still waiting for a team")
