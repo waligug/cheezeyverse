@@ -24,15 +24,15 @@ const sign = (v) => (v == null ? '-' : (v > 0 ? '+' : '') + v.toFixed(1));
 const head = (title, sub = '') => html`<div class="panel-title"><h2>${title}</h2>${sub ? html`<span class="muted">${sub}</span>` : ''}</div>`;
 
 function rankTable(title, rows, cell, value) {
-  return html`<section class="idx-board"><h3>${title}</h3><table class="data idx-rank"><thead><tr><th>#</th><th class="left">${cell.label}</th>${cell.team ? html`<th class="left">Team</th>` : ''}<th>${value.label}</th></tr></thead>
-    <tbody>${rows.map((r, i) => html`<tr class="${r.friend ? 'mine' : ''}"><td>${i + 1}</td><td class="left">${cell.render(r)}</td>${cell.team ? html`<td class="left">${cell.team(r)}</td>` : ''}<td class="strong">${value.render(r)}</td></tr>`)}</tbody></table></section>`;
+  return html`<section class="idx-board"><h3>${title}</h3><div class="table-wrap x"><table class="data idx-rank"><thead><tr><th>#</th><th class="left">${cell.label}</th>${cell.team ? html`<th class="left">Team</th>` : ''}<th>${value.label}</th></tr></thead>
+    <tbody>${rows.map((r, i) => html`<tr class="${r.friend ? 'mine' : ''}"><td>${i + 1}</td><td class="left">${cell.render(r)}</td>${cell.team ? html`<td class="left">${cell.team(r)}</td>` : ''}<td class="strong">${value.render(r)}</td></tr>`)}</tbody></table></div></section>`;
 }
 
 function standingsTable(rows, teams, marks) {
   const top = rows[0];
   const gb = (r) => ((top.w - r.w) + (r.l - top.l)) / 2;
   const cols = ['W', 'L', 'Pct', 'GB', 'Home', 'Road', 'PF', 'PA', 'Diff', 'Strk', 'L10'];
-  return html`<div class="table-wrap"><table class="data idx-stand"><thead><tr><th>${marks ? 'Seed' : 'Team'}</th>${cols.map((c) => html`<th>${c}</th>`)}</tr></thead>
+  return html`<div class="table-wrap x"><table class="data idx-stand"><thead><tr><th>${marks ? 'Seed' : 'Team'}</th>${cols.map((c) => html`<th>${c}</th>`)}</tr></thead>
     <tbody>${rows.map((r, i) => html`<tr class="${marks && i + 1 === PLAYOFF_TEAMS ? 'cutline' : ''}"><td class="strong">${marks ? html`<span class="br-seed">${i + 1}</span> ` : ''}${teamCell(teams, r.team)}</td>
       <td>${r.w}</td><td>${r.l}</td><td>${pct(r.pct)}</td><td>${gb(r) ? gb(r).toFixed(1) : '-'}</td><td>${r.home}</td><td>${r.road}</td>
       <td>${oneDecimal(r.ppg)}</td><td>${oneDecimal(r.opp_ppg)}</td><td>${sign(r.ppg - r.opp_ppg)}</td><td>${r.streak}</td><td>${r.last10}</td></tr>`)}</tbody></table></div>`;
@@ -64,7 +64,7 @@ function scheduleView(host, schedule, league, teams) {
     const won = g.status === 'final' && g[s + '_score'] > g[(s === 'home' ? 'away' : 'home') + '_score'];
     return won ? html`<b>${teamLink(teams, g[s])}</b>` : teamLink(teams, g[s]);
   };
-  mount(host, html`<section class="panel flush">${head('Schedule', 'Tap a score for the box score')}<div class="table-wrap"><table class="data idx-sched">
+  mount(host, html`<section class="panel flush">${head('Schedule', 'Tap a score for the box score')}<div class="table-wrap x"><table class="data idx-sched">
     <thead><tr><th>Day</th><th class="left">Away</th><th>Score</th><th class="left">Home</th></tr></thead>
     <tbody>${days.map((d) => games.filter((g) => g.day === d).map((g, i) => html`<tr class="${i === 0 ? 'day-start' : ''}">
       <td>${i === 0 ? html`<b>${d}</b>` : ''}</td><td class="left">${side(g, 'away')}</td><td>${score(g)}</td><td class="left">${side(g, 'home')}</td></tr>`))}</tbody></table></div></section>`);
@@ -248,6 +248,8 @@ runPage(app, async () => {
     if (!ready) return;
     setParams({ league: current.league, view: current.view === 'standings' ? '' : current.view });
     drawMenu();
+    const on = menu.querySelector('[aria-current]');
+    if (on && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = on.offsetLeft - (menu.clientWidth - on.offsetWidth) / 2;
     mount(view, html`<div class="loading">Loading...</div>`);
     const v = current.view;
     const data = await getJson('leagues/' + current.league + '/' + FILES[v] + '.json').catch(() => null);

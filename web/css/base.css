@@ -212,3 +212,5 @@ html[data-auth="out"] .head-me { display: none !important; }
 @media (min-width: 1240px) and (max-width: 1359px) {
   .search-btn kbd { display: none !important; }
 }
+html[data-player="yes"] .head-join { display: none !important; }
+html[data-auth="in"]:not([data-player="yes"]) .head-me { display: none !important; }

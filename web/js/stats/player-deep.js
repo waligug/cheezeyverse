@@ -182,7 +182,7 @@ function wireLog(body, player, games, teams) {
   const draw = () => {
     const value = stat.key === 'gmsc' ? gameScore : (g) => g[stat.key] || 0;
     gameChart(chartBox, {
-      games: labeled, value, avg: rolling(labeled.map(value)), label: stat.long + ' by game, with 5 game average',
+      games: labeled, value, avg: rolling(labeled.map(value)), label: stat.long + ' by game, with 5 game average', name: stat.label,
       format: stat.key === 'gmsc' ? (v) => v.toFixed(0) : (v) => String(Math.round(v)),
       high: (g) => stat.key !== 'gmsc' && isHigh(player, g, stat.key),
     });
