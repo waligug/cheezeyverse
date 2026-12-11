@@ -9,36 +9,85 @@ import { LEVELS, height, oneDecimal, pct, playerLink, teamAbbr, teamCell, teamLi
 const app = document.getElementById('app');
 initShell('stats.html');
 
-const VIEWS = [
-  { id: 'players', label: 'Player stats', sub: 'Every player, every column, sortable', file: 'stats' },
-  { id: 'teams', label: 'Team stats', sub: 'Offense, defense and shooting by team', file: 'leaders' },
-  { id: 'playoffs', label: 'Playoff bracket', sub: 'Every round and series', file: 'champions' },
-  { id: 'awards', label: 'Awards', sub: 'MVP, all-league teams, contests, player of the week', file: 'awards' },
-  { id: 'champions', label: 'Champions', sub: 'Every title and finals MVP', file: 'champions' },
-  { id: 'rosters', label: 'Rosters', sub: 'Every team, every player', file: 'rosters' },
-  { id: 'moves', label: 'Transactions', sub: 'Signings, cuts and trades', file: 'transactions' },
+const MENU = [
+  ['standings', 'Standings'], ['pstand', 'Playoff standings'], ['schedule', 'Schedule'], ['leaders', 'Leaders'],
+  ['players', 'Player stats'], ['teams', 'Teams'], ['moves', 'Transactions'], ['draft', 'Draft'],
+  ['weekly', 'Awards'], ['awards', 'Season awards'], ['playoffs', 'Playoffs'], ['champs', 'Champs'], ['rosters', 'Rosters'],
 ];
-const LINKS = [
-  { label: 'Standings', sub: 'Full table with home, road and last 10', href: (lg) => 'leagues.html?league=' + lg + '&tab=standings' },
-  { label: 'Schedule & box scores', sub: 'Every game, tap a score for the box', href: (lg) => 'leagues.html?league=' + lg + '&tab=schedule' },
-  { label: 'Leaders', sub: 'Quick look at the top 10', href: (lg) => 'leagues.html?league=' + lg + '&tab=leaders' },
-  { label: 'Draft', sub: 'Big board and draft results', href: () => 'draft.html' },
-  { label: 'Records', sub: 'All-time leaders and Hall of Fame', href: () => 'records.html' },
-];
+const PLAYOFF_TEAMS = 8;
+const TOP = 25;
 
 const empty = (text) => html`<div class="panel empty">${text}</div>`;
 const per = (v, gp) => (gp ? v / gp : 0);
 const rate = (a, b) => (b ? a / b : null);
+const sign = (v) => (v == null ? '-' : (v > 0 ? '+' : '') + v.toFixed(1));
+const head = (title, sub = '') => html`<div class="panel-title"><h2>${title}</h2>${sub ? html`<span class="muted">${sub}</span>` : ''}</div>`;
 
-function indexView(host, league) {
-  const inner = (label, sub) => html`<b>${label}</b><small>${sub}</small>`;
-  mount(host, html`<section class="panel"><div class="panel-title"><h2>${LEVELS[league]} index</h2></div>
-    <div class="idx-tiles">${VIEWS.map((v) => html`<button type="button" class="idx-tile" data-view="${v.id}">${inner(v.label, v.sub)}</button>`)}
-    ${LINKS.map((l) => html`<a class="idx-tile ext" href="${l.href(league)}">${inner(l.label, l.sub)}</a>`)}</div></section>`);
-  host.querySelector('.idx-tiles').onclick = (e) => {
-    const b = e.target.closest('[data-view]');
-    if (b) document.getElementById('tab-view-' + b.dataset.view).click();
+function rankTable(title, rows, cell, value) {
+  return html`<section class="idx-board"><h3>${title}</h3><table class="data idx-rank"><thead><tr><th>#</th><th class="left">${cell.label}</th>${cell.team ? html`<th class="left">Team</th>` : ''}<th>${value.label}</th></tr></thead>
+    <tbody>${rows.map((r, i) => html`<tr class="${r.friend ? 'mine' : ''}"><td>${i + 1}</td><td class="left">${cell.render(r)}</td>${cell.team ? html`<td class="left">${cell.team(r)}</td>` : ''}<td class="strong">${value.render(r)}</td></tr>`)}</tbody></table></section>`;
+}
+
+function standingsTable(rows, teams, marks) {
+  const top = rows[0];
+  const gb = (r) => ((top.w - r.w) + (r.l - top.l)) / 2;
+  const cols = ['W', 'L', 'Pct', 'GB', 'Home', 'Road', 'PF', 'PA', 'Diff', 'Strk', 'L10'];
+  return html`<div class="table-wrap"><table class="data idx-stand"><thead><tr><th>${marks ? 'Seed' : 'Team'}</th>${cols.map((c) => html`<th>${c}</th>`)}</tr></thead>
+    <tbody>${rows.map((r, i) => html`<tr class="${marks && i + 1 === PLAYOFF_TEAMS ? 'cutline' : ''}"><td class="strong">${marks ? html`<span class="br-seed">${i + 1}</span> ` : ''}${teamCell(teams, r.team)}</td>
+      <td>${r.w}</td><td>${r.l}</td><td>${pct(r.pct)}</td><td>${gb(r) ? gb(r).toFixed(1) : '-'}</td><td>${r.home}</td><td>${r.road}</td>
+      <td>${oneDecimal(r.ppg)}</td><td>${oneDecimal(r.opp_ppg)}</td><td>${sign(r.ppg - r.opp_ppg)}</td><td>${r.streak}</td><td>${r.last10}</td></tr>`)}</tbody></table></div>`;
+}
+
+function standingsView(host, standings, teams) {
+  const rows = standings?.teams || [];
+  if (!rows.length) return mount(host, empty('Standings show up after the first night of games.'));
+  const divs = [...new Set(rows.map((r) => r.division))].sort();
+  mount(host, html`<section class="panel">${head('Standings', 'Season ' + standings.season)}
+    ${divs.map((d) => html`<h3 class="idx-sub">Division ${d}</h3>${standingsTable(rows.filter((r) => r.division === d), teams)}`)}</section>`);
+}
+
+function playoffStandingsView(host, standings, teams) {
+  const rows = [...(standings?.teams || [])].sort((a, b) => b.pct - a.pct || (b.ppg - b.opp_ppg) - (a.ppg - a.opp_ppg));
+  if (!rows.length) return mount(host, empty('The playoff race starts after the first night of games.'));
+  const locked = standings.playoff_teams?.length;
+  mount(host, html`<section class="panel">${head('Playoff standings', locked ? 'Final seeds' : 'If the season ended today')}
+    <p class="muted idx-note">Top ${PLAYOFF_TEAMS} make the playoffs.</p>${standingsTable(rows, teams, true)}</section>`);
+}
+
+function scheduleView(host, schedule, league, teams) {
+  const games = schedule?.games || [];
+  if (!games.length) return mount(host, empty('No games on the schedule yet.'));
+  const days = [...new Set(games.map((g) => g.day))].sort((a, b) => a - b);
+  const score = (g) => (g.status !== 'final' ? '' : g.has_box
+    ? html`<a href="leagues.html?league=${league}&game=${g.id}">${g.away_score}-${g.home_score}</a>` : g.away_score + '-' + g.home_score);
+  const side = (g, s) => {
+    const won = g.status === 'final' && g[s + '_score'] > g[(s === 'home' ? 'away' : 'home') + '_score'];
+    return won ? html`<b>${teamLink(teams, g[s])}</b>` : teamLink(teams, g[s]);
   };
+  mount(host, html`<section class="panel flush">${head('Schedule', 'Tap a score for the box score')}<div class="table-wrap"><table class="data idx-sched">
+    <thead><tr><th>Day</th><th class="left">Away</th><th>Score</th><th class="left">Home</th></tr></thead>
+    <tbody>${days.map((d) => games.filter((g) => g.day === d).map((g, i) => html`<tr class="${i === 0 ? 'day-start' : ''}">
+      <td>${i === 0 ? html`<b>${d}</b>` : ''}</td><td class="left">${side(g, 'away')}</td><td>${score(g)}</td><td class="left">${side(g, 'home')}</td></tr>`))}</tbody></table></div></section>`);
+}
+
+const LEADER_CATS = [
+  ['min', 'Minutes'], ['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['stl', 'Steals'], ['blk', 'Blocks'],
+  ['tov', 'Turnovers'], ['tpm', '3-pointers made'], ['oreb', 'Offensive rebounds'],
+  ['fg', 'FG%', 'fgm', 'fga', 3], ['tp', '3P%', 'tpm', 'tpa', 1], ['ft', 'FT%', 'ftm', 'fta', 1.5], ['ts', 'True shooting %', null, 'fga', 3],
+];
+
+function leadersView(host, stats, teams) {
+  if (!stats?.rows?.length) return mount(host, empty('Leaders show up after the first night of games.'));
+  const players = decode(stats);
+  const minGames = Math.max(1, Math.ceil((stats.team_games || 0) * 0.5));
+  const boards = LEADER_CATS.map(([key, label, made, att, perGame]) => {
+    const pool = players.filter((p) => p.gp >= minGames && (!att || p[att] >= perGame * p.gp));
+    const value = (p) => (key === 'ts' ? trueShooting(p) : made ? rate(p[made], p[att]) : per(p[key], p.gp));
+    const rows = pool.map((p) => ({ ...p, v: value(p) })).filter((p) => p.v != null).sort((a, b) => b.v - a.v).slice(0, TOP);
+    return rankTable(label, rows, { label: 'Player', render: (r) => playerLink(r.id, r.name), team: (r) => teamAbbr(teams, r.team) },
+      { label: att ? 'Pct' : 'Avg', render: (r) => (att ? pct(r.v) : oneDecimal(r.v)) });
+  });
+  mount(host, html`<section class="panel">${head('League leaders', 'Top ' + TOP + ', at least ' + minGames + ' games')}<div class="idx-boards">${boards}</div></section>`);
 }
 
 function playersView(host, stats, teams) {
@@ -78,40 +127,45 @@ function playersView(host, stats, teams) {
   draw('pg');
 }
 
-const TEAM_COLS = { Points: 'pts', 'Points Allowed': 'opp', Rebounds: 'reb', Assists: 'ast', Steals: 'stl', Blocks: 'blk', Turnovers: 'tov', 'FG%': 'fg', '3P%': 'tp', 'FT%': 'ft' };
+function teamsView(host, leaders, teams) {
+  const cats = leaders?.team_categories || [];
+  if (!cats.length) return mount(host, empty('Team stats show up after the first night of games.'));
+  const rateCat = (c) => /%/.test(c.label);
+  mount(host, html`<section class="panel">${head('Team stat leaders', 'Per game')}<div class="idx-boards">${cats.map((c) => rankTable(c.label, c.rows,
+    { label: 'Team', render: (r) => teamCell(teams, r.team) },
+    { label: rateCat(c) ? 'Pct' : 'Avg', render: (r) => (rateCat(c) && r.value <= 1 ? pct(r.value) : oneDecimal(r.value)) }))}</div></section>`);
+}
 
-function teamsView(host, leaders, standings, teams) {
-  const byTeam = {};
-  for (const t of standings?.teams || []) byTeam[t.team] = { team: t.team, w: t.w, l: t.l, pct: t.pct, diff: t.ppg - t.opp_ppg };
-  for (const cat of leaders?.team_categories || []) {
-    const key = TEAM_COLS[cat.label];
-    if (key) for (const r of cat.rows) (byTeam[r.team] ||= { team: r.team })[key] = r.value;
-  }
-  const rows = Object.values(byTeam);
-  if (!rows.length) return mount(host, empty('Team stats show up after the first night of games.'));
-  const n = (key, label, extra = false) => ({ key, label, extra, render: (r) => (r[key] == null ? '-' : oneDecimal(r[key])) });
-  const p = (key, label) => ({ key, label, extra: true, render: (r) => (r[key] == null ? '-' : r[key] > 1 ? oneDecimal(r[key]) : pct(r[key])) });
-  mount(host, html`<section class="panel flush"><div class="panel-title"><h2>Team stats</h2><span class="muted">Per game</span></div><div id="ts"></div></section>`);
-  createTable(host.querySelector('#ts'), {
-    caption: 'Team stats', rows, sortKey: 'pct',
+function movesView(host, data, teams) {
+  const rows = data?.transactions || [];
+  if (!rows.length) return mount(host, empty('No moves yet this season.'));
+  mount(host, html`<section class="panel flush">${head('Transactions', 'Season ' + data.season)}<div id="tx"></div></section>`);
+  createTable(host.querySelector('#tx'), {
+    caption: 'Transactions', rows, sortKey: 'date',
     columns: [
-      { key: 'team', label: 'Team', render: (r) => teamCell(teams, r.team), sortValue: (r) => teamName(teams, r.team), strong: true },
-      { key: 'w', label: 'W' }, { key: 'l', label: 'L' }, { key: 'pct', label: 'PCT', render: (r) => (r.pct == null ? '-' : pct(r.pct)), extra: true },
-      n('pts', 'Pts'), n('opp', 'Opp'),
-      { key: 'diff', label: 'Diff', render: (r) => (r.diff == null ? '-' : (r.diff > 0 ? '+' : '') + r.diff.toFixed(1)) },
-      n('reb', 'Reb', true), n('ast', 'Ast', true), n('stl', 'Stl', true), n('blk', 'Blk', true), n('tov', 'TO', true),
-      p('fg', 'FG%'), p('tp', '3P%'), p('ft', 'FT%'),
+      { key: 'date', label: 'Date', strong: true },
+      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
+      { key: 'kind', label: 'Move', left: true },
+      { key: 'text', label: 'Details', left: true, sortable: false },
     ],
   });
 }
 
-function playoffsView(host, champs, teams) {
-  const po = champs?.playoffs;
-  if (!po?.rounds?.length) return mount(host, empty('The bracket fills in when the playoffs start.'));
-  const side = (s, won) => html`<div class="br-side ${won ? 'won' : ''}"><span class="br-seed">${s.seed ?? ''}</span>${teamCell(teams, s.team)}<b class="num">${s.wins}</b></div>`;
-  mount(host, html`<section class="panel"><div class="panel-title"><h2>${po.season} playoffs</h2></div>
-    <div class="bracket">${po.rounds.map((r) => html`<div class="br-round"><p class="caption">${r.name}</p>
-      ${r.series.map((s) => html`<div class="br-series">${side(s.a, s.a.wins > s.b.wins)}${side(s.b, s.b.wins > s.a.wins)}</div>`)}</div>`)}</div></section>`);
+function weeklyView(host, awards, teams) {
+  const rows = (awards?.weekly || []).flatMap((w) => w.rows);
+  if (!rows.length) return mount(host, empty('Player of the week starts after the first week of games.'));
+  mount(host, html`<section class="panel flush">${head('Player of the week', 'Season ' + awards.season)}<div id="potw"></div></section>`);
+  createTable(host.querySelector('#potw'), {
+    caption: 'Player of the week', rows, sortKey: 'date',
+    columns: [
+      { key: 'date', label: 'Week of', strong: true },
+      { key: 'name', label: 'Player', left: true, render: (r) => playerLink(r.player_id, r.name) },
+      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
+      { key: 'ppg', label: 'Pts', render: (r) => oneDecimal(r.ppg) }, { key: 'rpg', label: 'Reb', render: (r) => oneDecimal(r.rpg) },
+      { key: 'apg', label: 'Ast', render: (r) => oneDecimal(r.apg) },
+      { key: 'spg', label: 'Stl', extra: true, render: (r) => oneDecimal(r.spg) }, { key: 'bpg', label: 'Blk', extra: true, render: (r) => oneDecimal(r.bpg) },
+    ],
+  });
 }
 
 const AWARD_GROUPS = [['major', 'Season awards'], ['all_league', 'All-League'], ['all_defense', 'All-Defense'], ['all_rookie', 'All-Rookie'], ['contest', 'All-Star contests']];
@@ -119,8 +173,7 @@ const TIERS = ['First team', 'Second team', 'Third team'];
 
 function awardsView(host, awards, teams) {
   const list = awards?.season_awards || [];
-  const weekly = (awards?.weekly || []).flatMap((w) => w.rows);
-  if (!list.length && !weekly.length) return mount(host, empty('Awards are handed out at the end of the season. Player of the week starts after week one.'));
+  if (!list.length) return mount(host, empty('Season awards are handed out when the regular season ends.'));
   const who = (a) => html`${playerLink(a.player_id, a.name)} <span class="muted">${a.pos || ''}</span> ${teamAbbr(teams, a.team)}`;
   const group = ([key, title]) => {
     const rows = list.filter((a) => a.group === key);
@@ -130,27 +183,22 @@ function awardsView(host, awards, teams) {
       ${tiers.map((t) => html`${t == null ? '' : html`<p class="caption">${TIERS[t - 1] || 'Team ' + t}</p>`}
       <ul class="aw-list">${rows.filter((a) => t == null || a.tier === t).map((a) => html`<li>${t == null ? html`<span class="aw-name">${a.award}</span>` : ''}<span>${who(a)}</span></li>`)}</ul>`)}</section>`;
   };
-  mount(host, html`<div class="grid two">${AWARD_GROUPS.map(group)}</div>
-    ${weekly.length ? html`<section class="panel flush"><div class="panel-title"><h3>Player of the week</h3></div><div id="potw"></div></section>` : ''}`);
-  if (weekly.length) {
-    createTable(host.querySelector('#potw'), {
-      caption: 'Player of the week', rows: weekly, sortKey: 'date',
-      columns: [
-        { key: 'date', label: 'Week of', strong: true },
-        { key: 'name', label: 'Player', left: true, render: (r) => playerLink(r.player_id, r.name) },
-        { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
-        { key: 'ppg', label: 'Pts', render: (r) => oneDecimal(r.ppg) }, { key: 'rpg', label: 'Reb', render: (r) => oneDecimal(r.rpg) },
-        { key: 'apg', label: 'Ast', render: (r) => oneDecimal(r.apg) },
-        { key: 'spg', label: 'Stl', extra: true, render: (r) => oneDecimal(r.spg) }, { key: 'bpg', label: 'Blk', extra: true, render: (r) => oneDecimal(r.bpg) },
-      ],
-    });
-  }
+  mount(host, html`<div class="grid two">${AWARD_GROUPS.map(group)}</div>`);
 }
 
-function championsView(host, champs, teams) {
+function playoffsView(host, champs, teams) {
+  const po = champs?.playoffs;
+  if (!po?.rounds?.length) return mount(host, empty('The bracket fills in when the playoffs start.'));
+  const side = (s, won) => html`<div class="br-side ${won ? 'won' : ''}"><span class="br-seed">${s.seed ?? ''}</span>${teamCell(teams, s.team)}<b class="num">${s.wins}</b></div>`;
+  mount(host, html`<section class="panel">${head(po.season + ' playoffs')}
+    <div class="bracket">${po.rounds.map((r) => html`<div class="br-round"><p class="caption">${r.name}</p>
+      ${r.series.map((s) => html`<div class="br-series">${side(s.a, s.a.wins > s.b.wins)}${side(s.b, s.b.wins > s.a.wins)}</div>`)}</div>`)}</div></section>`);
+}
+
+function champsView(host, champs, teams) {
   const rows = champs?.champions || [];
   if (!rows.length) return mount(host, empty('No champions yet. The first banner goes up at the end of season one.'));
-  mount(host, html`<section class="panel flush"><div class="panel-title"><h2>Champions</h2></div><div id="ch"></div></section>`);
+  mount(host, html`<section class="panel flush">${head('Past champs')}<div id="ch"></div></section>`);
   createTable(host.querySelector('#ch'), {
     caption: 'Champions', rows, sortKey: 'season',
     columns: [
@@ -180,51 +228,47 @@ function rostersView(host, rosters, teams) {
   }));
 }
 
-function movesView(host, data, teams) {
-  const rows = data?.transactions || [];
-  if (!rows.length) return mount(host, empty('No moves yet this season.'));
-  mount(host, html`<section class="panel flush"><div class="panel-title"><h2>Transactions</h2><span class="muted">${data.season}</span></div><div id="tx"></div></section>`);
-  createTable(host.querySelector('#tx'), {
-    caption: 'Transactions', rows, sortKey: 'date',
-    columns: [
-      { key: 'date', label: 'Date', strong: true },
-      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
-      { key: 'kind', label: 'Move', left: true },
-      { key: 'text', label: 'Details', left: true, sortable: false },
-    ],
-  });
-}
+const FILES = { standings: 'standings', pstand: 'standings', schedule: 'schedule', leaders: 'stats', players: 'stats', teams: 'leaders',
+  moves: 'transactions', weekly: 'awards', awards: 'awards', playoffs: 'champions', champs: 'champions', rosters: 'rosters' };
 
 runPage(app, async () => {
   const { universe, teams } = await loadUniverse();
   const keys = universe.leagues.map((l) => l.key);
-  const current = { league: keys.includes(param('league')) ? param('league') : keys[0], view: VIEWS.some((v) => v.id === param('view')) ? param('view') : 'index' };
-  mount(app, html`<div class="page-head"><h1>Stat index</h1><p>Every table for every league, season ${universe.season}.</p></div>
-    <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
+  const current = { league: keys.includes(param('league')) ? param('league') : keys[0], view: FILES[param('view')] ? param('view') : 'standings' };
+  mount(app, html`<div class="page-head"><h1>Stat index</h1><p>Season ${universe.season}, day ${universe.day}.</p></div>
+    <div class="page-tabs"><div id="league-tabs"></div></div><nav class="idx-menu" id="idx-menu" aria-label="Stat index"></nav>
+    <div id="view" aria-live="polite"></div>`);
   const view = document.getElementById('view');
+  const menu = document.getElementById('idx-menu');
+  const link = (id) => (id === 'draft' ? 'draft.html' : 'stats.html?league=' + current.league + '&view=' + id);
+  const drawMenu = () => mount(menu, MENU.map(([id, label]) => html`<a href="${link(id)}" data-view="${id === 'draft' ? '' : id}" ${id === current.view ? html`aria-current="page"` : ''}>${label}</a>`));
   let ready = false;
-  const load = (name) => getJson('leagues/' + current.league + '/' + name + '.json').catch(() => null);
 
   const show = async () => {
     if (!ready) return;
-    setParams({ league: current.league, view: current.view === 'index' ? '' : current.view });
-    if (current.view === 'index') return indexView(view, current.league);
+    setParams({ league: current.league, view: current.view === 'standings' ? '' : current.view });
+    drawMenu();
     mount(view, html`<div class="loading">Loading...</div>`);
     const v = current.view;
-    const data = await load(VIEWS.find((x) => x.id === v).file);
-    if (v === 'players') playersView(view, data, teams);
-    else if (v === 'teams') teamsView(view, data, await load('standings'), teams);
-    else if (v === 'playoffs') playoffsView(view, data, teams);
-    else if (v === 'awards') awardsView(view, data, teams);
-    else if (v === 'champions') championsView(view, data, teams);
-    else if (v === 'rosters') rostersView(view, data, teams);
-    else movesView(view, data, teams);
+    const data = await getJson('leagues/' + current.league + '/' + FILES[v] + '.json').catch(() => null);
+    ({
+      standings: () => standingsView(view, data, teams), pstand: () => playoffStandingsView(view, data, teams),
+      schedule: () => scheduleView(view, data, current.league, teams), leaders: () => leadersView(view, data, teams),
+      players: () => playersView(view, data, teams), teams: () => teamsView(view, data, teams), moves: () => movesView(view, data, teams),
+      weekly: () => weeklyView(view, data, teams), awards: () => awardsView(view, data, teams), playoffs: () => playoffsView(view, data, teams),
+      champs: () => champsView(view, data, teams), rosters: () => rostersView(view, data, teams),
+    })[v]();
   };
 
-  const viewTabs = [{ id: 'index', label: 'Index' }, ...VIEWS.map((v) => ({ id: v.id, label: v.label }))];
+  menu.onclick = (e) => {
+    const a = e.target.closest('a[data-view]');
+    if (!a || !a.dataset.view || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    current.view = a.dataset.view;
+    show();
+  };
   const leagueTabs = universe.leagues.map((l) => ({ id: l.key, label: LEVELS[l.key], className: 'lv-' + l.key }));
   renderTabs(document.getElementById('league-tabs'), leagueTabs, current.league, (id) => { current.league = id; show(); }, { label: 'League', panelId: 'view' });
-  renderTabs(document.getElementById('view-tabs'), viewTabs, current.view, (id) => { current.view = id; show(); }, { label: 'Table', panelId: 'view', className: 'sub' });
   ready = true;
   show();
 }, { empty: 'The stat index fills in after the first night of games.' });
