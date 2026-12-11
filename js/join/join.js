@@ -11,7 +11,7 @@ const root = document.getElementById('join');
 const $ = (sel) => root.querySelector(sel);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-import('../lib/shell.js?v=09d1ba01fd').then((m) => m.initShell?.('join.html')).catch(() => {});
+import('../lib/shell.js?v=50f97f476d').then((m) => m.initShell?.('join.html')).catch(() => {});
 
 function freshState() {
   return {

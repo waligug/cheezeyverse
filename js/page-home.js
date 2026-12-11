@@ -1,6 +1,6 @@
 import { getJson, hasUniverse, loadUniverse } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell, openSearch } from './lib/shell.js?v=09d1ba01fd';
+import { initShell, openSearch } from './lib/shell.js?v=50f97f476d';
 import { startCountdown } from './lib/countdown.js?v=003059c6aa';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark, teamLink } from './lib/format.js?v=33de6c4aba';

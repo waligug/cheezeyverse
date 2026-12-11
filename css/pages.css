@@ -492,3 +492,23 @@ a.pl-team::after { content: ""; position: absolute; inset: -6px -2px; }
 .journey li:has(.tlink:hover) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lv) 60%, white); }
 .pl-path .tlink { color: var(--ink); }
 .deal-tbl tr.now td { font-weight: 800; background: rgba(232,151,26,.12); }
+
+.idx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-3); }
+.idx-tile { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--pane-edge); border-radius: var(--r-md); background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(226,242,255,.85)); box-shadow: inset 0 1px 0 #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.idx-tile b { color: var(--head); font-size: 1rem; }
+.idx-tile small { color: var(--ink-3); font-size: .82rem; font-weight: 600; }
+.idx-tile:hover { text-decoration: none; color: var(--ink); background: var(--sel); border-color: var(--sel-edge); }
+.idx-tile:focus-visible { outline: 2px solid #f2b705; }
+.idx-tile.ext b::after { content: " \203A"; color: var(--sky-4); }
+.bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--s-4); overflow-x: auto; padding-bottom: 4px; }
+.br-round { display: flex; flex-direction: column; justify-content: space-around; gap: var(--s-3); }
+.br-series { border: 1px solid var(--pane-edge); border-radius: var(--r-md); background: rgba(255,255,255,.85); overflow: hidden; }
+.br-side { display: flex; align-items: center; gap: 6px; padding: 6px 10px; min-height: 36px; }
+.br-side + .br-side { border-top: 1px solid var(--hair); }
+.br-side b { margin-left: auto; }
+.br-side.won { background: var(--sel); font-weight: 800; }
+.br-seed { width: 1.4em; color: var(--ink-3); font-size: .8rem; font-weight: 800; text-align: right; }
+.aw-list { list-style: none; margin: 0 0 var(--s-3); padding: 0; }
+.aw-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--hair); }
+.aw-list li:first-child { border-top: 0; }
+.aw-name { font-weight: 800; color: var(--head); }

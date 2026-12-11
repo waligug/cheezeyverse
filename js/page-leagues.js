@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=09d1ba01fd';
+import { initShell } from './lib/shell.js?v=50f97f476d';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { createTable } from './lib/table.js?v=3dd900454b';
 import { leadersBoard } from './stats/leaders.js?v=3b17cdfd1b';
@@ -118,7 +118,7 @@ runPage(app, async () => {
   const league = keys.includes(param('league')) ? param('league') : keys[0];
   if (param('game')) return boxView(param('game'), league, teams);
 
-  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}.</p></div>
+  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}. <a href="stats.html">Full stat index</a></p></div>
     <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
   const view = document.getElementById('view');
   let current = { league, tab: ['standings', 'schedule', 'leaders'].includes(param('tab')) ? param('tab') : 'standings' };

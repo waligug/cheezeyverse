@@ -1,5 +1,5 @@
 import { html, mount, errorMessage, loadingMessage } from '../lib/dom.js?v=fe694eb2db';
-import { initShell } from '../lib/shell.js?v=09d1ba01fd';
+import { initShell } from '../lib/shell.js?v=50f97f476d';
 import { getJson, loadUniverse } from '../lib/data.js?v=852d1f1cae';
 import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
 import { rpc, signIn } from '../lib/supabase.js?v=ecf5a7fe9a';
