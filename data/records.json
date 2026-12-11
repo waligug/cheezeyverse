@@ -3,35 +3,340 @@
   {
    "key": "pts",
    "label": "Career points",
-   "rows": []
+   "rows": [
+    {
+     "name": "Chuma Okonkwo",
+     "player_id": "p_b8ceb68e",
+     "value": 183,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Parker Cooper",
+     "player_id": "p_bcb59a4d",
+     "value": 167,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Zachary Martin",
+     "player_id": "p_b7c72442",
+     "value": 165,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Francisco Lopez",
+     "player_id": "p_373e4857",
+     "value": 144,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Quentin Stewart",
+     "player_id": "p_580e5274",
+     "value": 133,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Jerome Gibson",
+     "player_id": "p_f2f5b6d4",
+     "value": 130,
+     "span": "2019-2026"
+    },
+    {
+     "name": "Devin Powell",
+     "player_id": "p_ce7be63b",
+     "value": 127,
+     "span": "2017-2026"
+    },
+    {
+     "name": "Matisse Brown",
+     "player_id": "p_ac41797d",
+     "value": 124,
+     "span": "2023-2026"
+    },
+    {
+     "name": "Nolan Jenkins",
+     "player_id": "p_45c0b1fe",
+     "value": 123,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Ryan Payne",
+     "player_id": "p_3313bfc7",
+     "value": 123,
+     "span": "2018-2026"
+    }
+   ]
   },
   {
    "key": "reb",
    "label": "Career rebounds",
-   "rows": []
+   "rows": [
+    {
+     "name": "Ben Turner",
+     "player_id": "p_3f252550",
+     "value": 69,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Antoine Mack",
+     "player_id": "p_1cc51c45",
+     "value": 59,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Ethan Wilson",
+     "player_id": "p_83e147e9",
+     "value": 58,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Trey Jordan",
+     "player_id": "p_08768d4d",
+     "value": 58,
+     "span": "2015-2026"
+    },
+    {
+     "name": "Tyrese Reynolds",
+     "player_id": "p_e18b15c7",
+     "value": 57,
+     "span": "2024-2026"
+    },
+    {
+     "name": "Jonas Paulauskas",
+     "player_id": "p_267db6fa",
+     "value": 56,
+     "span": "2018-2026"
+    },
+    {
+     "name": "Parker Cooper",
+     "player_id": "p_bcb59a4d",
+     "value": 52,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Ryan Graves",
+     "player_id": "p_7425f827",
+     "value": 52,
+     "span": "2026-2026"
+    },
+    {
+     "name": "Kosuke Watanabe",
+     "player_id": "p_ffeb32dd",
+     "value": 50,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Omari Graham",
+     "player_id": "p_c9438792",
+     "value": 48,
+     "span": "2020-2026"
+    }
+   ]
   },
   {
    "key": "ast",
    "label": "Career assists",
-   "rows": []
+   "rows": [
+    {
+     "name": "Anderson Nascimento",
+     "player_id": "p_23f7c475",
+     "value": 59,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Jerome Gibson",
+     "player_id": "p_f2f5b6d4",
+     "value": 59,
+     "span": "2019-2026"
+    },
+    {
+     "name": "Desmond Allen",
+     "player_id": "p_4327bdc8",
+     "value": 58,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Ryan Payne",
+     "player_id": "p_3313bfc7",
+     "value": 57,
+     "span": "2018-2026"
+    },
+    {
+     "name": "Cedric Jackson",
+     "player_id": "p_8b449823",
+     "value": 53,
+     "span": "2019-2026"
+    },
+    {
+     "name": "Jayden Kennedy",
+     "player_id": "p_585d6a09",
+     "value": 52,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Cody Hudson",
+     "player_id": "p_0172d501",
+     "value": 51,
+     "span": "2019-2026"
+    },
+    {
+     "name": "Zachary Martin",
+     "player_id": "p_b7c72442",
+     "value": 47,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Landon Nelson",
+     "player_id": "p_436de7ed",
+     "value": 44,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Francisco Lopez",
+     "player_id": "p_373e4857",
+     "value": 43,
+     "span": "2021-2026"
+    }
+   ]
   },
   {
    "key": "stl",
    "label": "Career steals",
-   "rows": []
+   "rows": [
+    {
+     "name": "Omari Graham",
+     "player_id": "p_c9438792",
+     "value": 13,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Thon Akol",
+     "player_id": "p_a0e5bf8c",
+     "value": 11,
+     "span": "2013-2026"
+    },
+    {
+     "name": "Udoka Okafor",
+     "player_id": "p_9a6b08f0",
+     "value": 11,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Brayden Davis",
+     "player_id": "p_efa7d78d",
+     "value": 10,
+     "span": "2025-2026"
+    },
+    {
+     "name": "Matisse Brown",
+     "player_id": "p_ac41797d",
+     "value": 10,
+     "span": "2023-2026"
+    },
+    {
+     "name": "Zachary Martin",
+     "player_id": "p_b7c72442",
+     "value": 10,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Ethan Wilson",
+     "player_id": "p_83e147e9",
+     "value": 9,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Francisco Lopez",
+     "player_id": "p_373e4857",
+     "value": 9,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Quentin Stewart",
+     "player_id": "p_580e5274",
+     "value": 9,
+     "span": "2020-2026"
+    },
+    {
+     "name": "Ryan Payne",
+     "player_id": "p_3313bfc7",
+     "value": 9,
+     "span": "2018-2026"
+    }
+   ]
   },
   {
    "key": "blk",
    "label": "Career blocks",
-   "rows": []
+   "rows": [
+    {
+     "name": "Antoine Mack",
+     "player_id": "p_1cc51c45",
+     "value": 24,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Kosuke Watanabe",
+     "player_id": "p_ffeb32dd",
+     "value": 22,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Matisse Brown",
+     "player_id": "p_ac41797d",
+     "value": 18,
+     "span": "2023-2026"
+    },
+    {
+     "name": "Jonas Paulauskas",
+     "player_id": "p_267db6fa",
+     "value": 13,
+     "span": "2018-2026"
+    },
+    {
+     "name": "Donovan Henderson",
+     "player_id": "p_3f2f3bdd",
+     "value": 12,
+     "span": "2025-2026"
+    },
+    {
+     "name": "Jarrett Woods",
+     "player_id": "p_350e8d9b",
+     "value": 12,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Jeremy Kowalczyk",
+     "player_id": "p_03b516d5",
+     "value": 12,
+     "span": "2018-2026"
+    },
+    {
+     "name": "Keon Baker",
+     "player_id": "p_332e4c3a",
+     "value": 12,
+     "span": "2023-2026"
+    },
+    {
+     "name": "Tyrese Reynolds",
+     "player_id": "p_e18b15c7",
+     "value": 12,
+     "span": "2024-2026"
+    },
+    {
+     "name": "Arvydas Urbonas",
+     "player_id": "p_89e0c82e",
+     "value": 10,
+     "span": "2021-2026"
+    }
+   ]
   }
  ],
  "season_records": [
   {
    "label": "Points in a game",
-   "value": 38,
-   "name": "Cedric Crawford",
-   "player_id": null,
+   "value": 51,
+   "name": "Matisse Brown",
+   "player_id": "p_ac41797d",
    "season": 2026,
    "league": "pro"
   },
@@ -69,9 +374,33 @@
   },
   {
    "label": "Blocks in a game",
-   "value": 6,
-   "name": "Sean Thomas",
-   "player_id": null,
+   "value": 11,
+   "name": "Kosuke Watanabe",
+   "player_id": "p_ffeb32dd",
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Points per game in a season",
+   "value": 36.6,
+   "name": "Chuma Okonkwo",
+   "player_id": "p_b8ceb68e",
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Rebounds per game in a season",
+   "value": 13.8,
+   "name": "Ben Turner",
+   "player_id": "p_3f252550",
+   "season": 2026,
+   "league": "pro"
+  },
+  {
+   "label": "Assists per game in a season",
+   "value": 11.8,
+   "name": "Jerome Gibson",
+   "player_id": "p_f2f5b6d4",
    "season": 2026,
    "league": "pro"
   }

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_a0e5bf8c",
     "name": "Thon Akol",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_c36fc17d",
     "name": "Shane Mitchell",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_26653f8c",
     "name": "Zachary Bell",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_5825dad7",
     "name": "Tiago Silva",
     "friend": false,
     "pos": "PF",
@@ -110,7 +110,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_199e9250",
     "name": "Michael Rodriguez",
     "friend": false,
     "pos": "SG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_ceac9371",
     "name": "Drew Ford",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_0d1ed5d0",
     "name": "Janis Ozolins",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_4c082610",
     "name": "Justin Green",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d24ce04d",
     "name": "Blake Parker",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7cc9c097",
     "name": "Alexandre Simon",
     "friend": false,
     "pos": "C",

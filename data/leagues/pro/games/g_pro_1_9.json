@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_c9438792",
     "name": "Omari Graham",
     "friend": false,
     "pos": "PF",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_83e147e9",
     "name": "Ethan Wilson",
     "friend": false,
     "pos": "C",
@@ -62,7 +62,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_9a6b08f0",
     "name": "Udoka Okafor",
     "friend": false,
     "pos": "SF",
@@ -86,7 +86,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_bd724130",
     "name": "Ethan Baker",
     "friend": false,
     "pos": "SG",
@@ -110,7 +110,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4d39d8fb",
     "name": "Grant Caldwell",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3313bfc7",
     "name": "Ryan Payne",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_ffeb32dd",
     "name": "Kosuke Watanabe",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_c39d1910",
     "name": "Amadou Diarra",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9ed05a42",
     "name": "Rudy Martin",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_b781e856",
     "name": "Javon Wilson",
     "friend": false,
     "pos": "SG",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_c9438792",
     "name": "Omari Graham",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_83e147e9",
     "name": "Ethan Wilson",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_9a6b08f0",
     "name": "Udoka Okafor",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_bd724130",
     "name": "Ethan Baker",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_4d39d8fb",
     "name": "Grant Caldwell",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_350e8d9b",
     "name": "Jarrett Woods",
     "friend": false,
     "pos": "SF",
@@ -327,7 +327,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_fc47e67a",
     "name": "Wenyen Ajak",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_32255240",
     "name": "Theo Diallo",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2ed2dfe",
     "name": "Ricky Allen",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_91251647",
     "name": "Andres Perez",
     "friend": false,
     "pos": "SF",

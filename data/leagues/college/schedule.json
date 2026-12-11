@@ -393,10 +393,10 @@
    "phase": "regular",
    "home": "WWA",
    "away": "MJW",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 68,
+   "away_score": 56,
+   "has_box": true
   },
   {
    "id": "g_college_15_1",
@@ -405,10 +405,10 @@
    "phase": "regular",
    "home": "FLN",
    "away": "POC",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 70,
+   "away_score": 67,
+   "has_box": true
   },
   {
    "id": "g_college_15_2",
@@ -417,10 +417,10 @@
    "phase": "regular",
    "home": "CAN",
    "away": "OSH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 84,
+   "away_score": 64,
+   "has_box": true
   },
   {
    "id": "g_college_15_3",
@@ -429,10 +429,10 @@
    "phase": "regular",
    "home": "SHB",
    "away": "WAH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 59,
+   "away_score": 69,
+   "has_box": true
   },
   {
    "id": "g_college_15_4",
@@ -441,10 +441,10 @@
    "phase": "regular",
    "home": "WKW",
    "away": "HEL",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 76,
+   "away_score": 65,
+   "has_box": true
   },
   {
    "id": "g_college_15_5",
@@ -453,10 +453,10 @@
    "phase": "regular",
    "home": "YPS",
    "away": "OKE",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 69,
+   "away_score": 61,
+   "has_box": true
   },
   {
    "id": "g_college_15_6",
@@ -465,10 +465,10 @@
    "phase": "regular",
    "home": "OPK",
    "away": "KZO",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 94,
+   "away_score": 60,
+   "has_box": true
   },
   {
    "id": "g_college_15_7",
@@ -477,10 +477,10 @@
    "phase": "regular",
    "home": "MUN",
    "away": "YAZ",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 85,
+   "away_score": 69,
+   "has_box": true
   },
   {
    "id": "g_college_20_0",
@@ -489,10 +489,10 @@
    "phase": "regular",
    "home": "MJW",
    "away": "POC",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 53,
+   "away_score": 62,
+   "has_box": true
   },
   {
    "id": "g_college_20_1",
@@ -501,10 +501,10 @@
    "phase": "regular",
    "home": "CAN",
    "away": "WWA",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 97,
+   "away_score": 81,
+   "has_box": true
   },
   {
    "id": "g_college_20_2",
@@ -513,10 +513,10 @@
    "phase": "regular",
    "home": "FLN",
    "away": "WAH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 78,
+   "away_score": 63,
+   "has_box": true
   },
   {
    "id": "g_college_20_3",
@@ -525,10 +525,10 @@
    "phase": "regular",
    "home": "WKW",
    "away": "OSH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 80,
+   "away_score": 71,
+   "has_box": true
   },
   {
    "id": "g_college_20_4",
@@ -537,10 +537,10 @@
    "phase": "regular",
    "home": "SHB",
    "away": "OKE",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 66,
+   "away_score": 82,
+   "has_box": true
   },
   {
    "id": "g_college_20_5",
@@ -549,10 +549,10 @@
    "phase": "regular",
    "home": "OPK",
    "away": "HEL",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 69,
+   "away_score": 88,
+   "has_box": true
   },
   {
    "id": "g_college_20_6",
@@ -561,10 +561,10 @@
    "phase": "regular",
    "home": "YPS",
    "away": "YAZ",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 75,
+   "away_score": 82,
+   "has_box": true
   },
   {
    "id": "g_college_20_7",
@@ -573,10 +573,10 @@
    "phase": "regular",
    "home": "MUN",
    "away": "KZO",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 71,
+   "away_score": 62,
+   "has_box": true
   },
   {
    "id": "g_college_26_0",
@@ -585,10 +585,10 @@
    "phase": "regular",
    "home": "CAN",
    "away": "MJW",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 74,
+   "away_score": 81,
+   "has_box": true
   },
   {
    "id": "g_college_26_1",
@@ -597,10 +597,10 @@
    "phase": "regular",
    "home": "POC",
    "away": "WAH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 69,
+   "away_score": 78,
+   "has_box": true
   },
   {
    "id": "g_college_26_2",
@@ -609,10 +609,10 @@
    "phase": "regular",
    "home": "WKW",
    "away": "WWA",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 73,
+   "away_score": 63,
+   "has_box": true
   },
   {
    "id": "g_college_26_3",
@@ -621,10 +621,10 @@
    "phase": "regular",
    "home": "FLN",
    "away": "OKE",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 66,
+   "away_score": 75,
+   "has_box": true
   },
   {
    "id": "g_college_26_4",
@@ -633,10 +633,10 @@
    "phase": "regular",
    "home": "OPK",
    "away": "OSH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 77,
+   "away_score": 56,
+   "has_box": true
   },
   {
    "id": "g_college_26_5",
@@ -645,10 +645,10 @@
    "phase": "regular",
    "home": "SHB",
    "away": "YAZ",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 70,
+   "away_score": 74,
+   "has_box": true
   },
   {
    "id": "g_college_26_6",
@@ -657,10 +657,10 @@
    "phase": "regular",
    "home": "MUN",
    "away": "HEL",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 75,
+   "away_score": 74,
+   "has_box": true
   },
   {
    "id": "g_college_26_7",
@@ -669,10 +669,10 @@
    "phase": "regular",
    "home": "YPS",
    "away": "KZO",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 59,
+   "away_score": 52,
+   "has_box": true
   },
   {
    "id": "g_college_32_0",

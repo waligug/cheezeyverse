@@ -1,0 +1,212 @@
+{
+ "id": "p_623c13eb",
+ "name": "Evan Palmer",
+ "friend": false,
+ "level": "college",
+ "team": "YAZ",
+ "pos": "PG",
+ "number": 32,
+ "height": 77,
+ "weight": 180,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "New Orleans, LA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 57,
+  "JumpShot": 69,
+  "FtShot": 72,
+  "3pShot": 81,
+  "Handling": 74,
+  "Passing": 80,
+  "Quickness": 82,
+  "PostDefense": 56,
+  "PerimeterDefense": 69,
+  "Stealing": 69,
+  "Blocking": 44,
+  "OReb": 60,
+  "DReb": 59,
+  "Jumping": 71,
+  "Strength": 54,
+  "Stamina": 87
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 50,
+  "Fouling": 18
+ },
+ "potentials": {
+  "PotInside": 60,
+  "PotJumpShot": 76,
+  "PotFtShot": 83,
+  "Pot3pShot": 85,
+  "PotHandling": 80,
+  "PotPassing": 86,
+  "PotOReb": 68,
+  "PotDReb": 66,
+  "PotPostDefense": 62,
+  "PotPerimeterDefense": 73,
+  "PotStealing": 80,
+  "PotBlocking": 48
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "YAZ",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 34.7,
+  "pts": 18.0,
+  "reb": 3.0,
+  "oreb": 0.3,
+  "dreb": 2.7,
+  "ast": 8.3,
+  "stl": 0.3,
+  "blk": 0.7,
+  "tov": 2.3,
+  "pf": 0.0,
+  "fgm": 6.0,
+  "fga": 15.3,
+  "fg_pct": 0.391,
+  "tpm": 5.3,
+  "tpa": 13.0,
+  "tp_pct": 0.41,
+  "ftm": 0.7,
+  "fta": 0.7,
+  "ft_pct": 1.0,
+  "ts": 0.576
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 54,
+  "reb_total": 9,
+  "ast_total": 25,
+  "stl_total": 1,
+  "blk_total": 2,
+  "pts": 18.0,
+  "reb": 3.0,
+  "ast": 8.3,
+  "fg_pct": 0.391,
+  "tp_pct": 0.41,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "YAZ",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 34.7,
+   "pts": 18.0,
+   "reb": 3.0,
+   "oreb": 0.3,
+   "dreb": 2.7,
+   "ast": 8.3,
+   "stl": 0.3,
+   "blk": 0.7,
+   "tov": 2.3,
+   "pf": 0.0,
+   "fgm": 6.0,
+   "fga": 15.3,
+   "fg_pct": 0.391,
+   "tpm": 5.3,
+   "tpa": 13.0,
+   "tp_pct": 0.41,
+   "ftm": 0.7,
+   "fta": 0.7,
+   "ft_pct": 1.0,
+   "ts": 0.576
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100179"
+ },
+ "dob": "5/14/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "YAZ",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_7", 15, "2026-10-29", "r", "MUN", 0, 69, 85, 36, 20, 2, 1, 8, 1, 2, 3, 0, 7, 16, 6, 15, 0, 0, 201, 60, 9, 12],
+   ["g_college_20_6", 20, "2026-11-03", "r", "YPS", 0, 82, 75, 34, 14, 2, 0, 9, 0, 0, 1, 0, 5, 13, 4, 11, 0, 0, 202, 61, 14, 13],
+   ["g_college_26_5", 26, "2026-11-09", "r", "SHB", 0, 74, 70, 34, 20, 5, 0, 8, 0, 0, 3, 0, 6, 17, 6, 13, 2, 2, 201, 59, 6, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 20,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "MUN"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_5",
+   "opp": "SHB"
+  },
+  "ast": {
+   "v": 9,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "MUN"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "MUN"
+  },
+  "tpm": {
+   "v": 6,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "MUN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 34.7,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

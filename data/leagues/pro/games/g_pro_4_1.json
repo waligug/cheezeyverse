@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_373e4857",
     "name": "Francisco Lopez",
     "friend": false,
     "pos": "SG",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_415ff627",
     "name": "Trey Barnes",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_0a188b19",
     "name": "Tristan Simmons",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2a5fcd8",
     "name": "Calvin Perkins",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a5f16986",
     "name": "Colby Daniels",
     "friend": false,
     "pos": "PF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_bcb59a4d",
     "name": "Parker Cooper",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_efa7d78d",
     "name": "Brayden Davis",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_084936ff",
     "name": "Matteo Ricci",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_78ce24e6",
     "name": "Lamar Fleming",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_adffba50",
     "name": "Garrett Fisher",
     "friend": false,
     "pos": "C",

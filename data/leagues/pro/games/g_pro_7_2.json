@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_20860a10",
     "name": "Pablo Martinez",
     "friend": false,
     "pos": "PF",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_732934d2",
     "name": "Jaylen Mitchell",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_36781d6d",
     "name": "Dejan Ilic",
     "friend": false,
     "pos": "C",
@@ -86,7 +86,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_da78c1e5",
     "name": "Bismack Mulamba",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_d70b2c2b",
     "name": "Joel Walker",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_bcb59a4d",
     "name": "Parker Cooper",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "A+"
    },
    {
-    "player_id": null,
+    "player_id": "p_efa7d78d",
     "name": "Brayden Davis",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_084936ff",
     "name": "Matteo Ricci",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_78ce24e6",
     "name": "Lamar Fleming",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_adffba50",
     "name": "Garrett Fisher",
     "friend": false,
     "pos": "C",

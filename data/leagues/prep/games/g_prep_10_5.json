@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ea77ba60",
     "name": "Riley Caldwell",
     "friend": false,
     "pos": "PG",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_07a319d1",
     "name": "Jayden Reed",
     "friend": false,
     "pos": "PF",
@@ -62,7 +62,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_9c85fa12",
     "name": "Antoine Knight",
     "friend": false,
     "pos": "SG",
@@ -86,7 +86,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2187d80",
     "name": "Jun Zhao",
     "friend": false,
     "pos": "PF",
@@ -110,7 +110,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e5d7812e",
     "name": "Corey Knight",
     "friend": false,
     "pos": "C",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_436daeb6",
     "name": "Ricky Tucker",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_34f38cb0",
     "name": "Deandre Allen",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_4b6fd1d8",
     "name": "Cory Paquette",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_21ac313a",
     "name": "Darnell Rogers",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_c275a920",
     "name": "Luol Wright",
     "friend": false,
     "pos": "C",

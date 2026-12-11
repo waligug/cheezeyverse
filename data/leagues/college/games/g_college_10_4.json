@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_3a4a769c",
     "name": "Damon Edwards",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_f39d8ad8",
     "name": "Sean Graham",
     "friend": false,
     "pos": "PG",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_6a3f8ebe",
     "name": "Ante Tomic",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_3eb8d1fb",
     "name": "Rick Knowles",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f60e834",
     "name": "Colin Roberts",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_623c13eb",
     "name": "Evan Palmer",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_03157a00",
     "name": "Shane Nelson",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4ba15b3d",
     "name": "Jun Wu",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_d2f52d16",
     "name": "Cory Tremblay",
     "friend": false,
     "pos": "SG",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_8cf94ec6",
     "name": "Antoine Webb",
     "friend": false,
     "pos": "PF",

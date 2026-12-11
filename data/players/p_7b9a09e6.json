@@ -1,0 +1,223 @@
+{
+ "id": "p_7b9a09e6",
+ "name": "Georgios Oikonomou",
+ "friend": false,
+ "level": "pro",
+ "team": "LCH",
+ "pos": "SG",
+ "number": 41,
+ "height": 78,
+ "weight": 217,
+ "age": 25,
+ "exp": 3,
+ "college": "",
+ "hometown": "Piraeus, Greece",
+ "nationality": "GR",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 63,
+  "JumpShot": 84,
+  "FtShot": 81,
+  "3pShot": 89,
+  "Handling": 68,
+  "Passing": 70,
+  "Quickness": 73,
+  "PostDefense": 57,
+  "PerimeterDefense": 79,
+  "Stealing": 62,
+  "Blocking": 58,
+  "OReb": 63,
+  "DReb": 61,
+  "Jumping": 64,
+  "Strength": 57,
+  "Stamina": 78
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 46,
+  "Fouling": 35
+ },
+ "potentials": {
+  "PotInside": 63,
+  "PotJumpShot": 87,
+  "PotFtShot": 85,
+  "Pot3pShot": 89,
+  "PotHandling": 75,
+  "PotPassing": 72,
+  "PotOReb": 63,
+  "PotDReb": 63,
+  "PotPostDefense": 59,
+  "PotPerimeterDefense": 79,
+  "PotStealing": 62,
+  "PotBlocking": 63
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 19100000
+  },
+  {
+   "year": 2027,
+   "salary": 19100000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "LCH",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 32.8,
+  "pts": 13.0,
+  "reb": 5.4,
+  "oreb": 1.2,
+  "dreb": 4.2,
+  "ast": 3.0,
+  "stl": 1.2,
+  "blk": 0.2,
+  "tov": 3.2,
+  "pf": 2.4,
+  "fgm": 4.2,
+  "fga": 14.0,
+  "fg_pct": 0.3,
+  "tpm": 3.2,
+  "tpa": 9.8,
+  "tp_pct": 0.327,
+  "ftm": 1.4,
+  "fta": 1.4,
+  "ft_pct": 1.0,
+  "ts": 0.445
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 65,
+  "reb_total": 27,
+  "ast_total": 15,
+  "stl_total": 6,
+  "blk_total": 1,
+  "pts": 13.0,
+  "reb": 5.4,
+  "ast": 3.0,
+  "fg_pct": 0.3,
+  "tp_pct": 0.327,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "LCH",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 32.8,
+   "pts": 13.0,
+   "reb": 5.4,
+   "oreb": 1.2,
+   "dreb": 4.2,
+   "ast": 3.0,
+   "stl": 1.2,
+   "blk": 0.2,
+   "tov": 3.2,
+   "pf": 2.4,
+   "fgm": 4.2,
+   "fga": 14.0,
+   "fg_pct": 0.3,
+   "tpm": 3.2,
+   "tpa": 9.8,
+   "tp_pct": 0.327,
+   "ftm": 1.4,
+   "fta": 1.4,
+   "ft_pct": 1.0,
+   "ts": 0.445
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100105"
+ },
+ "dob": "2/7/2001",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "LCH",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_6", 15, "2026-10-29", "r", "ASI", 1, 93, 100, 36, 12, 7, 0, 6, 2, 0, 5, 4, 4, 12, 2, 7, 2, 2, 241, 81, 21, 22],
+   ["g_pro_18_5", 18, "2026-11-01", "r", "CHE", 1, 128, 111, 29, 12, 1, 0, 3, 1, 0, 4, 2, 4, 11, 4, 8, 0, 0, 239, 82, 24, 13],
+   ["g_pro_21_4", 21, "2026-11-04", "r", "CHD", 1, 128, 121, 37, 13, 8, 3, 4, 0, 0, 2, 3, 4, 16, 3, 11, 2, 2, 241, 88, 26, 16],
+   ["g_pro_24_3", 24, "2026-11-07", "r", "SON", 1, 105, 112, 33, 11, 5, 1, 1, 2, 1, 2, 1, 4, 19, 3, 15, 0, 0, 240, 92, 30, 18],
+   ["g_pro_27_2", 27, "2026-11-10", "r", "PET", 1, 90, 108, 29, 17, 6, 2, 1, 1, 0, 3, 2, 5, 12, 4, 8, 3, 3, 242, 79, 34, 20]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 17,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_2",
+   "opp": "PET"
+  },
+  "reb": {
+   "v": 8,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_4",
+   "opp": "CHD"
+  },
+  "ast": {
+   "v": 6,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_6",
+   "opp": "ASI"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_6",
+   "opp": "ASI"
+  },
+  "tpm": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_5",
+   "opp": "CHE"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_3",
+   "opp": "SON"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 32.8,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

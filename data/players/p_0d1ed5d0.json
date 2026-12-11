@@ -1,0 +1,223 @@
+{
+ "id": "p_0d1ed5d0",
+ "name": "Janis Ozolins",
+ "friend": false,
+ "level": "pro",
+ "team": "TIL",
+ "pos": "SF",
+ "number": 12,
+ "height": 77,
+ "weight": 226,
+ "age": 25,
+ "exp": 3,
+ "college": "",
+ "hometown": "Ventspils, Latvia",
+ "nationality": "LV",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 70,
+  "JumpShot": 54,
+  "FtShot": 73,
+  "3pShot": 79,
+  "Handling": 78,
+  "Passing": 71,
+  "Quickness": 75,
+  "PostDefense": 74,
+  "PerimeterDefense": 85,
+  "Stealing": 81,
+  "Blocking": 83,
+  "OReb": 71,
+  "DReb": 73,
+  "Jumping": 69,
+  "Strength": 68,
+  "Stamina": 80
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 46,
+  "Fouling": 31
+ },
+ "potentials": {
+  "PotInside": 75,
+  "PotJumpShot": 54,
+  "PotFtShot": 78,
+  "Pot3pShot": 79,
+  "PotHandling": 78,
+  "PotPassing": 71,
+  "PotOReb": 71,
+  "PotDReb": 74,
+  "PotPostDefense": 77,
+  "PotPerimeterDefense": 90,
+  "PotStealing": 81,
+  "PotBlocking": 83
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 29200000
+  },
+  {
+   "year": 2027,
+   "salary": 29200000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "TIL",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 31.0,
+  "pts": 16.6,
+  "reb": 5.6,
+  "oreb": 1.4,
+  "dreb": 4.2,
+  "ast": 5.6,
+  "stl": 0.6,
+  "blk": 1.0,
+  "tov": 2.6,
+  "pf": 2.4,
+  "fgm": 6.2,
+  "fga": 13.8,
+  "fg_pct": 0.449,
+  "tpm": 3.4,
+  "tpa": 9.8,
+  "tp_pct": 0.347,
+  "ftm": 0.8,
+  "fta": 1.2,
+  "ft_pct": 0.667,
+  "ts": 0.579
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 83,
+  "reb_total": 28,
+  "ast_total": 28,
+  "stl_total": 3,
+  "blk_total": 5,
+  "pts": 16.6,
+  "reb": 5.6,
+  "ast": 5.6,
+  "fg_pct": 0.449,
+  "tp_pct": 0.347,
+  "ft_pct": 0.667,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "TIL",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 31.0,
+   "pts": 16.6,
+   "reb": 5.6,
+   "oreb": 1.4,
+   "dreb": 4.2,
+   "ast": 5.6,
+   "stl": 0.6,
+   "blk": 1.0,
+   "tov": 2.6,
+   "pf": 2.4,
+   "fgm": 6.2,
+   "fga": 13.8,
+   "fg_pct": 0.449,
+   "tpm": 3.4,
+   "tpa": 9.8,
+   "tp_pct": 0.347,
+   "ftm": 0.8,
+   "fta": 1.2,
+   "ft_pct": 0.667,
+   "ts": 0.579
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100230"
+ },
+ "dob": "5/7/2001",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "TIL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_3", 15, "2026-10-29", "r", "STL", 0, 96, 115, 30, 12, 7, 2, 7, 1, 2, 2, 2, 5, 10, 2, 7, 0, 0, 239, 88, 5, 17],
+   ["g_pro_18_2", 18, "2026-11-01", "r", "EDM", 0, 102, 124, 22, 12, 3, 1, 4, 2, 0, 1, 3, 4, 10, 4, 8, 0, 0, 240, 87, 25, 12],
+   ["g_pro_21_1", 21, "2026-11-04", "r", "FER", 0, 110, 117, 40, 24, 11, 2, 3, 0, 1, 5, 2, 9, 23, 5, 17, 1, 3, 241, 91, 14, 23],
+   ["g_pro_24_0", 24, "2026-11-07", "r", "GOU", 0, 117, 118, 34, 24, 2, 0, 7, 0, 0, 2, 2, 9, 15, 4, 8, 2, 2, 240, 85, 19, 17],
+   ["g_pro_27_1", 27, "2026-11-10", "r", "THP", 1, 120, 111, 29, 11, 5, 2, 7, 0, 2, 3, 3, 4, 11, 2, 9, 1, 1, 241, 91, 18, 18]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 24,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_1",
+   "opp": "FER"
+  },
+  "reb": {
+   "v": 11,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_1",
+   "opp": "FER"
+  },
+  "ast": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_3",
+   "opp": "STL"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_2",
+   "opp": "EDM"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_3",
+   "opp": "STL"
+  },
+  "tpm": {
+   "v": 5,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_1",
+   "opp": "FER"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 31.0,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_a826548b",
     "name": "Carter Walker",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_5d87f2e7",
     "name": "Sergio Sanchez",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_b83d7a6e",
     "name": "Simone Marino",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_13041585",
     "name": "Rashawn Campbell",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7c93930e",
     "name": "Julian Parker",
     "friend": false,
     "pos": "PG",
@@ -133,7 +133,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_08e87477",
     "name": "Tristan Graham",
     "friend": false,
     "pos": "SG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_f7da91af",
     "name": "Justin Hamilton",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_e382316a",
     "name": "Davion Ellis",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_764bd910",
     "name": "Nolan McDaniel",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_496b3b7a",
     "name": "Maodo Neumann",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_011c5572",
     "name": "Trey Taylor",
     "friend": false,
     "pos": "SF",

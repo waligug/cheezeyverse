@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ea77ba60",
     "name": "Riley Caldwell",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_07a319d1",
     "name": "Jayden Reed",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_9c85fa12",
     "name": "Antoine Knight",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2187d80",
     "name": "Jun Zhao",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e5d7812e",
     "name": "Corey Knight",
     "friend": false,
     "pos": "C",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_c3ee06e3",
     "name": "Dennis Muller",
     "friend": false,
     "pos": "SF",
@@ -327,7 +327,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_bfe46492",
     "name": "Dalton Parker",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_d17fd18e",
     "name": "Marcus Porter",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_23ed66dc",
     "name": "Brayden Porter",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_f4900b7d",
     "name": "Jalen Butler",
     "friend": false,
     "pos": "PF",

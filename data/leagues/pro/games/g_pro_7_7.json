@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_491ec6a1",
     "name": "Shai Leblanc",
     "friend": false,
     "pos": "SG",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f252550",
     "name": "Ben Turner",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_f2f5b6d4",
     "name": "Jerome Gibson",
     "friend": false,
     "pos": "PG",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_20ea9a46",
     "name": "Lamar Boyd",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e7d5c2ba",
     "name": "Stefano Costa",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3313bfc7",
     "name": "Ryan Payne",
     "friend": false,
     "pos": "PG",
@@ -327,7 +327,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ffeb32dd",
     "name": "Kosuke Watanabe",
     "friend": false,
     "pos": "PF",
@@ -351,7 +351,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_c39d1910",
     "name": "Amadou Diarra",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_9ed05a42",
     "name": "Rudy Martin",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_b781e856",
     "name": "Javon Wilson",
     "friend": false,
     "pos": "SG",

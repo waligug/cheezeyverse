@@ -1,0 +1,212 @@
+{
+ "id": "p_15e97f42",
+ "name": "Santi Alvarez",
+ "friend": false,
+ "level": "college",
+ "team": "HEL",
+ "pos": "PF",
+ "number": 23,
+ "height": 84,
+ "weight": 243,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Bilbao, Spain",
+ "nationality": "ES",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 54,
+  "JumpShot": 50,
+  "FtShot": 61,
+  "3pShot": 41,
+  "Handling": 47,
+  "Passing": 53,
+  "Quickness": 50,
+  "PostDefense": 64,
+  "PerimeterDefense": 54,
+  "Stealing": 59,
+  "Blocking": 72,
+  "OReb": 61,
+  "DReb": 64,
+  "Jumping": 68,
+  "Strength": 61,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 14,
+  "Fouling": 41
+ },
+ "potentials": {
+  "PotInside": 64,
+  "PotJumpShot": 55,
+  "PotFtShot": 64,
+  "Pot3pShot": 47,
+  "PotHandling": 58,
+  "PotPassing": 56,
+  "PotOReb": 71,
+  "PotDReb": 68,
+  "PotPostDefense": 76,
+  "PotPerimeterDefense": 55,
+  "PotStealing": 67,
+  "PotBlocking": 74
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "HEL",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 33.3,
+  "pts": 16.7,
+  "reb": 10.0,
+  "oreb": 3.0,
+  "dreb": 7.0,
+  "ast": 1.7,
+  "stl": 1.7,
+  "blk": 1.7,
+  "tov": 2.7,
+  "pf": 1.3,
+  "fgm": 5.3,
+  "fga": 12.3,
+  "fg_pct": 0.432,
+  "tpm": 0.7,
+  "tpa": 1.3,
+  "tp_pct": 0.5,
+  "ftm": 5.3,
+  "fta": 7.0,
+  "ft_pct": 0.762,
+  "ts": 0.541
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 50,
+  "reb_total": 30,
+  "ast_total": 5,
+  "stl_total": 5,
+  "blk_total": 5,
+  "pts": 16.7,
+  "reb": 10.0,
+  "ast": 1.7,
+  "fg_pct": 0.432,
+  "tp_pct": 0.5,
+  "ft_pct": 0.762,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "HEL",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 33.3,
+   "pts": 16.7,
+   "reb": 10.0,
+   "oreb": 3.0,
+   "dreb": 7.0,
+   "ast": 1.7,
+   "stl": 1.7,
+   "blk": 1.7,
+   "tov": 2.7,
+   "pf": 1.3,
+   "fgm": 5.3,
+   "fga": 12.3,
+   "fg_pct": 0.432,
+   "tpm": 0.7,
+   "tpa": 1.3,
+   "tp_pct": 0.5,
+   "ftm": 5.3,
+   "fta": 7.0,
+   "ft_pct": 0.762,
+   "ts": 0.541
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100034"
+ },
+ "dob": "2/19/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "HEL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_4", 15, "2026-10-29", "r", "WKW", 0, 65, 76, 32, 15, 9, 3, 3, 1, 2, 3, 2, 5, 8, 0, 1, 5, 7, 198, 62, 24, 17],
+   ["g_college_20_5", 20, "2026-11-03", "r", "OPK", 0, 88, 69, 29, 26, 10, 4, 1, 3, 2, 0, 2, 7, 15, 2, 2, 10, 12, 199, 63, 30, 6],
+   ["g_college_26_6", 26, "2026-11-09", "r", "MUN", 0, 74, 75, 39, 9, 11, 2, 1, 1, 1, 5, 0, 4, 14, 0, 1, 1, 2, 226, 75, 12, 15]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 26,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_5",
+   "opp": "OPK"
+  },
+  "reb": {
+   "v": 11,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_6",
+   "opp": "MUN"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_5",
+   "opp": "OPK"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_5",
+   "opp": "OPK"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 33.3,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

@@ -1,0 +1,205 @@
+{
+ "id": "p_2e508fe8",
+ "name": "Goran Novak",
+ "friend": false,
+ "level": "college",
+ "team": "WWA",
+ "pos": "SG",
+ "number": 23,
+ "height": 76,
+ "weight": 212,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Maribor, Slovenia",
+ "nationality": "SI",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 57,
+  "JumpShot": 71,
+  "FtShot": 76,
+  "3pShot": 66,
+  "Handling": 67,
+  "Passing": 49,
+  "Quickness": 68,
+  "PostDefense": 57,
+  "PerimeterDefense": 63,
+  "Stealing": 62,
+  "Blocking": 51,
+  "OReb": 58,
+  "DReb": 57,
+  "Jumping": 58,
+  "Strength": 58,
+  "Stamina": 70
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 52,
+  "Fouling": 42
+ },
+ "potentials": {
+  "PotInside": 62,
+  "PotJumpShot": 78,
+  "PotFtShot": 84,
+  "Pot3pShot": 69,
+  "PotHandling": 80,
+  "PotPassing": 53,
+  "PotOReb": 66,
+  "PotDReb": 61,
+  "PotPostDefense": 65,
+  "PotPerimeterDefense": 73,
+  "PotStealing": 67,
+  "PotBlocking": 57
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "WWA",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 32.0,
+  "pts": 17.0,
+  "reb": 2.3,
+  "oreb": 0.3,
+  "dreb": 2.0,
+  "ast": 2.7,
+  "stl": 1.3,
+  "blk": 0.0,
+  "tov": 1.3,
+  "pf": 1.0,
+  "fgm": 6.0,
+  "fga": 12.3,
+  "fg_pct": 0.486,
+  "tpm": 2.7,
+  "tpa": 7.3,
+  "tp_pct": 0.364,
+  "ftm": 2.3,
+  "fta": 2.3,
+  "ft_pct": 1.0,
+  "ts": 0.636
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 51,
+  "reb_total": 7,
+  "ast_total": 8,
+  "stl_total": 4,
+  "blk_total": 0,
+  "pts": 17.0,
+  "reb": 2.3,
+  "ast": 2.7,
+  "fg_pct": 0.486,
+  "tp_pct": 0.364,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "WWA",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 32.0,
+   "pts": 17.0,
+   "reb": 2.3,
+   "oreb": 0.3,
+   "dreb": 2.0,
+   "ast": 2.7,
+   "stl": 1.3,
+   "blk": 0.0,
+   "tov": 1.3,
+   "pf": 1.0,
+   "fgm": 6.0,
+   "fga": 12.3,
+   "fg_pct": 0.486,
+   "tpm": 2.7,
+   "tpa": 7.3,
+   "tp_pct": 0.364,
+   "ftm": 2.3,
+   "fta": 2.3,
+   "ft_pct": 1.0,
+   "ts": 0.636
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100167"
+ },
+ "dob": "1/19/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "WWA",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_0", 15, "2026-10-29", "r", "MJW", 1, 68, 56, 34, 23, 3, 0, 3, 1, 0, 2, 0, 7, 12, 3, 7, 6, 6, 199, 61, 21, 13],
+   ["g_college_20_1", 20, "2026-11-03", "r", "CAN", 0, 81, 97, 30, 10, 1, 1, 1, 2, 0, 2, 1, 4, 8, 2, 5, 0, 0, 200, 59, 10, 10],
+   ["g_college_26_2", 26, "2026-11-09", "r", "WKW", 0, 63, 73, 32, 18, 3, 0, 4, 1, 0, 0, 2, 7, 17, 3, 10, 1, 1, 199, 69, 6, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "MJW"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "MJW"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "CAN"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "MJW"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 32.0,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

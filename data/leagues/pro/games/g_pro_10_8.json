@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_491ec6a1",
     "name": "Shai Leblanc",
     "friend": false,
     "pos": "SG",
@@ -37,7 +37,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f252550",
     "name": "Ben Turner",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_f2f5b6d4",
     "name": "Jerome Gibson",
     "friend": false,
     "pos": "PG",
@@ -85,7 +85,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_20ea9a46",
     "name": "Lamar Boyd",
     "friend": false,
     "pos": "SF",
@@ -110,7 +110,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_e7d5c2ba",
     "name": "Stefano Costa",
     "friend": false,
     "pos": "PF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_4327bdc8",
     "name": "Desmond Allen",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ce7be63b",
     "name": "Devin Powell",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_97cce1c6",
     "name": "Lamar Bailey",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_c7ed8306",
     "name": "Drew King",
     "friend": false,
     "pos": "SG",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_267db6fa",
     "name": "Jonas Paulauskas",
     "friend": false,
     "pos": "C",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_b8ceb68e",
     "name": "Chuma Okonkwo",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_22cac5b1",
     "name": "Manute Akol",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_23f7c475",
     "name": "Anderson Nascimento",
     "friend": false,
     "pos": "PG",
@@ -85,7 +85,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_055a2a21",
     "name": "Dillon Leblanc",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_a58326ee",
     "name": "Connor Bennett",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_4327bdc8",
     "name": "Desmond Allen",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_ce7be63b",
     "name": "Devin Powell",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_97cce1c6",
     "name": "Lamar Bailey",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_c7ed8306",
     "name": "Drew King",
     "friend": false,
     "pos": "SG",
@@ -400,7 +400,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_267db6fa",
     "name": "Jonas Paulauskas",
     "friend": false,
     "pos": "C",

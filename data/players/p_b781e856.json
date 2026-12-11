@@ -1,0 +1,220 @@
+{
+ "id": "p_b781e856",
+ "name": "Javon Wilson",
+ "friend": false,
+ "level": "pro",
+ "team": "COL",
+ "pos": "SG",
+ "number": 20,
+ "height": 76,
+ "weight": 204,
+ "age": 31,
+ "exp": 9,
+ "college": "",
+ "hometown": "Pittsburgh, PA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 66,
+  "JumpShot": 72,
+  "FtShot": 74,
+  "3pShot": 62,
+  "Handling": 62,
+  "Passing": 59,
+  "Quickness": 69,
+  "PostDefense": 58,
+  "PerimeterDefense": 62,
+  "Stealing": 49,
+  "Blocking": 54,
+  "OReb": 56,
+  "DReb": 48,
+  "Jumping": 64,
+  "Strength": 54,
+  "Stamina": 66
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 34,
+  "Fouling": 39
+ },
+ "potentials": {
+  "PotInside": 66,
+  "PotJumpShot": 77,
+  "PotFtShot": 74,
+  "Pot3pShot": 62,
+  "PotHandling": 67,
+  "PotPassing": 59,
+  "PotOReb": 57,
+  "PotDReb": 48,
+  "PotPostDefense": 58,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 49,
+  "PotBlocking": 54
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 5850000
+  },
+  {
+   "year": 2027,
+   "salary": 5850000
+  },
+  {
+   "year": 2028,
+   "salary": 5850000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "COL",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 26.8,
+  "pts": 11.4,
+  "reb": 3.4,
+  "oreb": 0.6,
+  "dreb": 2.8,
+  "ast": 0.8,
+  "stl": 1.0,
+  "blk": 0.0,
+  "tov": 1.4,
+  "pf": 2.0,
+  "fgm": 4.4,
+  "fga": 9.8,
+  "fg_pct": 0.449,
+  "tpm": 1.2,
+  "tpa": 3.4,
+  "tp_pct": 0.353,
+  "ftm": 1.4,
+  "fta": 1.8,
+  "ft_pct": 0.778,
+  "ts": 0.538
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 57,
+  "reb_total": 17,
+  "ast_total": 4,
+  "stl_total": 5,
+  "blk_total": 0,
+  "pts": 11.4,
+  "reb": 3.4,
+  "ast": 0.8,
+  "fg_pct": 0.449,
+  "tp_pct": 0.353,
+  "ft_pct": 0.778,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "COL",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 26.8,
+   "pts": 11.4,
+   "reb": 3.4,
+   "oreb": 0.6,
+   "dreb": 2.8,
+   "ast": 0.8,
+   "stl": 1.0,
+   "blk": 0.0,
+   "tov": 1.4,
+   "pf": 2.0,
+   "fgm": 4.4,
+   "fga": 9.8,
+   "fg_pct": 0.449,
+   "tpm": 1.2,
+   "tpa": 3.4,
+   "tp_pct": 0.353,
+   "ftm": 1.4,
+   "fta": 1.8,
+   "ft_pct": 0.778,
+   "ts": 0.538
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100039"
+ },
+ "dob": "6/2/1995",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "COL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_9", 15, "2026-10-29", "r", "MNS", 0, 125, 126, 25, 11, 3, 1, 0, 0, 0, 1, 1, 4, 12, 1, 5, 2, 2, 240, 93, 30, 18],
+   ["g_pro_18_8", 18, "2026-11-01", "r", "GOR", 0, 102, 108, 28, 6, 5, 0, 0, 0, 0, 1, 1, 3, 8, 0, 2, 0, 0, 239, 96, 26, 12],
+   ["g_pro_21_7", 21, "2026-11-04", "r", "PAR", 0, 129, 136, 27, 4, 3, 0, 1, 1, 0, 2, 4, 2, 6, 0, 1, 0, 0, 264, 95, 28, 17],
+   ["g_pro_24_6", 24, "2026-11-07", "r", "STL", 0, 114, 131, 32, 26, 3, 0, 3, 3, 0, 1, 1, 9, 14, 3, 5, 5, 7, 240, 88, 24, 12],
+   ["g_pro_27_5", 27, "2026-11-10", "r", "EDM", 0, 104, 119, 22, 10, 3, 2, 0, 1, 0, 2, 3, 4, 9, 2, 4, 0, 0, 239, 86, 14, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 26,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_6",
+   "opp": "STL"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_8",
+   "opp": "GOR"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_6",
+   "opp": "STL"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_6",
+   "opp": "STL"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_6",
+   "opp": "STL"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 26.8,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

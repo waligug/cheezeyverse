@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_20860a10",
     "name": "Pablo Martinez",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_732934d2",
     "name": "Jaylen Mitchell",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_36781d6d",
     "name": "Dejan Ilic",
     "friend": false,
     "pos": "C",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_da78c1e5",
     "name": "Bismack Mulamba",
     "friend": false,
     "pos": "C",
@@ -109,7 +109,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d70b2c2b",
     "name": "Joel Walker",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_373e4857",
     "name": "Francisco Lopez",
     "friend": false,
     "pos": "SG",
@@ -327,7 +327,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_415ff627",
     "name": "Trey Barnes",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_0a188b19",
     "name": "Tristan Simmons",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2a5fcd8",
     "name": "Calvin Perkins",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a5f16986",
     "name": "Colby Daniels",
     "friend": false,
     "pos": "PF",

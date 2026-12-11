@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_a11fd048",
     "name": "Trent Rhodes",
     "friend": false,
     "pos": "C",
@@ -37,7 +37,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_2cab36e6",
     "name": "Alberto Diaz",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_a25ba820",
     "name": "Javon Pierce",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_642ae92b",
     "name": "Terrance Graves",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_ba66d131",
     "name": "Andre Moore",
     "friend": false,
     "pos": "PF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_50a674f7",
     "name": "Caleb Perkins",
     "friend": false,
     "pos": "SG",
@@ -328,7 +328,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7c21c56a",
     "name": "Omari Wright",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f33a356",
     "name": "Dominic Coleman",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_628de0fe",
     "name": "Keegan Powell",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e3111e27",
     "name": "Evan Payne",
     "friend": false,
     "pos": "PG",

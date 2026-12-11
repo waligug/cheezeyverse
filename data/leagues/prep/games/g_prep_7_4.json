@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_cc8871cb",
     "name": "Elijah Perkins",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_4997f1fb",
     "name": "Mouhamed Ba",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7672df48",
     "name": "Bennett Graves",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4445851f",
     "name": "Aaron Martin",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_37918914",
     "name": "Kai Moss",
     "friend": false,
     "pos": "C",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_436daeb6",
     "name": "Ricky Tucker",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_34f38cb0",
     "name": "Deandre Allen",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_4b6fd1d8",
     "name": "Cory Paquette",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_21ac313a",
     "name": "Darnell Rogers",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_c275a920",
     "name": "Luol Wright",
     "friend": false,
     "pos": "C",

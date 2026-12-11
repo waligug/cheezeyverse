@@ -1,0 +1,205 @@
+{
+ "id": "p_1e91bc15",
+ "name": "Dillon Belanger",
+ "friend": false,
+ "level": "college",
+ "team": "SHB",
+ "pos": "PG",
+ "number": 35,
+ "height": 74,
+ "weight": 188,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Montreal, Canada",
+ "nationality": "CA",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 32,
+  "JumpShot": 56,
+  "FtShot": 56,
+  "3pShot": 53,
+  "Handling": 54,
+  "Passing": 63,
+  "Quickness": 59,
+  "PostDefense": 46,
+  "PerimeterDefense": 54,
+  "Stealing": 50,
+  "Blocking": 37,
+  "OReb": 36,
+  "DReb": 43,
+  "Jumping": 43,
+  "Strength": 31,
+  "Stamina": 63
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 43,
+  "Fouling": 30
+ },
+ "potentials": {
+  "PotInside": 38,
+  "PotJumpShot": 59,
+  "PotFtShot": 63,
+  "Pot3pShot": 57,
+  "PotHandling": 54,
+  "PotPassing": 67,
+  "PotOReb": 39,
+  "PotDReb": 50,
+  "PotPostDefense": 50,
+  "PotPerimeterDefense": 59,
+  "PotStealing": 54,
+  "PotBlocking": 38
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "SHB",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 29.3,
+  "pts": 7.0,
+  "reb": 1.0,
+  "oreb": 0.0,
+  "dreb": 1.0,
+  "ast": 4.7,
+  "stl": 0.7,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 1.0,
+  "fgm": 2.7,
+  "fga": 6.3,
+  "fg_pct": 0.421,
+  "tpm": 1.3,
+  "tpa": 3.0,
+  "tp_pct": 0.444,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.528
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 21,
+  "reb_total": 3,
+  "ast_total": 14,
+  "stl_total": 2,
+  "blk_total": 0,
+  "pts": 7.0,
+  "reb": 1.0,
+  "ast": 4.7,
+  "fg_pct": 0.421,
+  "tp_pct": 0.444,
+  "ft_pct": 0.5,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "SHB",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 29.3,
+   "pts": 7.0,
+   "reb": 1.0,
+   "oreb": 0.0,
+   "dreb": 1.0,
+   "ast": 4.7,
+   "stl": 0.7,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 1.0,
+   "fgm": 2.7,
+   "fga": 6.3,
+   "fg_pct": 0.421,
+   "tpm": 1.3,
+   "tpa": 3.0,
+   "tp_pct": 0.444,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.528
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100131"
+ },
+ "dob": "11/9/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "SHB",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_3", 15, "2026-10-29", "r", "WAH", 1, 59, 69, 33, 12, 1, 0, 5, 1, 0, 1, 1, 5, 8, 1, 1, 1, 2, 201, 61, 4, 11],
+   ["g_college_20_4", 20, "2026-11-03", "r", "OKE", 1, 66, 82, 27, 6, 1, 0, 7, 0, 0, 1, 0, 2, 4, 2, 3, 0, 0, 199, 59, 17, 11],
+   ["g_college_26_5", 26, "2026-11-09", "r", "YAZ", 1, 70, 74, 28, 3, 1, 0, 2, 1, 0, 1, 2, 1, 7, 1, 5, 0, 0, 199, 70, 3, 9]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 12,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "WAH"
+  },
+  "reb": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "WAH"
+  },
+  "ast": {
+   "v": 7,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_4",
+   "opp": "OKE"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "WAH"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_4",
+   "opp": "OKE"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 29.3,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

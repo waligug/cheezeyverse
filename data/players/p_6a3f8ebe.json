@@ -1,0 +1,205 @@
+{
+ "id": "p_6a3f8ebe",
+ "name": "Ante Tomic",
+ "friend": false,
+ "level": "college",
+ "team": "FLN",
+ "pos": "PF",
+ "number": 31,
+ "height": 82,
+ "weight": 241,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Split, Croatia",
+ "nationality": "HR",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 58,
+  "JumpShot": 66,
+  "FtShot": 50,
+  "3pShot": 35,
+  "Handling": 39,
+  "Passing": 40,
+  "Quickness": 44,
+  "PostDefense": 65,
+  "PerimeterDefense": 53,
+  "Stealing": 48,
+  "Blocking": 51,
+  "OReb": 55,
+  "DReb": 51,
+  "Jumping": 47,
+  "Strength": 66,
+  "Stamina": 60
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 11,
+  "Fouling": 42
+ },
+ "potentials": {
+  "PotInside": 66,
+  "PotJumpShot": 70,
+  "PotFtShot": 54,
+  "Pot3pShot": 41,
+  "PotHandling": 43,
+  "PotPassing": 43,
+  "PotOReb": 60,
+  "PotDReb": 58,
+  "PotPostDefense": 72,
+  "PotPerimeterDefense": 56,
+  "PotStealing": 48,
+  "PotBlocking": 56
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "FLN",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 29.3,
+  "pts": 8.7,
+  "reb": 4.7,
+  "oreb": 2.0,
+  "dreb": 2.7,
+  "ast": 1.3,
+  "stl": 0.7,
+  "blk": 0.3,
+  "tov": 2.3,
+  "pf": 2.0,
+  "fgm": 3.3,
+  "fga": 8.3,
+  "fg_pct": 0.4,
+  "tpm": 0.0,
+  "tpa": 0.7,
+  "tp_pct": 0.0,
+  "ftm": 2.0,
+  "fta": 2.7,
+  "ft_pct": 0.75,
+  "ts": 0.456
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 26,
+  "reb_total": 14,
+  "ast_total": 4,
+  "stl_total": 2,
+  "blk_total": 1,
+  "pts": 8.7,
+  "reb": 4.7,
+  "ast": 1.3,
+  "fg_pct": 0.4,
+  "tp_pct": 0.0,
+  "ft_pct": 0.75,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "FLN",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 29.3,
+   "pts": 8.7,
+   "reb": 4.7,
+   "oreb": 2.0,
+   "dreb": 2.7,
+   "ast": 1.3,
+   "stl": 0.7,
+   "blk": 0.3,
+   "tov": 2.3,
+   "pf": 2.0,
+   "fgm": 3.3,
+   "fga": 8.3,
+   "fg_pct": 0.4,
+   "tpm": 0.0,
+   "tpa": 0.7,
+   "tp_pct": 0.0,
+   "ftm": 2.0,
+   "fta": 2.7,
+   "ft_pct": 0.75,
+   "ts": 0.456
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100023"
+ },
+ "dob": "5/25/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "FLN",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_1", 15, "2026-10-29", "r", "POC", 1, 70, 67, 30, 6, 5, 2, 0, 0, 0, 5, 1, 2, 8, 0, 0, 2, 2, 199, 64, 12, 14],
+   ["g_college_20_2", 20, "2026-11-03", "r", "WAH", 1, 78, 63, 29, 9, 4, 1, 2, 1, 1, 1, 3, 4, 7, 0, 0, 1, 2, 199, 69, 8, 5],
+   ["g_college_26_3", 26, "2026-11-09", "r", "OKE", 1, 66, 75, 29, 11, 5, 3, 2, 1, 0, 1, 2, 4, 10, 0, 2, 3, 4, 200, 66, 14, 8]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 11,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_3",
+   "opp": "OKE"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "POC"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "WAH"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "WAH"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "WAH"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 29.3,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

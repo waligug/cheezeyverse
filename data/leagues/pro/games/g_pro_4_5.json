@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ac41797d",
     "name": "Matisse Brown",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7b9a09e6",
     "name": "Georgios Oikonomou",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_436de7ed",
     "name": "Landon Nelson",
     "friend": false,
     "pos": "PG",
@@ -85,7 +85,7 @@
     "grade": "A+"
    },
    {
-    "player_id": null,
+    "player_id": "p_24ef88fd",
     "name": "Cody Porter",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a0f0034f",
     "name": "Derrick Gaines",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_350e8d9b",
     "name": "Jarrett Woods",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_fc47e67a",
     "name": "Wenyen Ajak",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_32255240",
     "name": "Theo Diallo",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2ed2dfe",
     "name": "Ricky Allen",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_91251647",
     "name": "Andres Perez",
     "friend": false,
     "pos": "SF",

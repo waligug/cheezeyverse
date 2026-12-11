@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_a826548b",
     "name": "Carter Walker",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_5d87f2e7",
     "name": "Sergio Sanchez",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_b83d7a6e",
     "name": "Simone Marino",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_13041585",
     "name": "Rashawn Campbell",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7c93930e",
     "name": "Julian Parker",
     "friend": false,
     "pos": "PG",
@@ -133,7 +133,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_08e87477",
     "name": "Tristan Graham",
     "friend": false,
     "pos": "SG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_a11fd048",
     "name": "Trent Rhodes",
     "friend": false,
     "pos": "C",
@@ -328,7 +328,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_2cab36e6",
     "name": "Alberto Diaz",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_a25ba820",
     "name": "Javon Pierce",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_642ae92b",
     "name": "Terrance Graves",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_ba66d131",
     "name": "Andre Moore",
     "friend": false,
     "pos": "PF",

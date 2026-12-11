@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_9119e4b7",
     "name": "Jackson Patterson",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_db4b0aff",
     "name": "Dante Banks",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_2125394b",
     "name": "Miles Cunningham",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_c8172587",
     "name": "Jordan Wright",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_6f6e15b9",
     "name": "Ethan Gibson",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_e831c775",
     "name": "Jarrett Roberts",
     "friend": false,
     "pos": "SG",
@@ -327,7 +327,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_fe565054",
     "name": "Kai Tanaka",
     "friend": false,
     "pos": "PF",
@@ -351,7 +351,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_1c858433",
     "name": "Logan Bennett",
     "friend": false,
     "pos": "PF",
@@ -375,7 +375,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_1b09801d",
     "name": "Carl Torres",
     "friend": false,
     "pos": "C",
@@ -399,7 +399,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_7f95bca8",
     "name": "Jace Kennedy",
     "friend": false,
     "pos": "PG",

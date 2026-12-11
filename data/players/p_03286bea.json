@@ -1,0 +1,223 @@
+{
+ "id": "p_03286bea",
+ "name": "Ibou Sarr",
+ "friend": false,
+ "level": "pro",
+ "team": "GOU",
+ "pos": "PF",
+ "number": 17,
+ "height": 81,
+ "weight": 241,
+ "age": 30,
+ "exp": 8,
+ "college": "",
+ "hometown": "Saint-Louis, Senegal",
+ "nationality": "SN",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 58,
+  "JumpShot": 65,
+  "FtShot": 62,
+  "3pShot": 46,
+  "Handling": 57,
+  "Passing": 53,
+  "Quickness": 60,
+  "PostDefense": 69,
+  "PerimeterDefense": 66,
+  "Stealing": 67,
+  "Blocking": 56,
+  "OReb": 70,
+  "DReb": 68,
+  "Jumping": 57,
+  "Strength": 66,
+  "Stamina": 79
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 29,
+  "Fouling": 50
+ },
+ "potentials": {
+  "PotInside": 58,
+  "PotJumpShot": 69,
+  "PotFtShot": 65,
+  "Pot3pShot": 48,
+  "PotHandling": 57,
+  "PotPassing": 53,
+  "PotOReb": 75,
+  "PotDReb": 69,
+  "PotPostDefense": 69,
+  "PotPerimeterDefense": 66,
+  "PotStealing": 67,
+  "PotBlocking": 56
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 8600000
+  },
+  {
+   "year": 2027,
+   "salary": 8600000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "GOU",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 30.8,
+  "pts": 13.4,
+  "reb": 6.4,
+  "oreb": 1.4,
+  "dreb": 5.0,
+  "ast": 0.6,
+  "stl": 1.0,
+  "blk": 1.0,
+  "tov": 2.0,
+  "pf": 2.8,
+  "fgm": 5.2,
+  "fga": 12.0,
+  "fg_pct": 0.433,
+  "tpm": 1.8,
+  "tpa": 4.4,
+  "tp_pct": 0.409,
+  "ftm": 1.2,
+  "fta": 2.0,
+  "ft_pct": 0.6,
+  "ts": 0.52
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 67,
+  "reb_total": 32,
+  "ast_total": 3,
+  "stl_total": 5,
+  "blk_total": 5,
+  "pts": 13.4,
+  "reb": 6.4,
+  "ast": 0.6,
+  "fg_pct": 0.433,
+  "tp_pct": 0.409,
+  "ft_pct": 0.6,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "GOU",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 30.8,
+   "pts": 13.4,
+   "reb": 6.4,
+   "oreb": 1.4,
+   "dreb": 5.0,
+   "ast": 0.6,
+   "stl": 1.0,
+   "blk": 1.0,
+   "tov": 2.0,
+   "pf": 2.8,
+   "fgm": 5.2,
+   "fga": 12.0,
+   "fg_pct": 0.433,
+   "tpm": 1.8,
+   "tpa": 4.4,
+   "tp_pct": 0.409,
+   "ftm": 1.2,
+   "fta": 2.0,
+   "ft_pct": 0.6,
+   "ts": 0.52
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100093"
+ },
+ "dob": "5/1/1996",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "GOU",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_0", 15, "2026-10-29", "r", "SON", 0, 94, 106, 35, 23, 7, 2, 0, 2, 2, 2, 1, 8, 17, 3, 4, 4, 5, 239, 88, 19, 13],
+   ["g_pro_18_0", 18, "2026-11-01", "r", "FER", 1, 112, 116, 37, 19, 6, 0, 1, 0, 0, 3, 2, 8, 13, 3, 5, 0, 2, 240, 87, 22, 19],
+   ["g_pro_21_0", 21, "2026-11-04", "r", "PET", 0, 107, 125, 25, 11, 6, 1, 1, 1, 1, 3, 6, 4, 11, 2, 5, 1, 1, 239, 81, 24, 24],
+   ["g_pro_24_0", 24, "2026-11-07", "r", "TIL", 1, 118, 117, 29, 6, 6, 3, 0, 2, 1, 1, 2, 2, 8, 1, 3, 1, 2, 240, 95, 24, 11],
+   ["g_pro_27_0", 27, "2026-11-10", "r", "MTY", 0, 86, 111, 28, 8, 7, 1, 1, 0, 1, 1, 3, 4, 11, 0, 5, 0, 0, 239, 86, 14, 15]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_0",
+   "opp": "FER"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 30.8,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

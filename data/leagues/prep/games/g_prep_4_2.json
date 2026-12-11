@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_0edd20d0",
     "name": "Trey Wilson",
     "friend": false,
     "pos": "PF",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_580d2df0",
     "name": "Deandre Cook",
     "friend": false,
     "pos": "PG",
@@ -62,7 +62,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_b63a312b",
     "name": "Guerschon Petit",
     "friend": false,
     "pos": "SF",
@@ -86,7 +86,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_4c75b3a3",
     "name": "Alonzo Butler",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7b6b2b53",
     "name": "Bryce Graham",
     "friend": false,
     "pos": "SG",
@@ -134,7 +134,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_c1e491a8",
     "name": "Maurice Murphy",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_e3b25868",
     "name": "Luol Ajak",
     "friend": false,
     "pos": "SG",
@@ -328,7 +328,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_672c276d",
     "name": "Garrett Wright",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_bdabfaab",
     "name": "Eric Patterson",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_8cf76b86",
     "name": "Christian Freeman",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_b14ca059",
     "name": "Kobe Carter",
     "friend": false,
     "pos": "SF",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_cc37b9b4",
     "name": "Logan Reed",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_243ff2f0",
     "name": "Dwayne Fleming",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_029fe6c7",
     "name": "Marko Djurovic",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_1e91bc15",
     "name": "Dillon Belanger",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_2942e62f",
     "name": "Bennett Thomas",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_77620cc0",
     "name": "Daniel Okoye",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_6fbcee2c",
     "name": "Garrett Campbell",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_00113fad",
     "name": "Nikola Savic",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_3b1d4f98",
     "name": "Cody Hamilton",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_eb773812",
     "name": "Kyle Cook",
     "friend": false,
     "pos": "PF",

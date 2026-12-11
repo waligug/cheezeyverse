@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ea77ba60",
     "name": "Riley Caldwell",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_07a319d1",
     "name": "Jayden Reed",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_9c85fa12",
     "name": "Antoine Knight",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e2187d80",
     "name": "Jun Zhao",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e5d7812e",
     "name": "Corey Knight",
     "friend": false,
     "pos": "C",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_9ed3e47a",
     "name": "Brandon Rhodes",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_58fcc0a9",
     "name": "Matisse Anderson",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_25b6db43",
     "name": "Colby Reynolds",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_a56e8891",
     "name": "Jackson Griffin",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_1471648e",
     "name": "Emmanuel Leblanc",
     "friend": false,
     "pos": "C",

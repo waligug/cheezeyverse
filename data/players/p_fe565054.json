@@ -1,0 +1,218 @@
+{
+ "id": "p_fe565054",
+ "name": "Kai Tanaka",
+ "friend": false,
+ "level": "prep",
+ "team": "LIT",
+ "pos": "PF",
+ "number": 50,
+ "height": 81,
+ "weight": 235,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Tokyo, Japan",
+ "nationality": "JP",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 53,
+  "JumpShot": 44,
+  "FtShot": 59,
+  "3pShot": 49,
+  "Handling": 49,
+  "Passing": 44,
+  "Quickness": 56,
+  "PostDefense": 44,
+  "PerimeterDefense": 39,
+  "Stealing": 56,
+  "Blocking": 63,
+  "OReb": 49,
+  "DReb": 66,
+  "Jumping": 52,
+  "Strength": 56,
+  "Stamina": 61
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 24,
+  "Fouling": 41
+ },
+ "potentials": {
+  "PotInside": 70,
+  "PotJumpShot": 61,
+  "PotFtShot": 75,
+  "Pot3pShot": 62,
+  "PotHandling": 67,
+  "PotPassing": 61,
+  "PotOReb": 69,
+  "PotDReb": 81,
+  "PotPostDefense": 64,
+  "PotPerimeterDefense": 57,
+  "PotStealing": 73,
+  "PotBlocking": 81
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "LIT",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.3,
+  "pts": 15.3,
+  "reb": 9.3,
+  "oreb": 1.0,
+  "dreb": 8.3,
+  "ast": 2.0,
+  "stl": 0.3,
+  "blk": 0.7,
+  "tov": 0.3,
+  "pf": 3.0,
+  "fgm": 5.7,
+  "fga": 12.3,
+  "fg_pct": 0.459,
+  "tpm": 1.3,
+  "tpa": 3.3,
+  "tp_pct": 0.4,
+  "ftm": 2.7,
+  "fta": 4.3,
+  "ft_pct": 0.615,
+  "ts": 0.538
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 46,
+  "reb_total": 28,
+  "ast_total": 6,
+  "stl_total": 1,
+  "blk_total": 2,
+  "pts": 15.3,
+  "reb": 9.3,
+  "ast": 2.0,
+  "fg_pct": 0.459,
+  "tp_pct": 0.4,
+  "ft_pct": 0.615,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "LIT",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.3,
+   "pts": 15.3,
+   "reb": 9.3,
+   "oreb": 1.0,
+   "dreb": 8.3,
+   "ast": 2.0,
+   "stl": 0.3,
+   "blk": 0.7,
+   "tov": 0.3,
+   "pf": 3.0,
+   "fgm": 5.7,
+   "fga": 12.3,
+   "fg_pct": 0.459,
+   "tpm": 1.3,
+   "tpa": 3.3,
+   "tp_pct": 0.4,
+   "ftm": 2.7,
+   "fta": 4.3,
+   "ft_pct": 0.615,
+   "ts": 0.538
+  }
+ ],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "Player of the Week",
+   "date": "2026-11-11"
+  }
+ ],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100092"
+ },
+ "dob": "12/1/2010",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LIT",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_5", 15, "2026-10-29", "r", "ALB", 0, 65, 57, 27, 10, 10, 1, 1, 0, 0, 0, 2, 4, 10, 1, 1, 1, 1, 160, 56, 10, 12],
+   ["g_prep_20_4", 20, "2026-11-03", "r", "LIN", 0, 57, 58, 28, 13, 8, 0, 1, 1, 1, 1, 2, 6, 14, 0, 1, 1, 5, 161, 55, 16, 10],
+   ["g_prep_26_3", 26, "2026-11-09", "r", "WET", 0, 52, 49, 27, 23, 10, 2, 4, 0, 1, 0, 5, 7, 13, 3, 8, 6, 7, 160, 49, 13, 6]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_3",
+   "opp": "WET"
+  },
+  "reb": {
+   "v": 10,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "ALB"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_3",
+   "opp": "WET"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_3",
+   "opp": "WET"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_4",
+   "opp": "LIN"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_4",
+   "opp": "LIN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.3,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

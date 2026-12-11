@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ed54b189",
     "name": "Derrick Banks",
     "friend": false,
     "pos": "SF",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_4e19f5ef",
     "name": "Darius Webb",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_0b86c659",
     "name": "Lamar Sullivan",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_f33fe820",
     "name": "Terrance Grant",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_750d8bf2",
     "name": "Jordan Walker",
     "friend": false,
     "pos": "PF",
@@ -134,7 +134,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_9817d7ba",
     "name": "Marcus Wells",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_c3ee06e3",
     "name": "Dennis Muller",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_bfe46492",
     "name": "Dalton Parker",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_d17fd18e",
     "name": "Marcus Porter",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_23ed66dc",
     "name": "Brayden Porter",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_f4900b7d",
     "name": "Jalen Butler",
     "friend": false,
     "pos": "PF",

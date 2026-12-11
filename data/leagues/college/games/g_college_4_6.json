@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_71947850",
     "name": "Austin Wheeler",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7badb84c",
     "name": "Mathis Laurent",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_854c4617",
     "name": "Heissler Perez",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9f7a43a6",
     "name": "Tyler Green",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_48b004ce",
     "name": "Brennan Rogers",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_623c13eb",
     "name": "Evan Palmer",
     "friend": false,
     "pos": "PG",
@@ -327,7 +327,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_03157a00",
     "name": "Shane Nelson",
     "friend": false,
     "pos": "SF",
@@ -351,7 +351,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4ba15b3d",
     "name": "Jun Wu",
     "friend": false,
     "pos": "PG",
@@ -375,7 +375,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_d2f52d16",
     "name": "Cory Tremblay",
     "friend": false,
     "pos": "SG",
@@ -399,7 +399,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_8cf94ec6",
     "name": "Antoine Webb",
     "friend": false,
     "pos": "PF",

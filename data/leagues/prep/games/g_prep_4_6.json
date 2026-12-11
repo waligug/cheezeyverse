@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_068a5236",
     "name": "Calvin Price",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_4ddcbd1a",
     "name": "Julian Hall",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_c3fd0162",
     "name": "Avery Richardson",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_bff7cc80",
     "name": "Jordan James",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_64b8bc2c",
     "name": "Wenyen Deng",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_9ed3e47a",
     "name": "Brandon Rhodes",
     "friend": false,
     "pos": "SF",
@@ -327,7 +327,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_58fcc0a9",
     "name": "Matisse Anderson",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_25b6db43",
     "name": "Colby Reynolds",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a56e8891",
     "name": "Jackson Griffin",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_1471648e",
     "name": "Emmanuel Leblanc",
     "friend": false,
     "pos": "C",

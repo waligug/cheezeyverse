@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ed54b189",
     "name": "Derrick Banks",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_4e19f5ef",
     "name": "Darius Webb",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_0b86c659",
     "name": "Lamar Sullivan",
     "friend": false,
     "pos": "PG",
@@ -85,7 +85,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_f33fe820",
     "name": "Terrance Grant",
     "friend": false,
     "pos": "C",
@@ -109,7 +109,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_750d8bf2",
     "name": "Jordan Walker",
     "friend": false,
     "pos": "PF",
@@ -134,7 +134,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_9817d7ba",
     "name": "Marcus Wells",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_0baedef0",
     "name": "Dalton Marshall",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_cfd18659",
     "name": "Deandre Graves",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_6601d60f",
     "name": "Isaac Dawson",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_5a2cb914",
     "name": "Mathis Kone",
     "friend": false,
     "pos": "SG",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_b7c82978",
     "name": "Lawrence Robinson",
     "friend": false,
     "pos": "PG",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_e49b360f",
     "name": "Calvin Young",
     "friend": false,
     "pos": "SG",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_fadfcd6e",
     "name": "Emmett Ellis",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_6d67b8f4",
     "name": "Blake Hughes",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_c8e7ebfb",
     "name": "Jermaine Dixon",
     "friend": false,
     "pos": "PF",
@@ -110,7 +110,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_fa4bc62d",
     "name": "Quentin Gaines",
     "friend": false,
     "pos": "SF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_e3b25868",
     "name": "Luol Ajak",
     "friend": false,
     "pos": "SG",
@@ -328,7 +328,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_672c276d",
     "name": "Garrett Wright",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_bdabfaab",
     "name": "Eric Patterson",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_8cf76b86",
     "name": "Christian Freeman",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_b14ca059",
     "name": "Kobe Carter",
     "friend": false,
     "pos": "SF",

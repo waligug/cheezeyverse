@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_0172d501",
     "name": "Cody Hudson",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4890c090",
     "name": "Jermaine Graves",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7425f827",
     "name": "Ryan Graves",
     "friend": false,
     "pos": "C",
@@ -85,7 +85,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_23b4161f",
     "name": "Evan Daniels",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_03b516d5",
     "name": "Jeremy Kowalczyk",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_c0f5776f",
     "name": "Kameron Reynolds",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_35b51c1c",
     "name": "Hugo Durand",
     "friend": false,
     "pos": "SF",
@@ -351,7 +351,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_a034d60e",
     "name": "Tyler Rogers",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_65715a1f",
     "name": "Donatas Butkus",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7cafd318",
     "name": "Bennett Harris",
     "friend": false,
     "pos": "SF",

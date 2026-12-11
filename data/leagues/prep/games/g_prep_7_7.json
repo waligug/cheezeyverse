@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_068a5236",
     "name": "Calvin Price",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_4ddcbd1a",
     "name": "Julian Hall",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_c3fd0162",
     "name": "Avery Richardson",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_bff7cc80",
     "name": "Jordan James",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_64b8bc2c",
     "name": "Wenyen Deng",
     "friend": false,
     "pos": "PG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_22365cb6",
     "name": "Zion Bailey",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_ca53695a",
     "name": "Calvin Sullivan",
     "friend": false,
     "pos": "SF",
@@ -351,7 +351,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_36b2915e",
     "name": "Carter Allen",
     "friend": false,
     "pos": "PG",
@@ -375,7 +375,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_06e0ca42",
     "name": "Desmond Barnes",
     "friend": false,
     "pos": "C",
@@ -399,7 +399,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_ceb4367f",
     "name": "Malik Cook",
     "friend": false,
     "pos": "PG",

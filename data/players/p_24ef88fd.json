@@ -1,0 +1,212 @@
+{
+ "id": "p_24ef88fd",
+ "name": "Cody Porter",
+ "friend": false,
+ "level": "pro",
+ "team": "LCH",
+ "pos": "SF",
+ "number": 0,
+ "height": 78,
+ "weight": 196,
+ "age": 24,
+ "exp": 2,
+ "college": "",
+ "hometown": "Baltimore, MD",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 55,
+  "JumpShot": 70,
+  "FtShot": 61,
+  "3pShot": 68,
+  "Handling": 73,
+  "Passing": 64,
+  "Quickness": 69,
+  "PostDefense": 62,
+  "PerimeterDefense": 64,
+  "Stealing": 64,
+  "Blocking": 62,
+  "OReb": 61,
+  "DReb": 70,
+  "Jumping": 62,
+  "Strength": 62,
+  "Stamina": 70
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 38,
+  "Fouling": 39
+ },
+ "potentials": {
+  "PotInside": 57,
+  "PotJumpShot": 70,
+  "PotFtShot": 63,
+  "Pot3pShot": 75,
+  "PotHandling": 75,
+  "PotPassing": 64,
+  "PotOReb": 61,
+  "PotDReb": 74,
+  "PotPostDefense": 70,
+  "PotPerimeterDefense": 71,
+  "PotStealing": 64,
+  "PotBlocking": 64
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 11800000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "LCH",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 29.6,
+  "pts": 8.6,
+  "reb": 7.2,
+  "oreb": 2.2,
+  "dreb": 5.0,
+  "ast": 1.0,
+  "stl": 1.0,
+  "blk": 0.0,
+  "tov": 0.4,
+  "pf": 3.0,
+  "fgm": 2.8,
+  "fga": 9.8,
+  "fg_pct": 0.286,
+  "tpm": 1.4,
+  "tpa": 6.4,
+  "tp_pct": 0.219,
+  "ftm": 1.6,
+  "fta": 2.2,
+  "ft_pct": 0.727,
+  "ts": 0.399
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 43,
+  "reb_total": 36,
+  "ast_total": 5,
+  "stl_total": 5,
+  "blk_total": 0,
+  "pts": 8.6,
+  "reb": 7.2,
+  "ast": 1.0,
+  "fg_pct": 0.286,
+  "tp_pct": 0.219,
+  "ft_pct": 0.727,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "LCH",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 29.6,
+   "pts": 8.6,
+   "reb": 7.2,
+   "oreb": 2.2,
+   "dreb": 5.0,
+   "ast": 1.0,
+   "stl": 1.0,
+   "blk": 0.0,
+   "tov": 0.4,
+   "pf": 3.0,
+   "fgm": 2.8,
+   "fga": 9.8,
+   "fg_pct": 0.286,
+   "tpm": 1.4,
+   "tpa": 6.4,
+   "tp_pct": 0.219,
+   "ftm": 1.6,
+   "fta": 2.2,
+   "ft_pct": 0.727,
+   "ts": 0.399
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100098"
+ },
+ "dob": "10/27/2002",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "LCH",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_6", 15, "2026-10-29", "r", "ASI", 1, 93, 100, 28, 10, 6, 3, 0, 0, 0, 1, 4, 4, 10, 2, 7, 0, 0, 241, 81, 21, 22],
+   ["g_pro_18_5", 18, "2026-11-01", "r", "CHE", 1, 128, 111, 30, 8, 7, 1, 0, 1, 0, 0, 3, 2, 13, 2, 9, 2, 2, 239, 82, 24, 13],
+   ["g_pro_21_4", 21, "2026-11-04", "r", "CHD", 1, 128, 121, 31, 8, 6, 1, 4, 0, 0, 0, 2, 3, 7, 1, 4, 1, 2, 241, 88, 26, 16],
+   ["g_pro_24_3", 24, "2026-11-07", "r", "SON", 1, 105, 112, 25, 10, 10, 2, 1, 3, 0, 1, 5, 2, 8, 1, 6, 5, 7, 240, 92, 30, 18],
+   ["g_pro_27_2", 27, "2026-11-10", "r", "PET", 1, 90, 108, 34, 7, 7, 4, 0, 1, 0, 0, 1, 3, 11, 1, 6, 0, 0, 242, 79, 34, 20]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_6",
+   "opp": "ASI"
+  },
+  "reb": {
+   "v": 10,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_3",
+   "opp": "SON"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_6",
+   "opp": "ASI"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_3",
+   "opp": "SON"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_4",
+   "opp": "CHD"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 29.6,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

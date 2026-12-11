@@ -1,0 +1,205 @@
+{
+ "id": "p_07a319d1",
+ "name": "Jayden Reed",
+ "friend": false,
+ "level": "prep",
+ "team": "REN",
+ "pos": "PF",
+ "number": 41,
+ "height": 83,
+ "weight": 223,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Houston, TX",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 58,
+  "JumpShot": 34,
+  "FtShot": 38,
+  "3pShot": 36,
+  "Handling": 29,
+  "Passing": 36,
+  "Quickness": 42,
+  "PostDefense": 43,
+  "PerimeterDefense": 50,
+  "Stealing": 36,
+  "Blocking": 54,
+  "OReb": 56,
+  "DReb": 44,
+  "Jumping": 48,
+  "Strength": 53,
+  "Stamina": 48
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 14,
+  "Fouling": 35
+ },
+ "potentials": {
+  "PotInside": 72,
+  "PotJumpShot": 48,
+  "PotFtShot": 53,
+  "Pot3pShot": 48,
+  "PotHandling": 44,
+  "PotPassing": 51,
+  "PotOReb": 75,
+  "PotDReb": 56,
+  "PotPostDefense": 57,
+  "PotPerimeterDefense": 59,
+  "PotStealing": 48,
+  "PotBlocking": 71
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "REN",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.0,
+  "pts": 14.7,
+  "reb": 5.0,
+  "oreb": 1.3,
+  "dreb": 3.7,
+  "ast": 0.7,
+  "stl": 0.3,
+  "blk": 0.3,
+  "tov": 2.7,
+  "pf": 1.7,
+  "fgm": 6.0,
+  "fga": 9.3,
+  "fg_pct": 0.643,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 2.7,
+  "fta": 3.0,
+  "ft_pct": 0.889,
+  "ts": 0.688
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 44,
+  "reb_total": 15,
+  "ast_total": 2,
+  "stl_total": 1,
+  "blk_total": 1,
+  "pts": 14.7,
+  "reb": 5.0,
+  "ast": 0.7,
+  "fg_pct": 0.643,
+  "tp_pct": 0.0,
+  "ft_pct": 0.889,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "REN",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.0,
+   "pts": 14.7,
+   "reb": 5.0,
+   "oreb": 1.3,
+   "dreb": 3.7,
+   "ast": 0.7,
+   "stl": 0.3,
+   "blk": 0.3,
+   "tov": 2.7,
+   "pf": 1.7,
+   "fgm": 6.0,
+   "fga": 9.3,
+   "fg_pct": 0.643,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 2.7,
+   "fta": 3.0,
+   "ft_pct": 0.889,
+   "ts": 0.688
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100165"
+ },
+ "dob": "9/27/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "REN",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_7", 15, "2026-10-29", "r", "LOU", 1, 52, 57, 27, 8, 7, 2, 1, 0, 1, 1, 2, 3, 5, 0, 0, 2, 2, 160, 52, 9, 12],
+   ["g_prep_20_7", 20, "2026-11-03", "r", "QUA", 1, 53, 65, 26, 16, 4, 1, 1, 0, 0, 4, 2, 6, 11, 0, 0, 4, 5, 161, 50, 7, 12],
+   ["g_prep_26_6", 26, "2026-11-09", "r", "MTL", 1, 73, 69, 28, 20, 4, 1, 0, 1, 0, 3, 1, 9, 12, 0, 0, 2, 2, 161, 48, 19, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 20,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_6",
+   "opp": "MTL"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "LOU"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "LOU"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "LOU"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_6",
+   "opp": "MTL"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.0,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

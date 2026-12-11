@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_332e4c3a",
     "name": "Keon Baker",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_12e3ddef",
     "name": "Bojan Radovic",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_7a0125cd",
     "name": "Janis Kalnins",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e9372286",
     "name": "Grant Powell",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_453d7eca",
     "name": "Marcin Kowalski",
     "friend": false,
     "pos": "SF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3313bfc7",
     "name": "Ryan Payne",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_ffeb32dd",
     "name": "Kosuke Watanabe",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_c39d1910",
     "name": "Amadou Diarra",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9ed05a42",
     "name": "Rudy Martin",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_b781e856",
     "name": "Javon Wilson",
     "friend": false,
     "pos": "SG",

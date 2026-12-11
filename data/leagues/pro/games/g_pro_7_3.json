@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_0172d501",
     "name": "Cody Hudson",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_4890c090",
     "name": "Jermaine Graves",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_7425f827",
     "name": "Ryan Graves",
     "friend": false,
     "pos": "C",
@@ -85,7 +85,7 @@
     "grade": "A+"
    },
    {
-    "player_id": null,
+    "player_id": "p_23b4161f",
     "name": "Evan Daniels",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_03b516d5",
     "name": "Jeremy Kowalczyk",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_08768d4d",
     "name": "Trey Jordan",
     "friend": false,
     "pos": "C",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_45c0b1fe",
     "name": "Nolan Jenkins",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_89e0c82e",
     "name": "Arvydas Urbonas",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_1e936faa",
     "name": "Bryce Jenkins",
     "friend": false,
     "pos": "SG",
@@ -400,7 +400,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_e634dd5d",
     "name": "Fabricio Perez",
     "friend": false,
     "pos": "PG",

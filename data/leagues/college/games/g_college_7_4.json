@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_38d7645c",
     "name": "Jamal Graham",
     "friend": false,
     "pos": "PG",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_6dbc713b",
     "name": "Jae Park",
     "friend": false,
     "pos": "PF",
@@ -62,7 +62,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_b2396216",
     "name": "Kosuke Tanaka",
     "friend": false,
     "pos": "PF",
@@ -86,7 +86,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a1ba1fab",
     "name": "Raymond Fisher",
     "friend": false,
     "pos": "SF",
@@ -110,7 +110,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_2c32e219",
     "name": "Zion Porter",
     "friend": false,
     "pos": "C",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_f7da91af",
     "name": "Justin Hamilton",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e382316a",
     "name": "Davion Ellis",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_764bd910",
     "name": "Nolan McDaniel",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_496b3b7a",
     "name": "Maodo Neumann",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_011c5572",
     "name": "Trey Taylor",
     "friend": false,
     "pos": "SF",

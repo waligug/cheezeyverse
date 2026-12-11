@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_38d7645c",
     "name": "Jamal Graham",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_6dbc713b",
     "name": "Jae Park",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_b2396216",
     "name": "Kosuke Tanaka",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_a1ba1fab",
     "name": "Raymond Fisher",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_2c32e219",
     "name": "Zion Porter",
     "friend": false,
     "pos": "C",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3ca80b9f",
     "name": "Avery Hamilton",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_15e97f42",
     "name": "Santi Alvarez",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_dc8156e4",
     "name": "Tyson Holmes",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_354c8aa1",
     "name": "Shane Aydin",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_8e7115dd",
     "name": "Omari Hudson",
     "friend": false,
     "pos": "SG",

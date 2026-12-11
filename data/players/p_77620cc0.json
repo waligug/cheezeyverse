@@ -1,0 +1,212 @@
+{
+ "id": "p_77620cc0",
+ "name": "Daniel Okoye",
+ "friend": false,
+ "level": "college",
+ "team": "KZO",
+ "pos": "PF",
+ "number": 55,
+ "height": 78,
+ "weight": 215,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Leeds, United Kingdom",
+ "nationality": "GB",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 67,
+  "JumpShot": 53,
+  "FtShot": 56,
+  "3pShot": 49,
+  "Handling": 51,
+  "Passing": 45,
+  "Quickness": 56,
+  "PostDefense": 55,
+  "PerimeterDefense": 49,
+  "Stealing": 54,
+  "Blocking": 58,
+  "OReb": 59,
+  "DReb": 63,
+  "Jumping": 49,
+  "Strength": 65,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 23,
+  "Fouling": 35
+ },
+ "potentials": {
+  "PotInside": 81,
+  "PotJumpShot": 56,
+  "PotFtShot": 62,
+  "Pot3pShot": 59,
+  "PotHandling": 63,
+  "PotPassing": 60,
+  "PotOReb": 69,
+  "PotDReb": 72,
+  "PotPostDefense": 69,
+  "PotPerimeterDefense": 64,
+  "PotStealing": 67,
+  "PotBlocking": 74
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "KZO",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 30.7,
+  "pts": 13.3,
+  "reb": 4.3,
+  "oreb": 1.3,
+  "dreb": 3.0,
+  "ast": 0.7,
+  "stl": 0.7,
+  "blk": 0.3,
+  "tov": 1.7,
+  "pf": 1.7,
+  "fgm": 4.7,
+  "fga": 15.3,
+  "fg_pct": 0.304,
+  "tpm": 0.7,
+  "tpa": 4.0,
+  "tp_pct": 0.167,
+  "ftm": 3.3,
+  "fta": 3.3,
+  "ft_pct": 1.0,
+  "ts": 0.397
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 40,
+  "reb_total": 13,
+  "ast_total": 2,
+  "stl_total": 2,
+  "blk_total": 1,
+  "pts": 13.3,
+  "reb": 4.3,
+  "ast": 0.7,
+  "fg_pct": 0.304,
+  "tp_pct": 0.167,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "KZO",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 30.7,
+   "pts": 13.3,
+   "reb": 4.3,
+   "oreb": 1.3,
+   "dreb": 3.0,
+   "ast": 0.7,
+   "stl": 0.7,
+   "blk": 0.3,
+   "tov": 1.7,
+   "pf": 1.7,
+   "fgm": 4.7,
+   "fga": 15.3,
+   "fg_pct": 0.304,
+   "tpm": 0.7,
+   "tpa": 4.0,
+   "tp_pct": 0.167,
+   "ftm": 3.3,
+   "fta": 3.3,
+   "ft_pct": 1.0,
+   "ts": 0.397
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100041"
+ },
+ "dob": "9/25/2007",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "KZO",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_6", 15, "2026-10-29", "r", "OPK", 0, 60, 94, 24, 9, 2, 2, 0, 0, 0, 2, 2, 3, 10, 1, 3, 2, 2, 201, 62, 18, 11],
+   ["g_college_20_7", 20, "2026-11-03", "r", "MUN", 0, 62, 71, 35, 22, 6, 2, 0, 0, 0, 1, 2, 7, 19, 0, 4, 8, 8, 199, 63, 11, 10],
+   ["g_college_26_7", 26, "2026-11-09", "r", "YPS", 0, 52, 59, 33, 9, 5, 0, 2, 2, 1, 2, 1, 4, 17, 1, 5, 0, 0, 200, 58, 10, 11]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 22,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_7",
+   "opp": "MUN"
+  },
+  "reb": {
+   "v": 6,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_7",
+   "opp": "MUN"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_6",
+   "opp": "OPK"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_7",
+   "opp": "YPS"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_7",
+   "opp": "YPS"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_7",
+   "opp": "YPS"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 30.7,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_cc8871cb",
     "name": "Elijah Perkins",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4997f1fb",
     "name": "Mouhamed Ba",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7672df48",
     "name": "Bennett Graves",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4445851f",
     "name": "Aaron Martin",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_37918914",
     "name": "Kai Moss",
     "friend": false,
     "pos": "C",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_22365cb6",
     "name": "Zion Bailey",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_ca53695a",
     "name": "Calvin Sullivan",
     "friend": false,
     "pos": "SF",
@@ -351,7 +351,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_36b2915e",
     "name": "Carter Allen",
     "friend": false,
     "pos": "PG",
@@ -375,7 +375,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_06e0ca42",
     "name": "Desmond Barnes",
     "friend": false,
     "pos": "C",
@@ -399,7 +399,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_ceb4367f",
     "name": "Malik Cook",
     "friend": false,
     "pos": "PG",

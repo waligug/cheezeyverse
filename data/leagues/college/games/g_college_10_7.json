@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_71947850",
     "name": "Austin Wheeler",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_7badb84c",
     "name": "Mathis Laurent",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_854c4617",
     "name": "Heissler Perez",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_9f7a43a6",
     "name": "Tyler Green",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_48b004ce",
     "name": "Brennan Rogers",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3ca80b9f",
     "name": "Avery Hamilton",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_15e97f42",
     "name": "Santi Alvarez",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_dc8156e4",
     "name": "Tyson Holmes",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_354c8aa1",
     "name": "Shane Aydin",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_8e7115dd",
     "name": "Omari Hudson",
     "friend": false,
     "pos": "SG",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_ac41797d",
     "name": "Matisse Brown",
     "friend": false,
     "pos": "PF",
@@ -37,7 +37,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_7b9a09e6",
     "name": "Georgios Oikonomou",
     "friend": false,
     "pos": "SG",
@@ -62,7 +62,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_436de7ed",
     "name": "Landon Nelson",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_24ef88fd",
     "name": "Cody Porter",
     "friend": false,
     "pos": "SF",
@@ -110,7 +110,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a0f0034f",
     "name": "Derrick Gaines",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_b7c72442",
     "name": "Zachary Martin",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_580e5274",
     "name": "Quentin Stewart",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_e18b15c7",
     "name": "Tyrese Reynolds",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4f33b12d",
     "name": "Luc Fotso",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_96d22f27",
     "name": "Brice Harper",
     "friend": false,
     "pos": "SG",

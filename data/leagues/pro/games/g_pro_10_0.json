@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_9ef60232",
     "name": "Luc Tchoupo",
     "friend": false,
     "pos": "C",
@@ -37,7 +37,7 @@
     "grade": "A+"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f2f3bdd",
     "name": "Donovan Henderson",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_9b7cb080",
     "name": "Aiden Coleman",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_03286bea",
     "name": "Ibou Sarr",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_3e8344c3",
     "name": "Khalil Palmer",
     "friend": false,
     "pos": "SG",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_ceac9371",
     "name": "Drew Ford",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_0d1ed5d0",
     "name": "Janis Ozolins",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4c082610",
     "name": "Justin Green",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_d24ce04d",
     "name": "Blake Parker",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_7cc9c097",
     "name": "Alexandre Simon",
     "friend": false,
     "pos": "C",

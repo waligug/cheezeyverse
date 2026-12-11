@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_1072997a",
     "name": "Gabriel Flores",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_d5d6fa83",
     "name": "Chase Cunningham",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_3fb71f65",
     "name": "Brice Armstrong",
     "friend": false,
     "pos": "C",
@@ -85,7 +85,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_6848f23a",
     "name": "Reggie Ross",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_c7d38c17",
     "name": "Zion Perkins",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_2e508fe8",
     "name": "Goran Novak",
     "friend": false,
     "pos": "SG",
@@ -327,7 +327,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_62c75944",
     "name": "Lamar Walker",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_e453364e",
     "name": "AJ Santos",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_c3fb648d",
     "name": "Mason Walker",
     "friend": false,
     "pos": "PF",
@@ -424,7 +424,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_af47eb3d",
     "name": "Kendrick Morgan",
     "friend": false,
     "pos": "SF",

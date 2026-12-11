@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_068a5236",
     "name": "Calvin Price",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_4ddcbd1a",
     "name": "Julian Hall",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_c3fd0162",
     "name": "Avery Richardson",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_bff7cc80",
     "name": "Jordan James",
     "friend": false,
     "pos": "SF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_64b8bc2c",
     "name": "Wenyen Deng",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_c3ee06e3",
     "name": "Dennis Muller",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_bfe46492",
     "name": "Dalton Parker",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d17fd18e",
     "name": "Marcus Porter",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_23ed66dc",
     "name": "Brayden Porter",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_f4900b7d",
     "name": "Jalen Butler",
     "friend": false,
     "pos": "PF",

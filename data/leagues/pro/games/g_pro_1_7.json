@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_332e4c3a",
     "name": "Keon Baker",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_12e3ddef",
     "name": "Bojan Radovic",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7a0125cd",
     "name": "Janis Kalnins",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e9372286",
     "name": "Grant Powell",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_453d7eca",
     "name": "Marcin Kowalski",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_1cc51c45",
     "name": "Antoine Mack",
     "friend": false,
     "pos": "C",
@@ -327,7 +327,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_585d6a09",
     "name": "Jayden Kennedy",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_7a76febf",
     "name": "Mehmet Kaya",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_8147ad39",
     "name": "Lorenzo Costa",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_4e05ef87",
     "name": "Theo Martin",
     "friend": false,
     "pos": "SG",

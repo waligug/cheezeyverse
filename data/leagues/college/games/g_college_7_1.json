@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_e1dc0410",
     "name": "Nathan Adams",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_b62ae117",
     "name": "Wei Wang",
     "friend": false,
     "pos": "SG",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_9404d4f3",
     "name": "Luguentz Gagne",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a9911177",
     "name": "Omari Williams",
     "friend": false,
     "pos": "PG",
@@ -109,7 +109,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_86ecb00f",
     "name": "Arvydas Vasiliauskas",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_50a674f7",
     "name": "Caleb Perkins",
     "friend": false,
     "pos": "SG",
@@ -327,7 +327,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_7c21c56a",
     "name": "Omari Wright",
     "friend": false,
     "pos": "PF",
@@ -351,7 +351,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f33a356",
     "name": "Dominic Coleman",
     "friend": false,
     "pos": "C",
@@ -375,7 +375,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_628de0fe",
     "name": "Keegan Powell",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_e3111e27",
     "name": "Evan Payne",
     "friend": false,
     "pos": "PG",

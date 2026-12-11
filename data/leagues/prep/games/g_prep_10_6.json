@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_9119e4b7",
     "name": "Jackson Patterson",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_db4b0aff",
     "name": "Dante Banks",
     "friend": false,
     "pos": "C",
@@ -61,7 +61,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_2125394b",
     "name": "Miles Cunningham",
     "friend": false,
     "pos": "SF",
@@ -85,7 +85,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_c8172587",
     "name": "Jordan Wright",
     "friend": false,
     "pos": "PF",
@@ -109,7 +109,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_6f6e15b9",
     "name": "Ethan Gibson",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_22365cb6",
     "name": "Zion Bailey",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_ca53695a",
     "name": "Calvin Sullivan",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_36b2915e",
     "name": "Carter Allen",
     "friend": false,
     "pos": "PG",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_06e0ca42",
     "name": "Desmond Barnes",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_ceb4367f",
     "name": "Malik Cook",
     "friend": false,
     "pos": "PG",

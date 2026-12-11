@@ -1,0 +1,212 @@
+{
+ "id": "p_03157a00",
+ "name": "Shane Nelson",
+ "friend": false,
+ "level": "college",
+ "team": "YAZ",
+ "pos": "SF",
+ "number": 45,
+ "height": 79,
+ "weight": 219,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Durham, NC",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 68,
+  "JumpShot": 65,
+  "FtShot": 43,
+  "3pShot": 52,
+  "Handling": 54,
+  "Passing": 58,
+  "Quickness": 65,
+  "PostDefense": 66,
+  "PerimeterDefense": 62,
+  "Stealing": 50,
+  "Blocking": 54,
+  "OReb": 58,
+  "DReb": 57,
+  "Jumping": 63,
+  "Strength": 60,
+  "Stamina": 68
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 27,
+  "Fouling": 38
+ },
+ "potentials": {
+  "PotInside": 71,
+  "PotJumpShot": 71,
+  "PotFtShot": 51,
+  "Pot3pShot": 61,
+  "PotHandling": 61,
+  "PotPassing": 62,
+  "PotOReb": 64,
+  "PotDReb": 64,
+  "PotPostDefense": 76,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 60,
+  "PotBlocking": 58
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "YAZ",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 35.0,
+  "pts": 18.3,
+  "reb": 3.0,
+  "oreb": 0.3,
+  "dreb": 2.7,
+  "ast": 1.7,
+  "stl": 0.7,
+  "blk": 1.3,
+  "tov": 2.3,
+  "pf": 0.7,
+  "fgm": 7.7,
+  "fga": 13.7,
+  "fg_pct": 0.561,
+  "tpm": 2.3,
+  "tpa": 5.0,
+  "tp_pct": 0.467,
+  "ftm": 0.7,
+  "fta": 1.3,
+  "ft_pct": 0.5,
+  "ts": 0.643
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 55,
+  "reb_total": 9,
+  "ast_total": 5,
+  "stl_total": 2,
+  "blk_total": 4,
+  "pts": 18.3,
+  "reb": 3.0,
+  "ast": 1.7,
+  "fg_pct": 0.561,
+  "tp_pct": 0.467,
+  "ft_pct": 0.5,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "YAZ",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 35.0,
+   "pts": 18.3,
+   "reb": 3.0,
+   "oreb": 0.3,
+   "dreb": 2.7,
+   "ast": 1.7,
+   "stl": 0.7,
+   "blk": 1.3,
+   "tov": 2.3,
+   "pf": 0.7,
+   "fgm": 7.7,
+   "fga": 13.7,
+   "fg_pct": 0.561,
+   "tpm": 2.3,
+   "tpa": 5.0,
+   "tp_pct": 0.467,
+   "ftm": 0.7,
+   "fta": 1.3,
+   "ft_pct": 0.5,
+   "ts": 0.643
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100174"
+ },
+ "dob": "5/2/2006",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "YAZ",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_7", 15, "2026-10-29", "r", "MUN", 0, 69, 85, 34, 13, 5, 1, 0, 0, 0, 2, 1, 6, 11, 1, 3, 0, 0, 201, 60, 9, 12],
+   ["g_college_20_6", 20, "2026-11-03", "r", "YPS", 0, 82, 75, 36, 23, 3, 0, 4, 2, 2, 1, 1, 9, 17, 3, 8, 2, 4, 202, 61, 14, 13],
+   ["g_college_26_5", 26, "2026-11-09", "r", "SHB", 0, 74, 70, 35, 19, 1, 0, 1, 0, 2, 4, 0, 8, 13, 3, 4, 0, 0, 201, 59, 6, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "MUN"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_6",
+   "opp": "YPS"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 35.0,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

@@ -1,0 +1,223 @@
+{
+ "id": "p_35b51c1c",
+ "name": "Hugo Durand",
+ "friend": false,
+ "level": "pro",
+ "team": "FER",
+ "pos": "SF",
+ "number": 8,
+ "height": 76,
+ "weight": 232,
+ "age": 24,
+ "exp": 2,
+ "college": "",
+ "hometown": "Strasbourg, France",
+ "nationality": "FR",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 70,
+  "JumpShot": 84,
+  "FtShot": 76,
+  "3pShot": 65,
+  "Handling": 67,
+  "Passing": 76,
+  "Quickness": 80,
+  "PostDefense": 71,
+  "PerimeterDefense": 86,
+  "Stealing": 85,
+  "Blocking": 74,
+  "OReb": 73,
+  "DReb": 61,
+  "Jumping": 85,
+  "Strength": 72,
+  "Stamina": 77
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 32,
+  "Fouling": 45
+ },
+ "potentials": {
+  "PotInside": 74,
+  "PotJumpShot": 88,
+  "PotFtShot": 76,
+  "Pot3pShot": 67,
+  "PotHandling": 71,
+  "PotPassing": 76,
+  "PotOReb": 81,
+  "PotDReb": 64,
+  "PotPostDefense": 75,
+  "PotPerimeterDefense": 87,
+  "PotStealing": 85,
+  "PotBlocking": 74
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 27500000
+  },
+  {
+   "year": 2027,
+   "salary": 27500000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "FER",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 31.8,
+  "pts": 18.6,
+  "reb": 5.6,
+  "oreb": 1.2,
+  "dreb": 4.4,
+  "ast": 2.4,
+  "stl": 1.0,
+  "blk": 0.2,
+  "tov": 2.4,
+  "pf": 1.2,
+  "fgm": 6.0,
+  "fga": 12.0,
+  "fg_pct": 0.5,
+  "tpm": 1.6,
+  "tpa": 4.8,
+  "tp_pct": 0.333,
+  "ftm": 5.0,
+  "fta": 5.2,
+  "ft_pct": 0.962,
+  "ts": 0.651
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 93,
+  "reb_total": 28,
+  "ast_total": 12,
+  "stl_total": 5,
+  "blk_total": 1,
+  "pts": 18.6,
+  "reb": 5.6,
+  "ast": 2.4,
+  "fg_pct": 0.5,
+  "tp_pct": 0.333,
+  "ft_pct": 0.962,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "FER",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 31.8,
+   "pts": 18.6,
+   "reb": 5.6,
+   "oreb": 1.2,
+   "dreb": 4.4,
+   "ast": 2.4,
+   "stl": 1.0,
+   "blk": 0.2,
+   "tov": 2.4,
+   "pf": 1.2,
+   "fgm": 6.0,
+   "fga": 12.0,
+   "fg_pct": 0.5,
+   "tpm": 1.6,
+   "tpa": 4.8,
+   "tp_pct": 0.333,
+   "ftm": 5.0,
+   "fta": 5.2,
+   "ft_pct": 0.962,
+   "ts": 0.651
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100060"
+ },
+ "dob": "9/7/2002",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "FER",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_1", 15, "2026-10-29", "r", "EDM", 0, 118, 119, 32, 9, 7, 4, 6, 0, 0, 6, 2, 3, 8, 2, 5, 1, 1, 241, 87, 12, 15],
+   ["g_pro_18_0", 18, "2026-11-01", "r", "GOU", 0, 116, 112, 34, 23, 4, 0, 1, 2, 0, 3, 0, 7, 13, 2, 5, 7, 7, 240, 84, 24, 13],
+   ["g_pro_21_1", 21, "2026-11-04", "r", "TIL", 1, 117, 110, 37, 31, 6, 0, 1, 1, 0, 2, 2, 11, 17, 2, 6, 7, 8, 239, 85, 37, 15],
+   ["g_pro_24_2", 24, "2026-11-07", "r", "THP", 1, 135, 107, 27, 23, 7, 2, 2, 0, 1, 0, 1, 8, 12, 1, 2, 6, 6, 241, 85, 23, 12],
+   ["g_pro_27_3", 27, "2026-11-10", "r", "MNR", 1, 113, 91, 29, 7, 4, 0, 2, 2, 0, 1, 1, 1, 10, 1, 6, 4, 4, 241, 83, 23, 17]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 31,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_1",
+   "opp": "TIL"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_1",
+   "opp": "EDM"
+  },
+  "ast": {
+   "v": 6,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_1",
+   "opp": "EDM"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_1",
+   "opp": "EDM"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_0",
+   "opp": "GOU"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_2",
+   "opp": "THP"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 31.8,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

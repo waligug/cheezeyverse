@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_373e4857",
     "name": "Francisco Lopez",
     "friend": false,
     "pos": "SG",
@@ -37,7 +37,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_415ff627",
     "name": "Trey Barnes",
     "friend": false,
     "pos": "SF",
@@ -61,7 +61,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_0a188b19",
     "name": "Tristan Simmons",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_e2a5fcd8",
     "name": "Calvin Perkins",
     "friend": false,
     "pos": "C",
@@ -110,7 +110,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_a5f16986",
     "name": "Colby Daniels",
     "friend": false,
     "pos": "PF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_9ef60232",
     "name": "Luc Tchoupo",
     "friend": false,
     "pos": "C",
@@ -328,7 +328,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f2f3bdd",
     "name": "Donovan Henderson",
     "friend": false,
     "pos": "SF",
@@ -352,7 +352,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_9b7cb080",
     "name": "Aiden Coleman",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_03286bea",
     "name": "Ibou Sarr",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_3e8344c3",
     "name": "Khalil Palmer",
     "friend": false,
     "pos": "SG",

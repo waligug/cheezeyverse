@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_c9438792",
     "name": "Omari Graham",
     "friend": false,
     "pos": "PF",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_83e147e9",
     "name": "Ethan Wilson",
     "friend": false,
     "pos": "C",
@@ -62,7 +62,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_9a6b08f0",
     "name": "Udoka Okafor",
     "friend": false,
     "pos": "SF",
@@ -86,7 +86,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_bd724130",
     "name": "Ethan Baker",
     "friend": false,
     "pos": "SG",
@@ -110,7 +110,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4d39d8fb",
     "name": "Grant Caldwell",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_b7c72442",
     "name": "Zachary Martin",
     "friend": false,
     "pos": "SF",
@@ -328,7 +328,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_580e5274",
     "name": "Quentin Stewart",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_e18b15c7",
     "name": "Tyrese Reynolds",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_4f33b12d",
     "name": "Luc Fotso",
     "friend": false,
     "pos": "PF",
@@ -400,7 +400,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_96d22f27",
     "name": "Brice Harper",
     "friend": false,
     "pos": "SG",

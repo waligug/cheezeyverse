@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_a0e5bf8c",
     "name": "Thon Akol",
     "friend": false,
     "pos": "PG",
@@ -38,7 +38,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_c36fc17d",
     "name": "Shane Mitchell",
     "friend": false,
     "pos": "SF",
@@ -62,7 +62,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_26653f8c",
     "name": "Zachary Bell",
     "friend": false,
     "pos": "PG",
@@ -86,7 +86,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_5825dad7",
     "name": "Tiago Silva",
     "friend": false,
     "pos": "PF",
@@ -110,7 +110,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_199e9250",
     "name": "Michael Rodriguez",
     "friend": false,
     "pos": "SG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_3313bfc7",
     "name": "Ryan Payne",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "A+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ffeb32dd",
     "name": "Kosuke Watanabe",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_c39d1910",
     "name": "Amadou Diarra",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "A-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9ed05a42",
     "name": "Rudy Martin",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_b781e856",
     "name": "Javon Wilson",
     "friend": false,
     "pos": "SG",

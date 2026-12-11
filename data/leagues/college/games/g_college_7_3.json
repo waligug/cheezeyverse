@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_3a4a769c",
     "name": "Damon Edwards",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_f39d8ad8",
     "name": "Sean Graham",
     "friend": false,
     "pos": "PG",
@@ -61,7 +61,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_6a3f8ebe",
     "name": "Ante Tomic",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_3eb8d1fb",
     "name": "Rick Knowles",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f60e834",
     "name": "Colin Roberts",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_ae52d31f",
     "name": "Lamar Butler",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_5bc7d8e0",
     "name": "Darnell Ford",
     "friend": false,
     "pos": "SF",
@@ -376,7 +376,7 @@
     "grade": ""
    },
    {
-    "player_id": null,
+    "player_id": "p_cc10833d",
     "name": "Ognjen Savic",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_fd57c5c0",
     "name": "Luc Atangana",
     "friend": false,
     "pos": "SG",
@@ -424,7 +424,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_176bae74",
     "name": "Anthony Pierce",
     "friend": false,
     "pos": "C",
@@ -448,7 +448,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_eb924bc6",
     "name": "Bryce Washington",
     "friend": false,
     "pos": "SF",

@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_3a4a769c",
     "name": "Damon Edwards",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_f39d8ad8",
     "name": "Sean Graham",
     "friend": false,
     "pos": "PG",
@@ -61,7 +61,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_6a3f8ebe",
     "name": "Ante Tomic",
     "friend": false,
     "pos": "PF",
@@ -85,7 +85,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_3eb8d1fb",
     "name": "Rick Knowles",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f60e834",
     "name": "Colin Roberts",
     "friend": false,
     "pos": "PF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_50a674f7",
     "name": "Caleb Perkins",
     "friend": false,
     "pos": "SG",
@@ -328,7 +328,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_7c21c56a",
     "name": "Omari Wright",
     "friend": false,
     "pos": "PF",
@@ -352,7 +352,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f33a356",
     "name": "Dominic Coleman",
     "friend": false,
     "pos": "C",
@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_628de0fe",
     "name": "Keegan Powell",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e3111e27",
     "name": "Evan Payne",
     "friend": false,
     "pos": "PG",

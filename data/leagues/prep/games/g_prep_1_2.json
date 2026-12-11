@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_fb78b8ac",
     "name": "Damian Foster",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_00d210ca",
     "name": "Christian Kennedy",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_769accb1",
     "name": "Amadou Sidibe",
     "friend": false,
     "pos": "SG",
@@ -85,7 +85,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_2c4f49aa",
     "name": "Ovie Harris",
     "friend": false,
     "pos": "SG",
@@ -109,7 +109,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_b431febc",
     "name": "Bryce Wells",
     "friend": false,
     "pos": "SF",
@@ -303,7 +303,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_436daeb6",
     "name": "Ricky Tucker",
     "friend": false,
     "pos": "PF",
@@ -327,7 +327,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_34f38cb0",
     "name": "Deandre Allen",
     "friend": false,
     "pos": "PG",
@@ -351,7 +351,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4b6fd1d8",
     "name": "Cory Paquette",
     "friend": false,
     "pos": "PF",
@@ -376,7 +376,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_21ac313a",
     "name": "Darnell Rogers",
     "friend": false,
     "pos": "SF",
@@ -400,7 +400,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_c275a920",
     "name": "Luol Wright",
     "friend": false,
     "pos": "C",

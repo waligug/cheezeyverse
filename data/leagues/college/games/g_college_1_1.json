@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_3a4a769c",
     "name": "Damon Edwards",
     "friend": false,
     "pos": "SF",
@@ -37,7 +37,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_f39d8ad8",
     "name": "Sean Graham",
     "friend": false,
     "pos": "PG",
@@ -62,7 +62,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_6a3f8ebe",
     "name": "Ante Tomic",
     "friend": false,
     "pos": "PF",
@@ -86,7 +86,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_3eb8d1fb",
     "name": "Rick Knowles",
     "friend": false,
     "pos": "SG",
@@ -110,7 +110,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_1f60e834",
     "name": "Colin Roberts",
     "friend": false,
     "pos": "PF",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_e1dc0410",
     "name": "Nathan Adams",
     "friend": false,
     "pos": "PG",
@@ -328,7 +328,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_b62ae117",
     "name": "Wei Wang",
     "friend": false,
     "pos": "SG",
@@ -352,7 +352,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9404d4f3",
     "name": "Luguentz Gagne",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a9911177",
     "name": "Omari Williams",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_86ecb00f",
     "name": "Arvydas Vasiliauskas",
     "friend": false,
     "pos": "SF",

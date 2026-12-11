@@ -13,7 +13,7 @@
  "box": {
   "home": [
    {
-    "player_id": null,
+    "player_id": "p_f564c476",
     "name": "Isaac Davis",
     "friend": false,
     "pos": "PG",
@@ -37,7 +37,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_dc433add",
     "name": "Kameron Bradley",
     "friend": false,
     "pos": "PF",
@@ -61,7 +61,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_6b1d13fc",
     "name": "Jean Tchoupo",
     "friend": false,
     "pos": "C",
@@ -85,7 +85,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_258308c7",
     "name": "Dwayne Dixon",
     "friend": false,
     "pos": "PF",
@@ -110,7 +110,7 @@
     "pog": true
    },
    {
-    "player_id": null,
+    "player_id": "p_559d4836",
     "name": "Brayden Palmer",
     "friend": false,
     "pos": "PF",
@@ -134,7 +134,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_ed414723",
     "name": "Dawson Burke",
     "friend": false,
     "pos": "PG",
@@ -304,7 +304,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_f7da91af",
     "name": "Justin Hamilton",
     "friend": false,
     "pos": "PF",
@@ -328,7 +328,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_e382316a",
     "name": "Davion Ellis",
     "friend": false,
     "pos": "PG",
@@ -352,7 +352,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_764bd910",
     "name": "Nolan McDaniel",
     "friend": false,
     "pos": "SG",
@@ -376,7 +376,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_496b3b7a",
     "name": "Maodo Neumann",
     "friend": false,
     "pos": "PG",
@@ -400,7 +400,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_011c5572",
     "name": "Trey Taylor",
     "friend": false,
     "pos": "SF",
