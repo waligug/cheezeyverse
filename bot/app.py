@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from pathlib import Path
 
 from . import config as config_module
 from .announce import Announcer
@@ -31,7 +32,8 @@ class Runtime:
         self.feed = EventFeed(cfg.events_dir, self.store)
         self.handlers = Handlers(cfg, self.site, self.mapping, self.links)
         self.newplayers = NewPlayerWatch(cfg.supabase_url, cfg.supabase_key, self.store, self.book,
-                                         every=cfg.new_player_seconds)
+                                         every=cfg.new_player_seconds, node=cfg.node,
+                                         portraits=Path(cfg.state_file).parent / "portraits")
 
     def process_new_events(self) -> list[Post]:
         self.mapping.ensure_fresh()
@@ -80,11 +82,18 @@ def build_client(rt: Runtime):
         if not channel_id:
             log.warning("no channel configured for %s", post.channel)
             return
+        card = post.embed
+        attach = None
+        if post.file and Path(post.file).is_file():
+            attach = discord.File(post.file, filename=Path(post.file).name if not card else "portrait.png")
+        elif card and str((card.get("image") or {}).get("url", "")).startswith("attachment://"):
+            card = {k: v for k, v in card.items() if k != "image"}  # the picture is gone: no broken image
         try:
             channel = client.get_channel(channel_id) or await client.fetch_channel(channel_id)
             await channel.send(
                 content=post.content or None,
-                embed=discord.Embed.from_dict(post.embed) if post.embed else None,
+                embed=discord.Embed.from_dict(card) if card else None,
+                file=attach,
                 allowed_mentions=discord.AllowedMentions(users=True, roles=False, everyone=False),
             )
         except discord.DiscordException:

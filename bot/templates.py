@@ -43,10 +43,10 @@ BUILTIN = {
     },
     "news": {"default": ["{headline}"]},
     "new_player": {
-        "linked": ["{mention} just made **{name}**, a {height} {pos}. Shades of {comp}."],
-        "unlinked": ["New player: **{name}**, a {height} {pos}. Shades of {comp}."],
-        "linked_plain": ["{mention} just made **{name}**, a {height} {pos}."],
-        "default": ["New player: **{name}**, a {height} {pos}."],
+        "linked": ["{mention} just made **{name}**. Shades of {comps}."],
+        "unlinked": ["New player: **{name}**. Shades of {comps}."],
+        "linked_plain": ["{mention} just made **{name}**."],
+        "default": ["New player: **{name}**."],
     },
     "highlight": {
         "default": ["{text}"],

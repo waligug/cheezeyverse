@@ -100,7 +100,9 @@ def test_new_player_is_announced_once_with_ping():
     post = posts[0]
     assert post.channel == "players" and post.mention_ids == [123456789012345678]
     assert "<@123456789012345678>" in post.content and "Gouda Jones" in post.content
-    assert "Shades of Splash Guard" in post.content and "6'4\"" in post.content
+    assert "Shades of Splash Guard" in post.content
+    assert post.embed and post.embed["title"] == "Gouda Jones  #3" and any(f["value"].startswith("6'4\"") for f in post.embed["fields"])
+    assert post.file == "" and "image" not in post.embed, "no portrait folder: no picture"
     assert "created_at=gt.2026-12-10T21%3A50%3A00%2B00%3A00" in fake.calls[-2], fake.calls
     clock[0] = 62
     assert watch.poll() == [], "never twice"
@@ -157,6 +159,87 @@ def test_runtime_wires_the_watch():
     rt = Runtime(c.make_config(events_dir=tmp, state_file=str(Path(tmp) / "s.json")))
     assert rt.process_new_events() == [], "no Supabase configured: nothing, no crash"
     assert rt.newplayers.store is rt.store
+
+
+def card_row(**extra):
+    base = row(9, first="Tom", pos="SG", r=SHOOTER)
+    base.update(height_in=79, height_target=86, growth="giants", weight=193, build="lean", nationality="CA",
+                archetype="microwave", archetype2=None, jersey=34,
+                sliders={"threes": 1, "post_up": 0, "attack_rim": -1}, avatar={"skin": "s9", "number": 34})
+    base.update(extra)
+    return base
+
+
+SG_POOL = [{"name": n, "pos": "SG", "shape": shape(ratings(JumpShot=80 - i, **{"3pShot": 78 + i}))}
+           for i, n in enumerate(["One Guard", "Two Guard", "Three Guard", "Four Guard"])]
+
+
+def test_card_has_three_comps_and_the_creators_choices():
+    from bot.playercard import build_card, comps
+    matches = comps(SHOOTER, "SG", 3, SG_POOL)
+    assert len(matches) == 3
+    card = build_card(card_row(), matches, "<@123456789012345678>", portrait=True)
+    fields = {f["name"]: f["value"] for f in card["fields"]}
+    assert card["title"] == "Tom Jones  #34" and card["image"] == {"url": "attachment://portrait.png"}
+    assert fields["Position"] == "Shooting Guard (SG)"
+    assert fields["Height"] == "6'7\"\nDreams of 7'2\" (giant genes)"
+    assert fields["Body"] == "193 lb · Lean" and fields["Jersey"] == "#34"
+    assert fields["From"].endswith("Canada") and fields["Made by"] == "<@123456789012345678>"
+    assert fields["Plays like"].count("% match") == 3 and "One Guard" in fields["Plays like"]
+    assert fields["Game"] == "Threes: Lets it fly\nAttack the rim: Stays outside", "zero sliders are left out"
+    assert fields["Best tools"].startswith("Jumper **80**")
+    assert card["description"].startswith("**") and "Canada" not in card["description"].split("\n")[0]
+    assert "🇨🇦 *" in card["description"], "a Canadian line under the archetype"
+    assert card["timestamp"] == "2026-12-10T22:00:00+00:00"
+
+
+def test_card_without_extras_stays_valid():
+    from bot.playercard import archetype_title, build_card, saying
+    card = build_card(card_row(nationality=None, archetype="glass_cleaner", archetype2="sniper",
+                               height_target=79, sliders={}), [], "")
+    fields = {f["name"]: f["value"] for f in card["fields"]}
+    assert "From" not in fields and "Plays like" not in fields and "Made by" not in fields and "Game" not in fields
+    assert fields["Height"] == "6'7\"", "no dream line when the dream is today's height"
+    assert "image" not in card
+    assert archetype_title("glass_cleaner", "sniper")[0].endswith("with a side of Splash Merchant")
+    assert saying("ZZ") == "" and saying(None) == ""
+    assert "Fiji" in saying("FJ"), "unlisted countries use the default lines"
+    for f in card["fields"]:
+        assert f["value"], f
+
+
+def test_portrait_is_attached_when_it_renders():
+    calls = []
+
+    def fake_render(avatar, out, node):
+        calls.append((avatar, out.name, node))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(b"png")
+        return True
+    watch, fake, store, clock = make([])
+    watch.portraits, watch.render, watch.node = Path(tempfile.mkdtemp()) / "portraits", fake_render, "nodeX"
+    post = watch.announce(card_row())
+    assert calls == [({"skin": "s9", "number": 34}, "id9.png", "nodeX")]
+    assert post.file.endswith("id9.png") and post.embed["image"]["url"] == "attachment://portrait.png"
+    watch.render = lambda *a: False
+    post = watch.announce(card_row())
+    assert post.file == "" and "image" not in post.embed
+
+
+def test_real_portrait_render():
+    import shutil
+    from bot.playercard import render_portrait
+    if not shutil.which("node"):
+        return
+    out = Path(tempfile.mkdtemp()) / "p.png"
+    assert render_portrait({"skin": "s9", "number": 34, "hair": "receding"}, out)
+    assert out.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    assert not render_portrait({}, Path(tempfile.mkdtemp()) / "none.png"), "no avatar, no file"
+
+
+def test_old_queued_posts_still_load():
+    from bot.draftq import Post
+    assert Post.from_dict({"channel": "draft", "content": "x", "embed": None, "mention_ids": []}).file == ""
 
 
 if __name__ == "__main__":

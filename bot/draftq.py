@@ -12,6 +12,7 @@ class Post:
     content: str = ""
     embed: dict | None = None
     mention_ids: list[int] = field(default_factory=list)
+    file: str = ""  # a PNG to attach as portrait.png (the embed points at attachment://portrait.png)
 
     def to_dict(self) -> dict:
         return asdict(self)

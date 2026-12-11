@@ -75,14 +75,17 @@ leaders, `games` for schedule, `board` for the draft board.
 Supabase (service key): Discord ids from the auth admin API (`/auth/v1/admin/users`, the Discord
 identity), and `cv2_players(id, profile_id, public_id)` with status pending or active. Fallback file `CV_MAPPING_FILE`:
 `[{"discord_id": "123", "player_id": "p_abcd1234"}]`.
-New players are not engine events. Every `CV_NEW_PLAYER_SECONDS` (default 30) the bot reads
-`cv2_players(id, profile_id, first_name, last_name, jersey, position, height_in, ratings, created_at)`
-and posts each row it has not seen to `CV_CHANNEL_PLAYERS` (default: the draft channel), with the
-creator pinged (Discord id from `/auth/v1/admin/users/<profile_id>`) and "Shades of X": the NBA
-player at the same position whose rating shape is closest (`commissioner/archetypes.py`,
-`site/data/nba-archetypes.json`). Lines come from `content/templates/new_player.json` (situations
-linked, unlinked, linked_plain, default). The first poll marks every existing player as seen and
-posts nothing. State: `new_players` in the state file.
+New players are not engine events. Every `CV_NEW_PLAYER_SECONDS` (default 30) the bot reads new
+`cv2_players` rows and posts each one it has not seen to `CV_CHANNEL_PLAYERS` (default: the draft
+channel). The message pings the creator (Discord id from `/auth/v1/admin/users/<profile_id>`) with a
+line from `content/templates/new_player.json` ({comps}: "Shades of X, Y and Z"), plus a card
+(`bot/playercard.py`): position, height and dream height, weight and build, country with a line from
+`content/country_sayings.json`, jersey, archetype, play style, best ratings, and the three NBA
+players at the same position whose rating shape is closest (`commissioner/archetypes.py`,
+`site/data/nba-archetypes.json`). Labels come from `game/*.json`. The pixel portrait is drawn by
+`tools/v2/avatar_png.mjs` (needs Node, `CV_NODE`), saved next to the state file in `portraits/`
+and attached as `portrait.png`. When it cannot be drawn the card goes without it. The first poll
+marks every existing player as seen and posts nothing. State: `new_players` in the state file.
 Site links used: `player.html?id=`, `league.html?league=&view=`, `draft.html`, `tree.html`, `me.html`
 (all in `bot/links.py`).
 

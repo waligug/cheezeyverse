@@ -53,6 +53,7 @@ class Config:
     draft_pick_seconds: float = 20.0
     poll_seconds: float = 5.0
     new_player_seconds: float = 30.0
+    node: str = "node"
 
     def channel(self, name: str) -> int:
         if name == "players" and not self.channel_players:
@@ -86,6 +87,7 @@ class Config:
             draft_pick_seconds=float(g("CV_DRAFT_PICK_SECONDS") or 20),
             poll_seconds=float(g("CV_POLL_SECONDS") or 5),
             new_player_seconds=float(g("CV_NEW_PLAYER_SECONDS") or 30),
+            node=g("CV_NODE", "node") or "node",
         )
 
 
