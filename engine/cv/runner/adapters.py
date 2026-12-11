@@ -77,6 +77,10 @@ def resolve(config: Config, strict: bool = True) -> dict:
         spec = config.adapters.get(name, "")
         if spec:
             found[name] = load_object(spec, config)
+        elif name == "guard" and getattr(config, "engine", "") == "zengm":
+            # The roster guard repairs FBPB3 saves (its AI cuts friends); ZenGM has no such saves, so its default
+            # is off by design and a strict daily run must not refuse it as "not configured".
+            found[name] = NullGuard()
         elif name in REQUIRED or strict:
             missing.append(f"CV_{name.upper()}")
         else:
