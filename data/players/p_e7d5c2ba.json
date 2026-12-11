@@ -1,0 +1,231 @@
+{
+ "id": "p_e7d5c2ba",
+ "name": "Stefano Costa",
+ "friend": false,
+ "level": "pro",
+ "team": "PAR",
+ "pos": "PF",
+ "number": 11,
+ "height": 80,
+ "weight": 247,
+ "age": 27,
+ "exp": 5,
+ "college": "",
+ "hometown": "Bologna, Italy",
+ "nationality": "IT",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 68,
+  "JumpShot": 75,
+  "FtShot": 72,
+  "3pShot": 54,
+  "Handling": 59,
+  "Passing": 54,
+  "Quickness": 58,
+  "PostDefense": 69,
+  "PerimeterDefense": 65,
+  "Stealing": 61,
+  "Blocking": 86,
+  "OReb": 77,
+  "DReb": 72,
+  "Jumping": 85,
+  "Strength": 71,
+  "Stamina": 76
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 21,
+  "Fouling": 30
+ },
+ "potentials": {
+  "PotInside": 68,
+  "PotJumpShot": 75,
+  "PotFtShot": 72,
+  "Pot3pShot": 58,
+  "PotHandling": 61,
+  "PotPassing": 57,
+  "PotOReb": 77,
+  "PotDReb": 73,
+  "PotPostDefense": 70,
+  "PotPerimeterDefense": 69,
+  "PotStealing": 61,
+  "PotBlocking": 91
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 18500000
+  },
+  {
+   "year": 2027,
+   "salary": 18500000
+  },
+  {
+   "year": 2028,
+   "salary": 18500000
+  },
+  {
+   "year": 2029,
+   "salary": 18500000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "PAR",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 32.6,
+  "pts": 12.6,
+  "reb": 6.6,
+  "oreb": 2.8,
+  "dreb": 3.8,
+  "ast": 0.6,
+  "stl": 1.0,
+  "blk": 0.8,
+  "tov": 2.6,
+  "pf": 2.4,
+  "fgm": 4.2,
+  "fga": 10.8,
+  "fg_pct": 0.389,
+  "tpm": 0.6,
+  "tpa": 3.2,
+  "tp_pct": 0.188,
+  "ftm": 3.6,
+  "fta": 4.4,
+  "ft_pct": 0.818,
+  "ts": 0.495
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 63,
+  "reb_total": 33,
+  "ast_total": 3,
+  "stl_total": 5,
+  "blk_total": 4,
+  "pts": 12.6,
+  "reb": 6.6,
+  "ast": 0.6,
+  "fg_pct": 0.389,
+  "tp_pct": 0.188,
+  "ft_pct": 0.818,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "PAR",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 32.6,
+   "pts": 12.6,
+   "reb": 6.6,
+   "oreb": 2.8,
+   "dreb": 3.8,
+   "ast": 0.6,
+   "stl": 1.0,
+   "blk": 0.8,
+   "tov": 2.6,
+   "pf": 2.4,
+   "fgm": 4.2,
+   "fga": 10.8,
+   "fg_pct": 0.389,
+   "tpm": 0.6,
+   "tpa": 3.2,
+   "tp_pct": 0.188,
+   "ftm": 3.6,
+   "fta": 4.4,
+   "ft_pct": 0.818,
+   "ts": 0.495
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100146"
+ },
+ "dob": "1/17/1999",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "PAR",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_5", 15, "2026-10-29", "r", "THP", 1, 95, 114, 27, 3, 7, 5, 1, 0, 2, 1, 1, 0, 7, 0, 4, 3, 4, 239, 92, 10, 19],
+   ["g_pro_18_6", 18, "2026-11-01", "r", "MNR", 1, 128, 118, 33, 23, 4, 2, 0, 3, 0, 2, 3, 10, 14, 2, 4, 1, 2, 241, 92, 18, 9],
+   ["g_pro_21_7", 21, "2026-11-04", "r", "COL", 1, 136, 129, 38, 18, 8, 4, 1, 0, 1, 3, 2, 4, 11, 1, 2, 9, 10, 264, 98, 29, 21],
+   ["g_pro_24_8", 24, "2026-11-07", "r", "ROQ", 1, 126, 124, 30, 9, 7, 2, 1, 2, 1, 4, 4, 3, 12, 0, 3, 3, 4, 239, 85, 34, 17],
+   ["g_pro_27_9", 27, "2026-11-10", "r", "ASI", 1, 116, 100, 35, 10, 7, 1, 0, 0, 0, 3, 2, 4, 10, 0, 3, 2, 2, 239, 88, 21, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_6",
+   "opp": "MNR"
+  },
+  "reb": {
+   "v": 8,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_7",
+   "opp": "COL"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_5",
+   "opp": "THP"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_5",
+   "opp": "THP"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_6",
+   "opp": "MNR"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_6",
+   "opp": "MNR"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 32.6,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

@@ -1,0 +1,219 @@
+{
+ "id": "p_a5f16986",
+ "name": "Colby Daniels",
+ "friend": false,
+ "level": "pro",
+ "team": "PET",
+ "pos": "PF",
+ "number": 14,
+ "height": 81,
+ "weight": 228,
+ "age": 34,
+ "exp": 12,
+ "college": "",
+ "hometown": "San Diego, CA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 78,
+  "JumpShot": 65,
+  "FtShot": 69,
+  "3pShot": 48,
+  "Handling": 50,
+  "Passing": 51,
+  "Quickness": 65,
+  "PostDefense": 83,
+  "PerimeterDefense": 42,
+  "Stealing": 61,
+  "Blocking": 65,
+  "OReb": 71,
+  "DReb": 77,
+  "Jumping": 60,
+  "Strength": 61,
+  "Stamina": 66
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 23,
+  "Fouling": 44
+ },
+ "potentials": {
+  "PotInside": 82,
+  "PotJumpShot": 73,
+  "PotFtShot": 71,
+  "Pot3pShot": 48,
+  "PotHandling": 52,
+  "PotPassing": 54,
+  "PotOReb": 72,
+  "PotDReb": 78,
+  "PotPostDefense": 83,
+  "PotPerimeterDefense": 42,
+  "PotStealing": 61,
+  "PotBlocking": 65
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 6700000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "PET",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 26.0,
+  "pts": 14.4,
+  "reb": 6.6,
+  "oreb": 2.0,
+  "dreb": 4.6,
+  "ast": 0.2,
+  "stl": 0.6,
+  "blk": 0.4,
+  "tov": 0.8,
+  "pf": 2.6,
+  "fgm": 5.4,
+  "fga": 9.0,
+  "fg_pct": 0.6,
+  "tpm": 0.6,
+  "tpa": 1.4,
+  "tp_pct": 0.429,
+  "ftm": 3.0,
+  "fta": 3.6,
+  "ft_pct": 0.833,
+  "ts": 0.68
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 72,
+  "reb_total": 33,
+  "ast_total": 1,
+  "stl_total": 3,
+  "blk_total": 2,
+  "pts": 14.4,
+  "reb": 6.6,
+  "ast": 0.2,
+  "fg_pct": 0.6,
+  "tp_pct": 0.429,
+  "ft_pct": 0.833,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "PET",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 26.0,
+   "pts": 14.4,
+   "reb": 6.6,
+   "oreb": 2.0,
+   "dreb": 4.6,
+   "ast": 0.2,
+   "stl": 0.6,
+   "blk": 0.4,
+   "tov": 0.8,
+   "pf": 2.6,
+   "fgm": 5.4,
+   "fga": 9.0,
+   "fg_pct": 0.6,
+   "tpm": 0.6,
+   "tpa": 1.4,
+   "tp_pct": 0.429,
+   "ftm": 3.0,
+   "fta": 3.6,
+   "ft_pct": 0.833,
+   "ts": 0.68
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100159"
+ },
+ "dob": "4/9/1992",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "PET",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_2", 15, "2026-10-29", "r", "CHD", 1, 127, 115, 26, 20, 8, 2, 1, 3, 0, 1, 3, 8, 12, 2, 4, 2, 2, 241, 91, 18, 15],
+   ["g_pro_18_1", 18, "2026-11-01", "r", "SON", 1, 125, 110, 27, 16, 12, 4, 0, 0, 0, 0, 4, 6, 9, 1, 2, 3, 4, 239, 90, 16, 16],
+   ["g_pro_21_0", 21, "2026-11-04", "r", "GOU", 1, 125, 107, 24, 15, 3, 1, 0, 0, 0, 2, 2, 5, 8, 0, 0, 5, 6, 239, 92, 46, 12],
+   ["g_pro_24_1", 24, "2026-11-07", "r", "MTY", 0, 123, 113, 21, 8, 2, 1, 0, 0, 2, 0, 2, 4, 5, 0, 1, 0, 0, 239, 82, 18, 14],
+   ["g_pro_27_2", 27, "2026-11-10", "r", "LCH", 0, 108, 90, 32, 13, 8, 2, 0, 0, 0, 1, 2, 4, 11, 0, 0, 5, 6, 240, 85, 22, 17]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 20,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "reb": {
+   "v": 12,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_1",
+   "opp": "SON"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_1",
+   "opp": "MTY"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 26.0,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

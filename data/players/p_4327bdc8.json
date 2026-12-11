@@ -1,0 +1,220 @@
+{
+ "id": "p_4327bdc8",
+ "name": "Desmond Allen",
+ "friend": false,
+ "level": "pro",
+ "team": "ROQ",
+ "pos": "PG",
+ "number": 8,
+ "height": 72,
+ "weight": 191,
+ "age": 27,
+ "exp": 5,
+ "college": "",
+ "hometown": "Oklahoma City, OK",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 63,
+  "JumpShot": 75,
+  "FtShot": 79,
+  "3pShot": 81,
+  "Handling": 79,
+  "Passing": 87,
+  "Quickness": 77,
+  "PostDefense": 53,
+  "PerimeterDefense": 78,
+  "Stealing": 75,
+  "Blocking": 53,
+  "OReb": 49,
+  "DReb": 53,
+  "Jumping": 57,
+  "Strength": 64,
+  "Stamina": 81
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 50,
+  "Fouling": 31
+ },
+ "potentials": {
+  "PotInside": 63,
+  "PotJumpShot": 77,
+  "PotFtShot": 79,
+  "Pot3pShot": 83,
+  "PotHandling": 80,
+  "PotPassing": 88,
+  "PotOReb": 51,
+  "PotDReb": 54,
+  "PotPostDefense": 53,
+  "PotPerimeterDefense": 78,
+  "PotStealing": 79,
+  "PotBlocking": 53
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 18700000
+  },
+  {
+   "year": 2027,
+   "salary": 18700000
+  },
+  {
+   "year": 2028,
+   "salary": 18700000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "ROQ",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 41.4,
+  "pts": 23.8,
+  "reb": 2.6,
+  "oreb": 0.6,
+  "dreb": 2.0,
+  "ast": 11.6,
+  "stl": 1.6,
+  "blk": 0.0,
+  "tov": 2.4,
+  "pf": 1.0,
+  "fgm": 7.8,
+  "fga": 17.4,
+  "fg_pct": 0.448,
+  "tpm": 6.0,
+  "tpa": 13.0,
+  "tp_pct": 0.462,
+  "ftm": 2.2,
+  "fta": 2.4,
+  "ft_pct": 0.917,
+  "ts": 0.645
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 119,
+  "reb_total": 13,
+  "ast_total": 58,
+  "stl_total": 8,
+  "blk_total": 0,
+  "pts": 23.8,
+  "reb": 2.6,
+  "ast": 11.6,
+  "fg_pct": 0.448,
+  "tp_pct": 0.462,
+  "ft_pct": 0.917,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "ROQ",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 41.4,
+   "pts": 23.8,
+   "reb": 2.6,
+   "oreb": 0.6,
+   "dreb": 2.0,
+   "ast": 11.6,
+   "stl": 1.6,
+   "blk": 0.0,
+   "tov": 2.4,
+   "pf": 1.0,
+   "fgm": 7.8,
+   "fga": 17.4,
+   "fg_pct": 0.448,
+   "tpm": 6.0,
+   "tpa": 13.0,
+   "tp_pct": 0.462,
+   "ftm": 2.2,
+   "fta": 2.4,
+   "ft_pct": 0.917,
+   "ts": 0.645
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100183"
+ },
+ "dob": "9/20/1999",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "ROQ",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_8", 15, "2026-10-29", "r", "PLY", 0, 138, 131, 45, 21, 2, 0, 16, 3, 0, 4, 2, 8, 20, 5, 13, 0, 1, 265, 101, 22, 13],
+   ["g_pro_18_9", 18, "2026-11-01", "r", "MNS", 0, 114, 128, 41, 18, 3, 1, 12, 3, 0, 3, 0, 6, 14, 5, 9, 1, 1, 240, 87, 24, 16],
+   ["g_pro_21_9", 21, "2026-11-04", "r", "GOR", 0, 106, 103, 43, 17, 3, 1, 14, 1, 0, 0, 2, 5, 14, 3, 9, 4, 4, 241, 96, 14, 8],
+   ["g_pro_24_8", 24, "2026-11-07", "r", "PAR", 0, 124, 126, 38, 31, 3, 0, 10, 1, 0, 0, 1, 10, 17, 9, 16, 2, 2, 240, 89, 14, 21],
+   ["g_pro_27_7", 27, "2026-11-10", "r", "STL", 0, 104, 117, 40, 32, 2, 1, 6, 0, 0, 5, 0, 10, 22, 8, 18, 4, 4, 240, 89, 22, 19]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 32,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_7",
+   "opp": "STL"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_9",
+   "opp": "MNS"
+  },
+  "ast": {
+   "v": 16,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "PLY"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "PLY"
+  },
+  "tpm": {
+   "v": 9,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_8",
+   "opp": "PAR"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 41.4,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

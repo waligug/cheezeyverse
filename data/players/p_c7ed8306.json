@@ -1,0 +1,224 @@
+{
+ "id": "p_c7ed8306",
+ "name": "Drew King",
+ "friend": false,
+ "level": "pro",
+ "team": "ROQ",
+ "pos": "SG",
+ "number": 41,
+ "height": 74,
+ "weight": 162,
+ "age": 27,
+ "exp": 5,
+ "college": "",
+ "hometown": "Seattle, WA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 48,
+  "JumpShot": 69,
+  "FtShot": 58,
+  "3pShot": 67,
+  "Handling": 74,
+  "Passing": 56,
+  "Quickness": 69,
+  "PostDefense": 69,
+  "PerimeterDefense": 72,
+  "Stealing": 68,
+  "Blocking": 59,
+  "OReb": 59,
+  "DReb": 57,
+  "Jumping": 59,
+  "Strength": 69,
+  "Stamina": 73
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 42,
+  "Fouling": 37
+ },
+ "potentials": {
+  "PotInside": 48,
+  "PotJumpShot": 69,
+  "PotFtShot": 62,
+  "Pot3pShot": 69,
+  "PotHandling": 75,
+  "PotPassing": 56,
+  "PotOReb": 59,
+  "PotDReb": 57,
+  "PotPostDefense": 69,
+  "PotPerimeterDefense": 72,
+  "PotStealing": 72,
+  "PotBlocking": 60
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 10800000
+  },
+  {
+   "year": 2027,
+   "salary": 10800000
+  },
+  {
+   "year": 2028,
+   "salary": 10800000
+  },
+  {
+   "year": 2029,
+   "salary": 10800000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "ROQ",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 33.6,
+  "pts": 11.4,
+  "reb": 4.4,
+  "oreb": 0.8,
+  "dreb": 3.6,
+  "ast": 1.8,
+  "stl": 1.4,
+  "blk": 0.0,
+  "tov": 1.8,
+  "pf": 1.4,
+  "fgm": 4.6,
+  "fga": 10.8,
+  "fg_pct": 0.426,
+  "tpm": 2.0,
+  "tpa": 4.2,
+  "tp_pct": 0.476,
+  "ftm": 0.2,
+  "fta": 0.2,
+  "ft_pct": 1.0,
+  "ts": 0.524
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 57,
+  "reb_total": 22,
+  "ast_total": 9,
+  "stl_total": 7,
+  "blk_total": 0,
+  "pts": 11.4,
+  "reb": 4.4,
+  "ast": 1.8,
+  "fg_pct": 0.426,
+  "tp_pct": 0.476,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "ROQ",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 33.6,
+   "pts": 11.4,
+   "reb": 4.4,
+   "oreb": 0.8,
+   "dreb": 3.6,
+   "ast": 1.8,
+   "stl": 1.4,
+   "blk": 0.0,
+   "tov": 1.8,
+   "pf": 1.4,
+   "fgm": 4.6,
+   "fga": 10.8,
+   "fg_pct": 0.426,
+   "tpm": 2.0,
+   "tpa": 4.2,
+   "tp_pct": 0.476,
+   "ftm": 0.2,
+   "fta": 0.2,
+   "ft_pct": 1.0,
+   "ts": 0.524
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100180"
+ },
+ "dob": "9/24/1999",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "ROQ",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_8", 15, "2026-10-29", "r", "PLY", 0, 138, 131, 32, 16, 3, 1, 3, 2, 0, 2, 0, 6, 10, 4, 7, 0, 0, 265, 101, 22, 13],
+   ["g_pro_18_9", 18, "2026-11-01", "r", "MNS", 0, 114, 128, 36, 14, 4, 0, 0, 0, 0, 2, 5, 5, 11, 3, 5, 1, 1, 240, 87, 24, 16],
+   ["g_pro_21_9", 21, "2026-11-04", "r", "GOR", 0, 106, 103, 38, 5, 7, 1, 2, 2, 0, 2, 1, 2, 11, 1, 6, 0, 0, 241, 96, 14, 8],
+   ["g_pro_24_8", 24, "2026-11-07", "r", "PAR", 0, 124, 126, 31, 13, 5, 1, 0, 2, 0, 1, 1, 6, 11, 1, 1, 0, 0, 240, 89, 14, 21],
+   ["g_pro_27_7", 27, "2026-11-10", "r", "STL", 0, 104, 117, 31, 9, 3, 1, 4, 1, 0, 2, 0, 4, 11, 1, 2, 0, 0, 240, 89, 22, 19]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "PLY"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_9",
+   "opp": "GOR"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_7",
+   "opp": "STL"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "PLY"
+  },
+  "tpm": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "PLY"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 33.6,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

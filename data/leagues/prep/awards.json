@@ -1,0 +1,42 @@
+{
+ "league": "prep",
+ "season": 2026,
+ "season_awards": [],
+ "weekly": [
+  {
+   "award": "Player of the Week",
+   "rows": [
+    {
+     "date": "2026-11-11",
+     "pos": "PF",
+     "name": "Kai Tanaka",
+     "ppg": 23.0,
+     "rpg": 10.0,
+     "apg": 4.0,
+     "spg": 0.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_fe565054",
+     "team": "LIT"
+    },
+    {
+     "date": "2026-11-04",
+     "pos": "PF",
+     "name": "Zion Bailey",
+     "ppg": 17.5,
+     "rpg": 9.5,
+     "apg": 1.0,
+     "spg": 0.5,
+     "bpg": 0.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_22365cb6",
+     "team": "QUA"
+    }
+   ]
+  }
+ ]
+}

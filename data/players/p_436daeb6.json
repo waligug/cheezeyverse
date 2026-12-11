@@ -1,0 +1,212 @@
+{
+ "id": "p_436daeb6",
+ "name": "Ricky Tucker",
+ "friend": false,
+ "level": "prep",
+ "team": "PIE",
+ "pos": "PF",
+ "number": 42,
+ "height": 79,
+ "weight": 227,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Chicago, IL",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 59,
+  "JumpShot": 45,
+  "FtShot": 35,
+  "3pShot": 37,
+  "Handling": 37,
+  "Passing": 46,
+  "Quickness": 33,
+  "PostDefense": 56,
+  "PerimeterDefense": 47,
+  "Stealing": 48,
+  "Blocking": 48,
+  "OReb": 47,
+  "DReb": 57,
+  "Jumping": 48,
+  "Strength": 53,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 15,
+  "Fouling": 37
+ },
+ "potentials": {
+  "PotInside": 78,
+  "PotJumpShot": 63,
+  "PotFtShot": 50,
+  "Pot3pShot": 55,
+  "PotHandling": 53,
+  "PotPassing": 67,
+  "PotOReb": 62,
+  "PotDReb": 79,
+  "PotPostDefense": 85,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 68,
+  "PotBlocking": 63
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "PIE",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.3,
+  "pts": 10.7,
+  "reb": 5.0,
+  "oreb": 1.3,
+  "dreb": 3.7,
+  "ast": 0.7,
+  "stl": 1.7,
+  "blk": 0.7,
+  "tov": 3.3,
+  "pf": 1.7,
+  "fgm": 5.0,
+  "fga": 11.7,
+  "fg_pct": 0.429,
+  "tpm": 0.3,
+  "tpa": 1.3,
+  "tp_pct": 0.25,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.446
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 32,
+  "reb_total": 15,
+  "ast_total": 2,
+  "stl_total": 5,
+  "blk_total": 2,
+  "pts": 10.7,
+  "reb": 5.0,
+  "ast": 0.7,
+  "fg_pct": 0.429,
+  "tp_pct": 0.25,
+  "ft_pct": 0.5,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "PIE",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.3,
+   "pts": 10.7,
+   "reb": 5.0,
+   "oreb": 1.3,
+   "dreb": 3.7,
+   "ast": 0.7,
+   "stl": 1.7,
+   "blk": 0.7,
+   "tov": 3.3,
+   "pf": 1.7,
+   "fgm": 5.0,
+   "fga": 11.7,
+   "fg_pct": 0.429,
+   "tpm": 0.3,
+   "tpa": 1.3,
+   "tp_pct": 0.25,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.446
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100141"
+ },
+ "dob": "8/20/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "PIE",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_2", 15, "2026-10-29", "r", "JER", 0, 44, 66, 23, 15, 5, 2, 1, 2, 2, 4, 4, 7, 15, 0, 2, 1, 1, 160, 51, 6, 11],
+   ["g_prep_20_3", 20, "2026-11-03", "r", "JAC", 0, 49, 62, 30, 9, 3, 0, 0, 1, 0, 4, 0, 4, 11, 1, 2, 0, 1, 160, 50, 4, 12],
+   ["g_prep_26_4", 26, "2026-11-09", "r", "MEM", 0, 51, 43, 29, 8, 7, 2, 1, 2, 0, 2, 1, 4, 9, 0, 0, 0, 0, 160, 52, 12, 9]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 15,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_4",
+   "opp": "MEM"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.3,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

@@ -1,0 +1,219 @@
+{
+ "id": "p_efa7d78d",
+ "name": "Brayden Davis",
+ "friend": false,
+ "level": "pro",
+ "team": "SON",
+ "pos": "PF",
+ "number": 7,
+ "height": 80,
+ "weight": 225,
+ "age": 23,
+ "exp": 1,
+ "college": "",
+ "hometown": "Cleveland, OH",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 80,
+  "JumpShot": 64,
+  "FtShot": 67,
+  "3pShot": 53,
+  "Handling": 61,
+  "Passing": 66,
+  "Quickness": 62,
+  "PostDefense": 73,
+  "PerimeterDefense": 69,
+  "Stealing": 72,
+  "Blocking": 77,
+  "OReb": 76,
+  "DReb": 77,
+  "Jumping": 63,
+  "Strength": 77,
+  "Stamina": 70
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 28,
+  "Fouling": 41
+ },
+ "potentials": {
+  "PotInside": 84,
+  "PotJumpShot": 64,
+  "PotFtShot": 72,
+  "Pot3pShot": 63,
+  "PotHandling": 64,
+  "PotPassing": 74,
+  "PotOReb": 82,
+  "PotDReb": 80,
+  "PotPostDefense": 73,
+  "PotPerimeterDefense": 71,
+  "PotStealing": 78,
+  "PotBlocking": 81
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 19100000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "SON",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 34.2,
+  "pts": 16.2,
+  "reb": 7.6,
+  "oreb": 1.6,
+  "dreb": 6.0,
+  "ast": 2.2,
+  "stl": 2.0,
+  "blk": 1.0,
+  "tov": 2.8,
+  "pf": 1.6,
+  "fgm": 5.6,
+  "fga": 12.8,
+  "fg_pct": 0.438,
+  "tpm": 0.8,
+  "tpa": 3.2,
+  "tp_pct": 0.25,
+  "ftm": 4.2,
+  "fta": 5.2,
+  "ft_pct": 0.808,
+  "ts": 0.537
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 81,
+  "reb_total": 38,
+  "ast_total": 11,
+  "stl_total": 10,
+  "blk_total": 5,
+  "pts": 16.2,
+  "reb": 7.6,
+  "ast": 2.2,
+  "fg_pct": 0.438,
+  "tp_pct": 0.25,
+  "ft_pct": 0.808,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "SON",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 34.2,
+   "pts": 16.2,
+   "reb": 7.6,
+   "oreb": 1.6,
+   "dreb": 6.0,
+   "ast": 2.2,
+   "stl": 2.0,
+   "blk": 1.0,
+   "tov": 2.8,
+   "pf": 1.6,
+   "fgm": 5.6,
+   "fga": 12.8,
+   "fg_pct": 0.438,
+   "tpm": 0.8,
+   "tpa": 3.2,
+   "tp_pct": 0.25,
+   "ftm": 4.2,
+   "fta": 5.2,
+   "ft_pct": 0.808,
+   "ts": 0.537
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100202"
+ },
+ "dob": "9/5/2003",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "SON",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_0", 15, "2026-10-29", "r", "GOU", 1, 106, 94, 29, 12, 5, 2, 0, 3, 0, 4, 1, 5, 12, 2, 7, 0, 0, 241, 83, 29, 15],
+   ["g_pro_18_1", 18, "2026-11-01", "r", "PET", 0, 110, 125, 35, 16, 5, 1, 2, 3, 1, 2, 3, 6, 17, 0, 4, 4, 5, 239, 93, 27, 14],
+   ["g_pro_21_2", 21, "2026-11-04", "r", "MTY", 0, 121, 119, 35, 28, 6, 2, 4, 1, 0, 2, 2, 10, 14, 1, 2, 7, 8, 240, 80, 29, 12],
+   ["g_pro_24_3", 24, "2026-11-07", "r", "LCH", 0, 112, 105, 35, 19, 11, 1, 1, 1, 4, 5, 0, 5, 14, 1, 2, 8, 11, 240, 73, 61, 21],
+   ["g_pro_27_4", 27, "2026-11-10", "r", "PLY", 0, 120, 124, 37, 6, 11, 2, 4, 2, 0, 1, 2, 2, 7, 0, 1, 2, 2, 239, 89, 24, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 28,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_2",
+   "opp": "MTY"
+  },
+  "reb": {
+   "v": 11,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_3",
+   "opp": "LCH"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "GOU"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "GOU"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_2",
+   "opp": "MTY"
+  },
+  "blk": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_3",
+   "opp": "LCH"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 34.2,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

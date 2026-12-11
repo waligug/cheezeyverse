@@ -1,0 +1,220 @@
+{
+ "id": "p_23f7c475",
+ "name": "Anderson Nascimento",
+ "friend": false,
+ "level": "pro",
+ "team": "PLY",
+ "pos": "PG",
+ "number": 41,
+ "height": 72,
+ "weight": 192,
+ "age": 28,
+ "exp": 6,
+ "college": "",
+ "hometown": "Belo Horizonte, Brazil",
+ "nationality": "BR",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 51,
+  "JumpShot": 68,
+  "FtShot": 66,
+  "3pShot": 73,
+  "Handling": 79,
+  "Passing": 88,
+  "Quickness": 78,
+  "PostDefense": 55,
+  "PerimeterDefense": 73,
+  "Stealing": 73,
+  "Blocking": 53,
+  "OReb": 59,
+  "DReb": 59,
+  "Jumping": 70,
+  "Strength": 71,
+  "Stamina": 76
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 51,
+  "Fouling": 38
+ },
+ "potentials": {
+  "PotInside": 54,
+  "PotJumpShot": 68,
+  "PotFtShot": 66,
+  "Pot3pShot": 75,
+  "PotHandling": 81,
+  "PotPassing": 88,
+  "PotOReb": 62,
+  "PotDReb": 65,
+  "PotPostDefense": 55,
+  "PotPerimeterDefense": 76,
+  "PotStealing": 76,
+  "PotBlocking": 53
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 17250000
+  },
+  {
+   "year": 2027,
+   "salary": 17250000
+  },
+  {
+   "year": 2028,
+   "salary": 17250000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "PLY",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 37.4,
+  "pts": 11.8,
+  "reb": 3.2,
+  "oreb": 0.6,
+  "dreb": 2.6,
+  "ast": 11.8,
+  "stl": 1.6,
+  "blk": 0.0,
+  "tov": 2.8,
+  "pf": 2.0,
+  "fgm": 3.8,
+  "fga": 11.8,
+  "fg_pct": 0.322,
+  "tpm": 2.6,
+  "tpa": 9.6,
+  "tp_pct": 0.271,
+  "ftm": 1.6,
+  "fta": 1.8,
+  "ft_pct": 0.889,
+  "ts": 0.469
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 59,
+  "reb_total": 16,
+  "ast_total": 59,
+  "stl_total": 8,
+  "blk_total": 0,
+  "pts": 11.8,
+  "reb": 3.2,
+  "ast": 11.8,
+  "fg_pct": 0.322,
+  "tp_pct": 0.271,
+  "ft_pct": 0.889,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "PLY",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 37.4,
+   "pts": 11.8,
+   "reb": 3.2,
+   "oreb": 0.6,
+   "dreb": 2.6,
+   "ast": 11.8,
+   "stl": 1.6,
+   "blk": 0.0,
+   "tov": 2.8,
+   "pf": 2.0,
+   "fgm": 3.8,
+   "fga": 11.8,
+   "fg_pct": 0.322,
+   "tpm": 2.6,
+   "tpa": 9.6,
+   "tp_pct": 0.271,
+   "ftm": 1.6,
+   "fta": 1.8,
+   "ft_pct": 0.889,
+   "ts": 0.469
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100175"
+ },
+ "dob": "1/3/1998",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "PLY",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_8", 15, "2026-10-29", "r", "ROQ", 1, 131, 138, 43, 7, 5, 1, 14, 0, 0, 2, 1, 2, 10, 0, 8, 3, 3, 265, 91, 33, 13],
+   ["g_pro_18_7", 18, "2026-11-01", "r", "ASI", 1, 120, 124, 37, 12, 5, 0, 15, 2, 0, 4, 1, 4, 15, 3, 11, 1, 2, 240, 94, 20, 16],
+   ["g_pro_21_6", 21, "2026-11-04", "r", "CHE", 1, 126, 110, 37, 16, 0, 0, 12, 3, 0, 3, 3, 5, 13, 4, 12, 2, 2, 242, 90, 23, 11],
+   ["g_pro_24_5", 24, "2026-11-07", "r", "CHD", 1, 120, 86, 31, 8, 4, 2, 9, 1, 0, 0, 4, 3, 11, 2, 9, 0, 0, 237, 87, 23, 12],
+   ["g_pro_27_4", 27, "2026-11-10", "r", "SON", 1, 124, 120, 39, 16, 2, 0, 9, 2, 0, 5, 1, 5, 10, 4, 8, 2, 2, 240, 91, 26, 17]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_6",
+   "opp": "CHE"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_8",
+   "opp": "ROQ"
+  },
+  "ast": {
+   "v": 15,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_7",
+   "opp": "ASI"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_6",
+   "opp": "CHE"
+  },
+  "tpm": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_6",
+   "opp": "CHE"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 37.4,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

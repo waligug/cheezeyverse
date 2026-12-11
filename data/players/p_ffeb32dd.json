@@ -1,0 +1,223 @@
+{
+ "id": "p_ffeb32dd",
+ "name": "Kosuke Watanabe",
+ "friend": false,
+ "level": "pro",
+ "team": "COL",
+ "pos": "PF",
+ "number": 31,
+ "height": 83,
+ "weight": 227,
+ "age": 26,
+ "exp": 4,
+ "college": "",
+ "hometown": "Tokyo, Japan",
+ "nationality": "JP",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 78,
+  "JumpShot": 65,
+  "FtShot": 56,
+  "3pShot": 62,
+  "Handling": 63,
+  "Passing": 67,
+  "Quickness": 65,
+  "PostDefense": 81,
+  "PerimeterDefense": 59,
+  "Stealing": 78,
+  "Blocking": 83,
+  "OReb": 73,
+  "DReb": 78,
+  "Jumping": 72,
+  "Strength": 90,
+  "Stamina": 75
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 35,
+  "Fouling": 29
+ },
+ "potentials": {
+  "PotInside": 84,
+  "PotJumpShot": 67,
+  "PotFtShot": 56,
+  "Pot3pShot": 62,
+  "PotHandling": 63,
+  "PotPassing": 67,
+  "PotOReb": 74,
+  "PotDReb": 81,
+  "PotPostDefense": 83,
+  "PotPerimeterDefense": 59,
+  "PotStealing": 78,
+  "PotBlocking": 83
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 23850000
+  },
+  {
+   "year": 2027,
+   "salary": 23850000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "COL",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 37.4,
+  "pts": 21.4,
+  "reb": 10.0,
+  "oreb": 3.4,
+  "dreb": 6.6,
+  "ast": 1.8,
+  "stl": 0.6,
+  "blk": 4.4,
+  "tov": 1.2,
+  "pf": 3.4,
+  "fgm": 7.6,
+  "fga": 14.2,
+  "fg_pct": 0.535,
+  "tpm": 1.6,
+  "tpa": 4.8,
+  "tp_pct": 0.333,
+  "ftm": 4.6,
+  "fta": 6.4,
+  "ft_pct": 0.719,
+  "ts": 0.629
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 107,
+  "reb_total": 50,
+  "ast_total": 9,
+  "stl_total": 3,
+  "blk_total": 22,
+  "pts": 21.4,
+  "reb": 10.0,
+  "ast": 1.8,
+  "fg_pct": 0.535,
+  "tp_pct": 0.333,
+  "ft_pct": 0.719,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "COL",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 37.4,
+   "pts": 21.4,
+   "reb": 10.0,
+   "oreb": 3.4,
+   "dreb": 6.6,
+   "ast": 1.8,
+   "stl": 0.6,
+   "blk": 4.4,
+   "tov": 1.2,
+   "pf": 3.4,
+   "fgm": 7.6,
+   "fga": 14.2,
+   "fg_pct": 0.535,
+   "tpm": 1.6,
+   "tpa": 4.8,
+   "tp_pct": 0.333,
+   "ftm": 4.6,
+   "fta": 6.4,
+   "ft_pct": 0.719,
+   "ts": 0.629
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100041"
+ },
+ "dob": "10/7/2000",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "COL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_9", 15, "2026-10-29", "r", "MNS", 0, 125, 126, 35, 23, 12, 4, 4, 0, 3, 3, 6, 7, 11, 1, 2, 8, 10, 240, 93, 30, 18],
+   ["g_pro_18_8", 18, "2026-11-01", "r", "GOR", 0, 102, 108, 40, 29, 12, 5, 1, 0, 11, 1, 2, 11, 22, 2, 8, 5, 6, 239, 96, 26, 12],
+   ["g_pro_21_7", 21, "2026-11-04", "r", "PAR", 0, 129, 136, 43, 23, 6, 3, 2, 2, 2, 0, 2, 8, 17, 3, 9, 4, 8, 264, 95, 28, 17],
+   ["g_pro_24_6", 24, "2026-11-07", "r", "STL", 0, 114, 131, 38, 22, 7, 4, 1, 1, 2, 0, 3, 9, 16, 1, 3, 3, 5, 240, 88, 24, 12],
+   ["g_pro_27_5", 27, "2026-11-10", "r", "EDM", 0, 104, 119, 31, 10, 13, 1, 1, 0, 4, 2, 4, 3, 5, 1, 2, 3, 3, 239, 86, 14, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 29,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_8",
+   "opp": "GOR"
+  },
+  "reb": {
+   "v": 13,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_5",
+   "opp": "EDM"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_9",
+   "opp": "MNS"
+  },
+  "blk": {
+   "v": 11,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_8",
+   "opp": "GOR"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_7",
+   "opp": "PAR"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_7",
+   "opp": "PAR"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 37.4,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

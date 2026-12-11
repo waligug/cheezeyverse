@@ -1,0 +1,224 @@
+{
+ "id": "p_3e8344c3",
+ "name": "Khalil Palmer",
+ "friend": false,
+ "level": "pro",
+ "team": "GOU",
+ "pos": "SG",
+ "number": 24,
+ "height": 79,
+ "weight": 209,
+ "age": 28,
+ "exp": 6,
+ "college": "",
+ "hometown": "Lexington, KY",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 52,
+  "JumpShot": 66,
+  "FtShot": 56,
+  "3pShot": 64,
+  "Handling": 67,
+  "Passing": 59,
+  "Quickness": 51,
+  "PostDefense": 51,
+  "PerimeterDefense": 60,
+  "Stealing": 56,
+  "Blocking": 53,
+  "OReb": 53,
+  "DReb": 52,
+  "Jumping": 63,
+  "Strength": 42,
+  "Stamina": 75
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 47,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 53,
+  "PotJumpShot": 66,
+  "PotFtShot": 56,
+  "Pot3pShot": 66,
+  "PotHandling": 67,
+  "PotPassing": 59,
+  "PotOReb": 54,
+  "PotDReb": 55,
+  "PotPostDefense": 51,
+  "PotPerimeterDefense": 60,
+  "PotStealing": 61,
+  "PotBlocking": 53
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 3850000
+  },
+  {
+   "year": 2027,
+   "salary": 3850000
+  },
+  {
+   "year": 2028,
+   "salary": 3850000
+  },
+  {
+   "year": 2029,
+   "salary": 3850000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "GOU",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 22.6,
+  "pts": 6.2,
+  "reb": 3.4,
+  "oreb": 0.0,
+  "dreb": 3.4,
+  "ast": 3.2,
+  "stl": 0.4,
+  "blk": 0.0,
+  "tov": 0.8,
+  "pf": 2.0,
+  "fgm": 2.0,
+  "fga": 7.4,
+  "fg_pct": 0.27,
+  "tpm": 1.4,
+  "tpa": 6.0,
+  "tp_pct": 0.233,
+  "ftm": 0.8,
+  "fta": 1.0,
+  "ft_pct": 0.8,
+  "ts": 0.395
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 31,
+  "reb_total": 17,
+  "ast_total": 16,
+  "stl_total": 2,
+  "blk_total": 0,
+  "pts": 6.2,
+  "reb": 3.4,
+  "ast": 3.2,
+  "fg_pct": 0.27,
+  "tp_pct": 0.233,
+  "ft_pct": 0.8,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "GOU",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 22.6,
+   "pts": 6.2,
+   "reb": 3.4,
+   "oreb": 0.0,
+   "dreb": 3.4,
+   "ast": 3.2,
+   "stl": 0.4,
+   "blk": 0.0,
+   "tov": 0.8,
+   "pf": 2.0,
+   "fgm": 2.0,
+   "fga": 7.4,
+   "fg_pct": 0.27,
+   "tpm": 1.4,
+   "tpa": 6.0,
+   "tp_pct": 0.233,
+   "ftm": 0.8,
+   "fta": 1.0,
+   "ft_pct": 0.8,
+   "ts": 0.395
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100089"
+ },
+ "dob": "10/21/1998",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "GOU",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_0", 15, "2026-10-29", "r", "SON", 0, 94, 106, 25, 4, 4, 0, 5, 0, 0, 0, 1, 2, 6, 0, 3, 0, 0, 239, 88, 19, 13],
+   ["g_pro_18_0", 18, "2026-11-01", "r", "FER", 1, 112, 116, 22, 5, 4, 0, 4, 0, 0, 1, 2, 1, 8, 1, 6, 2, 2, 240, 87, 22, 19],
+   ["g_pro_21_0", 21, "2026-11-04", "r", "PET", 0, 107, 125, 24, 7, 3, 0, 0, 1, 0, 1, 3, 2, 6, 1, 4, 2, 3, 239, 81, 24, 24],
+   ["g_pro_24_0", 24, "2026-11-07", "r", "TIL", 1, 118, 117, 22, 9, 2, 0, 3, 0, 0, 1, 1, 3, 9, 3, 9, 0, 0, 240, 95, 24, 11],
+   ["g_pro_27_0", 27, "2026-11-10", "r", "MTY", 0, 86, 111, 20, 6, 4, 0, 4, 1, 0, 1, 3, 2, 8, 2, 8, 0, 0, 239, 86, 14, 15]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 9,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_0",
+   "opp": "TIL"
+  },
+  "reb": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_0",
+   "opp": "SON"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_0",
+   "opp": "TIL"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_0",
+   "opp": "PET"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 6 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 22.6,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

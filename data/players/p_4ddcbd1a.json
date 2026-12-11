@@ -1,0 +1,205 @@
+{
+ "id": "p_4ddcbd1a",
+ "name": "Julian Hall",
+ "friend": false,
+ "level": "prep",
+ "team": "ALB",
+ "pos": "PF",
+ "number": 23,
+ "height": 79,
+ "weight": 227,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Portland, OR",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 50,
+  "JumpShot": 43,
+  "FtShot": 53,
+  "3pShot": 27,
+  "Handling": 38,
+  "Passing": 40,
+  "Quickness": 38,
+  "PostDefense": 60,
+  "PerimeterDefense": 34,
+  "Stealing": 39,
+  "Blocking": 44,
+  "OReb": 61,
+  "DReb": 47,
+  "Jumping": 51,
+  "Strength": 50,
+  "Stamina": 46
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 5,
+  "Fouling": 39
+ },
+ "potentials": {
+  "PotInside": 74,
+  "PotJumpShot": 68,
+  "PotFtShot": 74,
+  "Pot3pShot": 49,
+  "PotHandling": 64,
+  "PotPassing": 63,
+  "PotOReb": 80,
+  "PotDReb": 69,
+  "PotPostDefense": 77,
+  "PotPerimeterDefense": 56,
+  "PotStealing": 61,
+  "PotBlocking": 64
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "ALB",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 24.7,
+  "pts": 14.0,
+  "reb": 7.3,
+  "oreb": 2.3,
+  "dreb": 5.0,
+  "ast": 1.0,
+  "stl": 0.7,
+  "blk": 0.3,
+  "tov": 1.7,
+  "pf": 1.3,
+  "fgm": 5.3,
+  "fga": 11.0,
+  "fg_pct": 0.485,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 3.3,
+  "fta": 3.7,
+  "ft_pct": 0.909,
+  "ts": 0.555
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 42,
+  "reb_total": 22,
+  "ast_total": 3,
+  "stl_total": 2,
+  "blk_total": 1,
+  "pts": 14.0,
+  "reb": 7.3,
+  "ast": 1.0,
+  "fg_pct": 0.485,
+  "tp_pct": 0.0,
+  "ft_pct": 0.909,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 24.7,
+   "pts": 14.0,
+   "reb": 7.3,
+   "oreb": 2.3,
+   "dreb": 5.0,
+   "ast": 1.0,
+   "stl": 0.7,
+   "blk": 0.3,
+   "tov": 1.7,
+   "pf": 1.3,
+   "fgm": 5.3,
+   "fga": 11.0,
+   "fg_pct": 0.485,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 3.3,
+   "fta": 3.7,
+   "ft_pct": 0.909,
+   "ts": 0.555
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100011"
+ },
+ "dob": "11/18/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "ALB",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_5", 15, "2026-10-29", "r", "LIT", 1, 57, 65, 24, 13, 10, 3, 0, 1, 1, 1, 2, 6, 13, 0, 0, 1, 2, 160, 57, 13, 9],
+   ["g_prep_20_6", 20, "2026-11-03", "r", "LOU", 1, 43, 55, 24, 16, 8, 3, 2, 1, 0, 4, 2, 5, 12, 0, 0, 6, 6, 159, 56, 10, 13],
+   ["g_prep_26_7", 26, "2026-11-09", "r", "QUA", 1, 58, 67, 26, 13, 4, 1, 1, 0, 0, 0, 0, 5, 8, 0, 0, 3, 3, 161, 57, 15, 7]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "LOU"
+  },
+  "reb": {
+   "v": 10,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "LOU"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 24.7,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

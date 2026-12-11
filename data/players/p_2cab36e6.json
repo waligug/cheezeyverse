@@ -1,0 +1,212 @@
+{
+ "id": "p_2cab36e6",
+ "name": "Alberto Diaz",
+ "friend": false,
+ "level": "college",
+ "team": "MJW",
+ "pos": "SF",
+ "number": 8,
+ "height": 80,
+ "weight": 206,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Madrid, Spain",
+ "nationality": "ES",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 60,
+  "JumpShot": 59,
+  "FtShot": 59,
+  "3pShot": 42,
+  "Handling": 57,
+  "Passing": 62,
+  "Quickness": 52,
+  "PostDefense": 57,
+  "PerimeterDefense": 63,
+  "Stealing": 67,
+  "Blocking": 67,
+  "OReb": 48,
+  "DReb": 57,
+  "Jumping": 56,
+  "Strength": 66,
+  "Stamina": 65
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 29,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 76,
+  "PotJumpShot": 76,
+  "PotFtShot": 78,
+  "Pot3pShot": 62,
+  "PotHandling": 78,
+  "PotPassing": 79,
+  "PotOReb": 64,
+  "PotDReb": 73,
+  "PotPostDefense": 78,
+  "PotPerimeterDefense": 82,
+  "PotStealing": 88,
+  "PotBlocking": 91
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "MJW",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 33.0,
+  "pts": 9.7,
+  "reb": 3.7,
+  "oreb": 0.7,
+  "dreb": 3.0,
+  "ast": 3.7,
+  "stl": 2.0,
+  "blk": 0.7,
+  "tov": 2.7,
+  "pf": 1.0,
+  "fgm": 3.7,
+  "fga": 10.3,
+  "fg_pct": 0.355,
+  "tpm": 0.3,
+  "tpa": 2.3,
+  "tp_pct": 0.143,
+  "ftm": 2.0,
+  "fta": 2.7,
+  "ft_pct": 0.75,
+  "ts": 0.42
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 29,
+  "reb_total": 11,
+  "ast_total": 11,
+  "stl_total": 6,
+  "blk_total": 2,
+  "pts": 9.7,
+  "reb": 3.7,
+  "ast": 3.7,
+  "fg_pct": 0.355,
+  "tp_pct": 0.143,
+  "ft_pct": 0.75,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "MJW",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 33.0,
+   "pts": 9.7,
+   "reb": 3.7,
+   "oreb": 0.7,
+   "dreb": 3.0,
+   "ast": 3.7,
+   "stl": 2.0,
+   "blk": 0.7,
+   "tov": 2.7,
+   "pf": 1.0,
+   "fgm": 3.7,
+   "fga": 10.3,
+   "fg_pct": 0.355,
+   "tpm": 0.3,
+   "tpa": 2.3,
+   "tp_pct": 0.143,
+   "ftm": 2.0,
+   "fta": 2.7,
+   "ft_pct": 0.75,
+   "ts": 0.42
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100052"
+ },
+ "dob": "10/28/2007",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "MJW",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_0", 15, "2026-10-29", "r", "WWA", 0, 56, 68, 34, 10, 4, 1, 2, 2, 0, 3, 0, 4, 9, 1, 4, 1, 2, 200, 61, 14, 13],
+   ["g_college_20_0", 20, "2026-11-03", "r", "POC", 1, 53, 62, 33, 9, 3, 1, 5, 2, 1, 3, 1, 3, 10, 0, 1, 3, 4, 202, 57, 8, 12],
+   ["g_college_26_0", 26, "2026-11-09", "r", "CAN", 0, 81, 74, 32, 10, 4, 0, 4, 2, 1, 2, 2, 4, 12, 0, 2, 2, 2, 201, 61, 20, 13]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "WWA"
+  },
+  "reb": {
+   "v": 4,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "WWA"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "POC"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "WWA"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "WWA"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "POC"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 33.0,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

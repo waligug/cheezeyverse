@@ -1,0 +1,212 @@
+{
+ "id": "p_0edd20d0",
+ "name": "Trey Wilson",
+ "friend": false,
+ "level": "prep",
+ "team": "WET",
+ "pos": "PF",
+ "number": 14,
+ "height": 80,
+ "weight": 218,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Durham, NC",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 55,
+  "JumpShot": 47,
+  "FtShot": 45,
+  "3pShot": 39,
+  "Handling": 30,
+  "Passing": 47,
+  "Quickness": 44,
+  "PostDefense": 49,
+  "PerimeterDefense": 47,
+  "Stealing": 53,
+  "Blocking": 43,
+  "OReb": 52,
+  "DReb": 56,
+  "Jumping": 49,
+  "Strength": 54,
+  "Stamina": 64
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 24,
+  "Fouling": 42
+ },
+ "potentials": {
+  "PotInside": 74,
+  "PotJumpShot": 65,
+  "PotFtShot": 58,
+  "Pot3pShot": 57,
+  "PotHandling": 46,
+  "PotPassing": 67,
+  "PotOReb": 67,
+  "PotDReb": 76,
+  "PotPostDefense": 65,
+  "PotPerimeterDefense": 64,
+  "PotStealing": 68,
+  "PotBlocking": 60
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "WET",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 28.3,
+  "pts": 12.0,
+  "reb": 7.0,
+  "oreb": 2.7,
+  "dreb": 4.3,
+  "ast": 1.3,
+  "stl": 1.3,
+  "blk": 0.7,
+  "tov": 2.0,
+  "pf": 2.3,
+  "fgm": 5.0,
+  "fga": 10.7,
+  "fg_pct": 0.469,
+  "tpm": 1.0,
+  "tpa": 2.0,
+  "tp_pct": 0.5,
+  "ftm": 1.0,
+  "fta": 1.3,
+  "ft_pct": 0.75,
+  "ts": 0.533
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 36,
+  "reb_total": 21,
+  "ast_total": 4,
+  "stl_total": 4,
+  "blk_total": 2,
+  "pts": 12.0,
+  "reb": 7.0,
+  "ast": 1.3,
+  "fg_pct": 0.469,
+  "tp_pct": 0.5,
+  "ft_pct": 0.75,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "WET",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 28.3,
+   "pts": 12.0,
+   "reb": 7.0,
+   "oreb": 2.7,
+   "dreb": 4.3,
+   "ast": 1.3,
+   "stl": 1.3,
+   "blk": 0.7,
+   "tov": 2.0,
+   "pf": 2.3,
+   "fgm": 5.0,
+   "fga": 10.7,
+   "fg_pct": 0.469,
+   "tpm": 1.0,
+   "tpa": 2.0,
+   "tp_pct": 0.5,
+   "ftm": 1.0,
+   "fta": 1.3,
+   "ft_pct": 0.75,
+   "ts": 0.533
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100189"
+ },
+ "dob": "5/3/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "WET",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_1", 15, "2026-10-29", "r", "ARI", 1, 52, 60, 29, 16, 6, 4, 3, 1, 0, 3, 3, 8, 14, 0, 1, 0, 0, 159, 57, 6, 10],
+   ["g_prep_20_2", 20, "2026-11-03", "r", "DAL", 1, 65, 51, 28, 12, 9, 3, 1, 2, 2, 3, 3, 4, 8, 1, 2, 3, 4, 161, 54, 5, 11],
+   ["g_prep_26_3", 26, "2026-11-09", "r", "LIT", 1, 49, 52, 28, 8, 6, 1, 0, 1, 0, 0, 1, 3, 10, 2, 3, 0, 0, 160, 50, 10, 4]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_1",
+   "opp": "ARI"
+  },
+  "reb": {
+   "v": 9,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "DAL"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_1",
+   "opp": "ARI"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "DAL"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "DAL"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_3",
+   "opp": "LIT"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 28.3,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

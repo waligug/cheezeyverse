@@ -1,0 +1,198 @@
+{
+ "id": "p_8cf76b86",
+ "name": "Christian Freeman",
+ "friend": false,
+ "level": "prep",
+ "team": "DAL",
+ "pos": "PF",
+ "number": 3,
+ "height": 74,
+ "weight": 147,
+ "age": 14,
+ "exp": 0,
+ "college": "",
+ "hometown": "Little Rock, AR",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 48,
+  "JumpShot": 34,
+  "FtShot": 37,
+  "3pShot": 36,
+  "Handling": 23,
+  "Passing": 35,
+  "Quickness": 40,
+  "PostDefense": 43,
+  "PerimeterDefense": 41,
+  "Stealing": 39,
+  "Blocking": 49,
+  "OReb": 40,
+  "DReb": 38,
+  "Jumping": 30,
+  "Strength": 50,
+  "Stamina": 53
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 14,
+  "Fouling": 36
+ },
+ "potentials": {
+  "PotInside": 72,
+  "PotJumpShot": 60,
+  "PotFtShot": 58,
+  "Pot3pShot": 56,
+  "PotHandling": 44,
+  "PotPassing": 64,
+  "PotOReb": 62,
+  "PotDReb": 59,
+  "PotPostDefense": 68,
+  "PotPerimeterDefense": 66,
+  "PotStealing": 68,
+  "PotBlocking": 69
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "DAL",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 17.7,
+  "pts": 4.7,
+  "reb": 3.7,
+  "oreb": 0.7,
+  "dreb": 3.0,
+  "ast": 0.7,
+  "stl": 0.3,
+  "blk": 0.0,
+  "tov": 2.0,
+  "pf": 1.0,
+  "fgm": 2.3,
+  "fga": 3.3,
+  "fg_pct": 0.7,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.7
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 14,
+  "reb_total": 11,
+  "ast_total": 2,
+  "stl_total": 1,
+  "blk_total": 0,
+  "pts": 4.7,
+  "reb": 3.7,
+  "ast": 0.7,
+  "fg_pct": 0.7,
+  "tp_pct": 0.0,
+  "ft_pct": 0.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "DAL",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 17.7,
+   "pts": 4.7,
+   "reb": 3.7,
+   "oreb": 0.7,
+   "dreb": 3.0,
+   "ast": 0.7,
+   "stl": 0.3,
+   "blk": 0.0,
+   "tov": 2.0,
+   "pf": 1.0,
+   "fgm": 2.3,
+   "fga": 3.3,
+   "fg_pct": 0.7,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.7
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100026"
+ },
+ "dob": "6/8/2012",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "DAL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_3", 15, "2026-10-29", "r", "LIN", 0, 55, 57, 17, 2, 5, 1, 1, 0, 0, 0, 1, 1, 3, 0, 0, 0, 0, 160, 54, 9, 12],
+   ["g_prep_20_2", 20, "2026-11-03", "r", "WET", 0, 51, 65, 16, 8, 2, 0, 1, 0, 0, 3, 0, 4, 5, 0, 0, 0, 0, 159, 50, 8, 12],
+   ["g_prep_26_1", 26, "2026-11-09", "r", "ARI", 0, 55, 54, 20, 4, 4, 1, 0, 1, 0, 3, 2, 2, 2, 0, 0, 0, 0, 160, 54, 14, 7]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 8,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_3",
+   "opp": "LIN"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_3",
+   "opp": "LIN"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_1",
+   "opp": "ARI"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 17.7,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

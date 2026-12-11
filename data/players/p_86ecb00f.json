@@ -1,0 +1,205 @@
+{
+ "id": "p_86ecb00f",
+ "name": "Arvydas Vasiliauskas",
+ "friend": false,
+ "level": "college",
+ "team": "POC",
+ "pos": "SF",
+ "number": 12,
+ "height": 80,
+ "weight": 216,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Siauliai, Lithuania",
+ "nationality": "LT",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 46,
+  "JumpShot": 60,
+  "FtShot": 49,
+  "3pShot": 51,
+  "Handling": 45,
+  "Passing": 52,
+  "Quickness": 47,
+  "PostDefense": 50,
+  "PerimeterDefense": 47,
+  "Stealing": 55,
+  "Blocking": 54,
+  "OReb": 45,
+  "DReb": 50,
+  "Jumping": 49,
+  "Strength": 49,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 36,
+  "Fouling": 42
+ },
+ "potentials": {
+  "PotInside": 63,
+  "PotJumpShot": 65,
+  "PotFtShot": 54,
+  "Pot3pShot": 63,
+  "PotHandling": 56,
+  "PotPassing": 60,
+  "PotOReb": 50,
+  "PotDReb": 57,
+  "PotPostDefense": 56,
+  "PotPerimeterDefense": 58,
+  "PotStealing": 62,
+  "PotBlocking": 61
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "POC",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.7,
+  "pts": 8.3,
+  "reb": 5.0,
+  "oreb": 1.0,
+  "dreb": 4.0,
+  "ast": 0.7,
+  "stl": 1.3,
+  "blk": 0.0,
+  "tov": 1.3,
+  "pf": 1.3,
+  "fgm": 3.7,
+  "fga": 8.7,
+  "fg_pct": 0.423,
+  "tpm": 1.0,
+  "tpa": 3.0,
+  "tp_pct": 0.333,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.481
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 25,
+  "reb_total": 15,
+  "ast_total": 2,
+  "stl_total": 4,
+  "blk_total": 0,
+  "pts": 8.3,
+  "reb": 5.0,
+  "ast": 0.7,
+  "fg_pct": 0.423,
+  "tp_pct": 0.333,
+  "ft_pct": 0.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "POC",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.7,
+   "pts": 8.3,
+   "reb": 5.0,
+   "oreb": 1.0,
+   "dreb": 4.0,
+   "ast": 0.7,
+   "stl": 1.3,
+   "blk": 0.0,
+   "tov": 1.3,
+   "pf": 1.3,
+   "fgm": 3.7,
+   "fga": 8.7,
+   "fg_pct": 0.423,
+   "tpm": 1.0,
+   "tpa": 3.0,
+   "tp_pct": 0.333,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.481
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100117"
+ },
+ "dob": "7/16/2005",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "POC",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_1", 15, "2026-10-29", "r", "FLN", 0, 67, 70, 28, 13, 4, 0, 0, 1, 0, 0, 1, 6, 13, 1, 4, 0, 0, 199, 65, 14, 7],
+   ["g_college_20_0", 20, "2026-11-03", "r", "MJW", 0, 62, 53, 29, 10, 5, 3, 0, 3, 0, 2, 1, 4, 8, 2, 3, 0, 0, 200, 63, 14, 14],
+   ["g_college_26_1", 26, "2026-11-09", "r", "WAH", 1, 69, 78, 26, 2, 6, 0, 2, 0, 0, 2, 2, 1, 5, 0, 2, 0, 0, 200, 59, 16, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "reb": {
+   "v": 6,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_1",
+   "opp": "WAH"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "MJW"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "MJW"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_1",
+   "opp": "WAH"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.7,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

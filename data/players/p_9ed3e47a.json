@@ -1,0 +1,212 @@
+{
+ "id": "p_9ed3e47a",
+ "name": "Brandon Rhodes",
+ "friend": false,
+ "level": "prep",
+ "team": "LOU",
+ "pos": "SF",
+ "number": 45,
+ "height": 77,
+ "weight": 178,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Columbus, OH",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 47,
+  "JumpShot": 57,
+  "FtShot": 45,
+  "3pShot": 57,
+  "Handling": 51,
+  "Passing": 45,
+  "Quickness": 53,
+  "PostDefense": 52,
+  "PerimeterDefense": 51,
+  "Stealing": 47,
+  "Blocking": 47,
+  "OReb": 45,
+  "DReb": 53,
+  "Jumping": 47,
+  "Strength": 43,
+  "Stamina": 63
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 41,
+  "Fouling": 39
+ },
+ "potentials": {
+  "PotInside": 71,
+  "PotJumpShot": 81,
+  "PotFtShot": 67,
+  "Pot3pShot": 83,
+  "PotHandling": 80,
+  "PotPassing": 72,
+  "PotOReb": 70,
+  "PotDReb": 76,
+  "PotPostDefense": 78,
+  "PotPerimeterDefense": 70,
+  "PotStealing": 71,
+  "PotBlocking": 69
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "LOU",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.3,
+  "pts": 17.3,
+  "reb": 3.7,
+  "oreb": 1.0,
+  "dreb": 2.7,
+  "ast": 2.7,
+  "stl": 1.0,
+  "blk": 0.3,
+  "tov": 2.7,
+  "pf": 1.3,
+  "fgm": 6.3,
+  "fga": 12.3,
+  "fg_pct": 0.514,
+  "tpm": 2.3,
+  "tpa": 5.7,
+  "tp_pct": 0.412,
+  "ftm": 2.3,
+  "fta": 3.0,
+  "ft_pct": 0.778,
+  "ts": 0.635
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 52,
+  "reb_total": 11,
+  "ast_total": 8,
+  "stl_total": 3,
+  "blk_total": 1,
+  "pts": 17.3,
+  "reb": 3.7,
+  "ast": 2.7,
+  "fg_pct": 0.514,
+  "tp_pct": 0.412,
+  "ft_pct": 0.778,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "LOU",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.3,
+   "pts": 17.3,
+   "reb": 3.7,
+   "oreb": 1.0,
+   "dreb": 2.7,
+   "ast": 2.7,
+   "stl": 1.0,
+   "blk": 0.3,
+   "tov": 2.7,
+   "pf": 1.3,
+   "fgm": 6.3,
+   "fga": 12.3,
+   "fg_pct": 0.514,
+   "tpm": 2.3,
+   "tpa": 5.7,
+   "tp_pct": 0.412,
+   "ftm": 2.3,
+   "fta": 3.0,
+   "ft_pct": 0.778,
+   "ts": 0.635
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100103"
+ },
+ "dob": "7/2/2010",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LOU",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_7", 15, "2026-10-29", "r", "REN", 0, 57, 52, 24, 18, 4, 1, 3, 2, 0, 0, 3, 5, 10, 2, 6, 6, 7, 160, 51, 12, 12],
+   ["g_prep_20_6", 20, "2026-11-03", "r", "ALB", 0, 55, 43, 29, 12, 5, 2, 2, 1, 0, 4, 0, 5, 12, 1, 3, 1, 2, 160, 50, 8, 15],
+   ["g_prep_26_5", 26, "2026-11-09", "r", "LIN", 0, 65, 66, 29, 22, 2, 0, 3, 0, 1, 4, 1, 9, 15, 4, 8, 0, 0, 161, 57, 6, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 22,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "ALB"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "REN"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "REN"
+  },
+  "tpm": {
+   "v": 4,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.3,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

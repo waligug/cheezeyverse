@@ -1,0 +1,198 @@
+{
+ "id": "p_4b6fd1d8",
+ "name": "Cory Paquette",
+ "friend": false,
+ "level": "prep",
+ "team": "PIE",
+ "pos": "PF",
+ "number": 35,
+ "height": 78,
+ "weight": 195,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Winnipeg, Canada",
+ "nationality": "CA",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 48,
+  "JumpShot": 54,
+  "FtShot": 43,
+  "3pShot": 42,
+  "Handling": 39,
+  "Passing": 39,
+  "Quickness": 37,
+  "PostDefense": 54,
+  "PerimeterDefense": 48,
+  "Stealing": 55,
+  "Blocking": 49,
+  "OReb": 70,
+  "DReb": 44,
+  "Jumping": 42,
+  "Strength": 51,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 14,
+  "Fouling": 43
+ },
+ "potentials": {
+  "PotInside": 75,
+  "PotJumpShot": 87,
+  "PotFtShot": 73,
+  "Pot3pShot": 67,
+  "PotHandling": 74,
+  "PotPassing": 66,
+  "PotOReb": 99,
+  "PotDReb": 72,
+  "PotPostDefense": 89,
+  "PotPerimeterDefense": 75,
+  "PotStealing": 81,
+  "PotBlocking": 75
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "PIE",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 26.7,
+  "pts": 9.0,
+  "reb": 5.3,
+  "oreb": 1.0,
+  "dreb": 4.3,
+  "ast": 1.7,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 1.7,
+  "pf": 1.0,
+  "fgm": 3.7,
+  "fga": 9.7,
+  "fg_pct": 0.379,
+  "tpm": 0.7,
+  "tpa": 1.3,
+  "tp_pct": 0.5,
+  "ftm": 1.0,
+  "fta": 1.0,
+  "ft_pct": 1.0,
+  "ts": 0.445
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 27,
+  "reb_total": 16,
+  "ast_total": 5,
+  "stl_total": 0,
+  "blk_total": 0,
+  "pts": 9.0,
+  "reb": 5.3,
+  "ast": 1.7,
+  "fg_pct": 0.379,
+  "tp_pct": 0.5,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "PIE",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 26.7,
+   "pts": 9.0,
+   "reb": 5.3,
+   "oreb": 1.0,
+   "dreb": 4.3,
+   "ast": 1.7,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 1.7,
+   "pf": 1.0,
+   "fgm": 3.7,
+   "fga": 9.7,
+   "fg_pct": 0.379,
+   "tpm": 0.7,
+   "tpa": 1.3,
+   "tp_pct": 0.5,
+   "ftm": 1.0,
+   "fta": 1.0,
+   "ft_pct": 1.0,
+   "ts": 0.445
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100138"
+ },
+ "dob": "10/11/2010",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "PIE",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_2", 15, "2026-10-29", "r", "JER", 0, 44, 66, 24, 2, 2, 1, 2, 0, 0, 1, 1, 1, 4, 0, 0, 0, 0, 160, 51, 6, 11],
+   ["g_prep_20_3", 20, "2026-11-03", "r", "JAC", 0, 49, 62, 27, 16, 8, 2, 3, 0, 0, 1, 0, 7, 13, 1, 1, 1, 1, 160, 50, 4, 12],
+   ["g_prep_26_4", 26, "2026-11-09", "r", "MEM", 0, 51, 43, 29, 9, 6, 0, 0, 0, 0, 3, 2, 3, 12, 1, 3, 2, 2, 160, 52, 12, 9]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  },
+  "reb": {
+   "v": 8,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 26.7,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

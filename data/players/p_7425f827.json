@@ -1,0 +1,223 @@
+{
+ "id": "p_7425f827",
+ "name": "Ryan Graves",
+ "friend": false,
+ "level": "pro",
+ "team": "EDM",
+ "pos": "C",
+ "number": 55,
+ "height": 83,
+ "weight": 251,
+ "age": 22,
+ "exp": 0,
+ "college": "",
+ "hometown": "Flint, MI",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 82,
+  "JumpShot": 72,
+  "FtShot": 61,
+  "3pShot": 47,
+  "Handling": 66,
+  "Passing": 63,
+  "Quickness": 69,
+  "PostDefense": 90,
+  "PerimeterDefense": 59,
+  "Stealing": 69,
+  "Blocking": 75,
+  "OReb": 78,
+  "DReb": 84,
+  "Jumping": 69,
+  "Strength": 78,
+  "Stamina": 67
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 8,
+  "Fouling": 24
+ },
+ "potentials": {
+  "PotInside": 82,
+  "PotJumpShot": 72,
+  "PotFtShot": 63,
+  "Pot3pShot": 48,
+  "PotHandling": 69,
+  "PotPassing": 67,
+  "PotOReb": 80,
+  "PotDReb": 89,
+  "PotPostDefense": 95,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 74,
+  "PotBlocking": 75
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 21800000
+  },
+  {
+   "year": 2027,
+   "salary": 21800000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "EDM",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 32.4,
+  "pts": 18.2,
+  "reb": 10.4,
+  "oreb": 2.4,
+  "dreb": 8.0,
+  "ast": 1.2,
+  "stl": 1.2,
+  "blk": 1.8,
+  "tov": 3.4,
+  "pf": 2.0,
+  "fgm": 6.0,
+  "fga": 11.4,
+  "fg_pct": 0.526,
+  "tpm": 0.4,
+  "tpa": 1.2,
+  "tp_pct": 0.333,
+  "ftm": 5.8,
+  "fta": 7.6,
+  "ft_pct": 0.763,
+  "ts": 0.617
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 91,
+  "reb_total": 52,
+  "ast_total": 6,
+  "stl_total": 6,
+  "blk_total": 9,
+  "pts": 18.2,
+  "reb": 10.4,
+  "ast": 1.2,
+  "fg_pct": 0.526,
+  "tp_pct": 0.333,
+  "ft_pct": 0.763,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "EDM",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 32.4,
+   "pts": 18.2,
+   "reb": 10.4,
+   "oreb": 2.4,
+   "dreb": 8.0,
+   "ast": 1.2,
+   "stl": 1.2,
+   "blk": 1.8,
+   "tov": 3.4,
+   "pf": 2.0,
+   "fgm": 6.0,
+   "fga": 11.4,
+   "fg_pct": 0.526,
+   "tpm": 0.4,
+   "tpa": 1.2,
+   "tp_pct": 0.333,
+   "ftm": 5.8,
+   "fta": 7.6,
+   "ft_pct": 0.763,
+   "ts": 0.617
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100055"
+ },
+ "dob": "4/13/2004",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "EDM",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_1", 15, "2026-10-29", "r", "FER", 1, 119, 118, 32, 11, 14, 5, 2, 1, 2, 4, 2, 4, 11, 0, 1, 3, 4, 241, 93, 17, 14],
+   ["g_pro_18_2", 18, "2026-11-01", "r", "TIL", 1, 124, 102, 31, 21, 10, 1, 0, 1, 5, 5, 3, 7, 9, 1, 1, 6, 8, 239, 71, 30, 20],
+   ["g_pro_21_3", 21, "2026-11-04", "r", "THP", 1, 114, 121, 33, 26, 6, 0, 3, 3, 1, 3, 2, 7, 11, 0, 2, 12, 13, 239, 76, 27, 19],
+   ["g_pro_24_4", 24, "2026-11-07", "r", "MNR", 1, 97, 85, 33, 11, 11, 2, 1, 0, 1, 4, 1, 3, 12, 0, 1, 5, 7, 241, 84, 27, 16],
+   ["g_pro_27_5", 27, "2026-11-10", "r", "COL", 1, 119, 104, 33, 22, 11, 4, 0, 1, 0, 1, 2, 9, 14, 1, 1, 3, 6, 240, 91, 14, 11]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 26,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_3",
+   "opp": "THP"
+  },
+  "reb": {
+   "v": 14,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_1",
+   "opp": "FER"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_3",
+   "opp": "THP"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_3",
+   "opp": "THP"
+  },
+  "blk": {
+   "v": 5,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_2",
+   "opp": "TIL"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_2",
+   "opp": "TIL"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 32.4,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

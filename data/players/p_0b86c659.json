@@ -1,0 +1,205 @@
+{
+ "id": "p_0b86c659",
+ "name": "Lamar Sullivan",
+ "friend": false,
+ "level": "prep",
+ "team": "JAC",
+ "pos": "PG",
+ "number": 4,
+ "height": 75,
+ "weight": 201,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "New Orleans, LA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 40,
+  "JumpShot": 44,
+  "FtShot": 42,
+  "3pShot": 62,
+  "Handling": 64,
+  "Passing": 54,
+  "Quickness": 58,
+  "PostDefense": 40,
+  "PerimeterDefense": 43,
+  "Stealing": 52,
+  "Blocking": 30,
+  "OReb": 35,
+  "DReb": 39,
+  "Jumping": 46,
+  "Strength": 39,
+  "Stamina": 60
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 38,
+  "Fouling": 25
+ },
+ "potentials": {
+  "PotInside": 70,
+  "PotJumpShot": 74,
+  "PotFtShot": 69,
+  "Pot3pShot": 87,
+  "PotHandling": 86,
+  "PotPassing": 77,
+  "PotOReb": 58,
+  "PotDReb": 61,
+  "PotPostDefense": 66,
+  "PotPerimeterDefense": 60,
+  "PotStealing": 70,
+  "PotBlocking": 48
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "JAC",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 28.3,
+  "pts": 11.7,
+  "reb": 2.7,
+  "oreb": 0.7,
+  "dreb": 2.0,
+  "ast": 5.3,
+  "stl": 1.0,
+  "blk": 0.0,
+  "tov": 1.3,
+  "pf": 0.7,
+  "fgm": 4.3,
+  "fga": 11.3,
+  "fg_pct": 0.382,
+  "tpm": 2.7,
+  "tpa": 5.3,
+  "tp_pct": 0.5,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.502
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 35,
+  "reb_total": 8,
+  "ast_total": 16,
+  "stl_total": 3,
+  "blk_total": 0,
+  "pts": 11.7,
+  "reb": 2.7,
+  "ast": 5.3,
+  "fg_pct": 0.382,
+  "tp_pct": 0.5,
+  "ft_pct": 0.5,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "JAC",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 28.3,
+   "pts": 11.7,
+   "reb": 2.7,
+   "oreb": 0.7,
+   "dreb": 2.0,
+   "ast": 5.3,
+   "stl": 1.0,
+   "blk": 0.0,
+   "tov": 1.3,
+   "pf": 0.7,
+   "fgm": 4.3,
+   "fga": 11.3,
+   "fg_pct": 0.382,
+   "tpm": 2.7,
+   "tpa": 5.3,
+   "tp_pct": 0.5,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.502
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100059"
+ },
+ "dob": "5/2/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "JAC",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_4", 15, "2026-10-29", "r", "MTL", 1, 63, 47, 27, 8, 3, 1, 8, 2, 0, 0, 1, 3, 11, 2, 5, 0, 0, 161, 54, 7, 8],
+   ["g_prep_20_3", 20, "2026-11-03", "r", "PIE", 1, 62, 49, 28, 13, 3, 1, 5, 1, 0, 1, 0, 5, 11, 3, 7, 0, 0, 162, 59, 7, 7],
+   ["g_prep_26_2", 26, "2026-11-09", "r", "FLE", 1, 62, 48, 30, 14, 2, 0, 3, 0, 0, 3, 1, 5, 12, 3, 4, 1, 2, 160, 51, 11, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 14,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_2",
+   "opp": "FLE"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_4",
+   "opp": "MTL"
+  },
+  "ast": {
+   "v": 8,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_4",
+   "opp": "MTL"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_4",
+   "opp": "MTL"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "PIE"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 28.3,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

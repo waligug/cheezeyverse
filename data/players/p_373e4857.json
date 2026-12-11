@@ -1,0 +1,223 @@
+{
+ "id": "p_373e4857",
+ "name": "Francisco Lopez",
+ "friend": false,
+ "level": "pro",
+ "team": "PET",
+ "pos": "SG",
+ "number": 4,
+ "height": 78,
+ "weight": 207,
+ "age": 27,
+ "exp": 5,
+ "college": "",
+ "hometown": "Guadalajara, Mexico",
+ "nationality": "MX",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 65,
+  "JumpShot": 90,
+  "FtShot": 81,
+  "3pShot": 75,
+  "Handling": 71,
+  "Passing": 76,
+  "Quickness": 75,
+  "PostDefense": 66,
+  "PerimeterDefense": 87,
+  "Stealing": 67,
+  "Blocking": 60,
+  "OReb": 70,
+  "DReb": 73,
+  "Jumping": 75,
+  "Strength": 79,
+  "Stamina": 90
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 52,
+  "Fouling": 33
+ },
+ "potentials": {
+  "PotInside": 66,
+  "PotJumpShot": 90,
+  "PotFtShot": 82,
+  "Pot3pShot": 76,
+  "PotHandling": 71,
+  "PotPassing": 80,
+  "PotOReb": 70,
+  "PotDReb": 74,
+  "PotPostDefense": 66,
+  "PotPerimeterDefense": 88,
+  "PotStealing": 70,
+  "PotBlocking": 61
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 31600000
+  },
+  {
+   "year": 2027,
+   "salary": 31600000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "PET",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 38.4,
+  "pts": 28.8,
+  "reb": 6.4,
+  "oreb": 1.2,
+  "dreb": 5.2,
+  "ast": 8.6,
+  "stl": 1.8,
+  "blk": 0.8,
+  "tov": 3.4,
+  "pf": 1.4,
+  "fgm": 10.0,
+  "fga": 21.2,
+  "fg_pct": 0.472,
+  "tpm": 4.8,
+  "tpa": 13.8,
+  "tp_pct": 0.348,
+  "ftm": 4.0,
+  "fta": 4.0,
+  "ft_pct": 1.0,
+  "ts": 0.627
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 144,
+  "reb_total": 32,
+  "ast_total": 43,
+  "stl_total": 9,
+  "blk_total": 4,
+  "pts": 28.8,
+  "reb": 6.4,
+  "ast": 8.6,
+  "fg_pct": 0.472,
+  "tp_pct": 0.348,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "PET",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 38.4,
+   "pts": 28.8,
+   "reb": 6.4,
+   "oreb": 1.2,
+   "dreb": 5.2,
+   "ast": 8.6,
+   "stl": 1.8,
+   "blk": 0.8,
+   "tov": 3.4,
+   "pf": 1.4,
+   "fgm": 10.0,
+   "fga": 21.2,
+   "fg_pct": 0.472,
+   "tpm": 4.8,
+   "tpa": 13.8,
+   "tp_pct": 0.348,
+   "ftm": 4.0,
+   "fta": 4.0,
+   "ft_pct": 1.0,
+   "ts": 0.627
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100165"
+ },
+ "dob": "10/16/1999",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "PET",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_2", 15, "2026-10-29", "r", "CHD", 1, 127, 115, 38, 42, 2, 0, 12, 2, 0, 3, 1, 14, 29, 7, 19, 7, 7, 241, 91, 18, 15],
+   ["g_pro_18_1", 18, "2026-11-01", "r", "SON", 1, 125, 110, 39, 32, 6, 0, 7, 3, 0, 5, 1, 11, 23, 5, 13, 5, 5, 239, 90, 16, 16],
+   ["g_pro_21_0", 21, "2026-11-04", "r", "GOU", 1, 125, 107, 36, 17, 8, 3, 5, 2, 0, 3, 2, 6, 18, 3, 13, 2, 2, 239, 92, 46, 12],
+   ["g_pro_24_1", 24, "2026-11-07", "r", "MTY", 0, 123, 113, 39, 23, 7, 2, 9, 2, 0, 2, 1, 7, 16, 4, 13, 5, 5, 239, 82, 18, 14],
+   ["g_pro_27_2", 27, "2026-11-10", "r", "LCH", 0, 108, 90, 40, 30, 9, 1, 10, 0, 4, 4, 2, 12, 20, 5, 11, 1, 1, 240, 85, 22, 17]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 42,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "reb": {
+   "v": 9,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_2",
+   "opp": "LCH"
+  },
+  "ast": {
+   "v": 12,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_1",
+   "opp": "SON"
+  },
+  "tpm": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "blk": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_2",
+   "opp": "LCH"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 38.4,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}

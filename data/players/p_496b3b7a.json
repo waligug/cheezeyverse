@@ -1,0 +1,212 @@
+{
+ "id": "p_496b3b7a",
+ "name": "Maodo Neumann",
+ "friend": false,
+ "level": "college",
+ "team": "OSH",
+ "pos": "PG",
+ "number": 7,
+ "height": 73,
+ "weight": 173,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Berlin, Germany",
+ "nationality": "DE",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 28,
+  "JumpShot": 52,
+  "FtShot": 55,
+  "3pShot": 56,
+  "Handling": 50,
+  "Passing": 69,
+  "Quickness": 62,
+  "PostDefense": 46,
+  "PerimeterDefense": 56,
+  "Stealing": 57,
+  "Blocking": 34,
+  "OReb": 42,
+  "DReb": 40,
+  "Jumping": 46,
+  "Strength": 40,
+  "Stamina": 70
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 40,
+  "Fouling": 38
+ },
+ "potentials": {
+  "PotInside": 38,
+  "PotJumpShot": 64,
+  "PotFtShot": 69,
+  "Pot3pShot": 73,
+  "PotHandling": 60,
+  "PotPassing": 80,
+  "PotOReb": 55,
+  "PotDReb": 60,
+  "PotPostDefense": 56,
+  "PotPerimeterDefense": 77,
+  "PotStealing": 74,
+  "PotBlocking": 46
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "OSH",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 31.0,
+  "pts": 3.7,
+  "reb": 1.0,
+  "oreb": 0.0,
+  "dreb": 1.0,
+  "ast": 4.3,
+  "stl": 1.3,
+  "blk": 0.3,
+  "tov": 2.7,
+  "pf": 3.3,
+  "fgm": 1.7,
+  "fga": 6.0,
+  "fg_pct": 0.278,
+  "tpm": 0.3,
+  "tpa": 2.0,
+  "tp_pct": 0.167,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.306
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 11,
+  "reb_total": 3,
+  "ast_total": 13,
+  "stl_total": 4,
+  "blk_total": 1,
+  "pts": 3.7,
+  "reb": 1.0,
+  "ast": 4.3,
+  "fg_pct": 0.278,
+  "tp_pct": 0.167,
+  "ft_pct": 0.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "OSH",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 31.0,
+   "pts": 3.7,
+   "reb": 1.0,
+   "oreb": 0.0,
+   "dreb": 1.0,
+   "ast": 4.3,
+   "stl": 1.3,
+   "blk": 0.3,
+   "tov": 2.7,
+   "pf": 3.3,
+   "fgm": 1.7,
+   "fga": 6.0,
+   "fg_pct": 0.278,
+   "tpm": 0.3,
+   "tpa": 2.0,
+   "tp_pct": 0.167,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.306
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100101"
+ },
+ "dob": "10/1/2007",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "OSH",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_2", 15, "2026-10-29", "r", "CAN", 0, 64, 84, 27, 0, 2, 0, 5, 1, 0, 2, 4, 0, 3, 0, 1, 0, 0, 198, 59, 16, 18],
+   ["g_college_20_3", 20, "2026-11-03", "r", "WKW", 0, 71, 80, 32, 6, 1, 0, 3, 1, 0, 3, 2, 3, 7, 0, 1, 0, 0, 202, 50, 22, 17],
+   ["g_college_26_4", 26, "2026-11-09", "r", "OPK", 0, 56, 77, 34, 5, 0, 0, 5, 2, 1, 3, 4, 2, 8, 1, 4, 0, 0, 198, 55, 18, 15]
+  ]
+ },
+ "game_highs": {
+  "reb": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "CAN"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "CAN"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_4",
+   "opp": "OPK"
+  },
+  "pts": {
+   "v": 6,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "WKW"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_4",
+   "opp": "OPK"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_4",
+   "opp": "OPK"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 31.0,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

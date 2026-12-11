@@ -1,0 +1,223 @@
+{
+ "id": "p_20860a10",
+ "name": "Pablo Martinez",
+ "friend": false,
+ "level": "pro",
+ "team": "MTY",
+ "pos": "PF",
+ "number": 32,
+ "height": 82,
+ "weight": 230,
+ "age": 24,
+ "exp": 2,
+ "college": "",
+ "hometown": "Barcelona, Spain",
+ "nationality": "ES",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 80,
+  "JumpShot": 67,
+  "FtShot": 69,
+  "3pShot": 59,
+  "Handling": 61,
+  "Passing": 55,
+  "Quickness": 51,
+  "PostDefense": 67,
+  "PerimeterDefense": 79,
+  "Stealing": 63,
+  "Blocking": 76,
+  "OReb": 73,
+  "DReb": 86,
+  "Jumping": 81,
+  "Strength": 75,
+  "Stamina": 76
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 28,
+  "Fouling": 44
+ },
+ "potentials": {
+  "PotInside": 81,
+  "PotJumpShot": 68,
+  "PotFtShot": 69,
+  "Pot3pShot": 59,
+  "PotHandling": 62,
+  "PotPassing": 58,
+  "PotOReb": 79,
+  "PotDReb": 91,
+  "PotPostDefense": 67,
+  "PotPerimeterDefense": 81,
+  "PotStealing": 63,
+  "PotBlocking": 76
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 20400000
+  },
+  {
+   "year": 2027,
+   "salary": 20400000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "MTY",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 31.8,
+  "pts": 18.8,
+  "reb": 8.8,
+  "oreb": 3.2,
+  "dreb": 5.6,
+  "ast": 0.4,
+  "stl": 1.2,
+  "blk": 1.6,
+  "tov": 2.2,
+  "pf": 2.2,
+  "fgm": 6.6,
+  "fga": 13.2,
+  "fg_pct": 0.5,
+  "tpm": 2.0,
+  "tpa": 6.0,
+  "tp_pct": 0.333,
+  "ftm": 3.6,
+  "fta": 4.2,
+  "ft_pct": 0.857,
+  "ts": 0.625
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 94,
+  "reb_total": 44,
+  "ast_total": 2,
+  "stl_total": 6,
+  "blk_total": 8,
+  "pts": 18.8,
+  "reb": 8.8,
+  "ast": 0.4,
+  "fg_pct": 0.5,
+  "tp_pct": 0.333,
+  "ft_pct": 0.857,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "MTY",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 31.8,
+   "pts": 18.8,
+   "reb": 8.8,
+   "oreb": 3.2,
+   "dreb": 5.6,
+   "ast": 0.4,
+   "stl": 1.2,
+   "blk": 1.6,
+   "tov": 2.2,
+   "pf": 2.2,
+   "fgm": 6.6,
+   "fga": 13.2,
+   "fg_pct": 0.5,
+   "tpm": 2.0,
+   "tpa": 6.0,
+   "tp_pct": 0.333,
+   "ftm": 3.6,
+   "fta": 4.2,
+   "ft_pct": 0.857,
+   "ts": 0.625
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100138"
+ },
+ "dob": "11/24/2002",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "MTY",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_4", 15, "2026-10-29", "r", "CHE", 1, 113, 100, 36, 22, 9, 2, 0, 2, 2, 0, 3, 7, 18, 3, 11, 5, 7, 238, 83, 31, 8],
+   ["g_pro_18_3", 18, "2026-11-01", "r", "CHD", 1, 113, 108, 33, 23, 10, 2, 0, 2, 3, 2, 1, 6, 17, 3, 9, 8, 9, 240, 87, 40, 15],
+   ["g_pro_21_2", 21, "2026-11-04", "r", "SON", 1, 119, 121, 32, 13, 9, 5, 2, 1, 0, 1, 5, 5, 11, 1, 5, 2, 2, 240, 91, 23, 13],
+   ["g_pro_24_1", 24, "2026-11-07", "r", "PET", 1, 113, 123, 34, 18, 12, 5, 0, 1, 1, 5, 1, 7, 11, 2, 4, 2, 2, 238, 90, 14, 16],
+   ["g_pro_27_0", 27, "2026-11-10", "r", "GOU", 1, 111, 86, 24, 18, 4, 2, 0, 0, 2, 3, 1, 8, 9, 1, 1, 1, 1, 242, 88, 20, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 23,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_3",
+   "opp": "CHD"
+  },
+  "reb": {
+   "v": 12,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_1",
+   "opp": "PET"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_4",
+   "opp": "CHE"
+  },
+  "blk": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_3",
+   "opp": "CHD"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_4",
+   "opp": "CHE"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_2",
+   "opp": "SON"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 31.8,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

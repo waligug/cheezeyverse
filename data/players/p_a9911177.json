@@ -1,0 +1,198 @@
+{
+ "id": "p_a9911177",
+ "name": "Omari Williams",
+ "friend": false,
+ "level": "college",
+ "team": "POC",
+ "pos": "PG",
+ "number": 32,
+ "height": 75,
+ "weight": 212,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Pittsburgh, PA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 43,
+  "JumpShot": 60,
+  "FtShot": 53,
+  "3pShot": 56,
+  "Handling": 59,
+  "Passing": 63,
+  "Quickness": 54,
+  "PostDefense": 43,
+  "PerimeterDefense": 60,
+  "Stealing": 66,
+  "Blocking": 40,
+  "OReb": 41,
+  "DReb": 38,
+  "Jumping": 53,
+  "Strength": 41,
+  "Stamina": 54
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 52,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 62,
+  "PotJumpShot": 72,
+  "PotFtShot": 66,
+  "Pot3pShot": 70,
+  "PotHandling": 71,
+  "PotPassing": 78,
+  "PotOReb": 59,
+  "PotDReb": 54,
+  "PotPostDefense": 56,
+  "PotPerimeterDefense": 70,
+  "PotStealing": 81,
+  "PotBlocking": 53
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "POC",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 22.7,
+  "pts": 7.7,
+  "reb": 1.7,
+  "oreb": 0.3,
+  "dreb": 1.4,
+  "ast": 2.3,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 1.7,
+  "fgm": 2.7,
+  "fga": 8.0,
+  "fg_pct": 0.333,
+  "tpm": 0.7,
+  "tpa": 4.7,
+  "tp_pct": 0.143,
+  "ftm": 1.7,
+  "fta": 2.3,
+  "ft_pct": 0.714,
+  "ts": 0.425
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 23,
+  "reb_total": 5,
+  "ast_total": 7,
+  "stl_total": 0,
+  "blk_total": 0,
+  "pts": 7.7,
+  "reb": 1.7,
+  "ast": 2.3,
+  "fg_pct": 0.333,
+  "tp_pct": 0.143,
+  "ft_pct": 0.714,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "POC",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 22.7,
+   "pts": 7.7,
+   "reb": 1.7,
+   "oreb": 0.3,
+   "dreb": 1.4,
+   "ast": 2.3,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 1.7,
+   "fgm": 2.7,
+   "fga": 8.0,
+   "fg_pct": 0.333,
+   "tpm": 0.7,
+   "tpa": 4.7,
+   "tp_pct": 0.143,
+   "ftm": 1.7,
+   "fta": 2.3,
+   "ft_pct": 0.714,
+   "ts": 0.425
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100113"
+ },
+ "dob": "9/8/2007",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "POC",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_1", 15, "2026-10-29", "r", "FLN", 0, 67, 70, 22, 10, 1, 0, 3, 0, 0, 1, 1, 5, 9, 0, 4, 0, 0, 199, 65, 14, 7],
+   ["g_college_20_0", 20, "2026-11-03", "r", "MJW", 0, 62, 53, 23, 7, 3, 1, 1, 0, 0, 2, 0, 2, 11, 1, 7, 2, 3, 200, 63, 14, 14],
+   ["g_college_26_1", 26, "2026-11-09", "r", "WAH", 1, 69, 78, 23, 6, 1, 0, 3, 0, 0, 0, 4, 1, 4, 1, 3, 3, 4, 200, 59, 16, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "MJW"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "MJW"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 22.7,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

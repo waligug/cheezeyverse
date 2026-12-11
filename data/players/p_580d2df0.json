@@ -1,0 +1,205 @@
+{
+ "id": "p_580d2df0",
+ "name": "Deandre Cook",
+ "friend": false,
+ "level": "prep",
+ "team": "WET",
+ "pos": "PG",
+ "number": 4,
+ "height": 73,
+ "weight": 178,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "New Orleans, LA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 40,
+  "JumpShot": 43,
+  "FtShot": 50,
+  "3pShot": 46,
+  "Handling": 61,
+  "Passing": 57,
+  "Quickness": 51,
+  "PostDefense": 37,
+  "PerimeterDefense": 50,
+  "Stealing": 53,
+  "Blocking": 35,
+  "OReb": 40,
+  "DReb": 32,
+  "Jumping": 42,
+  "Strength": 27,
+  "Stamina": 55
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 38,
+  "Fouling": 43
+ },
+ "potentials": {
+  "PotInside": 49,
+  "PotJumpShot": 58,
+  "PotFtShot": 58,
+  "Pot3pShot": 56,
+  "PotHandling": 72,
+  "PotPassing": 66,
+  "PotOReb": 52,
+  "PotDReb": 43,
+  "PotPostDefense": 46,
+  "PotPerimeterDefense": 55,
+  "PotStealing": 60,
+  "PotBlocking": 47
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "WET",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 28.3,
+  "pts": 10.7,
+  "reb": 3.3,
+  "oreb": 0.0,
+  "dreb": 3.3,
+  "ast": 5.3,
+  "stl": 0.7,
+  "blk": 0.0,
+  "tov": 1.3,
+  "pf": 2.7,
+  "fgm": 4.0,
+  "fga": 10.3,
+  "fg_pct": 0.387,
+  "tpm": 2.0,
+  "tpa": 4.7,
+  "tp_pct": 0.429,
+  "ftm": 0.7,
+  "fta": 0.7,
+  "ft_pct": 1.0,
+  "ts": 0.502
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 32,
+  "reb_total": 10,
+  "ast_total": 16,
+  "stl_total": 2,
+  "blk_total": 0,
+  "pts": 10.7,
+  "reb": 3.3,
+  "ast": 5.3,
+  "fg_pct": 0.387,
+  "tp_pct": 0.429,
+  "ft_pct": 1.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "WET",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 28.3,
+   "pts": 10.7,
+   "reb": 3.3,
+   "oreb": 0.0,
+   "dreb": 3.3,
+   "ast": 5.3,
+   "stl": 0.7,
+   "blk": 0.0,
+   "tov": 1.3,
+   "pf": 2.7,
+   "fgm": 4.0,
+   "fga": 10.3,
+   "fg_pct": 0.387,
+   "tpm": 2.0,
+   "tpa": 4.7,
+   "tp_pct": 0.429,
+   "ftm": 0.7,
+   "fta": 0.7,
+   "ft_pct": 1.0,
+   "ts": 0.502
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100190"
+ },
+ "dob": "4/7/2009",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "WET",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_1", 15, "2026-10-29", "r", "ARI", 1, 52, 60, 29, 10, 5, 0, 5, 0, 0, 2, 2, 4, 13, 2, 7, 0, 0, 159, 57, 6, 10],
+   ["g_prep_20_2", 20, "2026-11-03", "r", "DAL", 1, 65, 51, 26, 12, 4, 0, 6, 0, 0, 1, 2, 5, 12, 2, 3, 0, 0, 161, 54, 5, 11],
+   ["g_prep_26_3", 26, "2026-11-09", "r", "LIT", 1, 49, 52, 30, 10, 1, 0, 5, 2, 0, 1, 4, 3, 6, 2, 4, 2, 2, 160, 50, 10, 4]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 12,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "DAL"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_1",
+   "opp": "ARI"
+  },
+  "ast": {
+   "v": 6,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "DAL"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_1",
+   "opp": "ARI"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_3",
+   "opp": "LIT"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 28.3,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

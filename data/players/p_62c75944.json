@@ -1,0 +1,205 @@
+{
+ "id": "p_62c75944",
+ "name": "Lamar Walker",
+ "friend": false,
+ "level": "college",
+ "team": "WWA",
+ "pos": "PF",
+ "number": 41,
+ "height": 80,
+ "weight": 221,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Dallas, TX",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 76,
+  "JumpShot": 53,
+  "FtShot": 63,
+  "3pShot": 56,
+  "Handling": 53,
+  "Passing": 49,
+  "Quickness": 53,
+  "PostDefense": 64,
+  "PerimeterDefense": 64,
+  "Stealing": 63,
+  "Blocking": 58,
+  "OReb": 62,
+  "DReb": 62,
+  "Jumping": 60,
+  "Strength": 58,
+  "Stamina": 73
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 21,
+  "Fouling": 28
+ },
+ "potentials": {
+  "PotInside": 85,
+  "PotJumpShot": 60,
+  "PotFtShot": 73,
+  "Pot3pShot": 67,
+  "PotHandling": 60,
+  "PotPassing": 55,
+  "PotOReb": 69,
+  "PotDReb": 73,
+  "PotPostDefense": 71,
+  "PotPerimeterDefense": 70,
+  "PotStealing": 73,
+  "PotBlocking": 65
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "WWA",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 31.3,
+  "pts": 10.7,
+  "reb": 7.0,
+  "oreb": 1.3,
+  "dreb": 5.7,
+  "ast": 1.7,
+  "stl": 0.3,
+  "blk": 1.7,
+  "tov": 1.3,
+  "pf": 1.0,
+  "fgm": 4.0,
+  "fga": 10.7,
+  "fg_pct": 0.375,
+  "tpm": 0.0,
+  "tpa": 3.0,
+  "tp_pct": 0.0,
+  "ftm": 2.7,
+  "fta": 3.0,
+  "ft_pct": 0.889,
+  "ts": 0.445
+ },
+ "career": {
+  "gp": 3,
+  "gs": 3,
+  "pts_total": 32,
+  "reb_total": 21,
+  "ast_total": 5,
+  "stl_total": 1,
+  "blk_total": 5,
+  "pts": 10.7,
+  "reb": 7.0,
+  "ast": 1.7,
+  "fg_pct": 0.375,
+  "tp_pct": 0.0,
+  "ft_pct": 0.889,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "WWA",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 31.3,
+   "pts": 10.7,
+   "reb": 7.0,
+   "oreb": 1.3,
+   "dreb": 5.7,
+   "ast": 1.7,
+   "stl": 0.3,
+   "blk": 1.7,
+   "tov": 1.3,
+   "pf": 1.0,
+   "fgm": 4.0,
+   "fga": 10.7,
+   "fg_pct": 0.375,
+   "tpm": 0.0,
+   "tpa": 3.0,
+   "tp_pct": 0.0,
+   "ftm": 2.7,
+   "fta": 3.0,
+   "ft_pct": 0.889,
+   "ts": 0.445
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100163"
+ },
+ "dob": "12/28/2006",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "WWA",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_0", 15, "2026-10-29", "r", "MJW", 1, 68, 56, 30, 10, 5, 1, 1, 0, 2, 2, 2, 4, 11, 0, 4, 2, 2, 199, 61, 21, 13],
+   ["g_college_20_1", 20, "2026-11-03", "r", "CAN", 0, 81, 97, 32, 12, 6, 0, 2, 1, 0, 1, 0, 5, 10, 0, 1, 2, 3, 200, 59, 10, 10],
+   ["g_college_26_2", 26, "2026-11-09", "r", "WKW", 0, 63, 73, 32, 10, 10, 3, 2, 0, 3, 1, 1, 3, 11, 0, 4, 4, 4, 199, 69, 6, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 12,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "CAN"
+  },
+  "reb": {
+   "v": 10,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "CAN"
+  },
+  "blk": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "CAN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 31.3,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

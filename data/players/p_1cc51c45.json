@@ -1,0 +1,227 @@
+{
+ "id": "p_1cc51c45",
+ "name": "Antoine Mack",
+ "friend": false,
+ "level": "pro",
+ "team": "MNR",
+ "pos": "C",
+ "number": 9,
+ "height": 84,
+ "weight": 249,
+ "age": 26,
+ "exp": 4,
+ "college": "",
+ "hometown": "Tulsa, OK",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 70,
+  "JumpShot": 68,
+  "FtShot": 83,
+  "3pShot": 55,
+  "Handling": 58,
+  "Passing": 56,
+  "Quickness": 58,
+  "PostDefense": 80,
+  "PerimeterDefense": 70,
+  "Stealing": 64,
+  "Blocking": 91,
+  "OReb": 92,
+  "DReb": 82,
+  "Jumping": 85,
+  "Strength": 90,
+  "Stamina": 74
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 13,
+  "Fouling": 37
+ },
+ "potentials": {
+  "PotInside": 70,
+  "PotJumpShot": 68,
+  "PotFtShot": 85,
+  "Pot3pShot": 55,
+  "PotHandling": 58,
+  "PotPassing": 56,
+  "PotOReb": 96,
+  "PotDReb": 85,
+  "PotPostDefense": 81,
+  "PotPerimeterDefense": 71,
+  "PotStealing": 64,
+  "PotBlocking": 93
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 28050000
+  },
+  {
+   "year": 2027,
+   "salary": 28050000
+  },
+  {
+   "year": 2028,
+   "salary": 28050000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "MNR",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 33.6,
+  "pts": 17.8,
+  "reb": 11.8,
+  "oreb": 3.4,
+  "dreb": 8.4,
+  "ast": 1.2,
+  "stl": 0.8,
+  "blk": 4.8,
+  "tov": 3.0,
+  "pf": 3.4,
+  "fgm": 6.4,
+  "fga": 12.6,
+  "fg_pct": 0.508,
+  "tpm": 0.6,
+  "tpa": 2.2,
+  "tp_pct": 0.273,
+  "ftm": 4.4,
+  "fta": 4.8,
+  "ft_pct": 0.917,
+  "ts": 0.605
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 89,
+  "reb_total": 59,
+  "ast_total": 6,
+  "stl_total": 4,
+  "blk_total": 24,
+  "pts": 17.8,
+  "reb": 11.8,
+  "ast": 1.2,
+  "fg_pct": 0.508,
+  "tp_pct": 0.273,
+  "ft_pct": 0.917,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "MNR",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 33.6,
+   "pts": 17.8,
+   "reb": 11.8,
+   "oreb": 3.4,
+   "dreb": 8.4,
+   "ast": 1.2,
+   "stl": 0.8,
+   "blk": 4.8,
+   "tov": 3.0,
+   "pf": 3.4,
+   "fgm": 6.4,
+   "fga": 12.6,
+   "fg_pct": 0.508,
+   "tpm": 0.6,
+   "tpa": 2.2,
+   "tp_pct": 0.273,
+   "ftm": 4.4,
+   "fta": 4.8,
+   "ft_pct": 0.917,
+   "ts": 0.605
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100112"
+ },
+ "dob": "4/21/2000",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "MNR",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_7", 15, "2026-10-29", "r", "GOR", 0, 114, 113, 38, 22, 9, 2, 3, 1, 2, 3, 4, 6, 12, 1, 1, 9, 9, 240, 84, 28, 13],
+   ["g_pro_18_6", 18, "2026-11-01", "r", "PAR", 0, 118, 128, 32, 31, 11, 2, 0, 0, 6, 1, 4, 12, 17, 1, 2, 6, 6, 239, 89, 28, 10],
+   ["g_pro_21_5", 21, "2026-11-04", "r", "STL", 0, 102, 121, 35, 11, 15, 5, 2, 0, 7, 6, 2, 4, 13, 0, 3, 3, 4, 241, 92, 12, 19],
+   ["g_pro_24_4", 24, "2026-11-07", "r", "EDM", 0, 85, 97, 30, 18, 12, 3, 1, 2, 6, 5, 5, 7, 12, 1, 2, 3, 3, 239, 82, 17, 22],
+   ["g_pro_27_3", 27, "2026-11-10", "r", "FER", 0, 91, 113, 33, 7, 12, 5, 0, 1, 3, 0, 2, 3, 9, 0, 3, 1, 2, 242, 85, 12, 16]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 31,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_18_6",
+   "opp": "PAR"
+  },
+  "reb": {
+   "v": 15,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_5",
+   "opp": "STL"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_7",
+   "opp": "GOR"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_4",
+   "opp": "EDM"
+  },
+  "blk": {
+   "v": 7,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_5",
+   "opp": "STL"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_7",
+   "opp": "GOR"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 33.6,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

@@ -1,0 +1,212 @@
+{
+ "id": "p_d24ce04d",
+ "name": "Blake Parker",
+ "friend": false,
+ "level": "pro",
+ "team": "TIL",
+ "pos": "PG",
+ "number": 23,
+ "height": 74,
+ "weight": 172,
+ "age": 29,
+ "exp": 7,
+ "college": "",
+ "hometown": "Rochester, NY",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 60,
+  "JumpShot": 66,
+  "FtShot": 65,
+  "3pShot": 78,
+  "Handling": 73,
+  "Passing": 79,
+  "Quickness": 79,
+  "PostDefense": 67,
+  "PerimeterDefense": 83,
+  "Stealing": 73,
+  "Blocking": 50,
+  "OReb": 54,
+  "DReb": 52,
+  "Jumping": 66,
+  "Strength": 60,
+  "Stamina": 80
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 43,
+  "Fouling": 40
+ },
+ "potentials": {
+  "PotInside": 60,
+  "PotJumpShot": 66,
+  "PotFtShot": 65,
+  "Pot3pShot": 78,
+  "PotHandling": 73,
+  "PotPassing": 85,
+  "PotOReb": 58,
+  "PotDReb": 52,
+  "PotPostDefense": 69,
+  "PotPerimeterDefense": 83,
+  "PotStealing": 73,
+  "PotBlocking": 50
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 16550000
+  }
+ ],
+ "current": {
+  "season": 2026,
+  "level": "pro",
+  "team": "TIL",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 38.0,
+  "pts": 18.0,
+  "reb": 1.8,
+  "oreb": 0.2,
+  "dreb": 1.6,
+  "ast": 5.6,
+  "stl": 1.2,
+  "blk": 0.0,
+  "tov": 2.6,
+  "pf": 1.0,
+  "fgm": 5.6,
+  "fga": 12.8,
+  "fg_pct": 0.438,
+  "tpm": 3.0,
+  "tpa": 7.6,
+  "tp_pct": 0.395,
+  "ftm": 3.8,
+  "fta": 4.2,
+  "ft_pct": 0.905,
+  "ts": 0.614
+ },
+ "career": {
+  "gp": 5,
+  "gs": 5,
+  "pts_total": 90,
+  "reb_total": 9,
+  "ast_total": 28,
+  "stl_total": 6,
+  "blk_total": 0,
+  "pts": 18.0,
+  "reb": 1.8,
+  "ast": 5.6,
+  "fg_pct": 0.438,
+  "tp_pct": 0.395,
+  "ft_pct": 0.905,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "pro",
+   "team": "TIL",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 38.0,
+   "pts": 18.0,
+   "reb": 1.8,
+   "oreb": 0.2,
+   "dreb": 1.6,
+   "ast": 5.6,
+   "stl": 1.2,
+   "blk": 0.0,
+   "tov": 2.6,
+   "pf": 1.0,
+   "fgm": 5.6,
+   "fga": 12.8,
+   "fg_pct": 0.438,
+   "tpm": 3.0,
+   "tpa": 7.6,
+   "tp_pct": 0.395,
+   "ftm": 3.8,
+   "fta": 4.2,
+   "ft_pct": 0.905,
+   "ts": 0.614
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100228"
+ },
+ "dob": "5/13/1997",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "pro",
+   "team": "TIL",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_3", 15, "2026-10-29", "r", "STL", 0, 96, 115, 40, 13, 1, 0, 3, 0, 0, 3, 1, 4, 14, 4, 12, 1, 2, 239, 88, 5, 17],
+   ["g_pro_18_2", 18, "2026-11-01", "r", "EDM", 0, 102, 124, 35, 18, 1, 0, 6, 2, 0, 4, 0, 4, 12, 2, 7, 8, 9, 240, 87, 25, 12],
+   ["g_pro_21_1", 21, "2026-11-04", "r", "FER", 0, 110, 117, 42, 5, 3, 1, 7, 1, 0, 4, 1, 1, 6, 1, 5, 2, 2, 241, 91, 14, 23],
+   ["g_pro_24_0", 24, "2026-11-07", "r", "GOU", 0, 117, 118, 36, 23, 2, 0, 9, 3, 0, 1, 3, 7, 13, 4, 6, 5, 5, 240, 85, 19, 17],
+   ["g_pro_27_1", 27, "2026-11-10", "r", "THP", 1, 120, 111, 37, 31, 2, 0, 3, 0, 0, 1, 0, 12, 19, 4, 8, 3, 3, 241, 91, 18, 18]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 31,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_27_1",
+   "opp": "THP"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_21_1",
+   "opp": "FER"
+  },
+  "ast": {
+   "v": 9,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_0",
+   "opp": "GOU"
+  },
+  "tpm": {
+   "v": 4,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_15_3",
+   "opp": "STL"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "pro",
+   "g": "g_pro_24_0",
+   "opp": "GOU"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 1 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 38.0,
+  "minutes_rank": 1
+ },
+ "recent_games": []
+}
