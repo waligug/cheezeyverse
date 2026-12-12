@@ -8,7 +8,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "13.3 pts, 5.0 reb, 1.0 ast"
+   "line": "11.2 pts, 4.8 reb, 1.6 ast"
   },
   {
    "id": "p_64b8bc2c",
@@ -18,7 +18,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "3.3 pts, 0.0 reb, 3.7 ast"
+   "line": "3.8 pts, 0.4 reb, 4.2 ast"
   },
   {
    "id": "p_bff7cc80",
@@ -28,7 +28,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "5.0 pts, 3.3 reb, 5.0 ast"
+   "line": "6.8 pts, 3.4 reb, 4.6 ast"
   },
   {
    "id": "p_c3fd0162",
@@ -38,7 +38,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 2.0 reb, 0.0 ast"
+   "line": "8.2 pts, 2.6 reb, 0.2 ast"
   },
   {
    "id": "p_4ddcbd1a",
@@ -48,7 +48,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 7.3 reb, 1.0 ast"
+   "line": "13.0 pts, 7.6 reb, 0.6 ast"
   },
   {
    "id": "p_4853d1e4",
@@ -58,7 +58,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "2.7 pts, 1.3 reb, 0.7 ast"
+   "line": "3.2 pts, 1.4 reb, 0.6 ast"
   },
   {
    "id": "p_bc9ff3e6",
@@ -68,7 +68,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 3.0 reb, 1.3 ast"
+   "line": "4.0 pts, 2.8 reb, 1.4 ast"
   },
   {
    "id": "p_c0377933",
@@ -78,7 +78,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "2.0 pts, 9.0 reb, 2.0 ast"
+   "line": "2.4 pts, 7.8 reb, 1.4 ast"
   },
   {
    "id": "p_7a3b5a93",
@@ -88,7 +88,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "15.7 pts, 4.0 reb, 3.7 ast"
+   "line": "12.2 pts, 4.0 reb, 3.4 ast"
   },
   {
    "id": "p_e65d538c",
@@ -98,7 +98,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "15.0 pts, 3.7 reb, 3.0 ast"
+   "line": "13.6 pts, 3.0 reb, 3.0 ast"
   },
   {
    "id": "p_8cf76b86",
@@ -108,7 +108,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 3.7 reb, 0.7 ast"
+   "line": "3.6 pts, 3.4 reb, 0.6 ast"
   },
   {
    "id": "p_e3b25868",
@@ -118,7 +118,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "18.0 pts, 5.0 reb, 4.3 ast"
+   "line": "14.6 pts, 4.4 reb, 4.0 ast"
   },
   {
    "id": "p_b14ca059",
@@ -128,7 +128,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "5.7 pts, 6.0 reb, 1.0 ast"
+   "line": "6.8 pts, 5.0 reb, 1.0 ast"
   },
   {
    "id": "p_672c276d",
@@ -138,7 +138,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 1.3 reb, 2.7 ast"
+   "line": "10.6 pts, 1.4 reb, 2.0 ast"
   },
   {
    "id": "p_bdabfaab",
@@ -148,7 +148,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 2.0 reb, 2.0 ast"
+   "line": "5.0 pts, 1.2 reb, 1.4 ast"
   },
   {
    "id": "p_6601d60f",
@@ -158,7 +158,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "5.7 pts, 3.0 reb, 0.7 ast"
+   "line": "7.0 pts, 4.0 reb, 0.4 ast"
   },
   {
    "id": "p_0baedef0",
@@ -168,7 +168,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.0 pts, 3.0 reb, 0.0 ast"
+   "line": "10.8 pts, 3.0 reb, 0.0 ast"
   },
   {
    "id": "p_cfd18659",
@@ -178,7 +178,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 3.7 reb, 2.0 ast"
+   "line": "4.8 pts, 3.8 reb, 3.0 ast"
   },
   {
    "id": "p_5a2cb914",
@@ -188,7 +188,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "7.7 pts, 3.3 reb, 1.7 ast"
+   "line": "7.6 pts, 3.6 reb, 1.4 ast"
   },
   {
    "id": "p_b7c82978",
@@ -198,17 +198,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "2.3 pts, 1.0 reb, 6.7 ast"
-  },
-  {
-   "id": "p_9817d7ba",
-   "name": "Marcus Wells",
-   "team": "JAC",
-   "level": "prep",
-   "pos": "PG",
-   "friend": false,
-   "avatar": null,
-   "line": "7.7 pts, 1.0 reb, 4.3 ast"
+   "line": "4.2 pts, 0.6 reb, 5.8 ast"
   },
   {
    "id": "p_750d8bf2",
@@ -218,7 +208,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 5.7 reb, 0.3 ast"
+   "line": "8.4 pts, 4.0 reb, 0.4 ast"
   },
   {
    "id": "p_f33fe820",
@@ -228,7 +218,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.7 pts, 9.0 reb, 2.3 ast"
+   "line": "9.2 pts, 9.4 reb, 2.8 ast"
   },
   {
    "id": "p_ed54b189",
@@ -238,7 +228,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 4.0 reb, 2.7 ast"
+   "line": "10.8 pts, 4.8 reb, 2.4 ast"
   },
   {
    "id": "p_4e19f5ef",
@@ -248,7 +238,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 3.3 reb, 1.0 ast"
+   "line": "11.2 pts, 3.2 reb, 1.4 ast"
   },
   {
    "id": "p_0b86c659",
@@ -258,7 +248,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.7 pts, 2.7 reb, 5.3 ast"
+   "line": "11.8 pts, 2.0 reb, 6.4 ast"
   },
   {
    "id": "p_00d210ca",
@@ -268,7 +258,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "7.7 pts, 7.7 reb, 1.3 ast"
+   "line": "7.2 pts, 8.2 reb, 0.8 ast"
   },
   {
    "id": "p_2c4f49aa",
@@ -278,7 +268,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 0.7 reb, 3.3 ast"
+   "line": "6.6 pts, 1.2 reb, 2.8 ast"
   },
   {
    "id": "p_769accb1",
@@ -288,7 +278,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 2.7 reb, 2.3 ast"
+   "line": "7.6 pts, 2.4 reb, 2.6 ast"
   },
   {
    "id": "p_fb78b8ac",
@@ -298,7 +288,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "16.0 pts, 1.7 reb, 7.3 ast"
+   "line": "13.4 pts, 2.2 reb, 7.0 ast"
   },
   {
    "id": "p_b431febc",
@@ -308,7 +298,17 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "5.3 pts, 3.7 reb, 1.0 ast"
+   "line": "6.8 pts, 3.4 reb, 0.8 ast"
+  },
+  {
+   "id": "p_893a29ee",
+   "name": "Zachary Morris",
+   "team": "JER",
+   "level": "prep",
+   "pos": "C",
+   "friend": false,
+   "avatar": null,
+   "line": "6.4 pts, 3.6 reb, 0.2 ast"
   },
   {
    "id": "p_db4b0aff",
@@ -318,7 +318,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 7.3 reb, 2.7 ast"
+   "line": "8.2 pts, 6.0 reb, 3.2 ast"
   },
   {
    "id": "p_c8172587",
@@ -328,7 +328,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 7.7 reb, 1.3 ast"
+   "line": "10.6 pts, 7.2 reb, 1.4 ast"
   },
   {
    "id": "p_2125394b",
@@ -338,7 +338,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 2.7 reb, 1.3 ast"
+   "line": "11.6 pts, 2.8 reb, 1.0 ast"
   },
   {
    "id": "p_9119e4b7",
@@ -348,7 +348,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 5.0 reb, 3.7 ast"
+   "line": "11.6 pts, 5.0 reb, 3.4 ast"
   },
   {
    "id": "p_6f6e15b9",
@@ -358,7 +358,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 3.3 reb, 0.7 ast"
+   "line": "6.0 pts, 3.8 reb, 0.8 ast"
   },
   {
    "id": "p_1c858433",
@@ -368,7 +368,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 7.3 reb, 0.3 ast"
+   "line": "10.4 pts, 6.6 reb, 0.4 ast"
   },
   {
    "id": "p_7f95bca8",
@@ -378,7 +378,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "4.0 pts, 2.0 reb, 3.7 ast"
+   "line": "4.8 pts, 1.6 reb, 4.8 ast"
   },
   {
    "id": "p_fe565054",
@@ -388,7 +388,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "15.3 pts, 9.3 reb, 2.0 ast"
+   "line": "14.2 pts, 8.6 reb, 2.4 ast"
   },
   {
    "id": "p_1b09801d",
@@ -398,7 +398,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "5.0 pts, 8.7 reb, 1.0 ast"
+   "line": "6.2 pts, 7.4 reb, 1.2 ast"
   },
   {
    "id": "p_e831c775",
@@ -408,7 +408,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "17.0 pts, 3.3 reb, 5.3 ast"
+   "line": "14.0 pts, 3.4 reb, 5.2 ast"
   },
   {
    "id": "p_58fcc0a9",
@@ -418,7 +418,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 4.7 reb, 5.3 ast"
+   "line": "10.2 pts, 3.8 reb, 5.2 ast"
   },
   {
    "id": "p_9ed3e47a",
@@ -428,7 +428,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "17.3 pts, 3.7 reb, 2.7 ast"
+   "line": "17.0 pts, 3.8 reb, 3.6 ast"
   },
   {
    "id": "p_a56e8891",
@@ -438,7 +438,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 6.7 reb, 0.0 ast"
+   "line": "9.2 pts, 6.0 reb, 1.0 ast"
   },
   {
    "id": "p_25b6db43",
@@ -448,7 +448,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "8.3 pts, 5.3 reb, 0.7 ast"
+   "line": "10.2 pts, 5.0 reb, 0.4 ast"
   },
   {
    "id": "p_1471648e",
@@ -458,7 +458,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 5.0 reb, 0.0 ast"
+   "line": "5.2 pts, 4.6 reb, 0.2 ast"
   },
   {
    "id": "p_37918914",
@@ -468,7 +468,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "6.7 pts, 5.0 reb, 0.7 ast"
+   "line": "6.6 pts, 4.8 reb, 0.6 ast"
   },
   {
    "id": "p_7672df48",
@@ -478,7 +478,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "3.7 pts, 5.3 reb, 1.3 ast"
+   "line": "7.2 pts, 5.8 reb, 1.2 ast"
   },
   {
    "id": "p_4445851f",
@@ -488,7 +488,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "5.0 pts, 1.7 reb, 3.7 ast"
+   "line": "6.0 pts, 1.2 reb, 4.0 ast"
   },
   {
    "id": "p_cc8871cb",
@@ -498,7 +498,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "8.7 pts, 3.3 reb, 1.0 ast"
+   "line": "10.4 pts, 5.2 reb, 1.6 ast"
   },
   {
    "id": "p_4997f1fb",
@@ -508,7 +508,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 2.3 reb, 2.7 ast"
+   "line": "10.2 pts, 2.6 reb, 3.4 ast"
   },
   {
    "id": "p_bfe46492",
@@ -518,7 +518,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "5.3 pts, 2.3 reb, 1.3 ast"
+   "line": "6.4 pts, 1.8 reb, 1.4 ast"
   },
   {
    "id": "p_23ed66dc",
@@ -528,7 +528,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "5.0 pts, 4.3 reb, 0.7 ast"
+   "line": "6.2 pts, 4.2 reb, 0.8 ast"
   },
   {
    "id": "p_d17fd18e",
@@ -538,7 +538,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 4.0 reb, 2.7 ast"
+   "line": "8.2 pts, 3.4 reb, 2.0 ast"
   },
   {
    "id": "p_f4900b7d",
@@ -548,7 +548,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 7.3 reb, 3.0 ast"
+   "line": "6.8 pts, 8.0 reb, 2.6 ast"
   },
   {
    "id": "p_c3ee06e3",
@@ -558,7 +558,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "15.3 pts, 2.7 reb, 5.0 ast"
+   "line": "12.8 pts, 2.2 reb, 5.2 ast"
   },
   {
    "id": "p_4b6fd1d8",
@@ -568,7 +568,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 5.3 reb, 1.7 ast"
+   "line": "8.6 pts, 6.2 reb, 1.2 ast"
   },
   {
    "id": "p_c275a920",
@@ -578,7 +578,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 9.0 reb, 0.7 ast"
+   "line": "5.4 pts, 7.2 reb, 0.8 ast"
   },
   {
    "id": "p_436daeb6",
@@ -588,7 +588,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 5.0 reb, 0.7 ast"
+   "line": "12.8 pts, 5.8 reb, 1.4 ast"
   },
   {
    "id": "p_34f38cb0",
@@ -598,7 +598,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "5.7 pts, 0.3 reb, 6.7 ast"
+   "line": "4.8 pts, 1.2 reb, 7.8 ast"
   },
   {
    "id": "p_21ac313a",
@@ -608,7 +608,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 2.3 reb, 0.7 ast"
+   "line": "7.8 pts, 4.0 reb, 0.6 ast"
   },
   {
    "id": "p_ceb4367f",
@@ -618,7 +618,17 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 0.3 reb, 5.3 ast"
+   "line": "8.8 pts, 0.2 reb, 5.4 ast"
+  },
+  {
+   "id": "p_48f636e3",
+   "name": "Kameron White",
+   "team": "QUA",
+   "level": "prep",
+   "pos": "PF",
+   "friend": false,
+   "avatar": null,
+   "line": "5.0 pts, 4.8 reb, 0.6 ast"
   },
   {
    "id": "p_22365cb6",
@@ -628,7 +638,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "15.3 pts, 9.7 reb, 0.7 ast"
+   "line": "13.4 pts, 10.0 reb, 0.4 ast"
   },
   {
    "id": "p_06e0ca42",
@@ -638,7 +648,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 6.3 reb, 0.7 ast"
+   "line": "7.4 pts, 6.4 reb, 1.0 ast"
   },
   {
    "id": "p_ca53695a",
@@ -648,7 +658,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 3.3 reb, 2.0 ast"
+   "line": "9.4 pts, 2.4 reb, 1.6 ast"
   },
   {
    "id": "p_36b2915e",
@@ -658,7 +668,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 0.0 reb, 8.3 ast"
+   "line": "9.4 pts, 0.6 reb, 6.6 ast"
   },
   {
    "id": "p_e2187d80",
@@ -668,7 +678,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "4.3 pts, 3.7 reb, 0.7 ast"
+   "line": "5.8 pts, 3.4 reb, 0.8 ast"
   },
   {
    "id": "p_e5d7812e",
@@ -678,7 +688,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "6.7 pts, 7.0 reb, 0.3 ast"
+   "line": "8.2 pts, 6.2 reb, 0.2 ast"
   },
   {
    "id": "p_ea77ba60",
@@ -688,7 +698,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 2.3 reb, 8.3 ast"
+   "line": "7.2 pts, 2.2 reb, 7.0 ast"
   },
   {
    "id": "p_9c85fa12",
@@ -698,7 +708,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 2.0 reb, 0.3 ast"
+   "line": "9.4 pts, 3.0 reb, 0.6 ast"
   },
   {
    "id": "p_07a319d1",
@@ -708,7 +718,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "14.7 pts, 5.0 reb, 0.7 ast"
+   "line": "11.6 pts, 5.4 reb, 0.4 ast"
   },
   {
    "id": "p_6d67b8f4",
@@ -718,7 +728,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.7 pts, 1.3 reb, 4.3 ast"
+   "line": "11.8 pts, 1.8 reb, 4.8 ast"
   },
   {
    "id": "p_fa4bc62d",
@@ -728,7 +738,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "3.3 pts, 4.3 reb, 1.7 ast"
+   "line": "5.8 pts, 4.2 reb, 1.2 ast"
   },
   {
    "id": "p_e49b360f",
@@ -738,7 +748,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "12.7 pts, 1.3 reb, 2.0 ast"
+   "line": "11.8 pts, 1.6 reb, 2.0 ast"
   },
   {
    "id": "p_fadfcd6e",
@@ -748,7 +758,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 8.7 reb, 2.0 ast"
+   "line": "12.0 pts, 8.6 reb, 2.0 ast"
   },
   {
    "id": "p_c8e7ebfb",
@@ -758,7 +768,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "7.3 pts, 9.7 reb, 1.3 ast"
+   "line": "9.2 pts, 9.2 reb, 1.0 ast"
   },
   {
    "id": "p_4c75b3a3",
@@ -768,7 +778,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 3.0 reb, 0.0 ast"
+   "line": "4.0 pts, 2.4 reb, 0.2 ast"
   },
   {
    "id": "p_b63a312b",
@@ -778,7 +788,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "12.3 pts, 6.3 reb, 0.7 ast"
+   "line": "11.2 pts, 5.8 reb, 0.8 ast"
   },
   {
    "id": "p_7b6b2b53",
@@ -788,7 +798,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "4.7 pts, 2.7 reb, 0.3 ast"
+   "line": "5.4 pts, 2.0 reb, 0.2 ast"
   },
   {
    "id": "p_0edd20d0",
@@ -798,7 +808,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 7.0 reb, 1.3 ast"
+   "line": "9.4 pts, 5.8 reb, 1.0 ast"
   },
   {
    "id": "p_580d2df0",
@@ -808,7 +818,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 3.3 reb, 5.3 ast"
+   "line": "10.6 pts, 2.2 reb, 4.8 ast"
   },
   {
    "id": "p_c1e491a8",
@@ -818,7 +828,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "5.7 pts, 2.7 reb, 5.7 ast"
+   "line": "6.4 pts, 2.4 reb, 5.0 ast"
   },
   {
    "id": "p_15e0ec14",
@@ -920,7 +930,7 @@
     "undershirt_color": "navy",
     "facial_hair_color": "match"
    },
-   "line": "2.3 pts, 1.0 reb, 0.0 ast"
+   "line": "3.4 pts, 1.2 reb, 0.4 ast"
   },
   {
    "id": "p_62a87fe6",
@@ -971,7 +981,7 @@
     "undershirt_color": "red",
     "facial_hair_color": "jet"
    },
-   "line": "1.3 pts, 1.7 reb, 0.0 ast"
+   "line": "2.4 pts, 1.6 reb, 0.2 ast"
   },
   {
    "id": "p_8f472e49",
@@ -1022,7 +1032,7 @@
     "undershirt_color": "black",
     "facial_hair_color": "black"
    },
-   "line": "6.7 pts, 2.0 reb, 1.7 ast"
+   "line": "8.0 pts, 2.8 reb, 1.2 ast"
   },
   {
    "id": "p_5d87f2e7",
@@ -1032,7 +1042,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "11.7 pts, 6.7 reb, 0.3 ast"
+   "line": "10.4 pts, 6.4 reb, 0.6 ast"
   },
   {
    "id": "p_7c93930e",
@@ -1042,7 +1052,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 4.0 reb, 3.7 ast"
+   "line": "8.4 pts, 3.8 reb, 4.0 ast"
   },
   {
    "id": "p_b83d7a6e",
@@ -1052,17 +1062,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "12.7 pts, 2.7 reb, 4.0 ast"
-  },
-  {
-   "id": "p_08e87477",
-   "name": "Tristan Graham",
-   "team": "CAN",
-   "level": "college",
-   "pos": "SG",
-   "friend": false,
-   "avatar": null,
-   "line": "11.7 pts, 1.3 reb, 1.7 ast"
+   "line": "13.0 pts, 3.0 reb, 3.2 ast"
   },
   {
    "id": "p_13041585",
@@ -1072,7 +1072,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 3.7 reb, 0.3 ast"
+   "line": "7.0 pts, 3.8 reb, 0.6 ast"
   },
   {
    "id": "p_a826548b",
@@ -1082,7 +1082,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 3.3 reb, 4.0 ast"
+   "line": "14.8 pts, 5.2 reb, 3.0 ast"
   },
   {
    "id": "p_f39d8ad8",
@@ -1092,7 +1092,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "14.3 pts, 3.3 reb, 6.7 ast"
+   "line": "11.8 pts, 4.0 reb, 6.2 ast"
   },
   {
    "id": "p_1f60e834",
@@ -1102,7 +1102,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.3 pts, 5.3 reb, 0.0 ast"
+   "line": "8.0 pts, 6.0 reb, 0.6 ast"
   },
   {
    "id": "p_3a4a769c",
@@ -1112,7 +1112,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 7.3 reb, 4.0 ast"
+   "line": "14.2 pts, 6.8 reb, 3.2 ast"
   },
   {
    "id": "p_3eb8d1fb",
@@ -1122,7 +1122,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "12.3 pts, 5.0 reb, 1.7 ast"
+   "line": "12.2 pts, 3.8 reb, 1.0 ast"
   },
   {
    "id": "p_6a3f8ebe",
@@ -1132,7 +1132,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "8.7 pts, 4.7 reb, 1.3 ast"
+   "line": "10.2 pts, 5.4 reb, 0.8 ast"
   },
   {
    "id": "p_354c8aa1",
@@ -1142,7 +1142,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "18.0 pts, 2.3 reb, 1.3 ast"
+   "line": "15.0 pts, 2.8 reb, 3.2 ast"
   },
   {
    "id": "p_3ca80b9f",
@@ -1152,7 +1152,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "9.3 pts, 9.0 reb, 4.7 ast"
+   "line": "11.0 pts, 7.4 reb, 3.6 ast"
   },
   {
    "id": "p_dc8156e4",
@@ -1162,7 +1162,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.0 pts, 4.3 reb, 2.7 ast"
+   "line": "13.0 pts, 5.2 reb, 3.4 ast"
   },
   {
    "id": "p_15e97f42",
@@ -1172,7 +1172,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "16.7 pts, 10.0 reb, 1.7 ast"
+   "line": "14.8 pts, 9.0 reb, 1.8 ast"
   },
   {
    "id": "p_8e7115dd",
@@ -1182,7 +1182,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.0 pts, 1.7 reb, 2.3 ast"
+   "line": "12.2 pts, 1.8 reb, 2.2 ast"
   },
   {
    "id": "p_eb773812",
@@ -1192,7 +1192,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "5.7 pts, 4.0 reb, 1.0 ast"
+   "line": "5.8 pts, 4.4 reb, 1.2 ast"
   },
   {
    "id": "p_77620cc0",
@@ -1202,7 +1202,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "13.3 pts, 4.3 reb, 0.7 ast"
+   "line": "13.6 pts, 5.4 reb, 1.2 ast"
   },
   {
    "id": "p_00113fad",
@@ -1212,7 +1212,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "6.7 pts, 6.0 reb, 0.3 ast"
+   "line": "6.8 pts, 7.8 reb, 0.2 ast"
   },
   {
    "id": "p_3b1d4f98",
@@ -1222,7 +1222,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 3.7 reb, 6.7 ast"
+   "line": "7.4 pts, 2.4 reb, 6.4 ast"
   },
   {
    "id": "p_6fbcee2c",
@@ -1232,7 +1232,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "8.3 pts, 2.0 reb, 2.7 ast"
+   "line": "6.6 pts, 1.6 reb, 3.0 ast"
   },
   {
    "id": "p_2cab36e6",
@@ -1242,7 +1242,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "9.7 pts, 3.7 reb, 3.7 ast"
+   "line": "7.8 pts, 3.8 reb, 3.2 ast"
   },
   {
    "id": "p_642ae92b",
@@ -1252,7 +1252,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.7 pts, 7.3 reb, 0.7 ast"
+   "line": "7.8 pts, 5.8 reb, 1.2 ast"
   },
   {
    "id": "p_ba66d131",
@@ -1262,7 +1262,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "8.7 pts, 2.3 reb, 1.0 ast"
+   "line": "10.2 pts, 3.2 reb, 1.0 ast"
   },
   {
    "id": "p_a11fd048",
@@ -1272,7 +1272,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.3 pts, 7.3 reb, 0.3 ast"
+   "line": "12.4 pts, 8.0 reb, 0.6 ast"
   },
   {
    "id": "p_a25ba820",
@@ -1282,17 +1282,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 2.3 reb, 3.3 ast"
-  },
-  {
-   "id": "p_ed414723",
-   "name": "Dawson Burke",
-   "team": "MUN",
-   "level": "college",
-   "pos": "PG",
-   "friend": false,
-   "avatar": null,
-   "line": "7.7 pts, 0.7 reb, 5.7 ast"
+   "line": "12.2 pts, 2.2 reb, 4.2 ast"
   },
   {
    "id": "p_559d4836",
@@ -1302,7 +1292,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 6.3 reb, 1.0 ast"
+   "line": "7.2 pts, 4.6 reb, 0.6 ast"
   },
   {
    "id": "p_dc433add",
@@ -1312,7 +1302,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.7 pts, 7.3 reb, 1.7 ast"
+   "line": "7.4 pts, 6.6 reb, 1.8 ast"
   },
   {
    "id": "p_f564c476",
@@ -1322,7 +1312,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "17.3 pts, 3.3 reb, 8.3 ast"
+   "line": "18.0 pts, 3.2 reb, 8.8 ast"
   },
   {
    "id": "p_6b1d13fc",
@@ -1332,7 +1322,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "13.3 pts, 9.3 reb, 0.7 ast"
+   "line": "13.2 pts, 9.2 reb, 0.8 ast"
   },
   {
    "id": "p_258308c7",
@@ -1342,7 +1332,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 6.0 reb, 1.7 ast"
+   "line": "12.4 pts, 6.0 reb, 1.0 ast"
   },
   {
    "id": "p_eb924bc6",
@@ -1352,7 +1342,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.0 pts, 5.0 reb, 0.0 ast"
+   "line": "10.6 pts, 5.2 reb, 0.4 ast"
   },
   {
    "id": "p_fd57c5c0",
@@ -1362,7 +1352,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 3.0 reb, 4.0 ast"
+   "line": "10.2 pts, 3.2 reb, 3.6 ast"
   },
   {
    "id": "p_cc10833d",
@@ -1372,7 +1362,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 6.0 reb, 2.3 ast"
+   "line": "9.4 pts, 4.4 reb, 2.0 ast"
   },
   {
    "id": "p_5bc7d8e0",
@@ -1382,7 +1372,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 5.3 reb, 2.0 ast"
+   "line": "10.2 pts, 6.0 reb, 1.6 ast"
   },
   {
    "id": "p_ae52d31f",
@@ -1392,7 +1382,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 3.0 reb, 4.3 ast"
+   "line": "17.6 pts, 4.0 reb, 4.4 ast"
   },
   {
    "id": "p_176bae74",
@@ -1402,7 +1392,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "10.0 pts, 9.3 reb, 0.0 ast"
+   "line": "7.4 pts, 8.4 reb, 0.2 ast"
   },
   {
    "id": "p_2c32e219",
@@ -1412,7 +1402,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "5.0 pts, 3.0 reb, 0.3 ast"
+   "line": "5.8 pts, 4.0 reb, 0.2 ast"
   },
   {
    "id": "p_a1ba1fab",
@@ -1422,7 +1412,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 5.7 reb, 2.3 ast"
+   "line": "10.4 pts, 4.8 reb, 1.6 ast"
   },
   {
    "id": "p_38d7645c",
@@ -1432,7 +1422,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "15.3 pts, 3.3 reb, 7.0 ast"
+   "line": "16.6 pts, 2.8 reb, 7.6 ast"
   },
   {
    "id": "p_b2396216",
@@ -1442,7 +1432,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 4.0 reb, 1.0 ast"
+   "line": "11.0 pts, 5.0 reb, 0.6 ast"
   },
   {
    "id": "p_6dbc713b",
@@ -1452,7 +1442,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 7.7 reb, 1.0 ast"
+   "line": "11.4 pts, 8.2 reb, 0.8 ast"
   },
   {
    "id": "p_496b3b7a",
@@ -1462,7 +1452,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "3.7 pts, 1.0 reb, 4.3 ast"
+   "line": "3.2 pts, 1.0 reb, 4.4 ast"
   },
   {
    "id": "p_e382316a",
@@ -1472,7 +1462,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "9.7 pts, 3.3 reb, 2.7 ast"
+   "line": "10.4 pts, 3.4 reb, 4.0 ast"
   },
   {
    "id": "p_011c5572",
@@ -1482,7 +1472,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.0 pts, 4.3 reb, 0.3 ast"
+   "line": "7.0 pts, 4.6 reb, 0.4 ast"
   },
   {
    "id": "p_764bd910",
@@ -1492,7 +1482,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "7.7 pts, 2.7 reb, 0.7 ast"
+   "line": "7.4 pts, 3.6 reb, 0.4 ast"
   },
   {
    "id": "p_f7da91af",
@@ -1502,7 +1492,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "15.7 pts, 6.3 reb, 1.0 ast"
+   "line": "19.8 pts, 8.2 reb, 1.0 ast"
   },
   {
    "id": "p_a9911177",
@@ -1512,7 +1502,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "7.7 pts, 1.7 reb, 2.3 ast"
+   "line": "7.0 pts, 2.2 reb, 3.2 ast"
   },
   {
    "id": "p_b62ae117",
@@ -1522,7 +1512,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 2.3 reb, 2.3 ast"
+   "line": "7.4 pts, 3.0 reb, 2.2 ast"
   },
   {
    "id": "p_86ecb00f",
@@ -1532,7 +1522,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.3 pts, 5.0 reb, 0.7 ast"
+   "line": "6.2 pts, 4.4 reb, 0.6 ast"
   },
   {
    "id": "p_e1dc0410",
@@ -1542,7 +1532,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "17.3 pts, 6.7 reb, 2.7 ast"
+   "line": "15.6 pts, 6.6 reb, 2.2 ast"
   },
   {
    "id": "p_9404d4f3",
@@ -1552,7 +1542,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "7.3 pts, 4.7 reb, 5.0 ast"
+   "line": "7.6 pts, 3.6 reb, 4.4 ast"
   },
   {
    "id": "p_243ff2f0",
@@ -1562,7 +1552,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "10.3 pts, 5.3 reb, 2.0 ast"
+   "line": "9.2 pts, 5.8 reb, 1.8 ast"
   },
   {
    "id": "p_cc37b9b4",
@@ -1572,7 +1562,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 2.7 reb, 7.3 ast"
+   "line": "10.0 pts, 1.8 reb, 7.0 ast"
   },
   {
    "id": "p_2942e62f",
@@ -1582,7 +1572,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.3 pts, 5.3 reb, 0.7 ast"
+   "line": "8.8 pts, 5.4 reb, 1.0 ast"
   },
   {
    "id": "p_029fe6c7",
@@ -1592,7 +1582,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "6.3 pts, 4.0 reb, 1.0 ast"
+   "line": "7.4 pts, 3.0 reb, 1.4 ast"
   },
   {
    "id": "p_1e91bc15",
@@ -1602,7 +1592,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 1.0 reb, 4.7 ast"
+   "line": "10.6 pts, 1.8 reb, 4.6 ast"
   },
   {
    "id": "p_7c21c56a",
@@ -1612,7 +1602,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "16.3 pts, 7.7 reb, 0.7 ast"
+   "line": "14.4 pts, 8.4 reb, 1.2 ast"
   },
   {
    "id": "p_e3111e27",
@@ -1622,7 +1612,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "7.3 pts, 0.3 reb, 4.0 ast"
+   "line": "6.8 pts, 0.8 reb, 3.8 ast"
   },
   {
    "id": "p_50a674f7",
@@ -1632,7 +1622,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.3 pts, 3.0 reb, 6.7 ast"
+   "line": "9.8 pts, 3.6 reb, 6.4 ast"
   },
   {
    "id": "p_1f33a356",
@@ -1642,7 +1632,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "13.3 pts, 8.7 reb, 0.7 ast"
+   "line": "13.6 pts, 6.8 reb, 0.8 ast"
   },
   {
    "id": "p_628de0fe",
@@ -1652,7 +1642,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 6.7 reb, 1.0 ast"
+   "line": "7.8 pts, 7.0 reb, 0.6 ast"
   },
   {
    "id": "p_3fb71f65",
@@ -1662,7 +1652,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "12.3 pts, 6.3 reb, 2.0 ast"
+   "line": "10.6 pts, 6.0 reb, 1.4 ast"
   },
   {
    "id": "p_1072997a",
@@ -1672,7 +1662,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "15.7 pts, 4.0 reb, 6.7 ast"
+   "line": "10.4 pts, 4.4 reb, 7.6 ast"
   },
   {
    "id": "p_6848f23a",
@@ -1682,7 +1672,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "7.7 pts, 4.7 reb, 1.7 ast"
+   "line": "11.0 pts, 7.4 reb, 1.0 ast"
   },
   {
    "id": "p_d5d6fa83",
@@ -1692,7 +1682,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "22.3 pts, 10.0 reb, 2.7 ast"
+   "line": "19.6 pts, 9.0 reb, 2.0 ast"
   },
   {
    "id": "p_c7d38c17",
@@ -1702,7 +1692,17 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "3.3 pts, 3.0 reb, 0.7 ast"
+   "line": "4.8 pts, 2.4 reb, 1.0 ast"
+  },
+  {
+   "id": "p_f29fae7b",
+   "name": "Armani Douglas",
+   "team": "WWA",
+   "level": "college",
+   "pos": "PG",
+   "friend": false,
+   "avatar": null,
+   "line": "9.0 pts, 3.0 reb, 3.0 ast"
   },
   {
    "id": "p_c3fb648d",
@@ -1712,7 +1712,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 4.0 reb, 1.0 ast"
+   "line": "9.6 pts, 4.2 reb, 1.2 ast"
   },
   {
    "id": "p_af47eb3d",
@@ -1722,7 +1722,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "3.0 pts, 2.7 reb, 1.0 ast"
+   "line": "5.4 pts, 2.4 reb, 1.0 ast"
   },
   {
    "id": "p_62c75944",
@@ -1732,7 +1732,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.7 pts, 7.0 reb, 1.7 ast"
+   "line": "12.4 pts, 6.6 reb, 1.6 ast"
   },
   {
    "id": "p_e453364e",
@@ -1742,7 +1742,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 11.3 reb, 1.3 ast"
+   "line": "12.4 pts, 11.4 reb, 2.2 ast"
   },
   {
    "id": "p_2e508fe8",
@@ -1752,7 +1752,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "17.0 pts, 2.3 reb, 2.7 ast"
+   "line": "16.0 pts, 2.0 reb, 3.8 ast"
   },
   {
    "id": "p_8cf94ec6",
@@ -1762,7 +1762,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "7.3 pts, 6.0 reb, 1.7 ast"
+   "line": "9.0 pts, 5.6 reb, 1.0 ast"
   },
   {
    "id": "p_03157a00",
@@ -1772,7 +1772,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "18.3 pts, 3.0 reb, 1.7 ast"
+   "line": "15.8 pts, 3.8 reb, 2.0 ast"
   },
   {
    "id": "p_d2f52d16",
@@ -1782,7 +1782,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "6.0 pts, 5.3 reb, 1.0 ast"
+   "line": "8.0 pts, 4.0 reb, 0.6 ast"
   },
   {
    "id": "p_4ba15b3d",
@@ -1792,7 +1792,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.7 pts, 3.0 reb, 3.7 ast"
+   "line": "10.6 pts, 2.2 reb, 4.4 ast"
   },
   {
    "id": "p_623c13eb",
@@ -1802,7 +1802,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "18.0 pts, 3.0 reb, 8.3 ast"
+   "line": "18.4 pts, 5.2 reb, 7.8 ast"
   },
   {
    "id": "p_854c4617",
@@ -1812,7 +1812,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 7.3 reb, 0.7 ast"
+   "line": "7.0 pts, 7.6 reb, 0.6 ast"
   },
   {
    "id": "p_9f7a43a6",
@@ -1822,7 +1822,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "8.3 pts, 2.0 reb, 0.7 ast"
+   "line": "10.4 pts, 2.6 reb, 1.0 ast"
   },
   {
    "id": "p_71947850",
@@ -1832,7 +1832,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "12.3 pts, 8.3 reb, 0.3 ast"
+   "line": "12.6 pts, 7.4 reb, 0.4 ast"
   },
   {
    "id": "p_48b004ce",
@@ -1842,7 +1842,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "7.0 pts, 2.7 reb, 4.0 ast"
+   "line": "9.0 pts, 2.0 reb, 4.2 ast"
   },
   {
    "id": "p_7badb84c",
@@ -1852,7 +1852,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "17.7 pts, 4.7 reb, 2.0 ast"
+   "line": "17.6 pts, 5.2 reb, 2.6 ast"
   },
   {
    "id": "p_96d22f27",
@@ -1862,7 +1862,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.8 pts, 2.8 reb, 2.2 ast"
+   "line": "10.3 pts, 2.0 reb, 2.4 ast"
   },
   {
    "id": "p_4f33b12d",
@@ -1872,7 +1872,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "11.4 pts, 5.8 reb, 0.4 ast"
+   "line": "13.9 pts, 5.5 reb, 0.7 ast"
   },
   {
    "id": "p_b7c72442",
@@ -1882,7 +1882,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "33.0 pts, 9.0 reb, 9.4 ast"
+   "line": "30.5 pts, 9.5 reb, 9.0 ast"
   },
   {
    "id": "p_e18b15c7",
@@ -1892,7 +1892,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "9.4 pts, 11.4 reb, 1.4 ast"
+   "line": "11.9 pts, 8.7 reb, 1.6 ast"
   },
   {
    "id": "p_580e5274",
@@ -1902,7 +1902,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "26.6 pts, 5.4 reb, 6.0 ast"
+   "line": "23.2 pts, 5.1 reb, 5.4 ast"
   },
   {
    "id": "p_8b449823",
@@ -1912,7 +1912,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "16.2 pts, 2.4 reb, 10.6 ast"
+   "line": "16.9 pts, 2.5 reb, 10.0 ast"
   },
   {
    "id": "p_9d49ce1f",
@@ -1922,7 +1922,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "23.0 pts, 3.6 reb, 1.0 ast"
+   "line": "23.9 pts, 4.7 reb, 1.7 ast"
   },
   {
    "id": "p_72284488",
@@ -1932,7 +1932,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "10.4 pts, 5.0 reb, 2.4 ast"
+   "line": "10.3 pts, 6.0 reb, 2.0 ast"
   },
   {
    "id": "p_c9193943",
@@ -1942,7 +1942,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "16.2 pts, 6.0 reb, 2.2 ast"
+   "line": "17.3 pts, 5.7 reb, 3.3 ast"
   },
   {
    "id": "p_75fef634",
@@ -1952,7 +1952,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.6 pts, 5.8 reb, 1.0 ast"
+   "line": "12.0 pts, 6.7 reb, 1.1 ast"
   },
   {
    "id": "p_32255240",
@@ -1962,7 +1962,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 3.6 reb, 7.8 ast"
+   "line": "19.1 pts, 3.3 reb, 8.3 ast"
   },
   {
    "id": "p_e2ed2dfe",
@@ -1972,7 +1972,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 9.6 reb, 0.8 ast"
+   "line": "15.9 pts, 11.1 reb, 1.3 ast"
   },
   {
    "id": "p_350e8d9b",
@@ -1982,7 +1982,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "18.4 pts, 9.4 reb, 1.2 ast"
+   "line": "20.7 pts, 10.4 reb, 2.3 ast"
   },
   {
    "id": "p_fc47e67a",
@@ -1992,7 +1992,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "18.2 pts, 2.6 reb, 8.2 ast"
+   "line": "17.9 pts, 2.5 reb, 7.6 ast"
   },
   {
    "id": "p_91251647",
@@ -2002,7 +2002,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "12.2 pts, 8.0 reb, 4.6 ast"
+   "line": "15.5 pts, 6.1 reb, 4.7 ast"
   },
   {
    "id": "p_c39d1910",
@@ -2012,7 +2012,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "18.8 pts, 4.0 reb, 3.6 ast"
+   "line": "18.9 pts, 4.2 reb, 3.2 ast"
   },
   {
    "id": "p_b781e856",
@@ -2022,7 +2022,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.4 pts, 3.4 reb, 0.8 ast"
+   "line": "12.5 pts, 3.5 reb, 1.1 ast"
   },
   {
    "id": "p_9ed05a42",
@@ -2032,7 +2032,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "9.6 pts, 6.4 reb, 1.8 ast"
+   "line": "10.2 pts, 4.6 reb, 1.8 ast"
   },
   {
    "id": "p_ffeb32dd",
@@ -2042,7 +2042,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "21.4 pts, 10.0 reb, 1.8 ast"
+   "line": "18.9 pts, 11.1 reb, 2.1 ast"
   },
   {
    "id": "p_3313bfc7",
@@ -2052,7 +2052,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "24.6 pts, 6.4 reb, 11.4 ast"
+   "line": "22.1 pts, 5.0 reb, 10.9 ast"
   },
   {
    "id": "p_0172d501",
@@ -2062,7 +2062,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "21.4 pts, 3.6 reb, 10.2 ast"
+   "line": "25.1 pts, 4.0 reb, 11.5 ast"
   },
   {
    "id": "p_4890c090",
@@ -2072,7 +2072,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "15.0 pts, 9.0 reb, 1.6 ast"
+   "line": "15.2 pts, 8.5 reb, 1.7 ast"
   },
   {
    "id": "p_23b4161f",
@@ -2082,7 +2082,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "18.2 pts, 3.4 reb, 5.0 ast"
+   "line": "16.8 pts, 2.5 reb, 5.8 ast"
   },
   {
    "id": "p_7425f827",
@@ -2092,7 +2092,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "18.2 pts, 10.4 reb, 1.2 ast"
+   "line": "19.2 pts, 11.5 reb, 1.7 ast"
   },
   {
    "id": "p_03b516d5",
@@ -2102,7 +2102,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "14.4 pts, 8.8 reb, 1.4 ast"
+   "line": "16.0 pts, 9.5 reb, 1.6 ast"
   },
   {
    "id": "p_35b51c1c",
@@ -2112,7 +2112,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "18.6 pts, 5.6 reb, 2.4 ast"
+   "line": "15.8 pts, 5.1 reb, 2.8 ast"
   },
   {
    "id": "p_65715a1f",
@@ -2122,7 +2122,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "13.8 pts, 3.4 reb, 8.0 ast"
+   "line": "12.9 pts, 3.1 reb, 9.2 ast"
   },
   {
    "id": "p_a034d60e",
@@ -2132,7 +2132,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "18.4 pts, 4.8 reb, 3.6 ast"
+   "line": "19.2 pts, 5.8 reb, 2.9 ast"
   },
   {
    "id": "p_c0f5776f",
@@ -2142,7 +2142,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "21.8 pts, 8.2 reb, 0.6 ast"
+   "line": "22.2 pts, 8.7 reb, 0.9 ast"
   },
   {
    "id": "p_7cafd318",
@@ -2152,7 +2152,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "11.4 pts, 5.8 reb, 1.8 ast"
+   "line": "15.0 pts, 6.3 reb, 1.5 ast"
   },
   {
    "id": "p_12e3ddef",
@@ -2162,7 +2162,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "15.6 pts, 3.4 reb, 6.0 ast"
+   "line": "16.5 pts, 3.9 reb, 5.5 ast"
   },
   {
    "id": "p_e9372286",
@@ -2172,7 +2172,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "11.0 pts, 6.0 reb, 3.4 ast"
+   "line": "10.4 pts, 6.1 reb, 3.9 ast"
   },
   {
    "id": "p_453d7eca",
@@ -2182,7 +2182,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.6 pts, 7.8 reb, 2.4 ast"
+   "line": "11.3 pts, 6.4 reb, 2.9 ast"
   },
   {
    "id": "p_7a0125cd",
@@ -2192,7 +2192,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "16.6 pts, 7.8 reb, 1.6 ast"
+   "line": "16.0 pts, 7.7 reb, 1.5 ast"
   },
   {
    "id": "p_332e4c3a",
@@ -2202,7 +2202,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "16.2 pts, 7.2 reb, 2.8 ast"
+   "line": "16.9 pts, 6.7 reb, 3.3 ast"
   },
   {
    "id": "p_9b7cb080",
@@ -2212,7 +2212,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "16.6 pts, 3.8 reb, 3.0 ast"
+   "line": "15.0 pts, 3.9 reb, 2.2 ast"
   },
   {
    "id": "p_3f2f3bdd",
@@ -2222,7 +2222,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "14.2 pts, 4.4 reb, 5.0 ast"
+   "line": "13.2 pts, 5.3 reb, 5.3 ast"
   },
   {
    "id": "p_9ef60232",
@@ -2232,7 +2232,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "18.6 pts, 9.4 reb, 3.0 ast"
+   "line": "18.7 pts, 10.2 reb, 2.5 ast"
   },
   {
    "id": "p_3e8344c3",
@@ -2242,7 +2242,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "6.2 pts, 3.4 reb, 3.2 ast"
+   "line": "12.6 pts, 2.8 reb, 3.2 ast"
   },
   {
    "id": "p_03286bea",
@@ -2252,7 +2252,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "13.4 pts, 6.4 reb, 0.6 ast"
+   "line": "13.2 pts, 7.3 reb, 1.1 ast"
   },
   {
    "id": "p_436de7ed",
@@ -2262,7 +2262,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 3.4 reb, 8.8 ast"
+   "line": "13.5 pts, 3.1 reb, 8.4 ast"
   },
   {
    "id": "p_24ef88fd",
@@ -2272,7 +2272,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "8.6 pts, 7.2 reb, 1.0 ast"
+   "line": "10.2 pts, 5.7 reb, 1.2 ast"
   },
   {
    "id": "p_ac41797d",
@@ -2282,7 +2282,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "24.8 pts, 9.2 reb, 1.6 ast"
+   "line": "23.3 pts, 9.5 reb, 1.3 ast"
   },
   {
    "id": "p_7b9a09e6",
@@ -2292,7 +2292,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 5.4 reb, 3.0 ast"
+   "line": "17.6 pts, 5.6 reb, 2.7 ast"
   },
   {
    "id": "p_a0f0034f",
@@ -2302,7 +2302,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "12.4 pts, 1.2 reb, 6.8 ast"
+   "line": "11.6 pts, 1.7 reb, 5.7 ast"
   },
   {
    "id": "p_8147ad39",
@@ -2312,7 +2312,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "12.0 pts, 2.0 reb, 1.4 ast"
+   "line": "9.3 pts, 2.0 reb, 2.2 ast"
   },
   {
    "id": "p_7a76febf",
@@ -2322,7 +2322,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "17.8 pts, 6.0 reb, 3.4 ast"
+   "line": "20.7 pts, 6.2 reb, 4.0 ast"
   },
   {
    "id": "p_1cc51c45",
@@ -2332,7 +2332,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "17.8 pts, 11.8 reb, 1.2 ast"
+   "line": "16.9 pts, 13.1 reb, 1.4 ast"
   },
   {
    "id": "p_585d6a09",
@@ -2342,7 +2342,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "15.0 pts, 6.0 reb, 10.4 ast"
+   "line": "19.8 pts, 5.3 reb, 10.3 ast"
   },
   {
    "id": "p_4e05ef87",
@@ -2352,7 +2352,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "12.6 pts, 4.2 reb, 1.0 ast"
+   "line": "12.6 pts, 3.8 reb, 1.5 ast"
   },
   {
    "id": "p_83e147e9",
@@ -2362,7 +2362,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "22.2 pts, 11.6 reb, 1.0 ast"
+   "line": "20.2 pts, 12.1 reb, 1.2 ast"
   },
   {
    "id": "p_4d39d8fb",
@@ -2372,7 +2372,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "16.0 pts, 2.2 reb, 6.6 ast"
+   "line": "12.5 pts, 2.5 reb, 7.0 ast"
   },
   {
    "id": "p_bd724130",
@@ -2382,7 +2382,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "14.2 pts, 2.8 reb, 4.8 ast"
+   "line": "15.9 pts, 2.6 reb, 4.5 ast"
   },
   {
    "id": "p_9a6b08f0",
@@ -2392,7 +2392,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "14.4 pts, 4.6 reb, 3.0 ast"
+   "line": "15.8 pts, 5.1 reb, 2.9 ast"
   },
   {
    "id": "p_c9438792",
@@ -2402,7 +2402,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "23.4 pts, 9.6 reb, 4.4 ast"
+   "line": "20.9 pts, 9.1 reb, 4.9 ast"
   },
   {
    "id": "p_36781d6d",
@@ -2412,7 +2412,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "14.0 pts, 8.8 reb, 1.0 ast"
+   "line": "15.1 pts, 8.1 reb, 1.2 ast"
   },
   {
    "id": "p_da78c1e5",
@@ -2422,7 +2422,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "13.0 pts, 5.2 reb, 1.0 ast"
+   "line": "12.0 pts, 7.5 reb, 1.0 ast"
   },
   {
    "id": "p_20860a10",
@@ -2432,7 +2432,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "18.8 pts, 8.8 reb, 0.4 ast"
+   "line": "16.8 pts, 8.8 reb, 1.1 ast"
   },
   {
    "id": "p_732934d2",
@@ -2442,7 +2442,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "18.2 pts, 7.6 reb, 2.6 ast"
+   "line": "19.3 pts, 8.3 reb, 2.5 ast"
   },
   {
    "id": "p_d70b2c2b",
@@ -2452,7 +2452,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "19.6 pts, 3.2 reb, 7.2 ast"
+   "line": "17.4 pts, 2.5 reb, 8.1 ast"
   },
   {
    "id": "p_491ec6a1",
@@ -2462,7 +2462,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "23.8 pts, 4.6 reb, 3.0 ast"
+   "line": "22.2 pts, 4.7 reb, 3.0 ast"
   },
   {
    "id": "p_e7d5c2ba",
@@ -2472,7 +2472,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "12.6 pts, 6.6 reb, 0.6 ast"
+   "line": "15.3 pts, 6.5 reb, 0.8 ast"
   },
   {
    "id": "p_f2f5b6d4",
@@ -2482,7 +2482,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "26.0 pts, 2.0 reb, 11.8 ast"
+   "line": "23.3 pts, 2.2 reb, 11.0 ast"
   },
   {
    "id": "p_3f252550",
@@ -2492,7 +2492,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "19.0 pts, 13.8 reb, 2.4 ast"
+   "line": "18.3 pts, 11.7 reb, 2.2 ast"
   },
   {
    "id": "p_20ea9a46",
@@ -2502,7 +2502,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "15.4 pts, 5.4 reb, 3.0 ast"
+   "line": "17.0 pts, 4.6 reb, 3.3 ast"
   },
   {
    "id": "p_415ff627",
@@ -2512,7 +2512,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "15.6 pts, 7.0 reb, 4.4 ast"
+   "line": "15.3 pts, 6.6 reb, 4.3 ast"
   },
   {
    "id": "p_a5f16986",
@@ -2522,7 +2522,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "14.4 pts, 6.6 reb, 0.2 ast"
+   "line": "11.6 pts, 5.2 reb, 0.6 ast"
   },
   {
    "id": "p_e2a5fcd8",
@@ -2532,7 +2532,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 6.2 reb, 0.8 ast"
+   "line": "12.7 pts, 6.5 reb, 1.0 ast"
   },
   {
    "id": "p_0a188b19",
@@ -2542,7 +2542,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "17.2 pts, 3.2 reb, 7.6 ast"
+   "line": "18.4 pts, 2.9 reb, 5.7 ast"
   },
   {
    "id": "p_373e4857",
@@ -2552,7 +2552,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "28.8 pts, 6.4 reb, 8.6 ast"
+   "line": "25.5 pts, 6.7 reb, 9.7 ast"
   },
   {
    "id": "p_a58326ee",
@@ -2562,7 +2562,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.2 pts, 4.4 reb, 4.8 ast"
+   "line": "12.0 pts, 3.4 reb, 3.9 ast"
   },
   {
    "id": "p_055a2a21",
@@ -2572,7 +2572,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "17.0 pts, 3.6 reb, 3.4 ast"
+   "line": "14.4 pts, 3.7 reb, 4.1 ast"
   },
   {
    "id": "p_22cac5b1",
@@ -2582,7 +2582,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "19.4 pts, 7.8 reb, 1.0 ast"
+   "line": "17.0 pts, 7.6 reb, 1.2 ast"
   },
   {
    "id": "p_23f7c475",
@@ -2592,7 +2592,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "11.8 pts, 3.2 reb, 11.8 ast"
+   "line": "14.9 pts, 3.4 reb, 10.7 ast"
   },
   {
    "id": "p_b8ceb68e",
@@ -2602,7 +2602,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "36.6 pts, 8.8 reb, 4.6 ast"
+   "line": "32.3 pts, 9.4 reb, 4.0 ast"
   },
   {
    "id": "p_c7ed8306",
@@ -2612,7 +2612,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.4 pts, 4.4 reb, 1.8 ast"
+   "line": "12.9 pts, 2.8 reb, 1.2 ast"
   },
   {
    "id": "p_267db6fa",
@@ -2622,7 +2622,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "13.8 pts, 11.2 reb, 1.0 ast"
+   "line": "12.0 pts, 10.5 reb, 0.7 ast"
   },
   {
    "id": "p_4327bdc8",
@@ -2632,7 +2632,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "23.8 pts, 2.6 reb, 11.6 ast"
+   "line": "22.5 pts, 2.5 reb, 10.3 ast"
   },
   {
    "id": "p_97cce1c6",
@@ -2642,7 +2642,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "15.2 pts, 7.4 reb, 4.8 ast"
+   "line": "12.7 pts, 6.2 reb, 4.0 ast"
   },
   {
    "id": "p_ce7be63b",
@@ -2652,7 +2652,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "25.4 pts, 9.0 reb, 1.2 ast"
+   "line": "20.1 pts, 8.8 reb, 1.2 ast"
   },
   {
    "id": "p_084936ff",
@@ -2662,7 +2662,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "15.0 pts, 4.2 reb, 6.8 ast"
+   "line": "13.8 pts, 4.0 reb, 5.3 ast"
   },
   {
    "id": "p_78ce24e6",
@@ -2672,7 +2672,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "13.2 pts, 6.4 reb, 0.8 ast"
+   "line": "13.7 pts, 6.2 reb, 1.2 ast"
   },
   {
    "id": "p_adffba50",
@@ -2682,7 +2682,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.0 pts, 5.8 reb, 1.4 ast"
+   "line": "8.7 pts, 5.5 reb, 1.3 ast"
   },
   {
    "id": "p_efa7d78d",
@@ -2692,7 +2692,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "16.2 pts, 7.6 reb, 2.2 ast"
+   "line": "15.8 pts, 7.0 reb, 3.1 ast"
   },
   {
    "id": "p_bcb59a4d",
@@ -2702,7 +2702,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "33.4 pts, 10.4 reb, 5.4 ast"
+   "line": "31.2 pts, 11.4 reb, 4.4 ast"
   },
   {
    "id": "p_26653f8c",
@@ -2712,7 +2712,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.4 pts, 4.2 reb, 7.6 ast"
+   "line": "14.1 pts, 4.0 reb, 8.3 ast"
   },
   {
    "id": "p_a0e5bf8c",
@@ -2722,7 +2722,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "23.8 pts, 5.0 reb, 5.2 ast"
+   "line": "26.3 pts, 5.0 reb, 6.0 ast"
   },
   {
    "id": "p_199e9250",
@@ -2732,7 +2732,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.6 pts, 3.6 reb, 3.2 ast"
+   "line": "12.5 pts, 4.0 reb, 3.8 ast"
   },
   {
    "id": "p_5825dad7",
@@ -2742,7 +2742,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "10.8 pts, 8.0 reb, 1.2 ast"
+   "line": "12.2 pts, 9.1 reb, 1.5 ast"
   },
   {
    "id": "p_c36fc17d",
@@ -2752,7 +2752,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "22.4 pts, 6.0 reb, 2.2 ast"
+   "line": "21.7 pts, 5.7 reb, 1.7 ast"
   },
   {
    "id": "p_89e0c82e",
@@ -2762,7 +2762,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "18.6 pts, 8.8 reb, 0.0 ast"
+   "line": "19.7 pts, 8.1 reb, 0.6 ast"
   },
   {
    "id": "p_08768d4d",
@@ -2772,7 +2772,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "19.0 pts, 11.6 reb, 4.0 ast"
+   "line": "17.1 pts, 10.4 reb, 4.4 ast"
   },
   {
    "id": "p_1e936faa",
@@ -2782,7 +2782,7 @@
    "pos": "SG",
    "friend": false,
    "avatar": null,
-   "line": "11.2 pts, 2.2 reb, 2.6 ast"
+   "line": "12.4 pts, 2.6 reb, 2.8 ast"
   },
   {
    "id": "p_45c0b1fe",
@@ -2792,7 +2792,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "24.6 pts, 8.6 reb, 1.8 ast"
+   "line": "22.2 pts, 9.6 reb, 2.2 ast"
   },
   {
    "id": "p_e634dd5d",
@@ -2802,7 +2802,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "10.6 pts, 1.0 reb, 7.8 ast"
+   "line": "10.9 pts, 1.8 reb, 6.9 ast"
   },
   {
    "id": "p_d24ce04d",
@@ -2812,7 +2812,7 @@
    "pos": "PG",
    "friend": false,
    "avatar": null,
-   "line": "18.0 pts, 1.8 reb, 5.6 ast"
+   "line": "17.8 pts, 2.4 reb, 6.4 ast"
   },
   {
    "id": "p_0d1ed5d0",
@@ -2822,7 +2822,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "16.6 pts, 5.6 reb, 5.6 ast"
+   "line": "16.0 pts, 5.4 reb, 5.9 ast"
   },
   {
    "id": "p_4c082610",
@@ -2832,7 +2832,7 @@
    "pos": "SF",
    "friend": false,
    "avatar": null,
-   "line": "13.4 pts, 6.6 reb, 3.6 ast"
+   "line": "14.8 pts, 5.1 reb, 3.4 ast"
   },
   {
    "id": "p_7cc9c097",
@@ -2842,7 +2842,7 @@
    "pos": "C",
    "friend": false,
    "avatar": null,
-   "line": "9.8 pts, 8.4 reb, 0.8 ast"
+   "line": "9.7 pts, 8.6 reb, 0.7 ast"
   },
   {
    "id": "p_ceac9371",
@@ -2852,7 +2852,7 @@
    "pos": "PF",
    "friend": false,
    "avatar": null,
-   "line": "16.0 pts, 8.6 reb, 1.0 ast"
+   "line": "18.8 pts, 10.4 reb, 1.4 ast"
   }
  ]
 }

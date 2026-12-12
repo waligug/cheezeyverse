@@ -9,7 +9,7 @@ function el(tag, attrs, parent) {
   return node;
 }
 
-export function gameChart(root, { games, value, avg, label = 'Games', name = '', format = (v) => String(Math.round(v)), high = () => false, height = 170 }) {
+export function gameChart(root, { games, value, avg, label = 'Games', format = (v) => String(Math.round(v)), high = () => false, height = 170 }) {
   root.classList.add('gc');
   const draw = () => {
     const width = Math.max(260, Math.round(root.clientWidth || 320));
@@ -44,29 +44,7 @@ export function gameChart(root, { games, value, avg, label = 'Games', name = '',
       const at = x(i);
       el('text', { x: at < 22 ? pad.l : at, y: height - 6, 'text-anchor': at < 22 ? 'start' : 'middle', class: 'gc-x' }, svg).textContent = games[i].short;
     }
-    const mark = el('line', { y1: pad.t, y2: y(0), class: 'gc-mark', visibility: 'hidden' }, svg);
-    const tip = document.createElement('div');
-    tip.className = 'gc-tip';
-    tip.hidden = true;
-    root.replaceChildren(svg, tip);
-    const show = (event) => {
-      const box = svg.getBoundingClientRect();
-      const px = ((event.clientX - box.left) / box.width) * width;
-      const i = Math.min(games.length - 1, Math.max(0, Math.floor((px - pad.l) / slot)));
-      const g = games[i];
-      if (!g) return;
-      mark.setAttribute('x1', x(i)); mark.setAttribute('x2', x(i)); mark.setAttribute('visibility', 'visible');
-      const result = g.tm != null && g.op != null ? (g.tm > g.op ? 'W ' : 'L ') + g.tm + '-' + g.op : '';
-      tip.innerHTML = `<b>${esc(g.label)}</b>${result ? `<span class="muted">${esc(result)}</span>` : ''}<span>${esc(name)} <b>${esc(format(vals[i]))}</b>${high(g) ? ' <em>Career high</em>' : ''}</span>${avg[i] != null ? `<span class="muted">5 game avg ${esc(avg[i].toFixed(1))}</span>` : ''}`;
-      tip.hidden = false;
-      const left = (x(i) / width) * box.width;
-      const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(0, left - tw / 2), box.width - tw) + 'px';
-    };
-    const hide = () => { tip.hidden = true; mark.setAttribute('visibility', 'hidden'); };
-    svg.addEventListener('pointermove', show);
-    svg.addEventListener('pointerdown', show);
-    svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    root.replaceChildren(svg);
   };
   draw();
   let lastW = root.clientWidth;

@@ -99,43 +99,43 @@
   "season": 2026,
   "level": "prep",
   "team": "DAL",
-  "gp": 3,
+  "gp": 5,
   "gs": 0,
-  "mpg": 8.7,
-  "pts": 2.3,
-  "reb": 1.0,
-  "oreb": 1.0,
-  "dreb": 0.0,
-  "ast": 0.0,
+  "mpg": 9.2,
+  "pts": 3.4,
+  "reb": 1.2,
+  "oreb": 0.8,
+  "dreb": 0.4,
+  "ast": 0.4,
   "stl": 0.0,
-  "blk": 0.0,
-  "tov": 0.3,
+  "blk": 0.2,
+  "tov": 0.8,
   "pf": 1.0,
-  "fgm": 1.0,
-  "fga": 2.0,
-  "fg_pct": 0.5,
-  "tpm": 0.0,
-  "tpa": 0.0,
-  "tp_pct": 0.0,
-  "ftm": 0.3,
-  "fta": 0.7,
-  "ft_pct": 0.5,
-  "ts": 0.509
+  "fgm": 1.4,
+  "fga": 2.4,
+  "fg_pct": 0.583,
+  "tpm": 0.2,
+  "tpa": 0.2,
+  "tp_pct": 1.0,
+  "ftm": 0.4,
+  "fta": 0.6,
+  "ft_pct": 0.667,
+  "ts": 0.638
  },
  "career": {
-  "gp": 3,
+  "gp": 5,
   "gs": 0,
-  "pts_total": 7,
-  "reb_total": 3,
-  "ast_total": 0,
+  "pts_total": 17,
+  "reb_total": 6,
+  "ast_total": 2,
   "stl_total": 0,
-  "blk_total": 0,
-  "pts": 2.3,
-  "reb": 1.0,
-  "ast": 0.0,
-  "fg_pct": 0.5,
-  "tp_pct": 0.0,
-  "ft_pct": 0.5,
+  "blk_total": 1,
+  "pts": 3.4,
+  "reb": 1.2,
+  "ast": 0.4,
+  "fg_pct": 0.583,
+  "tp_pct": 1.0,
+  "ft_pct": 0.667,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -143,28 +143,28 @@
    "season": 2026,
    "level": "prep",
    "team": "DAL",
-   "gp": 3,
+   "gp": 5,
    "gs": 0,
-   "mpg": 8.7,
-   "pts": 2.3,
-   "reb": 1.0,
-   "oreb": 1.0,
-   "dreb": 0.0,
-   "ast": 0.0,
+   "mpg": 9.2,
+   "pts": 3.4,
+   "reb": 1.2,
+   "oreb": 0.8,
+   "dreb": 0.4,
+   "ast": 0.4,
    "stl": 0.0,
-   "blk": 0.0,
-   "tov": 0.3,
+   "blk": 0.2,
+   "tov": 0.8,
    "pf": 1.0,
-   "fgm": 1.0,
-   "fga": 2.0,
-   "fg_pct": 0.5,
-   "tpm": 0.0,
-   "tpa": 0.0,
-   "tp_pct": 0.0,
-   "ftm": 0.3,
-   "fta": 0.7,
-   "ft_pct": 0.5,
-   "ts": 0.509
+   "fgm": 1.4,
+   "fga": 2.4,
+   "fg_pct": 0.583,
+   "tpm": 0.2,
+   "tpa": 0.2,
+   "tp_pct": 1.0,
+   "ftm": 0.4,
+   "fta": 0.6,
+   "ft_pct": 0.667,
+   "ts": 0.638
   }
  ],
  "awards": [],
@@ -190,23 +190,46 @@
   "rows": [
    ["g_prep_15_3", 15, "2026-10-29", "r", "LIN", 0, 55, 57, 11, 2, 1, 1, 0, 0, 0, 0, 1, 1, 4, 0, 0, 0, 0, 160, 54, 9, 12],
    ["g_prep_20_2", 20, "2026-11-03", "r", "WET", 0, 51, 65, 10, 3, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 2, 159, 50, 8, 12],
-   ["g_prep_26_1", 26, "2026-11-09", "r", "ARI", 0, 55, 54, 5, 2, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 160, 54, 14, 7]
+   ["g_prep_26_1", 26, "2026-11-09", "r", "ARI", 0, 55, 54, 5, 2, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 160, 54, 14, 7],
+   ["g_prep_32_0", 32, "2026-11-15", "r", "SAS", 0, 41, 74, 15, 7, 3, 1, 2, 0, 1, 3, 2, 3, 5, 0, 0, 1, 1, 160, 49, 5, 16],
+   ["g_prep_37_1", 37, "2026-11-20", "r", "LIT", 1, 58, 57, 5, 3, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 161, 53, 16, 5]
   ]
  },
  "game_highs": {
   "pts": {
+   "v": 7,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_32_0",
+   "opp": "SAS"
+  },
+  "reb": {
    "v": 3,
    "season": 2026,
    "level": "prep",
-   "g": "g_prep_20_2",
-   "opp": "WET"
+   "g": "g_prep_32_0",
+   "opp": "SAS"
   },
-  "reb": {
+  "ast": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_32_0",
+   "opp": "SAS"
+  },
+  "blk": {
    "v": 1,
    "season": 2026,
    "level": "prep",
-   "g": "g_prep_15_3",
-   "opp": "LIN"
+   "g": "g_prep_32_0",
+   "opp": "SAS"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_37_1",
+   "opp": "LIT"
   }
  },
  "depth": {
@@ -216,29 +239,23 @@
   "tier_name": "Bench",
   "spot": "No. 8 in minutes",
   "gs": 0,
-  "gp": 3,
-  "team_games": 3,
-  "mpg": 8.7,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 9.2,
   "minutes_rank": 8
  },
  "recent_games": [
   {
    "result": "W",
-   "opp": "ARI",
-   "day": 26,
-   "line": "2 pts, 1 reb, 0 ast"
+   "opp": "LIT",
+   "day": 37,
+   "line": "3 pts, 0 reb, 0 ast"
   },
   {
    "result": "L",
-   "opp": "WET",
-   "day": 20,
-   "line": "3 pts, 1 reb, 0 ast"
-  },
-  {
-   "result": "L",
-   "opp": "LIN",
-   "day": 15,
-   "line": "2 pts, 1 reb, 0 ast"
+   "opp": "SAS",
+   "day": 32,
+   "line": "7 pts, 3 reb, 2 ast"
   }
  ]
 }

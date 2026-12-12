@@ -208,27 +208,21 @@
   "spot": "No. 10 in minutes",
   "gs": 0,
   "gp": 1,
-  "team_games": 3,
+  "team_games": 5,
   "mpg": 1.0,
   "minutes_rank": 10
  },
  "recent_games": [
   {
-   "result": "L",
-   "opp": "QUA",
-   "day": 26,
-   "line": "0 pts, 1 reb, 0 ast"
-  },
-  {
-   "result": "L",
-   "opp": "LOU",
-   "day": 20,
+   "result": "W",
+   "opp": "PIE",
+   "day": 37,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
-   "result": "L",
-   "opp": "LIT",
-   "day": 15,
+   "result": "W",
+   "opp": "MTL",
+   "day": 32,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ]

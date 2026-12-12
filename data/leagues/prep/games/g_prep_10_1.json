@@ -134,7 +134,7 @@
     "grade": "C"
    },
    {
-    "player_id": "p_9817d7ba",
+    "player_id": null,
     "name": "Marcus Wells",
     "friend": false,
     "pos": "PG",
@@ -472,7 +472,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_893a29ee",
     "name": "Zachary Morris",
     "friend": false,
     "pos": "C",

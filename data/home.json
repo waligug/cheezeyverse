@@ -1,83 +1,83 @@
 {
  "season": 2026,
- "day": 27,
- "ran_at": "2026-12-11T02:48:18Z",
+ "day": 42,
+ "ran_at": "2026-12-12T00:00:59Z",
  "headlines": [
   {
-   "text": "Jackson Generals beat Fleming Spies 62-48 in the biggest win of the last day.",
+   "text": "Quahog Clams beat Wetaskiwin Dealers 73-47 in the biggest win of the last day.",
    "league": "prep"
   },
   {
-   "text": "Jackson Generals lead the prep league at 3-0.",
+   "text": "Lincoln Rails lead the prep league at 5-0.",
    "league": "prep"
   },
   {
-   "text": "Luol Ajak leads the prep league in scoring at 18.0 a game.",
+   "text": "Lincoln Rails have won 5 straight.",
    "league": "prep"
   },
   {
-   "text": "Opelika Owls beat Oshkosh Overalls 77-56 in the biggest win of the last day.",
+   "text": "Brandon Rhodes leads the prep league in scoring at 17.0 a game.",
+   "league": "prep"
+  },
+  {
+   "text": "Okeechobee Gators beat Wahoo Wahoos 93-64 in the biggest win of the last day.",
    "league": "college"
   },
   {
-   "text": "Weeki Wachee Mermaids lead the college league at 3-0.",
+   "text": "Okeechobee Gators lead the college league at 4-1.",
    "league": "college"
   },
   {
-   "text": "Chase Cunningham leads the college league in scoring at 22.3 a game.",
+   "text": "Oshkosh Overalls have lost 5 in a row.",
    "league": "college"
   },
   {
-   "text": "Muenster Monks beat Cheddar Caves 139-108 in the biggest win of the last day.",
-   "league": "pro"
-  },
-  {
-   "text": "Petaluma Leghorns lead the pro league at 5-0.",
-   "league": "pro"
+   "text": "Justin Hamilton leads the college league in scoring at 19.8 a game.",
+   "league": "college"
   }
  ],
  "top_performers": [
   {
-   "player_id": "p_c3ee06e3",
-   "name": "Dennis Muller",
-   "team": "MTL",
+   "player_id": "p_9ed3e47a",
+   "name": "Brandon Rhodes",
+   "team": "LOU",
    "league": "prep",
-   "line": "25 pts, 1 reb, 6 ast"
+   "line": "22 pts, 2 reb, 4 ast"
   },
   {
-   "player_id": "p_e3b25868",
-   "name": "Luol Ajak",
-   "team": "DAL",
+   "player_id": "p_cc8871cb",
+   "name": "Elijah Perkins",
+   "team": "MEM",
    "league": "prep",
-   "line": "24 pts, 6 reb, 5 ast"
+   "line": "17 pts, 8 reb, 2 ast"
   },
   {
-   "player_id": "p_fe565054",
-   "name": "Kai Tanaka",
-   "team": "LIT",
+   "player_id": "p_0b86c659",
+   "name": "Lamar Sullivan",
+   "team": "JAC",
    "league": "prep",
-   "line": "23 pts, 10 reb, 4 ast"
+   "line": "16 pts, 2 reb, 8 ast"
   },
   {
-   "player_id": "p_50a674f7",
-   "name": "Caleb Perkins",
-   "team": "WAH",
+   "player_id": "p_f7da91af",
+   "name": "Justin Hamilton",
+   "team": "OSH",
    "league": "college",
-   "line": "25 pts, 3 reb, 6 ast"
+   "line": "29 pts, 7 reb, 1 ast"
   },
   {
-   "player_id": "p_e1dc0410",
-   "name": "Nathan Adams",
-   "team": "POC",
+   "player_id": "p_623c13eb",
+   "name": "Evan Palmer",
+   "team": "YAZ",
    "league": "college",
-   "line": "22 pts, 6 reb, 3 ast"
+   "line": "24 pts, 6 reb, 6 ast"
   },
   {
-   "player_id": "p_e453364e",
-   "name": "AJ Santos",
-   "team": "WWA",
+   "player_id": "p_ae52d31f",
+   "name": "Lamar Butler",
+   "team": "OKE",
    "league": "college",
-   "line": "22 pts, 9 reb, 1 ast"
+   "line": "23 pts, 6 reb, 4 ast"
   }
  ],
  "friends": [
@@ -86,28 +86,28 @@
    "name": "Dodger Manson",
    "team": "ALB",
    "league": "prep",
-   "line": "0 pts, 1 reb, 0 ast"
+   "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "player_id": "p_8c3cbdb0",
    "name": "Nikola Funko",
    "team": "DAL",
    "league": "prep",
-   "line": "2 pts, 1 reb, 0 ast"
+   "line": "3 pts, 0 reb, 0 ast"
   },
   {
    "player_id": "p_62a87fe6",
    "name": "Gravy Jones",
    "team": "ARI",
    "league": "prep",
-   "line": "0 pts, 1 reb, 0 ast"
+   "line": "4 pts, 2 reb, 0 ast"
   },
   {
    "player_id": "p_8f472e49",
    "name": "Tom Goldman",
    "team": "FLE",
    "league": "prep",
-   "line": "8 pts, 1 reb, 1 ast"
+   "line": "13 pts, 4 reb, 1 ast"
   }
  ]
 }

@@ -58,7 +58,7 @@
  },
  "ratings": {
   "InsideScoring": 31,
-  "JumpShot": 49,
+  "JumpShot": 50,
   "FtShot": 40,
   "3pShot": 41,
   "Handling": 41,
@@ -77,12 +77,12 @@
  "ratings_kind": "numbers",
  "grades": {},
  "tendencies": {
-  "3pUsage": 47,
-  "Fouling": 32
+  "3pUsage": 55,
+  "Fouling": 29
  },
  "potentials": {
   "PotInside": 37,
-  "PotJumpShot": 59,
+  "PotJumpShot": 61,
   "PotFtShot": 56,
   "Pot3pShot": 51,
   "PotHandling": 50,
@@ -99,42 +99,42 @@
   "season": 2026,
   "level": "prep",
   "team": "FLE",
-  "gp": 3,
-  "gs": 0,
-  "mpg": 16.7,
-  "pts": 6.7,
-  "reb": 2.0,
-  "oreb": 0.0,
-  "dreb": 2.0,
-  "ast": 1.7,
-  "stl": 0.7,
+  "gp": 5,
+  "gs": 2,
+  "mpg": 18.8,
+  "pts": 8.0,
+  "reb": 2.8,
+  "oreb": 0.4,
+  "dreb": 2.4,
+  "ast": 1.2,
+  "stl": 1.0,
   "blk": 0.0,
-  "tov": 1.0,
-  "pf": 2.0,
-  "fgm": 2.7,
-  "fga": 6.7,
-  "fg_pct": 0.4,
-  "tpm": 0.3,
-  "tpa": 2.0,
-  "tp_pct": 0.167,
-  "ftm": 1.0,
-  "fta": 1.7,
+  "tov": 0.8,
+  "pf": 1.8,
+  "fgm": 3.2,
+  "fga": 6.6,
+  "fg_pct": 0.485,
+  "tpm": 1.0,
+  "tpa": 2.8,
+  "tp_pct": 0.357,
+  "ftm": 0.6,
+  "fta": 1.0,
   "ft_pct": 0.6,
-  "ts": 0.45
+  "ts": 0.568
  },
  "career": {
-  "gp": 3,
-  "gs": 0,
-  "pts_total": 20,
-  "reb_total": 6,
-  "ast_total": 5,
-  "stl_total": 2,
+  "gp": 5,
+  "gs": 2,
+  "pts_total": 40,
+  "reb_total": 14,
+  "ast_total": 6,
+  "stl_total": 5,
   "blk_total": 0,
-  "pts": 6.7,
-  "reb": 2.0,
-  "ast": 1.7,
-  "fg_pct": 0.4,
-  "tp_pct": 0.167,
+  "pts": 8.0,
+  "reb": 2.8,
+  "ast": 1.2,
+  "fg_pct": 0.485,
+  "tp_pct": 0.357,
   "ft_pct": 0.6,
   "totals_are_estimates": true
  },
@@ -143,28 +143,28 @@
    "season": 2026,
    "level": "prep",
    "team": "FLE",
-   "gp": 3,
-   "gs": 0,
-   "mpg": 16.7,
-   "pts": 6.7,
-   "reb": 2.0,
-   "oreb": 0.0,
-   "dreb": 2.0,
-   "ast": 1.7,
-   "stl": 0.7,
+   "gp": 5,
+   "gs": 2,
+   "mpg": 18.8,
+   "pts": 8.0,
+   "reb": 2.8,
+   "oreb": 0.4,
+   "dreb": 2.4,
+   "ast": 1.2,
+   "stl": 1.0,
    "blk": 0.0,
-   "tov": 1.0,
-   "pf": 2.0,
-   "fgm": 2.7,
-   "fga": 6.7,
-   "fg_pct": 0.4,
-   "tpm": 0.3,
-   "tpa": 2.0,
-   "tp_pct": 0.167,
-   "ftm": 1.0,
-   "fta": 1.7,
+   "tov": 0.8,
+   "pf": 1.8,
+   "fgm": 3.2,
+   "fga": 6.6,
+   "fg_pct": 0.485,
+   "tpm": 1.0,
+   "tpa": 2.8,
+   "tp_pct": 0.357,
+   "ftm": 0.6,
+   "fta": 1.0,
    "ft_pct": 0.6,
-   "ts": 0.45
+   "ts": 0.568
   }
  ],
  "awards": [],
@@ -190,16 +190,18 @@
   "rows": [
    ["g_prep_15_0", 15, "2026-10-29", "r", "SAS", 1, 48, 76, 13, 7, 4, 0, 1, 2, 0, 1, 2, 2, 6, 1, 4, 2, 3, 159, 55, 7, 14],
    ["g_prep_20_1", 20, "2026-11-03", "r", "JER", 0, 59, 69, 19, 5, 1, 0, 3, 0, 0, 0, 1, 2, 3, 0, 0, 1, 2, 160, 51, 13, 10],
-   ["g_prep_26_2", 26, "2026-11-09", "r", "JAC", 0, 48, 62, 18, 8, 1, 0, 1, 0, 0, 2, 3, 4, 11, 0, 2, 0, 0, 160, 55, 2, 12]
+   ["g_prep_26_2", 26, "2026-11-09", "r", "JAC", 0, 48, 62, 18, 8, 1, 0, 1, 0, 0, 2, 3, 4, 11, 0, 2, 0, 0, 160, 55, 2, 12],
+   ["g_prep_32_3", 32, "2026-11-15", "r", "MEM", 0, 47, 61, 24, 7, 4, 1, 0, 1, 0, 1, 2, 3, 7, 1, 4, 0, 0, 159, 47, 21, 11],
+   ["g_prep_37_4", 37, "2026-11-20", "r", "REN", 0, 66, 46, 20, 13, 4, 1, 1, 2, 0, 0, 1, 5, 6, 3, 4, 0, 0, 160, 56, 7, 9]
   ]
  },
  "game_highs": {
   "pts": {
-   "v": 8,
+   "v": 13,
    "season": 2026,
    "level": "prep",
-   "g": "g_prep_26_2",
-   "opp": "JAC"
+   "g": "g_prep_37_4",
+   "opp": "REN"
   },
   "reb": {
    "v": 4,
@@ -223,11 +225,11 @@
    "opp": "SAS"
   },
   "tpm": {
-   "v": 1,
+   "v": 3,
    "season": 2026,
    "level": "prep",
-   "g": "g_prep_15_0",
-   "opp": "SAS"
+   "g": "g_prep_37_4",
+   "opp": "REN"
   }
  },
  "depth": {
@@ -236,30 +238,24 @@
   "tier": "sixth_man",
   "tier_name": "6th man",
   "spot": "No. 6 in minutes",
-  "gs": 0,
-  "gp": 3,
-  "team_games": 3,
-  "mpg": 16.7,
+  "gs": 2,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 18.8,
   "minutes_rank": 6
  },
  "recent_games": [
   {
-   "result": "L",
-   "opp": "JAC",
-   "day": 26,
-   "line": "8 pts, 1 reb, 1 ast"
+   "result": "W",
+   "opp": "REN",
+   "day": 37,
+   "line": "13 pts, 4 reb, 1 ast"
   },
   {
    "result": "L",
-   "opp": "JER",
-   "day": 20,
-   "line": "5 pts, 1 reb, 3 ast"
-  },
-  {
-   "result": "L",
-   "opp": "SAS",
-   "day": 15,
-   "line": "7 pts, 4 reb, 1 ast"
+   "opp": "MEM",
+   "day": 32,
+   "line": "7 pts, 4 reb, 0 ast"
   }
  ]
 }

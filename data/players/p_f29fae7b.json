@@ -1,0 +1,207 @@
+{
+ "id": "p_f29fae7b",
+ "name": "Armani Douglas",
+ "friend": false,
+ "level": "college",
+ "team": "WWA",
+ "pos": "PG",
+ "number": 10,
+ "height": 75,
+ "weight": 181,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Houston, TX",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 51,
+  "JumpShot": 58,
+  "FtShot": 34,
+  "3pShot": 42,
+  "Handling": 64,
+  "Passing": 55,
+  "Quickness": 57,
+  "PostDefense": 45,
+  "PerimeterDefense": 52,
+  "Stealing": 44,
+  "Blocking": 42,
+  "OReb": 48,
+  "DReb": 39,
+  "Jumping": 48,
+  "Strength": 42,
+  "Stamina": 60
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 35,
+  "Fouling": 44
+ },
+ "potentials": {
+  "PotInside": 66,
+  "PotJumpShot": 72,
+  "PotFtShot": 41,
+  "Pot3pShot": 51,
+  "PotHandling": 75,
+  "PotPassing": 69,
+  "PotOReb": 57,
+  "PotDReb": 53,
+  "PotPostDefense": 56,
+  "PotPerimeterDefense": 61,
+  "PotStealing": 49,
+  "PotBlocking": 52
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "WWA",
+  "gp": 5,
+  "gs": 0,
+  "mpg": 23.6,
+  "pts": 9.0,
+  "reb": 3.0,
+  "oreb": 0.8,
+  "dreb": 2.2,
+  "ast": 3.0,
+  "stl": 0.8,
+  "blk": 0.0,
+  "tov": 1.8,
+  "pf": 2.4,
+  "fgm": 3.6,
+  "fga": 6.6,
+  "fg_pct": 0.545,
+  "tpm": 1.0,
+  "tpa": 1.6,
+  "tp_pct": 0.625,
+  "ftm": 0.8,
+  "fta": 1.2,
+  "ft_pct": 0.667,
+  "ts": 0.631
+ },
+ "career": {
+  "gp": 5,
+  "gs": 0,
+  "pts_total": 45,
+  "reb_total": 15,
+  "ast_total": 15,
+  "stl_total": 4,
+  "blk_total": 0,
+  "pts": 9.0,
+  "reb": 3.0,
+  "ast": 3.0,
+  "fg_pct": 0.545,
+  "tp_pct": 0.625,
+  "ft_pct": 0.667,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "WWA",
+   "gp": 5,
+   "gs": 0,
+   "mpg": 23.6,
+   "pts": 9.0,
+   "reb": 3.0,
+   "oreb": 0.8,
+   "dreb": 2.2,
+   "ast": 3.0,
+   "stl": 0.8,
+   "blk": 0.0,
+   "tov": 1.8,
+   "pf": 2.4,
+   "fgm": 3.6,
+   "fga": 6.6,
+   "fg_pct": 0.545,
+   "tpm": 1.0,
+   "tpa": 1.6,
+   "tp_pct": 0.625,
+   "ftm": 0.8,
+   "fta": 1.2,
+   "ft_pct": 0.667,
+   "ts": 0.631
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100160"
+ },
+ "dob": "10/4/2007",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "WWA",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_0", 15, "2026-10-29", "r", "MJW", 1, 68, 56, 22, 9, 2, 0, 5, 1, 0, 1, 3, 3, 3, 1, 1, 2, 2, 199, 61, 21, 13],
+   ["g_college_20_1", 20, "2026-11-03", "r", "CAN", 0, 81, 97, 19, 9, 1, 0, 4, 0, 0, 0, 0, 4, 5, 1, 1, 0, 0, 200, 59, 10, 10],
+   ["g_college_26_2", 26, "2026-11-09", "r", "WKW", 0, 63, 73, 25, 6, 5, 2, 1, 0, 0, 3, 4, 3, 10, 0, 1, 0, 0, 199, 69, 6, 10],
+   ["g_college_32_3", 32, "2026-11-15", "r", "OPK", 0, 83, 87, 27, 5, 4, 1, 3, 0, 0, 3, 3, 2, 5, 0, 1, 1, 2, 200, 66, 16, 14],
+   ["g_college_37_4", 37, "2026-11-20", "r", "MUN", 0, 82, 79, 25, 16, 3, 1, 2, 3, 0, 2, 2, 6, 10, 3, 4, 1, 2, 199, 57, 21, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_4",
+   "opp": "MUN"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_0",
+   "opp": "MJW"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_4",
+   "opp": "MUN"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_4",
+   "opp": "MUN"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 5 in minutes",
+  "gs": 0,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 23.6,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

@@ -184,6 +184,7 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
   .search-btn .sb-text { display: inline; font-size: .88rem; }
   .search-btn kbd { margin-left: auto; }
 }
+@media (min-width: 1320px) { .search-btn { min-width: 210px; } }
 @media (min-width: 900px) and (max-width: 959px) {
   .brand span { display: none; }
 }
@@ -212,5 +213,3 @@ html[data-auth="out"] .head-me { display: none !important; }
 @media (min-width: 1240px) and (max-width: 1359px) {
   .search-btn kbd { display: none !important; }
 }
-html[data-player="yes"] .head-join { display: none !important; }
-html[data-auth="in"]:not([data-player="yes"]) .head-me { display: none !important; }

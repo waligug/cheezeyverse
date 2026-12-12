@@ -1,0 +1,207 @@
+{
+ "id": "p_48f636e3",
+ "name": "Kameron White",
+ "friend": false,
+ "level": "prep",
+ "team": "QUA",
+ "pos": "PF",
+ "number": 37,
+ "height": 79,
+ "weight": 215,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Little Rock, AR",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 45,
+  "JumpShot": 37,
+  "FtShot": 41,
+  "3pShot": 38,
+  "Handling": 39,
+  "Passing": 40,
+  "Quickness": 40,
+  "PostDefense": 48,
+  "PerimeterDefense": 41,
+  "Stealing": 37,
+  "Blocking": 44,
+  "OReb": 56,
+  "DReb": 39,
+  "Jumping": 48,
+  "Strength": 49,
+  "Stamina": 45
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 20,
+  "Fouling": 36
+ },
+ "potentials": {
+  "PotInside": 67,
+  "PotJumpShot": 61,
+  "PotFtShot": 69,
+  "Pot3pShot": 64,
+  "PotHandling": 63,
+  "PotPassing": 73,
+  "PotOReb": 85,
+  "PotDReb": 65,
+  "PotPostDefense": 75,
+  "PotPerimeterDefense": 66,
+  "PotStealing": 58,
+  "PotBlocking": 70
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "QUA",
+  "gp": 5,
+  "gs": 0,
+  "mpg": 17.0,
+  "pts": 5.0,
+  "reb": 4.8,
+  "oreb": 0.6,
+  "dreb": 4.2,
+  "ast": 0.6,
+  "stl": 1.0,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 0.4,
+  "fgm": 2.2,
+  "fga": 3.6,
+  "fg_pct": 0.611,
+  "tpm": 0.4,
+  "tpa": 0.8,
+  "tp_pct": 0.5,
+  "ftm": 0.2,
+  "fta": 0.6,
+  "ft_pct": 0.333,
+  "ts": 0.647
+ },
+ "career": {
+  "gp": 5,
+  "gs": 0,
+  "pts_total": 25,
+  "reb_total": 24,
+  "ast_total": 3,
+  "stl_total": 5,
+  "blk_total": 0,
+  "pts": 5.0,
+  "reb": 4.8,
+  "ast": 0.6,
+  "fg_pct": 0.611,
+  "tp_pct": 0.5,
+  "ft_pct": 0.333,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "QUA",
+   "gp": 5,
+   "gs": 0,
+   "mpg": 17.0,
+   "pts": 5.0,
+   "reb": 4.8,
+   "oreb": 0.6,
+   "dreb": 4.2,
+   "ast": 0.6,
+   "stl": 1.0,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 0.4,
+   "fgm": 2.2,
+   "fga": 3.6,
+   "fg_pct": 0.611,
+   "tpm": 0.4,
+   "tpa": 0.8,
+   "tp_pct": 0.5,
+   "ftm": 0.2,
+   "fta": 0.6,
+   "ft_pct": 0.333,
+   "ts": 0.647
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100150"
+ },
+ "dob": "1/13/2010",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "prep",
+   "team": "QUA",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_6", 15, "2026-10-29", "r", "MEM", 0, 65, 45, 17, 4, 5, 0, 1, 1, 0, 1, 0, 2, 5, 0, 1, 0, 0, 160, 58, 8, 9],
+   ["g_prep_20_7", 20, "2026-11-03", "r", "REN", 0, 65, 53, 13, 3, 4, 0, 0, 3, 0, 1, 1, 1, 2, 1, 1, 0, 2, 160, 51, 12, 9],
+   ["g_prep_26_7", 26, "2026-11-09", "r", "ALB", 0, 67, 58, 18, 5, 7, 1, 1, 1, 0, 1, 1, 2, 3, 0, 0, 1, 1, 162, 53, 14, 7],
+   ["g_prep_32_6", 32, "2026-11-15", "r", "LIN", 0, 48, 55, 17, 7, 5, 1, 0, 0, 0, 1, 0, 3, 4, 1, 2, 0, 0, 159, 54, 7, 14],
+   ["g_prep_37_5", 37, "2026-11-20", "r", "WET", 0, 73, 47, 20, 6, 3, 1, 1, 0, 0, 1, 0, 3, 4, 0, 0, 0, 0, 159, 53, 7, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 7,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_32_6",
+   "opp": "LIN"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_26_7",
+   "opp": "ALB"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "MEM"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_7",
+   "opp": "REN"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_7",
+   "opp": "REN"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 17.0,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

@@ -134,7 +134,7 @@
     "grade": "B-"
    },
    {
-    "player_id": "p_08e87477",
+    "player_id": null,
     "name": "Tristan Graham",
     "friend": false,
     "pos": "SG",
@@ -448,7 +448,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_f29fae7b",
     "name": "Armani Douglas",
     "friend": false,
     "pos": "PG",

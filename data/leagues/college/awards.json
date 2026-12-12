@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2026-11-25",
+     "pos": "SF",
+     "name": "Tyson Holmes",
+     "ppg": 15.0,
+     "rpg": 5.0,
+     "apg": 6.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_dc8156e4",
+     "team": "HEL"
+    },
+    {
+     "date": "2026-11-18",
+     "pos": "PG",
+     "name": "Dillon Belanger",
+     "ppg": 24.0,
+     "rpg": 3.0,
+     "apg": 3.0,
+     "spg": 4.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_1e91bc15",
+     "team": "SHB"
+    },
+    {
      "date": "2026-11-11",
      "pos": "C",
      "name": "Terrance Graves",

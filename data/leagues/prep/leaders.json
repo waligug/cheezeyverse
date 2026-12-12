@@ -7,64 +7,64 @@
    "label": "Minutes",
    "rows": [
     {
-     "player_id": "p_7a3b5a93",
-     "name": "Aaron Payne",
-     "team": "ARI",
-     "value": 29.7
-    },
-    {
-     "player_id": "p_e831c775",
-     "name": "Jarrett Roberts",
-     "team": "LIT",
-     "value": 29.0
-    },
-    {
      "player_id": "p_9119e4b7",
      "name": "Jackson Patterson",
      "team": "LIN",
-     "value": 28.7
-    },
-    {
-     "player_id": "p_e3b25868",
-     "name": "Luol Ajak",
-     "team": "DAL",
-     "value": 28.3
-    },
-    {
-     "player_id": "p_672c276d",
-     "name": "Garrett Wright",
-     "team": "DAL",
-     "value": 28.3
+     "value": 28.2
     },
     {
      "player_id": "p_0b86c659",
      "name": "Lamar Sullivan",
      "team": "JAC",
-     "value": 28.3
+     "value": 27.8
+    },
+    {
+     "player_id": "p_34f38cb0",
+     "name": "Deandre Allen",
+     "team": "PIE",
+     "value": 27.8
     },
     {
      "player_id": "p_ea77ba60",
      "name": "Riley Caldwell",
      "team": "REN",
-     "value": 28.3
+     "value": 27.8
+    },
+    {
+     "player_id": "p_4b6fd1d8",
+     "name": "Cory Paquette",
+     "team": "PIE",
+     "value": 27.6
     },
     {
      "player_id": "p_0edd20d0",
      "name": "Trey Wilson",
      "team": "WET",
-     "value": 28.3
-    },
-    {
-     "player_id": "p_580d2df0",
-     "name": "Deandre Cook",
-     "team": "WET",
-     "value": 28.3
+     "value": 27.6
     },
     {
      "player_id": "p_ed54b189",
      "name": "Derrick Banks",
      "team": "JAC",
-     "value": 27.7
+     "value": 27.4
+    },
+    {
+     "player_id": "p_436daeb6",
+     "name": "Ricky Tucker",
+     "team": "PIE",
+     "value": 27.4
+    },
+    {
+     "player_id": "p_672c276d",
+     "name": "Garrett Wright",
+     "team": "DAL",
+     "value": 27.2
+    },
+    {
+     "player_id": "p_e831c775",
+     "name": "Jarrett Roberts",
+     "team": "LIT",
+     "value": 27.2
     }
    ]
   },
@@ -73,64 +73,64 @@
    "label": "Points",
    "rows": [
     {
-     "player_id": "p_e3b25868",
-     "name": "Luol Ajak",
-     "team": "DAL",
-     "value": 18.0
-    },
-    {
      "player_id": "p_9ed3e47a",
      "name": "Brandon Rhodes",
      "team": "LOU",
-     "value": 17.3
-    },
-    {
-     "player_id": "p_e831c775",
-     "name": "Jarrett Roberts",
-     "team": "LIT",
      "value": 17.0
     },
     {
-     "player_id": "p_fb78b8ac",
-     "name": "Damian Foster",
-     "team": "JER",
-     "value": 16.0
-    },
-    {
-     "player_id": "p_7a3b5a93",
-     "name": "Aaron Payne",
-     "team": "ARI",
-     "value": 15.7
+     "player_id": "p_e3b25868",
+     "name": "Luol Ajak",
+     "team": "DAL",
+     "value": 14.6
     },
     {
      "player_id": "p_fe565054",
      "name": "Kai Tanaka",
      "team": "LIT",
-     "value": 15.3
+     "value": 14.2
     },
     {
-     "player_id": "p_c3ee06e3",
-     "name": "Dennis Muller",
-     "team": "MTL",
-     "value": 15.3
-    },
-    {
-     "player_id": "p_22365cb6",
-     "name": "Zion Bailey",
-     "team": "QUA",
-     "value": 15.3
+     "player_id": "p_e831c775",
+     "name": "Jarrett Roberts",
+     "team": "LIT",
+     "value": 14.0
     },
     {
      "player_id": "p_e65d538c",
      "name": "Gavin Anderson",
      "team": "ARI",
-     "value": 15.0
+     "value": 13.6
     },
     {
-     "player_id": "p_07a319d1",
-     "name": "Jayden Reed",
-     "team": "REN",
-     "value": 14.7
+     "player_id": "p_fb78b8ac",
+     "name": "Damian Foster",
+     "team": "JER",
+     "value": 13.4
+    },
+    {
+     "player_id": "p_22365cb6",
+     "name": "Zion Bailey",
+     "team": "QUA",
+     "value": 13.4
+    },
+    {
+     "player_id": "p_4ddcbd1a",
+     "name": "Julian Hall",
+     "team": "ALB",
+     "value": 13.0
+    },
+    {
+     "player_id": "p_c3ee06e3",
+     "name": "Dennis Muller",
+     "team": "MTL",
+     "value": 12.8
+    },
+    {
+     "player_id": "p_436daeb6",
+     "name": "Ricky Tucker",
+     "team": "PIE",
+     "value": 12.8
     }
    ]
   },
@@ -142,61 +142,61 @@
      "player_id": "p_22365cb6",
      "name": "Zion Bailey",
      "team": "QUA",
-     "value": 9.7
-    },
-    {
-     "player_id": "p_c8e7ebfb",
-     "name": "Jermaine Dixon",
-     "team": "SAS",
-     "value": 9.7
-    },
-    {
-     "player_id": "p_fe565054",
-     "name": "Kai Tanaka",
-     "team": "LIT",
-     "value": 9.3
-    },
-    {
-     "player_id": "p_c0377933",
-     "name": "Eric Caldwell",
-     "team": "ARI",
-     "value": 9.0
+     "value": 10.0
     },
     {
      "player_id": "p_f33fe820",
      "name": "Terrance Grant",
      "team": "JAC",
-     "value": 9.0
+     "value": 9.4
     },
     {
-     "player_id": "p_c275a920",
-     "name": "Luol Wright",
-     "team": "PIE",
-     "value": 9.0
+     "player_id": "p_c8e7ebfb",
+     "name": "Jermaine Dixon",
+     "team": "SAS",
+     "value": 9.2
     },
     {
-     "player_id": "p_1b09801d",
-     "name": "Carl Torres",
+     "player_id": "p_fe565054",
+     "name": "Kai Tanaka",
      "team": "LIT",
-     "value": 8.7
+     "value": 8.6
     },
     {
      "player_id": "p_fadfcd6e",
      "name": "Emmett Ellis",
      "team": "SAS",
-     "value": 8.7
+     "value": 8.6
     },
     {
      "player_id": "p_00d210ca",
      "name": "Christian Kennedy",
      "team": "JER",
-     "value": 7.7
+     "value": 8.2
     },
     {
-     "player_id": "p_c8172587",
-     "name": "Jordan Wright",
-     "team": "LIN",
-     "value": 7.7
+     "player_id": "p_f4900b7d",
+     "name": "Jalen Butler",
+     "team": "MTL",
+     "value": 8.0
+    },
+    {
+     "player_id": "p_c0377933",
+     "name": "Eric Caldwell",
+     "team": "ARI",
+     "value": 7.8
+    },
+    {
+     "player_id": "p_4ddcbd1a",
+     "name": "Julian Hall",
+     "team": "ALB",
+     "value": 7.6
+    },
+    {
+     "player_id": "p_1b09801d",
+     "name": "Carl Torres",
+     "team": "LIT",
+     "value": 7.4
     }
    ]
   },
@@ -205,64 +205,64 @@
    "label": "Assists",
    "rows": [
     {
-     "player_id": "p_36b2915e",
-     "name": "Carter Allen",
-     "team": "QUA",
-     "value": 8.3
-    },
-    {
-     "player_id": "p_ea77ba60",
-     "name": "Riley Caldwell",
-     "team": "REN",
-     "value": 8.3
+     "player_id": "p_34f38cb0",
+     "name": "Deandre Allen",
+     "team": "PIE",
+     "value": 7.8
     },
     {
      "player_id": "p_fb78b8ac",
      "name": "Damian Foster",
      "team": "JER",
-     "value": 7.3
+     "value": 7.0
     },
     {
-     "player_id": "p_b7c82978",
-     "name": "Lawrence Robinson",
-     "team": "FLE",
-     "value": 6.7
+     "player_id": "p_ea77ba60",
+     "name": "Riley Caldwell",
+     "team": "REN",
+     "value": 7.0
     },
     {
-     "player_id": "p_34f38cb0",
-     "name": "Deandre Allen",
-     "team": "PIE",
-     "value": 6.7
-    },
-    {
-     "player_id": "p_c1e491a8",
-     "name": "Maurice Murphy",
-     "team": "WET",
-     "value": 5.7
+     "player_id": "p_36b2915e",
+     "name": "Carter Allen",
+     "team": "QUA",
+     "value": 6.6
     },
     {
      "player_id": "p_0b86c659",
      "name": "Lamar Sullivan",
      "team": "JAC",
-     "value": 5.3
+     "value": 6.4
     },
     {
-     "player_id": "p_e831c775",
-     "name": "Jarrett Roberts",
-     "team": "LIT",
-     "value": 5.3
-    },
-    {
-     "player_id": "p_58fcc0a9",
-     "name": "Matisse Anderson",
-     "team": "LOU",
-     "value": 5.3
+     "player_id": "p_b7c82978",
+     "name": "Lawrence Robinson",
+     "team": "FLE",
+     "value": 5.8
     },
     {
      "player_id": "p_ceb4367f",
      "name": "Malik Cook",
      "team": "QUA",
-     "value": 5.3
+     "value": 5.4
+    },
+    {
+     "player_id": "p_e831c775",
+     "name": "Jarrett Roberts",
+     "team": "LIT",
+     "value": 5.2
+    },
+    {
+     "player_id": "p_58fcc0a9",
+     "name": "Matisse Anderson",
+     "team": "LOU",
+     "value": 5.2
+    },
+    {
+     "player_id": "p_c3ee06e3",
+     "name": "Dennis Muller",
+     "team": "MTL",
+     "value": 5.2
     }
    ]
   },
@@ -271,64 +271,64 @@
    "label": "Steals",
    "rows": [
     {
-     "player_id": "p_64b8bc2c",
-     "name": "Wenyen Deng",
-     "team": "ALB",
-     "value": 2.3
-    },
-    {
      "player_id": "p_f33fe820",
      "name": "Terrance Grant",
      "team": "JAC",
-     "value": 2.3
+     "value": 2.0
+    },
+    {
+     "player_id": "p_cc8871cb",
+     "name": "Elijah Perkins",
+     "team": "MEM",
+     "value": 1.8
+    },
+    {
+     "player_id": "p_64b8bc2c",
+     "name": "Wenyen Deng",
+     "team": "ALB",
+     "value": 1.6
     },
     {
      "player_id": "p_6601d60f",
      "name": "Isaac Dawson",
      "team": "FLE",
-     "value": 1.7
+     "value": 1.6
+    },
+    {
+     "player_id": "p_cfd18659",
+     "name": "Deandre Graves",
+     "team": "FLE",
+     "value": 1.4
     },
     {
      "player_id": "p_c8172587",
      "name": "Jordan Wright",
      "team": "LIN",
-     "value": 1.7
+     "value": 1.4
     },
     {
      "player_id": "p_2125394b",
      "name": "Miles Cunningham",
      "team": "LIN",
-     "value": 1.7
+     "value": 1.4
     },
     {
      "player_id": "p_436daeb6",
      "name": "Ricky Tucker",
      "team": "PIE",
-     "value": 1.7
+     "value": 1.4
     },
     {
-     "player_id": null,
-     "name": "Kameron White",
-     "team": "QUA",
-     "value": 1.7
+     "player_id": "p_21ac313a",
+     "name": "Darnell Rogers",
+     "team": "PIE",
+     "value": 1.4
     },
     {
      "player_id": "p_ca53695a",
      "name": "Calvin Sullivan",
      "team": "QUA",
-     "value": 1.7
-    },
-    {
-     "player_id": "p_bc9ff3e6",
-     "name": "Emmett James",
-     "team": "ARI",
-     "value": 1.3
-    },
-    {
-     "player_id": "p_0baedef0",
-     "name": "Dalton Marshall",
-     "team": "FLE",
-     "value": 1.3
+     "value": 1.4
     }
    ]
   },
@@ -337,64 +337,64 @@
    "label": "Blocks",
    "rows": [
     {
-     "player_id": "p_4e19f5ef",
-     "name": "Darius Webb",
-     "team": "JAC",
-     "value": 1.7
-    },
-    {
      "player_id": "p_c275a920",
      "name": "Luol Wright",
      "team": "PIE",
-     "value": 1.3
+     "value": 1.2
     },
     {
-     "player_id": "p_750d8bf2",
-     "name": "Jordan Walker",
+     "player_id": "p_4e19f5ef",
+     "name": "Darius Webb",
      "team": "JAC",
-     "value": 1.0
-    },
-    {
-     "player_id": null,
-     "name": "Darnell Johnson",
-     "team": "JER",
      "value": 1.0
     },
     {
      "player_id": "p_5a2cb914",
      "name": "Mathis Kone",
      "team": "FLE",
-     "value": 0.7
+     "value": 0.8
     },
     {
-     "player_id": "p_fe565054",
-     "name": "Kai Tanaka",
-     "team": "LIT",
-     "value": 0.7
+     "player_id": "p_c8e7ebfb",
+     "name": "Jermaine Dixon",
+     "team": "SAS",
+     "value": 0.8
     },
     {
-     "player_id": "p_1b09801d",
-     "name": "Carl Torres",
-     "team": "LIT",
-     "value": 0.7
+     "player_id": "p_4ddcbd1a",
+     "name": "Julian Hall",
+     "team": "ALB",
+     "value": 0.6
     },
     {
-     "player_id": "p_25b6db43",
-     "name": "Colby Reynolds",
+     "player_id": "p_750d8bf2",
+     "name": "Jordan Walker",
+     "team": "JAC",
+     "value": 0.6
+    },
+    {
+     "player_id": "p_893a29ee",
+     "name": "Zachary Morris",
+     "team": "JER",
+     "value": 0.6
+    },
+    {
+     "player_id": "p_9119e4b7",
+     "name": "Jackson Patterson",
+     "team": "LIN",
+     "value": 0.6
+    },
+    {
+     "player_id": "p_1471648e",
+     "name": "Emmanuel Leblanc",
      "team": "LOU",
-     "value": 0.7
+     "value": 0.6
     },
     {
-     "player_id": "p_4445851f",
-     "name": "Aaron Martin",
-     "team": "MEM",
-     "value": 0.7
-    },
-    {
-     "player_id": "p_cc8871cb",
-     "name": "Elijah Perkins",
-     "team": "MEM",
-     "value": 0.7
+     "player_id": "p_23ed66dc",
+     "name": "Brayden Porter",
+     "team": "MTL",
+     "value": 0.6
     }
    ]
   },
@@ -403,64 +403,64 @@
    "label": "Turnovers",
    "rows": [
     {
-     "player_id": "p_436daeb6",
-     "name": "Ricky Tucker",
-     "team": "PIE",
-     "value": 3.3
-    },
-    {
-     "player_id": "p_e3b25868",
-     "name": "Luol Ajak",
-     "team": "DAL",
-     "value": 2.7
-    },
-    {
-     "player_id": "p_6601d60f",
-     "name": "Isaac Dawson",
-     "team": "FLE",
-     "value": 2.7
-    },
-    {
-     "player_id": "p_c8172587",
-     "name": "Jordan Wright",
-     "team": "LIN",
-     "value": 2.7
-    },
-    {
-     "player_id": "p_9ed3e47a",
-     "name": "Brandon Rhodes",
-     "team": "LOU",
-     "value": 2.7
-    },
-    {
-     "player_id": "p_7672df48",
-     "name": "Bennett Graves",
-     "team": "MEM",
-     "value": 2.7
-    },
-    {
-     "player_id": "p_d17fd18e",
-     "name": "Marcus Porter",
-     "team": "MTL",
-     "value": 2.7
+     "player_id": "p_00d210ca",
+     "name": "Christian Kennedy",
+     "team": "JER",
+     "value": 3.4
     },
     {
      "player_id": "p_07a319d1",
      "name": "Jayden Reed",
      "team": "REN",
-     "value": 2.7
+     "value": 3.2
     },
     {
-     "player_id": "p_b63a312b",
-     "name": "Guerschon Petit",
-     "team": "WET",
-     "value": 2.7
+     "player_id": "p_436daeb6",
+     "name": "Ricky Tucker",
+     "team": "PIE",
+     "value": 3.0
     },
     {
-     "player_id": "p_1b09801d",
-     "name": "Carl Torres",
-     "team": "LIT",
-     "value": 2.3
+     "player_id": "p_7672df48",
+     "name": "Bennett Graves",
+     "team": "MEM",
+     "value": 2.6
+    },
+    {
+     "player_id": "p_4445851f",
+     "name": "Aaron Martin",
+     "team": "MEM",
+     "value": 2.6
+    },
+    {
+     "player_id": "p_d17fd18e",
+     "name": "Marcus Porter",
+     "team": "MTL",
+     "value": 2.6
+    },
+    {
+     "player_id": "p_c8172587",
+     "name": "Jordan Wright",
+     "team": "LIN",
+     "value": 2.4
+    },
+    {
+     "player_id": "p_e2187d80",
+     "name": "Jun Zhao",
+     "team": "REN",
+     "value": 2.4
+    },
+    {
+     "player_id": "p_e3b25868",
+     "name": "Luol Ajak",
+     "team": "DAL",
+     "value": 2.2
+    },
+    {
+     "player_id": "p_6601d60f",
+     "name": "Isaac Dawson",
+     "team": "FLE",
+     "value": 2.2
     }
    ]
   },
@@ -469,64 +469,64 @@
    "label": "FG%",
    "rows": [
     {
+     "player_id": "p_893a29ee",
+     "name": "Zachary Morris",
+     "team": "JER",
+     "value": 0.833
+    },
+    {
      "player_id": null,
      "name": "Rodney Wells",
      "team": "QUA",
-     "value": 1.0
-    },
-    {
-     "player_id": null,
-     "name": "Ricky Brooks",
-     "team": "LIN",
-     "value": 0.8
-    },
-    {
-     "player_id": null,
-     "name": "Desmond Owens",
-     "team": "LIT",
-     "value": 0.8
-    },
-    {
-     "player_id": "p_9817d7ba",
-     "name": "Marcus Wells",
-     "team": "JAC",
-     "value": 0.75
-    },
-    {
-     "player_id": null,
-     "name": "Grayson Wilson",
-     "team": "JER",
-     "value": 0.75
-    },
-    {
-     "player_id": "p_8cf76b86",
-     "name": "Christian Freeman",
-     "team": "DAL",
-     "value": 0.7
+     "value": 0.786
     },
     {
      "player_id": null,
      "name": "Parker Reed",
      "team": "FLE",
-     "value": 0.7
+     "value": 0.75
     },
     {
      "player_id": null,
-     "name": "Zachary Morris",
-     "team": "JER",
-     "value": 0.7
-    },
-    {
-     "player_id": "p_f4900b7d",
-     "name": "Jalen Butler",
-     "team": "MTL",
-     "value": 0.692
+     "name": "Ricky Brooks",
+     "team": "LIN",
+     "value": 0.706
     },
     {
      "player_id": "p_7f95bca8",
      "name": "Jace Kennedy",
      "team": "LIT",
+     "value": 0.692
+    },
+    {
+     "player_id": null,
+     "name": "Mason Bishop",
+     "team": "LIT",
      "value": 0.667
+    },
+    {
+     "player_id": null,
+     "name": "Marcus Wells",
+     "team": "JAC",
+     "value": 0.643
+    },
+    {
+     "player_id": "p_a56e8891",
+     "name": "Jackson Griffin",
+     "team": "LOU",
+     "value": 0.633
+    },
+    {
+     "player_id": "p_48f636e3",
+     "name": "Kameron White",
+     "team": "QUA",
+     "value": 0.611
+    },
+    {
+     "player_id": null,
+     "name": "Isaiah Holmes",
+     "team": "DAL",
+     "value": 0.6
     }
    ]
   },
@@ -535,27 +535,9 @@
    "label": "FT%",
    "rows": [
     {
-     "player_id": "p_64b8bc2c",
-     "name": "Wenyen Deng",
-     "team": "ALB",
-     "value": 1.0
-    },
-    {
-     "player_id": "p_9817d7ba",
-     "name": "Marcus Wells",
-     "team": "JAC",
-     "value": 1.0
-    },
-    {
      "player_id": "p_e831c775",
      "name": "Jarrett Roberts",
      "team": "LIT",
-     "value": 1.0
-    },
-    {
-     "player_id": "p_4b6fd1d8",
-     "name": "Cory Paquette",
-     "team": "PIE",
      "value": 1.0
     },
     {
@@ -571,16 +553,22 @@
      "value": 1.0
     },
     {
-     "player_id": "p_4ddcbd1a",
-     "name": "Julian Hall",
-     "team": "ALB",
-     "value": 0.909
-    },
-    {
      "player_id": "p_e3b25868",
      "name": "Luol Ajak",
      "team": "DAL",
-     "value": 0.909
+     "value": 0.944
+    },
+    {
+     "player_id": "p_4ddcbd1a",
+     "name": "Julian Hall",
+     "team": "ALB",
+     "value": 0.929
+    },
+    {
+     "player_id": "p_c8172587",
+     "name": "Jordan Wright",
+     "team": "LIN",
+     "value": 0.9
     },
     {
      "player_id": "p_07a319d1",
@@ -589,10 +577,22 @@
      "value": 0.889
     },
     {
-     "player_id": "p_e65d538c",
-     "name": "Gavin Anderson",
-     "team": "ARI",
-     "value": 0.857
+     "player_id": "p_6601d60f",
+     "name": "Isaac Dawson",
+     "team": "FLE",
+     "value": 0.875
+    },
+    {
+     "player_id": "p_cfd18659",
+     "name": "Deandre Graves",
+     "team": "FLE",
+     "value": 0.875
+    },
+    {
+     "player_id": null,
+     "name": "Alonzo Grant",
+     "team": "JER",
+     "value": 0.875
     }
    ]
   },
@@ -607,58 +607,58 @@
      "value": 1.0
     },
     {
-     "player_id": "p_9817d7ba",
-     "name": "Marcus Wells",
-     "team": "JAC",
-     "value": 0.667
-    },
-    {
-     "player_id": "p_2c4f49aa",
-     "name": "Ovie Harris",
-     "team": "JER",
+     "player_id": "p_21ac313a",
+     "name": "Darnell Rogers",
+     "team": "PIE",
      "value": 0.667
     },
     {
      "player_id": null,
-     "name": "Blake Grant",
-     "team": "REN",
-     "value": 0.667
+     "name": "Drew Wilson",
+     "team": "LIN",
+     "value": 0.6
     },
     {
-     "player_id": "p_9c85fa12",
-     "name": "Antoine Knight",
-     "team": "REN",
+     "player_id": "p_9119e4b7",
+     "name": "Jackson Patterson",
+     "team": "LIN",
      "value": 0.6
+    },
+    {
+     "player_id": null,
+     "name": "Cole Roy",
+     "team": "PIE",
+     "value": 0.6
+    },
+    {
+     "player_id": "p_c8e7ebfb",
+     "name": "Jermaine Dixon",
+     "team": "SAS",
+     "value": 0.6
+    },
+    {
+     "player_id": "p_0b86c659",
+     "name": "Lamar Sullivan",
+     "team": "JAC",
+     "value": 0.542
     },
     {
      "player_id": "p_6d67b8f4",
      "name": "Blake Hughes",
      "team": "SAS",
-     "value": 0.6
+     "value": 0.522
     },
     {
      "player_id": null,
      "name": "Kyle Russell",
      "team": "SAS",
-     "value": 0.571
-    },
-    {
-     "player_id": "p_068a5236",
-     "name": "Calvin Price",
-     "team": "ALB",
      "value": 0.5
     },
     {
-     "player_id": "p_e65d538c",
-     "name": "Gavin Anderson",
-     "team": "ARI",
-     "value": 0.5
-    },
-    {
-     "player_id": "p_ed54b189",
-     "name": "Derrick Banks",
-     "team": "JAC",
-     "value": 0.5
+     "player_id": "p_e49b360f",
+     "name": "Calvin Young",
+     "team": "SAS",
+     "value": 0.483
     }
    ]
   }
@@ -669,67 +669,67 @@
    "rows": [
     {
      "team": "QUA",
-     "value": 65.7
-    },
-    {
-     "team": "JAC",
-     "value": 62.3
-    },
-    {
-     "team": "JER",
-     "value": 61.7
+     "value": 63.6
     },
     {
      "team": "SAS",
-     "value": 61.7
+     "value": 63.0
     },
     {
-     "team": "LIN",
-     "value": 60.3
-    },
-    {
-     "team": "REN",
-     "value": 59.3
+     "team": "JAC",
+     "value": 62.6
     },
     {
      "team": "LOU",
-     "value": 59.0
+     "value": 62.4
+    },
+    {
+     "team": "LIN",
+     "value": 61.6
+    },
+    {
+     "team": "JER",
+     "value": 60.8
     },
     {
      "team": "LIT",
-     "value": 58.0
-    },
-    {
-     "team": "MTL",
-     "value": 55.7
-    },
-    {
-     "team": "WET",
-     "value": 55.3
-    },
-    {
-     "team": "ARI",
-     "value": 55.0
-    },
-    {
-     "team": "DAL",
-     "value": 53.7
-    },
-    {
-     "team": "ALB",
-     "value": 52.7
+     "value": 59.6
     },
     {
      "team": "FLE",
-     "value": 51.7
+     "value": 53.6
     },
     {
-     "team": "PIE",
-     "value": 48.0
+     "team": "ALB",
+     "value": 53.2
+    },
+    {
+     "team": "REN",
+     "value": 52.8
+    },
+    {
+     "team": "MTL",
+     "value": 52.2
+    },
+    {
+     "team": "ARI",
+     "value": 52.0
+    },
+    {
+     "team": "DAL",
+     "value": 52.0
+    },
+    {
+     "team": "WET",
+     "value": 52.0
     },
     {
      "team": "MEM",
-     "value": 43.7
+     "value": 51.8
+    },
+    {
+     "team": "PIE",
+     "value": 48.6
     }
    ]
   },
@@ -737,68 +737,68 @@
    "label": "Points Allowed",
    "rows": [
     {
-     "team": "JAC",
-     "value": 48.0
-    },
-    {
-     "team": "JER",
-     "value": 49.7
-    },
-    {
      "team": "SAS",
-     "value": 49.7
+     "value": 51.4
     },
     {
      "team": "QUA",
+     "value": 51.6
+    },
+    {
+     "team": "PIE",
+     "value": 51.8
+    },
+    {
+     "team": "JAC",
      "value": 52.0
     },
     {
      "team": "LOU",
-     "value": 53.7
-    },
-    {
-     "team": "WET",
-     "value": 54.3
+     "value": 52.0
     },
     {
      "team": "LIT",
-     "value": 54.7
-    },
-    {
-     "team": "MEM",
-     "value": 55.7
-    },
-    {
-     "team": "ARI",
-     "value": 56.7
-    },
-    {
-     "team": "PIE",
-     "value": 57.0
-    },
-    {
-     "team": "DAL",
-     "value": 58.7
-    },
-    {
-     "team": "LIN",
-     "value": 59.0
-    },
-    {
-     "team": "MTL",
-     "value": 59.7
+     "value": 53.0
     },
     {
      "team": "ALB",
-     "value": 62.3
+     "value": 54.2
+    },
+    {
+     "team": "MEM",
+     "value": 54.6
+    },
+    {
+     "team": "JER",
+     "value": 55.0
+    },
+    {
+     "team": "LIN",
+     "value": 55.8
+    },
+    {
+     "team": "WET",
+     "value": 60.2
+    },
+    {
+     "team": "ARI",
+     "value": 61.4
+    },
+    {
+     "team": "DAL",
+     "value": 61.4
+    },
+    {
+     "team": "MTL",
+     "value": 62.2
     },
     {
      "team": "REN",
-     "value": 63.7
+     "value": 62.4
     },
     {
      "team": "FLE",
-     "value": 69.0
+     "value": 62.8
     }
    ]
   },
@@ -807,67 +807,67 @@
    "rows": [
     {
      "team": "LIT",
-     "value": 33.7
-    },
-    {
-     "team": "LOU",
-     "value": 30.0
-    },
-    {
-     "team": "LIN",
-     "value": 29.7
+     "value": 31.4
     },
     {
      "team": "ALB",
-     "value": 29.3
+     "value": 30.6
+    },
+    {
+     "team": "LIN",
+     "value": 30.0
     },
     {
      "team": "QUA",
-     "value": 29.3
+     "value": 30.0
     },
     {
-     "team": "JAC",
-     "value": 29.0
-    },
-    {
-     "team": "SAS",
-     "value": 28.3
-    },
-    {
-     "team": "JER",
-     "value": 27.7
+     "team": "LOU",
+     "value": 29.6
     },
     {
      "team": "MEM",
-     "value": 27.7
+     "value": 29.2
+    },
+    {
+     "team": "JAC",
+     "value": 28.8
     },
     {
      "team": "PIE",
-     "value": 27.0
+     "value": 28.8
     },
     {
-     "team": "WET",
-     "value": 27.0
+     "team": "SAS",
+     "value": 28.2
+    },
+    {
+     "team": "JER",
+     "value": 27.8
     },
     {
      "team": "ARI",
-     "value": 26.7
+     "value": 25.6
     },
     {
      "team": "DAL",
-     "value": 26.3
-    },
-    {
-     "team": "MTL",
-     "value": 26.3
+     "value": 25.4
     },
     {
      "team": "REN",
-     "value": 24.0
+     "value": 25.4
+    },
+    {
+     "team": "MTL",
+     "value": 24.6
     },
     {
      "team": "FLE",
-     "value": 23.3
+     "value": 23.4
+    },
+    {
+     "team": "WET",
+     "value": 23.4
     }
    ]
   },
@@ -876,67 +876,67 @@
    "rows": [
     {
      "team": "QUA",
-     "value": 19.0
-    },
-    {
-     "team": "MTL",
-     "value": 18.0
-    },
-    {
-     "team": "JER",
-     "value": 17.0
+     "value": 17.6
     },
     {
      "team": "JAC",
-     "value": 16.7
+     "value": 17.0
     },
     {
-     "team": "ARI",
-     "value": 16.0
+     "team": "MTL",
+     "value": 16.4
     },
     {
-     "team": "SAS",
-     "value": 15.3
-    },
-    {
-     "team": "FLE",
-     "value": 14.3
-    },
-    {
-     "team": "LOU",
-     "value": 14.0
-    },
-    {
-     "team": "ALB",
-     "value": 13.3
-    },
-    {
-     "team": "WET",
-     "value": 13.3
+     "team": "JER",
+     "value": 15.6
     },
     {
      "team": "LIT",
-     "value": 12.7
+     "value": 15.2
     },
     {
-     "team": "PIE",
-     "value": 12.7
+     "team": "LOU",
+     "value": 15.0
     },
     {
-     "team": "DAL",
-     "value": 12.3
+     "team": "ARI",
+     "value": 14.4
+    },
+    {
+     "team": "SAS",
+     "value": 14.4
+    },
+    {
+     "team": "ALB",
+     "value": 13.6
+    },
+    {
+     "team": "FLE",
+     "value": 13.6
     },
     {
      "team": "LIN",
-     "value": 12.3
+     "value": 13.6
     },
     {
-     "team": "REN",
-     "value": 12.0
+     "team": "PIE",
+     "value": 13.6
     },
     {
      "team": "MEM",
-     "value": 11.7
+     "value": 12.6
+    },
+    {
+     "team": "WET",
+     "value": 12.6
+    },
+    {
+     "team": "REN",
+     "value": 11.4
+    },
+    {
+     "team": "DAL",
+     "value": 11.0
     }
    ]
   },
@@ -945,67 +945,67 @@
    "rows": [
     {
      "team": "FLE",
-     "value": 7.0
+     "value": 7.2
     },
     {
      "team": "QUA",
-     "value": 7.0
-    },
-    {
-     "team": "LIN",
-     "value": 6.7
-    },
-    {
-     "team": "JER",
-     "value": 6.3
-    },
-    {
-     "team": "JAC",
-     "value": 6.0
+     "value": 6.4
     },
     {
      "team": "ALB",
-     "value": 5.3
+     "value": 5.8
     },
     {
      "team": "SAS",
-     "value": 4.7
+     "value": 5.6
     },
     {
-     "team": "WET",
-     "value": 4.7
-    },
-    {
-     "team": "LOU",
-     "value": 4.3
-    },
-    {
-     "team": "DAL",
-     "value": 4.0
-    },
-    {
-     "team": "PIE",
-     "value": 3.3
-    },
-    {
-     "team": "LIT",
-     "value": 3.0
-    },
-    {
-     "team": "ARI",
-     "value": 2.7
+     "team": "JAC",
+     "value": 5.4
     },
     {
      "team": "MEM",
-     "value": 2.7
+     "value": 5.4
+    },
+    {
+     "team": "LIN",
+     "value": 5.2
+    },
+    {
+     "team": "LOU",
+     "value": 5.2
+    },
+    {
+     "team": "DAL",
+     "value": 5.0
+    },
+    {
+     "team": "JER",
+     "value": 5.0
+    },
+    {
+     "team": "PIE",
+     "value": 4.8
     },
     {
      "team": "REN",
-     "value": 2.7
+     "value": 4.6
+    },
+    {
+     "team": "WET",
+     "value": 4.2
+    },
+    {
+     "team": "LIT",
+     "value": 3.4
+    },
+    {
+     "team": "ARI",
+     "value": 2.4
     },
     {
      "team": "MTL",
-     "value": 2.3
+     "value": 2.0
     }
    ]
   },
@@ -1014,67 +1014,67 @@
    "rows": [
     {
      "team": "JAC",
-     "value": 3.3
+     "value": 2.2
     },
     {
-     "team": "LIT",
-     "value": 2.7
-    },
-    {
-     "team": "MEM",
+     "team": "JER",
      "value": 2.0
     },
     {
-     "team": "PIE",
+     "team": "LIT",
      "value": 2.0
     },
     {
      "team": "FLE",
-     "value": 1.7
-    },
-    {
-     "team": "JER",
-     "value": 1.7
+     "value": 1.8
     },
     {
      "team": "LOU",
-     "value": 1.7
+     "value": 1.8
     },
     {
-     "team": "QUA",
-     "value": 1.7
-    },
-    {
-     "team": "SAS",
-     "value": 1.3
+     "team": "PIE",
+     "value": 1.8
     },
     {
      "team": "ALB",
+     "value": 1.4
+    },
+    {
+     "team": "MEM",
+     "value": 1.4
+    },
+    {
+     "team": "MTL",
+     "value": 1.4
+    },
+    {
+     "team": "QUA",
+     "value": 1.4
+    },
+    {
+     "team": "REN",
+     "value": 1.4
+    },
+    {
+     "team": "SAS",
+     "value": 1.4
+    },
+    {
+     "team": "DAL",
+     "value": 1.0
+    },
+    {
+     "team": "LIN",
      "value": 1.0
     },
     {
      "team": "ARI",
-     "value": 0.7
-    },
-    {
-     "team": "DAL",
-     "value": 0.7
-    },
-    {
-     "team": "LIN",
-     "value": 0.7
-    },
-    {
-     "team": "MTL",
-     "value": 0.7
-    },
-    {
-     "team": "REN",
-     "value": 0.7
+     "value": 0.8
     },
     {
      "team": "WET",
-     "value": 0.7
+     "value": 0.6
     }
    ]
   },
@@ -1082,68 +1082,68 @@
    "label": "Turnovers",
    "rows": [
     {
-     "team": "QUA",
-     "value": 8.3
-    },
-    {
-     "team": "WET",
-     "value": 8.3
-    },
-    {
-     "team": "MTL",
-     "value": 8.7
-    },
-    {
-     "team": "ARI",
-     "value": 9.0
-    },
-    {
      "team": "LIN",
-     "value": 9.0
-    },
-    {
-     "team": "JER",
-     "value": 9.3
-    },
-    {
-     "team": "LIT",
-     "value": 9.3
-    },
-    {
-     "team": "ALB",
-     "value": 9.7
+     "value": 8.4
     },
     {
      "team": "JAC",
-     "value": 9.7
+     "value": 8.8
     },
     {
-     "team": "MEM",
-     "value": 9.7
+     "team": "LIT",
+     "value": 8.8
     },
     {
-     "team": "DAL",
-     "value": 10.3
+     "team": "MTL",
+     "value": 8.8
+    },
+    {
+     "team": "WET",
+     "value": 9.4
+    },
+    {
+     "team": "ARI",
+     "value": 9.6
     },
     {
      "team": "SAS",
-     "value": 10.3
+     "value": 9.6
     },
     {
-     "team": "PIE",
-     "value": 10.7
+     "team": "ALB",
+     "value": 9.8
     },
     {
-     "team": "REN",
-     "value": 11.3
+     "team": "QUA",
+     "value": 9.8
     },
     {
-     "team": "FLE",
-     "value": 12.0
+     "team": "DAL",
+     "value": 10.4
     },
     {
      "team": "LOU",
-     "value": 13.0
+     "value": 10.8
+    },
+    {
+     "team": "MEM",
+     "value": 10.8
+    },
+    {
+     "team": "FLE",
+     "value": 11.2
+    },
+    {
+     "team": "PIE",
+     "value": 11.8
+    },
+    {
+     "team": "JER",
+     "value": 12.2
+    },
+    {
+     "team": "REN",
+     "value": 13.8
     }
    ]
   },
@@ -1151,55 +1151,55 @@
    "label": "FG%",
    "rows": [
     {
-     "team": "QUA",
+     "team": "JER",
      "value": 0.5
     },
     {
-     "team": "JER",
-     "value": 0.497
-    },
-    {
-     "team": "JAC",
-     "value": 0.463
+     "team": "QUA",
+     "value": 0.491
     },
     {
      "team": "LOU",
-     "value": 0.456
+     "value": 0.474
     },
     {
-     "team": "MTL",
-     "value": 0.448
-    },
-    {
-     "team": "REN",
-     "value": 0.447
-    },
-    {
-     "team": "LIN",
-     "value": 0.445
-    },
-    {
-     "team": "ARI",
-     "value": 0.444
+     "team": "JAC",
+     "value": 0.454
     },
     {
      "team": "SAS",
-     "value": 0.442
+     "value": 0.449
     },
     {
-     "team": "FLE",
-     "value": 0.422
-    },
-    {
-     "team": "WET",
-     "value": 0.422
+     "team": "LIN",
+     "value": 0.449
     },
     {
      "team": "LIT",
-     "value": 0.406
+     "value": 0.44
     },
     {
-     "team": "DAL",
+     "team": "ARI",
+     "value": 0.433
+    },
+    {
+     "team": "MTL",
+     "value": 0.431
+    },
+    {
+     "team": "REN",
+     "value": 0.42
+    },
+    {
+     "team": "FLE",
+     "value": 0.413
+    },
+    {
+     "team": "WET",
+     "value": 0.408
+    },
+    {
+     "team": "MEM",
      "value": 0.392
     },
     {
@@ -1207,12 +1207,12 @@
      "value": 0.392
     },
     {
-     "team": "ALB",
-     "value": 0.365
+     "team": "DAL",
+     "value": 0.385
     },
     {
-     "team": "MEM",
-     "value": 0.362
+     "team": "ALB",
+     "value": 0.378
     }
    ]
   },
@@ -1221,67 +1221,67 @@
    "rows": [
     {
      "team": "JAC",
-     "value": 0.477
-    },
-    {
-     "team": "SAS",
-     "value": 0.469
-    },
-    {
-     "team": "JER",
      "value": 0.467
     },
     {
-     "team": "REN",
+     "team": "SAS",
+     "value": 0.449
+    },
+    {
+     "team": "JER",
+     "value": 0.431
+    },
+    {
+     "team": "LIN",
      "value": 0.425
     },
     {
      "team": "ARI",
-     "value": 0.4
-    },
-    {
-     "team": "WET",
-     "value": 0.39
+     "value": 0.419
     },
     {
      "team": "PIE",
-     "value": 0.364
-    },
-    {
-     "team": "LOU",
-     "value": 0.342
-    },
-    {
-     "team": "LIT",
-     "value": 0.34
+     "value": 0.405
     },
     {
      "team": "QUA",
-     "value": 0.314
+     "value": 0.39
     },
     {
-     "team": "DAL",
-     "value": 0.31
-    },
-    {
-     "team": "LIN",
-     "value": 0.304
+     "team": "LOU",
+     "value": 0.37
     },
     {
      "team": "FLE",
-     "value": 0.261
+     "value": 0.348
     },
     {
-     "team": "MTL",
-     "value": 0.24
+     "team": "WET",
+     "value": 0.319
+    },
+    {
+     "team": "LIT",
+     "value": 0.317
+    },
+    {
+     "team": "REN",
+     "value": 0.317
+    },
+    {
+     "team": "DAL",
+     "value": 0.277
     },
     {
      "team": "ALB",
-     "value": 0.222
+     "value": 0.265
     },
     {
      "team": "MEM",
-     "value": 0.207
+     "value": 0.225
+    },
+    {
+     "team": "MTL",
+     "value": 0.209
     }
    ]
   },
@@ -1290,67 +1290,67 @@
    "rows": [
     {
      "team": "DAL",
-     "value": 0.774
-    },
-    {
-     "team": "REN",
-     "value": 0.771
-    },
-    {
-     "team": "LOU",
-     "value": 0.769
+     "value": 0.808
     },
     {
      "team": "JER",
-     "value": 0.76
+     "value": 0.792
     },
     {
      "team": "ALB",
-     "value": 0.737
+     "value": 0.763
     },
     {
-     "team": "PIE",
-     "value": 0.727
+     "team": "REN",
+     "value": 0.761
     },
     {
      "team": "SAS",
-     "value": 0.708
+     "value": 0.73
     },
     {
-     "team": "QUA",
-     "value": 0.706
+     "team": "MTL",
+     "value": 0.71
     },
     {
      "team": "LIT",
      "value": 0.692
     },
     {
-     "team": "MTL",
-     "value": 0.682
-    },
-    {
-     "team": "WET",
-     "value": 0.667
+     "team": "LOU",
+     "value": 0.692
     },
     {
      "team": "FLE",
-     "value": 0.591
+     "value": 0.68
     },
     {
-     "team": "LIN",
-     "value": 0.571
+     "team": "WET",
+     "value": 0.676
+    },
+    {
+     "team": "PIE",
+     "value": 0.667
+    },
+    {
+     "team": "QUA",
+     "value": 0.646
     },
     {
      "team": "ARI",
-     "value": 0.562
+     "value": 0.64
     },
     {
-     "team": "JAC",
-     "value": 0.56
+     "team": "LIN",
+     "value": 0.639
     },
     {
      "team": "MEM",
-     "value": 0.474
+     "value": 0.636
+    },
+    {
+     "team": "JAC",
+     "value": 0.612
     }
    ]
   }

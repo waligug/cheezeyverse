@@ -194,12 +194,12 @@
   "role_name": "6th man",
   "tier": "sixth_man",
   "tier_name": "6th man",
-  "spot": "No. 6 in minutes",
+  "spot": "No. 5 in minutes",
   "gs": 0,
-  "gp": 3,
-  "team_games": 3,
-  "mpg": 21.3,
-  "minutes_rank": 6
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 22.0,
+  "minutes_rank": 5
  },
  "recent_games": []
 }

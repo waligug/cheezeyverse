@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2026-11-25",
+     "pos": "PF",
+     "name": "Parker Cooper",
+     "ppg": 31.0,
+     "rpg": 14.7,
+     "apg": 4.7,
+     "spg": 2.3,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_bcb59a4d",
+     "team": "SON"
+    },
+    {
+     "date": "2026-11-18",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 30.0,
+     "rpg": 11.0,
+     "apg": 10.5,
+     "spg": 0.5,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
+    {
      "date": "2026-11-11",
      "pos": "SF",
      "name": "Chuma Okonkwo",

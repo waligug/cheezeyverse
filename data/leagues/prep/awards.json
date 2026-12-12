@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2026-11-25",
+     "pos": "SF",
+     "name": "Brandon Rhodes",
+     "ppg": 22.0,
+     "rpg": 2.0,
+     "apg": 4.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_9ed3e47a",
+     "team": "LOU"
+    },
+    {
+     "date": "2026-11-18",
+     "pos": "PF",
+     "name": "Ricky Tucker",
+     "ppg": 24.0,
+     "rpg": 6.0,
+     "apg": 3.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_436daeb6",
+     "team": "PIE"
+    },
+    {
      "date": "2026-11-11",
      "pos": "PF",
      "name": "Kai Tanaka",
