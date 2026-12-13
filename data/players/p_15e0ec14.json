@@ -57,7 +57,7 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 46,
+  "InsideScoring": 47,
   "JumpShot": 28,
   "FtShot": 28,
   "3pShot": 20,
@@ -70,7 +70,7 @@
   "Blocking": 45,
   "OReb": 48,
   "DReb": 50,
-  "Jumping": 39,
+  "Jumping": 40,
   "Strength": 52,
   "Stamina": 37
  },
@@ -99,41 +99,41 @@
   "season": 2026,
   "level": "prep",
   "team": "ALB",
-  "gp": 1,
+  "gp": 3,
   "gs": 0,
-  "mpg": 1.0,
-  "pts": 0.0,
+  "mpg": 2.0,
+  "pts": 0.7,
   "reb": 1.0,
-  "oreb": 1.0,
-  "dreb": 0.0,
+  "oreb": 0.7,
+  "dreb": 0.3,
   "ast": 0.0,
   "stl": 0.0,
   "blk": 0.0,
   "tov": 0.0,
-  "pf": 0.0,
-  "fgm": 0.0,
-  "fga": 0.0,
-  "fg_pct": 0.0,
+  "pf": 0.3,
+  "fgm": 0.3,
+  "fga": 0.3,
+  "fg_pct": 1.0,
   "tpm": 0.0,
   "tpa": 0.0,
   "tp_pct": 0.0,
   "ftm": 0.0,
   "fta": 0.0,
   "ft_pct": 0.0,
-  "ts": 0.0
+  "ts": 1.0
  },
  "career": {
-  "gp": 1,
+  "gp": 3,
   "gs": 0,
-  "pts_total": 0,
-  "reb_total": 1,
+  "pts_total": 2,
+  "reb_total": 3,
   "ast_total": 0,
   "stl_total": 0,
   "blk_total": 0,
-  "pts": 0.0,
+  "pts": 0.7,
   "reb": 1.0,
   "ast": 0.0,
-  "fg_pct": 0.0,
+  "fg_pct": 1.0,
   "tp_pct": 0.0,
   "ft_pct": 0.0,
   "totals_are_estimates": true
@@ -143,28 +143,28 @@
    "season": 2026,
    "level": "prep",
    "team": "ALB",
-   "gp": 1,
+   "gp": 3,
    "gs": 0,
-   "mpg": 1.0,
-   "pts": 0.0,
+   "mpg": 2.0,
+   "pts": 0.7,
    "reb": 1.0,
-   "oreb": 1.0,
-   "dreb": 0.0,
+   "oreb": 0.7,
+   "dreb": 0.3,
    "ast": 0.0,
    "stl": 0.0,
    "blk": 0.0,
    "tov": 0.0,
-   "pf": 0.0,
-   "fgm": 0.0,
-   "fga": 0.0,
-   "fg_pct": 0.0,
+   "pf": 0.3,
+   "fgm": 0.3,
+   "fga": 0.3,
+   "fg_pct": 1.0,
    "tpm": 0.0,
    "tpa": 0.0,
    "tp_pct": 0.0,
    "ftm": 0.0,
    "fta": 0.0,
    "ft_pct": 0.0,
-   "ts": 0.0
+   "ts": 1.0
   }
  ],
  "awards": [],
@@ -188,16 +188,25 @@
   "level": "prep",
   "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
   "rows": [
-   ["g_prep_26_7", 26, "2026-11-09", "r", "QUA", 1, 58, 67, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 161, 57, 15, 7]
+   ["g_prep_26_7", 26, "2026-11-09", "r", "QUA", 1, 58, 67, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 161, 57, 15, 7],
+   ["g_prep_43_5", 43, "2026-11-26", "r", "FLE", 1, 63, 45, 3, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 53, 8, 12],
+   ["g_prep_49_4", 49, "2026-12-02", "r", "JER", 1, 62, 47, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 161, 43, 14, 17]
   ]
  },
  "game_highs": {
   "reb": {
-   "v": 1,
+   "v": 2,
    "season": 2026,
    "level": "prep",
-   "g": "g_prep_26_7",
-   "opp": "QUA"
+   "g": "g_prep_43_5",
+   "opp": "FLE"
+  },
+  "pts": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_49_4",
+   "opp": "JER"
   }
  },
  "depth": {
@@ -207,23 +216,29 @@
   "tier_name": "Deep bench",
   "spot": "No. 10 in minutes",
   "gs": 0,
-  "gp": 1,
-  "team_games": 5,
-  "mpg": 1.0,
+  "gp": 3,
+  "team_games": 8,
+  "mpg": 2.0,
   "minutes_rank": 10
  },
  "recent_games": [
   {
-   "result": "W",
-   "opp": "PIE",
-   "day": 37,
+   "result": "L",
+   "opp": "JAC",
+   "day": 55,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "W",
-   "opp": "MTL",
-   "day": 32,
-   "line": "0 pts, 0 reb, 0 ast"
+   "opp": "JER",
+   "day": 49,
+   "line": "2 pts, 0 reb, 0 ast"
+  },
+  {
+   "result": "W",
+   "opp": "FLE",
+   "day": 43,
+   "line": "0 pts, 2 reb, 0 ast"
   }
  ]
 }

@@ -376,7 +376,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_8cf05547",
     "name": "Gabe Wood",
     "friend": false,
     "pos": "SF",
@@ -448,7 +448,7 @@
     "grade": "D"
    },
    {
-    "player_id": "p_f29fae7b",
+    "player_id": null,
     "name": "Armani Douglas",
     "friend": false,
     "pos": "PG",

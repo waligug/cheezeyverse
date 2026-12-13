@@ -1,0 +1,213 @@
+{
+ "id": "p_9c9bba58",
+ "name": "Lawrence Spencer",
+ "friend": false,
+ "level": "college",
+ "team": "OKE",
+ "pos": "PF",
+ "number": 8,
+ "height": 79,
+ "weight": 229,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Columbus, OH",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 69,
+  "JumpShot": 53,
+  "FtShot": 64,
+  "3pShot": 49,
+  "Handling": 51,
+  "Passing": 66,
+  "Quickness": 55,
+  "PostDefense": 63,
+  "PerimeterDefense": 53,
+  "Stealing": 48,
+  "Blocking": 55,
+  "OReb": 53,
+  "DReb": 70,
+  "Jumping": 58,
+  "Strength": 64,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 29,
+  "Fouling": 41
+ },
+ "potentials": {
+  "PotInside": 79,
+  "PotJumpShot": 58,
+  "PotFtShot": 74,
+  "Pot3pShot": 65,
+  "PotHandling": 62,
+  "PotPassing": 69,
+  "PotOReb": 63,
+  "PotDReb": 79,
+  "PotPostDefense": 68,
+  "PotPerimeterDefense": 61,
+  "PotStealing": 57,
+  "PotBlocking": 65
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "OKE",
+  "gp": 4,
+  "gs": 4,
+  "mpg": 27.0,
+  "pts": 12.0,
+  "reb": 6.2,
+  "oreb": 2.0,
+  "dreb": 4.2,
+  "ast": 3.2,
+  "stl": 0.5,
+  "blk": 1.0,
+  "tov": 2.2,
+  "pf": 2.2,
+  "fgm": 4.0,
+  "fga": 7.2,
+  "fg_pct": 0.552,
+  "tpm": 1.0,
+  "tpa": 1.8,
+  "tp_pct": 0.571,
+  "ftm": 3.0,
+  "fta": 4.0,
+  "ft_pct": 0.75,
+  "ts": 0.666
+ },
+ "career": {
+  "gp": 4,
+  "gs": 4,
+  "pts_total": 48,
+  "reb_total": 25,
+  "ast_total": 13,
+  "stl_total": 2,
+  "blk_total": 4,
+  "pts": 12.0,
+  "reb": 6.2,
+  "ast": 3.2,
+  "fg_pct": 0.552,
+  "tp_pct": 0.571,
+  "ft_pct": 0.75,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "OKE",
+   "gp": 4,
+   "gs": 4,
+   "mpg": 27.0,
+   "pts": 12.0,
+   "reb": 6.2,
+   "oreb": 2.0,
+   "dreb": 4.2,
+   "ast": 3.2,
+   "stl": 0.5,
+   "blk": 1.0,
+   "tov": 2.2,
+   "pf": 2.2,
+   "fgm": 4.0,
+   "fga": 7.2,
+   "fg_pct": 0.552,
+   "tpm": 1.0,
+   "tpa": 1.8,
+   "tp_pct": 0.571,
+   "ftm": 3.0,
+   "fta": 4.0,
+   "ft_pct": 0.75,
+   "ts": 0.666
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100079"
+ },
+ "dob": "11/2/2006",
+ "rating_history": [],
+ "path": [
+  {
+   "level": "college",
+   "team": "OKE",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_37_1", 37, "2026-11-20", "r", "WAH", 0, 93, 64, 28, 9, 7, 1, 6, 0, 2, 3, 2, 2, 5, 0, 1, 5, 6, 200, 58, 31, 10],
+   ["g_college_43_0", 43, "2026-11-26", "r", "MJW", 0, 76, 71, 27, 11, 6, 1, 5, 0, 0, 4, 3, 4, 7, 1, 1, 2, 2, 200, 59, 24, 10],
+   ["g_college_49_1", 49, "2026-12-02", "r", "YAZ", 1, 68, 61, 29, 9, 6, 1, 0, 1, 2, 1, 2, 2, 5, 1, 1, 4, 6, 199, 52, 23, 12],
+   ["g_college_55_2", 55, "2026-12-08", "r", "KZO", 1, 76, 72, 24, 19, 6, 5, 2, 1, 0, 1, 2, 8, 12, 2, 4, 1, 2, 201, 65, 15, 9]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 19,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_55_2",
+   "opp": "KZO"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_1",
+   "opp": "WAH"
+  },
+  "ast": {
+   "v": 6,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_1",
+   "opp": "WAH"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_37_1",
+   "opp": "WAH"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_55_2",
+   "opp": "KZO"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_49_1",
+   "opp": "YAZ"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 4,
+  "gp": 4,
+  "team_games": 8,
+  "mpg": 27.0,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

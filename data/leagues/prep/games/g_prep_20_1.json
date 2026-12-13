@@ -182,7 +182,7 @@
     "grade": "C-"
    },
    {
-    "player_id": "p_893a29ee",
+    "player_id": null,
     "name": "Zachary Morris",
     "friend": false,
     "pos": "C",
@@ -400,7 +400,7 @@
     "grade": "B-"
    },
    {
-    "player_id": "p_b7c82978",
+    "player_id": null,
     "name": "Lawrence Robinson",
     "friend": false,
     "pos": "PG",

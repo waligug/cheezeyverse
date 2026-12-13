@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2026-12-09",
+     "pos": "C",
+     "name": "Antoine Mack",
+     "ppg": 30.0,
+     "rpg": 12.5,
+     "apg": 0.5,
+     "spg": 1.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_1cc51c45",
+     "team": "MNR"
+    },
+    {
+     "date": "2026-12-02",
+     "pos": "PG",
+     "name": "Ryan Payne",
+     "ppg": 26.5,
+     "rpg": 7.0,
+     "apg": 12.5,
+     "spg": 1.0,
+     "bpg": 0.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_3313bfc7",
+     "team": "COL"
+    },
+    {
      "date": "2026-11-25",
      "pos": "PF",
      "name": "Parker Cooper",

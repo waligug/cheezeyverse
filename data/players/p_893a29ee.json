@@ -203,12 +203,12 @@
   "role_name": "Bench",
   "tier": "bench",
   "tier_name": "Bench",
-  "spot": "No. 8 in minutes",
+  "spot": "No. 7 in minutes",
   "gs": 0,
-  "gp": 5,
-  "team_games": 5,
-  "mpg": 9.0,
-  "minutes_rank": 8
+  "gp": 8,
+  "team_games": 8,
+  "mpg": 10.0,
+  "minutes_rank": 7
  },
  "recent_games": []
 }

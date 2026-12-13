@@ -158,7 +158,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_0f99216e",
     "name": "Maurice Bradley",
     "friend": false,
     "pos": "PF",
@@ -472,7 +472,7 @@
     "grade": "D"
    },
    {
-    "player_id": "p_893a29ee",
+    "player_id": null,
     "name": "Zachary Morris",
     "friend": false,
     "pos": "C",
