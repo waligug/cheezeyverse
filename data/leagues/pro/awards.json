@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2026-12-23",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 35.0,
+     "rpg": 8.0,
+     "apg": 7.5,
+     "spg": 0.5,
+     "bpg": 1.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
+    {
+     "date": "2026-12-16",
+     "pos": "PG",
+     "name": "Landon Nelson",
+     "ppg": 21.3,
+     "rpg": 5.7,
+     "apg": 10.7,
+     "spg": 1.3,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_436de7ed",
+     "team": "LCH"
+    },
+    {
      "date": "2026-12-09",
      "pos": "C",
      "name": "Antoine Mack",

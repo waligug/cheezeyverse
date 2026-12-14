@@ -2169,10 +2169,10 @@
    "phase": "regular",
    "home": "PAR",
    "away": "GOU",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 123,
+   "away_score": 100,
+   "has_box": true
   },
   {
    "id": "g_pro_57_1",
@@ -2181,10 +2181,10 @@
    "phase": "regular",
    "home": "ASI",
    "away": "CHE",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 92,
+   "away_score": 107,
+   "has_box": true
   },
   {
    "id": "g_pro_57_2",
@@ -2193,10 +2193,10 @@
    "phase": "regular",
    "home": "STL",
    "away": "GOR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 141,
+   "away_score": 109,
+   "has_box": true
   },
   {
    "id": "g_pro_57_3",
@@ -2205,10 +2205,10 @@
    "phase": "regular",
    "home": "ROQ",
    "away": "CHD",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 118,
+   "away_score": 91,
+   "has_box": true
   },
   {
    "id": "g_pro_57_4",
@@ -2217,10 +2217,10 @@
    "phase": "regular",
    "home": "EDM",
    "away": "MNS",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 104,
+   "away_score": 105,
+   "has_box": true
   },
   {
    "id": "g_pro_57_5",
@@ -2229,10 +2229,10 @@
    "phase": "regular",
    "home": "COL",
    "away": "SON",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 141,
+   "away_score": 107,
+   "has_box": true
   },
   {
    "id": "g_pro_57_6",
@@ -2241,10 +2241,10 @@
    "phase": "regular",
    "home": "FER",
    "away": "PLY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 119,
+   "away_score": 124,
+   "has_box": true
   },
   {
    "id": "g_pro_57_7",
@@ -2253,10 +2253,10 @@
    "phase": "regular",
    "home": "MNR",
    "away": "PET",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 130,
+   "away_score": 137,
+   "has_box": true
   },
   {
    "id": "g_pro_57_8",
@@ -2265,10 +2265,10 @@
    "phase": "regular",
    "home": "TIL",
    "away": "LCH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 135,
+   "away_score": 122,
+   "has_box": true
   },
   {
    "id": "g_pro_57_9",
@@ -2277,10 +2277,10 @@
    "phase": "regular",
    "home": "THP",
    "away": "MTY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 115,
+   "away_score": 100,
+   "has_box": true
   },
   {
    "id": "g_pro_60_0",
@@ -2289,10 +2289,10 @@
    "phase": "regular",
    "home": "GOU",
    "away": "CHE",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 120,
+   "away_score": 113,
+   "has_box": true
   },
   {
    "id": "g_pro_60_1",
@@ -2301,10 +2301,10 @@
    "phase": "regular",
    "home": "STL",
    "away": "PAR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 118,
+   "away_score": 117,
+   "has_box": true
   },
   {
    "id": "g_pro_60_2",
@@ -2313,10 +2313,10 @@
    "phase": "regular",
    "home": "ASI",
    "away": "CHD",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 100,
+   "away_score": 95,
+   "has_box": true
   },
   {
    "id": "g_pro_60_3",
@@ -2325,10 +2325,10 @@
    "phase": "regular",
    "home": "EDM",
    "away": "GOR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 118,
+   "away_score": 115,
+   "has_box": true
   },
   {
    "id": "g_pro_60_4",
@@ -2337,10 +2337,10 @@
    "phase": "regular",
    "home": "ROQ",
    "away": "SON",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 109,
+   "away_score": 90,
+   "has_box": true
   },
   {
    "id": "g_pro_60_5",
@@ -2349,10 +2349,10 @@
    "phase": "regular",
    "home": "FER",
    "away": "MNS",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 110,
+   "away_score": 105,
+   "has_box": true
   },
   {
    "id": "g_pro_60_6",
@@ -2361,10 +2361,10 @@
    "phase": "regular",
    "home": "COL",
    "away": "PET",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 106,
+   "away_score": 101,
+   "has_box": true
   },
   {
    "id": "g_pro_60_7",
@@ -2373,10 +2373,10 @@
    "phase": "regular",
    "home": "TIL",
    "away": "PLY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 97,
+   "away_score": 109,
+   "has_box": true
   },
   {
    "id": "g_pro_60_8",
@@ -2385,10 +2385,10 @@
    "phase": "regular",
    "home": "MNR",
    "away": "MTY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 94,
+   "away_score": 91,
+   "has_box": true
   },
   {
    "id": "g_pro_60_9",
@@ -2397,10 +2397,10 @@
    "phase": "regular",
    "home": "THP",
    "away": "LCH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 120,
+   "away_score": 124,
+   "has_box": true
   },
   {
    "id": "g_pro_63_0",
@@ -2409,10 +2409,10 @@
    "phase": "regular",
    "home": "STL",
    "away": "GOU",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 130,
+   "away_score": 112,
+   "has_box": true
   },
   {
    "id": "g_pro_63_1",
@@ -2421,10 +2421,10 @@
    "phase": "regular",
    "home": "CHE",
    "away": "CHD",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 104,
+   "away_score": 109,
+   "has_box": true
   },
   {
    "id": "g_pro_63_2",
@@ -2433,10 +2433,10 @@
    "phase": "regular",
    "home": "EDM",
    "away": "PAR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 114,
+   "away_score": 104,
+   "has_box": true
   },
   {
    "id": "g_pro_63_3",
@@ -2445,10 +2445,10 @@
    "phase": "regular",
    "home": "ASI",
    "away": "SON",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 109,
+   "away_score": 105,
+   "has_box": true
   },
   {
    "id": "g_pro_63_4",
@@ -2457,10 +2457,10 @@
    "phase": "regular",
    "home": "FER",
    "away": "GOR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 123,
+   "away_score": 135,
+   "has_box": true
   },
   {
    "id": "g_pro_63_5",
@@ -2469,10 +2469,10 @@
    "phase": "regular",
    "home": "ROQ",
    "away": "PET",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 98,
+   "away_score": 129,
+   "has_box": true
   },
   {
    "id": "g_pro_63_6",
@@ -2481,10 +2481,10 @@
    "phase": "regular",
    "home": "TIL",
    "away": "MNS",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 128,
+   "away_score": 121,
+   "has_box": true
   },
   {
    "id": "g_pro_63_7",
@@ -2493,10 +2493,10 @@
    "phase": "regular",
    "home": "COL",
    "away": "MTY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 122,
+   "away_score": 117,
+   "has_box": true
   },
   {
    "id": "g_pro_63_8",
@@ -2505,10 +2505,10 @@
    "phase": "regular",
    "home": "THP",
    "away": "PLY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 142,
+   "away_score": 110,
+   "has_box": true
   },
   {
    "id": "g_pro_63_9",
@@ -2517,10 +2517,10 @@
    "phase": "regular",
    "home": "MNR",
    "away": "LCH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 130,
+   "away_score": 126,
+   "has_box": true
   },
   {
    "id": "g_pro_66_0",
@@ -2529,10 +2529,10 @@
    "phase": "regular",
    "home": "GOU",
    "away": "CHD",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 115,
+   "away_score": 123,
+   "has_box": true
   },
   {
    "id": "g_pro_66_1",
@@ -2541,10 +2541,10 @@
    "phase": "regular",
    "home": "EDM",
    "away": "STL",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 125,
+   "away_score": 118,
+   "has_box": true
   },
   {
    "id": "g_pro_66_2",
@@ -2553,10 +2553,10 @@
    "phase": "regular",
    "home": "CHE",
    "away": "SON",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 109,
+   "away_score": 94,
+   "has_box": true
   },
   {
    "id": "g_pro_66_3",
@@ -2565,10 +2565,10 @@
    "phase": "regular",
    "home": "FER",
    "away": "PAR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 123,
+   "away_score": 115,
+   "has_box": true
   },
   {
    "id": "g_pro_66_4",
@@ -2577,10 +2577,10 @@
    "phase": "regular",
    "home": "ASI",
    "away": "PET",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 124,
+   "away_score": 102,
+   "has_box": true
   },
   {
    "id": "g_pro_66_5",
@@ -2589,10 +2589,10 @@
    "phase": "regular",
    "home": "TIL",
    "away": "GOR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 117,
+   "away_score": 110,
+   "has_box": true
   },
   {
    "id": "g_pro_66_6",
@@ -2601,10 +2601,10 @@
    "phase": "regular",
    "home": "ROQ",
    "away": "MTY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 140,
+   "away_score": 136,
+   "has_box": true
   },
   {
    "id": "g_pro_66_7",
@@ -2613,10 +2613,10 @@
    "phase": "regular",
    "home": "THP",
    "away": "MNS",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 142,
+   "away_score": 108,
+   "has_box": true
   },
   {
    "id": "g_pro_66_8",
@@ -2625,10 +2625,10 @@
    "phase": "regular",
    "home": "COL",
    "away": "LCH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 123,
+   "away_score": 120,
+   "has_box": true
   },
   {
    "id": "g_pro_66_9",
@@ -2637,10 +2637,10 @@
    "phase": "regular",
    "home": "MNR",
    "away": "PLY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 122,
+   "away_score": 114,
+   "has_box": true
   },
   {
    "id": "g_pro_69_0",
@@ -2649,10 +2649,10 @@
    "phase": "regular",
    "home": "EDM",
    "away": "GOU",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 120,
+   "away_score": 97,
+   "has_box": true
   },
   {
    "id": "g_pro_69_1",
@@ -2661,10 +2661,10 @@
    "phase": "regular",
    "home": "CHD",
    "away": "SON",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 119,
+   "away_score": 125,
+   "has_box": true
   },
   {
    "id": "g_pro_69_2",
@@ -2673,10 +2673,10 @@
    "phase": "regular",
    "home": "FER",
    "away": "STL",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 135,
+   "away_score": 92,
+   "has_box": true
   },
   {
    "id": "g_pro_69_3",
@@ -2685,10 +2685,10 @@
    "phase": "regular",
    "home": "CHE",
    "away": "PET",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 133,
+   "away_score": 128,
+   "has_box": true
   },
   {
    "id": "g_pro_69_4",
@@ -2697,10 +2697,10 @@
    "phase": "regular",
    "home": "TIL",
    "away": "PAR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 114,
+   "away_score": 125,
+   "has_box": true
   },
   {
    "id": "g_pro_69_5",
@@ -2709,10 +2709,10 @@
    "phase": "regular",
    "home": "ASI",
    "away": "MTY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 120,
+   "away_score": 112,
+   "has_box": true
   },
   {
    "id": "g_pro_69_6",
@@ -2721,10 +2721,10 @@
    "phase": "regular",
    "home": "THP",
    "away": "GOR",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 95,
+   "away_score": 110,
+   "has_box": true
   },
   {
    "id": "g_pro_69_7",
@@ -2733,10 +2733,10 @@
    "phase": "regular",
    "home": "ROQ",
    "away": "LCH",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 100,
+   "away_score": 113,
+   "has_box": true
   },
   {
    "id": "g_pro_69_8",
@@ -2745,10 +2745,10 @@
    "phase": "regular",
    "home": "MNR",
    "away": "MNS",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 106,
+   "away_score": 113,
+   "has_box": true
   },
   {
    "id": "g_pro_69_9",
@@ -2757,10 +2757,10 @@
    "phase": "regular",
    "home": "COL",
    "away": "PLY",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "has_box": false
+   "status": "final",
+   "home_score": 131,
+   "away_score": 94,
+   "has_box": true
   },
   {
    "id": "g_pro_72_0",

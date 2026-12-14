@@ -217,28 +217,22 @@
   "spot": "No. 10 in minutes",
   "gs": 0,
   "gp": 3,
-  "team_games": 8,
+  "team_games": 10,
   "mpg": 2.0,
   "minutes_rank": 10
  },
  "recent_games": [
   {
    "result": "L",
-   "opp": "JAC",
-   "day": 55,
+   "opp": "REN",
+   "day": 66,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "W",
-   "opp": "JER",
-   "day": 49,
-   "line": "2 pts, 0 reb, 0 ast"
-  },
-  {
-   "result": "W",
-   "opp": "FLE",
-   "day": 43,
-   "line": "0 pts, 2 reb, 0 ast"
+   "opp": "MEM",
+   "day": 60,
+   "line": "0 pts, 0 reb, 0 ast"
   }
  ]
 }

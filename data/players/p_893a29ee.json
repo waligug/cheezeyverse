@@ -205,9 +205,9 @@
   "tier_name": "Bench",
   "spot": "No. 7 in minutes",
   "gs": 0,
-  "gp": 8,
-  "team_games": 8,
-  "mpg": 10.0,
+  "gp": 10,
+  "team_games": 10,
+  "mpg": 9.8,
   "minutes_rank": 7
  },
  "recent_games": []
