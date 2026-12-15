@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-01-06",
+     "pos": "PG",
+     "name": "Jamal Graham",
+     "ppg": 24.0,
+     "rpg": 1.0,
+     "apg": 9.5,
+     "spg": 0.0,
+     "bpg": 0.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_38d7645c",
+     "team": "OPK"
+    },
+    {
+     "date": "2026-12-30",
+     "pos": "PF",
+     "name": "Lawrence Spencer",
+     "ppg": 22.0,
+     "rpg": 6.0,
+     "apg": 4.0,
+     "spg": 3.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_9c9bba58",
+     "team": "OKE"
+    },
+    {
      "date": "2026-12-23",
      "pos": "SG",
      "name": "Caleb Perkins",

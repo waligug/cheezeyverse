@@ -7,62 +7,62 @@
     {
      "name": "Chuma Okonkwo",
      "player_id": "p_b8ceb68e",
-     "value": 559,
+     "value": 690,
      "span": "2022-2026"
     },
     {
      "name": "Parker Cooper",
      "player_id": "p_bcb59a4d",
-     "value": 534,
+     "value": 687,
      "span": "2022-2026"
     },
     {
      "name": "Zachary Martin",
      "player_id": "p_b7c72442",
-     "value": 527,
+     "value": 637,
      "span": "2022-2026"
-    },
-    {
-     "name": "Cody Hudson",
-     "player_id": "p_0172d501",
-     "value": 456,
-     "span": "2019-2026"
-    },
-    {
-     "name": "Thon Akol",
-     "player_id": "p_a0e5bf8c",
-     "value": 450,
-     "span": "2013-2026"
-    },
-    {
-     "name": "Francisco Lopez",
-     "player_id": "p_373e4857",
-     "value": 443,
-     "span": "2021-2026"
     },
     {
      "name": "Arvydas Jankauskas",
      "player_id": "p_9d49ce1f",
-     "value": 434,
+     "value": 553,
      "span": "2013-2026"
     },
     {
-     "name": "Shai Leblanc",
-     "player_id": "p_491ec6a1",
-     "value": 427,
+     "name": "Nolan Jenkins",
+     "player_id": "p_45c0b1fe",
+     "value": 544,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Cody Hudson",
+     "player_id": "p_0172d501",
+     "value": 537,
      "span": "2019-2026"
     },
     {
-     "name": "Jerome Gibson",
-     "player_id": "p_f2f5b6d4",
-     "value": 426,
-     "span": "2019-2026"
+     "name": "Francisco Lopez",
+     "player_id": "p_373e4857",
+     "value": 534,
+     "span": "2021-2026"
     },
     {
      "name": "Matisse Brown",
      "player_id": "p_ac41797d",
-     "value": 419,
+     "value": 529,
      "span": "2023-2026"
+    },
+    {
+     "name": "Desmond Allen",
+     "player_id": "p_4327bdc8",
+     "value": 527,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Shai Leblanc",
+     "player_id": "p_491ec6a1",
+     "value": 527,
+     "span": "2019-2026"
     }
    ]
   },
@@ -73,62 +73,62 @@
     {
      "name": "Antoine Mack",
      "player_id": "p_1cc51c45",
-     "value": 256,
+     "value": 341,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Kosuke Watanabe",
+     "player_id": "p_ffeb32dd",
+     "value": 288,
      "span": "2022-2026"
     },
     {
      "name": "Ethan Wilson",
      "player_id": "p_83e147e9",
-     "value": 224,
+     "value": 286,
      "span": "2020-2026"
     },
     {
      "name": "Drew Ford",
      "player_id": "p_ceac9371",
-     "value": 217,
+     "value": 269,
      "span": "2021-2026"
-    },
-    {
-     "name": "Kosuke Watanabe",
-     "player_id": "p_ffeb32dd",
-     "value": 217,
-     "span": "2022-2026"
     },
     {
      "name": "Ryan Graves",
      "player_id": "p_7425f827",
-     "value": 213,
+     "value": 266,
      "span": "2026-2026"
-    },
-    {
-     "name": "Trey Jordan",
-     "player_id": "p_08768d4d",
-     "value": 205,
-     "span": "2015-2026"
     },
     {
      "name": "Matisse Brown",
      "player_id": "p_ac41797d",
-     "value": 203,
+     "value": 257,
      "span": "2023-2026"
     },
     {
      "name": "Ben Turner",
      "player_id": "p_3f252550",
-     "value": 196,
+     "value": 252,
      "span": "2020-2026"
     },
     {
-     "name": "Jarrett Woods",
-     "player_id": "p_350e8d9b",
-     "value": 194,
+     "name": "Kameron Reynolds",
+     "player_id": "p_c0f5776f",
+     "value": 247,
      "span": "2021-2026"
     },
     {
-     "name": "Nolan Jenkins",
-     "player_id": "p_45c0b1fe",
-     "value": 194,
-     "span": "2021-2026"
+     "name": "Trey Jordan",
+     "player_id": "p_08768d4d",
+     "value": 247,
+     "span": "2015-2026"
+    },
+    {
+     "name": "Tyrese Reynolds",
+     "player_id": "p_e18b15c7",
+     "value": 245,
+     "span": "2024-2026"
     }
    ]
   },
@@ -139,62 +139,62 @@
     {
      "name": "Jerome Gibson",
      "player_id": "p_f2f5b6d4",
-     "value": 224,
+     "value": 274,
+     "span": "2019-2026"
+    },
+    {
+     "name": "Cody Hudson",
+     "player_id": "p_0172d501",
+     "value": 269,
      "span": "2019-2026"
     },
     {
      "name": "Ryan Payne",
      "player_id": "p_3313bfc7",
-     "value": 218,
+     "value": 266,
      "span": "2018-2026"
-    },
-    {
-     "name": "Cody Hudson",
-     "player_id": "p_0172d501",
-     "value": 217,
-     "span": "2019-2026"
     },
     {
      "name": "Jayden Kennedy",
      "player_id": "p_585d6a09",
-     "value": 205,
+     "value": 262,
      "span": "2022-2026"
-    },
-    {
-     "name": "Cedric Jackson",
-     "player_id": "p_8b449823",
-     "value": 196,
-     "span": "2019-2026"
-    },
-    {
-     "name": "Donatas Butkus",
-     "player_id": "p_65715a1f",
-     "value": 192,
-     "span": "2016-2026"
     },
     {
      "name": "Desmond Allen",
      "player_id": "p_4327bdc8",
-     "value": 190,
+     "value": 242,
      "span": "2021-2026"
+    },
+    {
+     "name": "Cedric Jackson",
+     "player_id": "p_8b449823",
+     "value": 238,
+     "span": "2019-2026"
     },
     {
      "name": "Anderson Nascimento",
      "player_id": "p_23f7c475",
-     "value": 188,
+     "value": 233,
      "span": "2020-2026"
     },
     {
-     "name": "Zachary Bell",
-     "player_id": "p_26653f8c",
-     "value": 173,
-     "span": "2023-2026"
+     "name": "Donatas Butkus",
+     "player_id": "p_65715a1f",
+     "value": 233,
+     "span": "2016-2026"
     },
     {
      "name": "Francisco Lopez",
      "player_id": "p_373e4857",
-     "value": 171,
+     "value": 216,
      "span": "2021-2026"
+    },
+    {
+     "name": "Zachary Bell",
+     "player_id": "p_26653f8c",
+     "value": 216,
+     "span": "2023-2026"
     }
    ]
   },
@@ -205,62 +205,62 @@
     {
      "name": "Parker Cooper",
      "player_id": "p_bcb59a4d",
-     "value": 40,
+     "value": 48,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Chuma Okonkwo",
+     "player_id": "p_b8ceb68e",
+     "value": 41,
      "span": "2022-2026"
     },
     {
      "name": "Omari Graham",
      "player_id": "p_c9438792",
-     "value": 36,
+     "value": 38,
      "span": "2020-2026"
     },
     {
-     "name": "Chuma Okonkwo",
-     "player_id": "p_b8ceb68e",
-     "value": 32,
-     "span": "2022-2026"
+     "name": "Arvydas Jankauskas",
+     "player_id": "p_9d49ce1f",
+     "value": 36,
+     "span": "2013-2026"
     },
     {
-     "name": "Matisse Brown",
-     "player_id": "p_ac41797d",
-     "value": 32,
-     "span": "2023-2026"
+     "name": "Cody Hudson",
+     "player_id": "p_0172d501",
+     "value": 36,
+     "span": "2019-2026"
     },
     {
-     "name": "Anderson Nascimento",
-     "player_id": "p_23f7c475",
-     "value": 30,
+     "name": "Ethan Wilson",
+     "player_id": "p_83e147e9",
+     "value": 36,
      "span": "2020-2026"
     },
     {
      "name": "Francisco Lopez",
      "player_id": "p_373e4857",
-     "value": 30,
+     "value": 36,
      "span": "2021-2026"
     },
     {
      "name": "Kameron Reynolds",
      "player_id": "p_c0f5776f",
-     "value": 30,
+     "value": 36,
      "span": "2021-2026"
     },
     {
-     "name": "Zachary Martin",
-     "player_id": "p_b7c72442",
-     "value": 30,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Keon Baker",
-     "player_id": "p_332e4c3a",
-     "value": 28,
+     "name": "Matisse Brown",
+     "player_id": "p_ac41797d",
+     "value": 36,
      "span": "2023-2026"
     },
     {
-     "name": "Ryan Payne",
-     "player_id": "p_3313bfc7",
-     "value": 28,
-     "span": "2018-2026"
+     "name": "Trey Barnes",
+     "player_id": "p_415ff627",
+     "value": 36,
+     "span": "2022-2026"
     }
    ]
   },
@@ -271,62 +271,62 @@
     {
      "name": "Antoine Mack",
      "player_id": "p_1cc51c45",
-     "value": 70,
+     "value": 91,
      "span": "2022-2026"
     },
     {
      "name": "Kosuke Watanabe",
      "player_id": "p_ffeb32dd",
-     "value": 61,
+     "value": 74,
      "span": "2022-2026"
     },
     {
      "name": "Jeremy Kowalczyk",
      "player_id": "p_03b516d5",
-     "value": 44,
-     "span": "2018-2026"
-    },
-    {
-     "name": "Trey Barnes",
-     "player_id": "p_415ff627",
-     "value": 44,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Jonas Paulauskas",
-     "player_id": "p_267db6fa",
-     "value": 42,
+     "value": 55,
      "span": "2018-2026"
     },
     {
      "name": "Matisse Brown",
      "player_id": "p_ac41797d",
-     "value": 42,
+     "value": 53,
      "span": "2023-2026"
     },
     {
-     "name": "Bismack Mulamba",
-     "player_id": "p_da78c1e5",
-     "value": 40,
-     "span": "2021-2026"
-    },
-    {
-     "name": "Jarrett Woods",
-     "player_id": "p_350e8d9b",
-     "value": 40,
-     "span": "2021-2026"
-    },
-    {
-     "name": "Colby Hudson",
-     "player_id": null,
-     "value": 36,
-     "span": "2019-2026"
+     "name": "Trey Barnes",
+     "player_id": "p_415ff627",
+     "value": 53,
+     "span": "2022-2026"
     },
     {
      "name": "Donovan Henderson",
      "player_id": "p_3f2f3bdd",
-     "value": 36,
+     "value": 48,
      "span": "2025-2026"
+    },
+    {
+     "name": "Jarrett Woods",
+     "player_id": "p_350e8d9b",
+     "value": 48,
+     "span": "2021-2026"
+    },
+    {
+     "name": "Jonas Paulauskas",
+     "player_id": "p_267db6fa",
+     "value": 48,
+     "span": "2018-2026"
+    },
+    {
+     "name": "Parker Cooper",
+     "player_id": "p_bcb59a4d",
+     "value": 48,
+     "span": "2022-2026"
+    },
+    {
+     "name": "Colby Hudson",
+     "player_id": null,
+     "value": 46,
+     "span": "2019-2026"
     }
    ]
   }
@@ -358,9 +358,9 @@
   },
   {
    "label": "Threes in a game",
-   "value": 11,
-   "name": "Arvydas Jankauskas",
-   "player_id": null,
+   "value": 13,
+   "name": "Bojan Radovic",
+   "player_id": "p_12e3ddef",
    "season": 2026,
    "league": "pro"
   },
@@ -390,9 +390,9 @@
   },
   {
    "label": "Rebounds per game in a season",
-   "value": 13.8,
-   "name": "Ben Turner",
-   "player_id": "p_3f252550",
+   "value": 14.2,
+   "name": "Antoine Mack",
+   "player_id": "p_1cc51c45",
    "season": 2026,
    "league": "pro"
   },

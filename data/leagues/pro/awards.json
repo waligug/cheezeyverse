@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-01-06",
+     "pos": "PF",
+     "name": "Parker Cooper",
+     "ppg": 32.0,
+     "rpg": 10.7,
+     "apg": 6.0,
+     "spg": 1.7,
+     "bpg": 3.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_bcb59a4d",
+     "team": "SON"
+    },
+    {
+     "date": "2026-12-30",
+     "pos": "PG",
+     "name": "Jayden Kennedy",
+     "ppg": 34.5,
+     "rpg": 4.0,
+     "apg": 9.5,
+     "spg": 0.5,
+     "bpg": 0.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_585d6a09",
+     "team": "MNR"
+    },
+    {
      "date": "2026-12-23",
      "pos": "SF",
      "name": "Zachary Martin",

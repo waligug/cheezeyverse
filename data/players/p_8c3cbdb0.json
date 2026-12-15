@@ -57,7 +57,7 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 43,
+  "InsideScoring": 44,
   "JumpShot": 35,
   "FtShot": 39,
   "3pShot": 30,
@@ -70,7 +70,7 @@
   "Blocking": 36,
   "OReb": 38,
   "DReb": 43,
-  "Jumping": 40,
+  "Jumping": 41,
   "Strength": 45,
   "Stamina": 37
  },
@@ -99,43 +99,43 @@
   "season": 2026,
   "level": "prep",
   "team": "DAL",
-  "gp": 10,
+  "gp": 13,
   "gs": 0,
-  "mpg": 8.0,
+  "mpg": 7.9,
   "pts": 2.3,
-  "reb": 1.4,
-  "oreb": 0.4,
+  "reb": 1.5,
+  "oreb": 0.5,
   "dreb": 1.0,
-  "ast": 0.3,
-  "stl": 0.0,
+  "ast": 0.2,
+  "stl": 0.1,
   "blk": 0.1,
-  "tov": 0.6,
+  "tov": 0.7,
   "pf": 0.7,
   "fgm": 1.0,
-  "fga": 1.8,
-  "fg_pct": 0.556,
+  "fga": 1.7,
+  "fg_pct": 0.591,
   "tpm": 0.1,
   "tpa": 0.1,
   "tp_pct": 1.0,
   "ftm": 0.2,
-  "fta": 0.3,
-  "ft_pct": 0.667,
-  "ts": 0.595
+  "fta": 0.5,
+  "ft_pct": 0.5,
+  "ts": 0.609
  },
  "career": {
-  "gp": 10,
+  "gp": 13,
   "gs": 0,
-  "pts_total": 23,
-  "reb_total": 14,
+  "pts_total": 30,
+  "reb_total": 20,
   "ast_total": 3,
-  "stl_total": 0,
+  "stl_total": 1,
   "blk_total": 1,
   "pts": 2.3,
-  "reb": 1.4,
-  "ast": 0.3,
-  "fg_pct": 0.556,
+  "reb": 1.5,
+  "ast": 0.2,
+  "fg_pct": 0.591,
   "tp_pct": 1.0,
-  "ft_pct": 0.667,
+  "ft_pct": 0.5,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -143,28 +143,28 @@
    "season": 2026,
    "level": "prep",
    "team": "DAL",
-   "gp": 10,
+   "gp": 13,
    "gs": 0,
-   "mpg": 8.0,
+   "mpg": 7.9,
    "pts": 2.3,
-   "reb": 1.4,
-   "oreb": 0.4,
+   "reb": 1.5,
+   "oreb": 0.5,
    "dreb": 1.0,
-   "ast": 0.3,
-   "stl": 0.0,
+   "ast": 0.2,
+   "stl": 0.1,
    "blk": 0.1,
-   "tov": 0.6,
+   "tov": 0.7,
    "pf": 0.7,
    "fgm": 1.0,
-   "fga": 1.8,
-   "fg_pct": 0.556,
+   "fga": 1.7,
+   "fg_pct": 0.591,
    "tpm": 0.1,
    "tpa": 0.1,
    "tp_pct": 1.0,
    "ftm": 0.2,
-   "fta": 0.3,
-   "ft_pct": 0.667,
-   "ts": 0.595
+   "fta": 0.5,
+   "ft_pct": 0.5,
+   "ts": 0.609
   }
  ],
  "awards": [],
@@ -197,7 +197,10 @@
    ["g_prep_49_3", 49, "2026-12-02", "r", "QUA", 1, 41, 62, 10, 2, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 160, 53, 8, 6],
    ["g_prep_55_4", 55, "2026-12-08", "r", "MTL", 1, 54, 58, 7, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 160, 55, 1, 11],
    ["g_prep_60_5", 60, "2026-12-13", "r", "PIE", 1, 56, 59, 6, 0, 4, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 161, 53, 13, 8],
-   ["g_prep_66_6", 66, "2026-12-19", "r", "FLE", 1, 60, 57, 6, 2, 2, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 160, 52, 4, 10]
+   ["g_prep_66_6", 66, "2026-12-19", "r", "FLE", 1, 60, 57, 6, 2, 2, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 160, 52, 4, 10],
+   ["g_prep_72_7", 72, "2026-12-25", "r", "JER", 1, 64, 73, 5, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 161, 60, 12, 7],
+   ["g_prep_78_7", 78, "2026-12-31", "r", "JAC", 1, 39, 53, 7, 3, 3, 2, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 2, 160, 55, 13, 12],
+   ["g_prep_83_6", 83, "2027-01-05", "r", "MEM", 1, 75, 78, 11, 4, 3, 0, 0, 0, 0, 1, 1, 2, 3, 0, 0, 0, 1, 160, 50, 24, 10]
   ]
  },
  "game_highs": {
@@ -235,6 +238,13 @@
    "level": "prep",
    "g": "g_prep_37_1",
    "opp": "LIT"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_72_7",
+   "opp": "JER"
   }
  },
  "depth": {
@@ -244,23 +254,29 @@
   "tier_name": "Bench",
   "spot": "No. 8 in minutes",
   "gs": 0,
-  "gp": 10,
-  "team_games": 10,
-  "mpg": 8.0,
+  "gp": 13,
+  "team_games": 13,
+  "mpg": 7.9,
   "minutes_rank": 8
  },
  "recent_games": [
   {
-   "result": "W",
-   "opp": "FLE",
-   "day": 66,
-   "line": "2 pts, 2 reb, 0 ast"
+   "result": "L",
+   "opp": "MEM",
+   "day": 83,
+   "line": "4 pts, 3 reb, 0 ast"
   },
   {
    "result": "L",
-   "opp": "PIE",
-   "day": 60,
-   "line": "0 pts, 4 reb, 1 ast"
+   "opp": "JAC",
+   "day": 78,
+   "line": "3 pts, 3 reb, 0 ast"
+  },
+  {
+   "result": "L",
+   "opp": "JER",
+   "day": 72,
+   "line": "0 pts, 0 reb, 0 ast"
   }
  ]
 }
