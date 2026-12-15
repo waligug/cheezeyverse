@@ -1,9 +1,10 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=09d1ba01fd';
+import { initShell } from './lib/shell.js?v=1c847fcb15';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
-import { createTable } from './lib/table.js?v=3dd900454b';
-import { leadersBoard } from './stats/leaders.js?v=3b17cdfd1b';
+import { createTable } from './lib/table.js?v=982039669b';
+import { leadersBoard } from './stats/leaders.js?v=481cecc691';
+import { friendsOnly, mountFriendToggle, overallTag, withOverallRank } from './lib/friend-filter.js?v=0df6534881';
 import { LEVELS, oneDecimal, pct, playerLink, rankMark, teamAbbr, teamCell, teamLink, teamName } from './lib/format.js?v=33de6c4aba';
 
 const app = document.getElementById('app');
@@ -50,20 +51,31 @@ function scheduleView(host, schedule, league, teams) {
 }
 
 function leadersView(host, leaders, teams, friends) {
-  mount(host, html`<div class="grid two">${leaders.categories.map((cat) => html`
-    <section class="panel flush"><div class="panel-title"><h3>${cat.label}</h3><span class="muted">Per game</span></div>
-    <div data-cat="${cat.key}"></div></section>`)}</div>`);
-  for (const cat of leaders.categories) {
-    createTable(host.querySelector('[data-cat="' + cat.key + '"]'), {
-      caption: cat.label, rows: cat.rows.map((r, i) => ({ ...r, rank: i + 1 })), sortKey: null,
-      rowClass: (r) => (friends.has(r.player_id) ? 'mine' : ''),
-      columns: [
-        { key: 'name', label: 'Player', render: (r) => html`${rankMark(r.rank)}${playerLink(r.player_id, r.name, friends.has(r.player_id))}` },
-        { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
-        { key: 'value', label: ({ pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'STL', blk: 'BLK', tpm: '3PM', fg_pct: 'FG%' })[cat.key] || cat.key.toUpperCase(), render: (r) => oneDecimal(r.value), strong: true },
-      ],
-    });
-  }
+  mount(host, html`<div class="ff-bar" id="lv-ff"></div><div id="lv-boards"></div>`);
+  const boards = host.querySelector('#lv-boards');
+  const isFriend = (r) => friends.has(r.player_id);
+  const draw = (only) => {
+    const cats = leaders.categories.map((cat) => ({ ...cat, rows: only ? withOverallRank(cat.rows, isFriend) : cat.rows }));
+    if (only && !cats.some((c) => c.rows.length)) return mount(boards, html`<div class="panel empty">None of your friends crack these top lists yet.</div>`);
+    mount(boards, html`<div class="grid two">${cats.map((cat) => html`
+      <section class="panel flush"><div class="panel-title"><h3>${cat.label}</h3><span class="muted">${cat.key.endsWith('_pct') ? 'Percent' : 'Per game'}</span></div>
+      <div data-cat="${cat.key}">${cat.rows.length ? '' : html`<p class="ff-empty pad">No friends on this list yet.</p>`}</div></section>`)}</div>`);
+    for (const cat of cats) if (cat.rows.length) leaderTable(boards.querySelector('[data-cat="' + cat.key + '"]'), cat, teams, only, isFriend);
+  };
+  mountFriendToggle(host.querySelector('#lv-ff'), draw);
+  draw(friendsOnly());
+}
+
+function leaderTable(slot, cat, teams, only, isFriend) {
+  createTable(slot, {
+    caption: cat.label, rows: cat.rows.map((r, i) => ({ ...r, rank: i + 1 })), sortKey: null,
+    rowClass: (r) => (isFriend(r) ? 'mine' : ''),
+    columns: [
+      { key: 'name', label: 'Player', render: (r) => html`${rankMark(r.rank)}${playerLink(r.player_id, r.name, !only && isFriend(r))}${only ? overallTag(r.overall) : ''}` },
+      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
+      { key: 'value', label: ({ pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'STL', blk: 'BLK', tpm: '3PM', fg_pct: 'FG%', ft_pct: 'FT%', tp_pct: '3P%' })[cat.key] || cat.key.toUpperCase(), render: (r) => (cat.key.endsWith('_pct') ? pct(r.value) : oneDecimal(r.value)), strong: true },
+    ],
+  });
 }
 
 function boxTable(host, rows, label) {
@@ -118,7 +130,7 @@ runPage(app, async () => {
   const league = keys.includes(param('league')) ? param('league') : keys[0];
   if (param('game')) return boxView(param('game'), league, teams);
 
-  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}.</p></div>
+  mount(app, html`<div class="page-head"><h1>Leagues</h1><p>Season ${universe.season}, day ${universe.day}. <a href="stats.html">Full stat index</a></p></div>
     <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div><div id="view" role="tabpanel" aria-live="polite"></div>`);
   const view = document.getElementById('view');
   let current = { league, tab: ['standings', 'schedule', 'leaders'].includes(param('tab')) ? param('tab') : 'standings' };

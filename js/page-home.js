@@ -1,10 +1,11 @@
 import { getJson, hasUniverse, loadUniverse } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell, openSearch } from './lib/shell.js?v=09d1ba01fd';
+import { initShell, openSearch } from './lib/shell.js?v=1c847fcb15';
 import { startCountdown } from './lib/countdown.js?v=003059c6aa';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
 import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark, teamLink } from './lib/format.js?v=33de6c4aba';
 import { mountAvatar } from './lib/avatar-slot.js?v=8857675254';
+import { featuredRecord, valueText } from './stats/records.js?v=5712d20be7';
 
 const app = document.getElementById('app');
 initShell('index.html');
@@ -13,7 +14,7 @@ const ARROW = raw('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path
 
 async function mine() {
   try {
-    const [{ loadMine }, { todoList }, { iconUrl }] = await Promise.all([import('./me/mine.js?v=5574712bad'), import('./me/todo.js?v=01048344b0'), import('./me/ui.js?v=95d373b988')]);
+    const [{ loadMine }, { todoList }, { iconUrl }] = await Promise.all([import('./me/mine.js?v=03b0937cae'), import('./me/todo.js?v=b82c2eabe7'), import('./me/ui.js?v=95d373b988')]);
     const got = await loadMine();
     return got && { ...got, todos: todoList(got.me, got.index), iconUrl };
   } catch (error) {
@@ -24,7 +25,7 @@ async function mine() {
 
 async function signedIn() {
   try {
-    const { initAuth } = await import('./lib/auth.js?v=a1eaae4bca');
+    const { initAuth } = await import('./lib/auth.js?v=2bb8ba327c');
     return Boolean((await initAuth()).session);
   } catch {
     return false;
@@ -105,7 +106,7 @@ function joinCard() {
   </section>`;
 }
 
-function youCard(got, index, teams) {
+function youCard(got, index, teams, home) {
   const p = got.me.player;
   const want = (p.first_name + ' ' + p.last_name).toLowerCase();
   const pub = index.players.find((x) => x.id === p.public_id) || index.players.find((x) => x.name.toLowerCase() === want);
@@ -117,7 +118,7 @@ function youCard(got, index, teams) {
         <div class="stat-line">${levelBadge(p.level)} ${team ? team.city + ' ' + team.nickname : 'No team yet'}</div></div>
       <div class="you-points"><b class="num">${p.points ?? 0}</b><span class="caption">points</span></div>
     </div>
-    <div class="you-last"><span class="caption">Last sim</span><span class="num">${pub?.line || 'No games yet. Your first line shows up after the sim.'}</span></div>
+    <div class="you-last"><span class="caption">Last sim</span><span class="num">${home?.friends?.find((f) => f.player_id === pub?.id)?.line || pub?.line || 'No games yet. Your first line shows up after the sim.'}</span></div>
     ${got.todos.length ? html`<p class="caption you-sub">Before the next sim</p><ul class="todo">${got.todos.map((t) => html`<li><a href="me.html${t.href}">
       <img src="${got.iconUrl(t.icon)}" alt="" width="20" height="20"><span>${t.label}</span></a></li>`)}</ul>`
       : html`<p class="you-done">You're all set for the next sim.</p>`}
@@ -145,7 +146,7 @@ function friendsCard(home, teams, byId) {
     ${home.friends.length ? html`<ul class="h-list">${home.friends.map((e) => html`<li><a class="h-prow" href="player.html?id=${encodeURIComponent(e.player_id)}">
       <span data-avatar="${e.player_id}"></span>
       <span class="grow"><b class="name">${e.name}</b><span class="stat-line">${levelBadge(e.league)} ${nick(teams, e.team)}${byId[e.player_id]?.pos ? ' · ' + byId[e.player_id].pos : ''}</span></span>
-      <span class="h-line"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span>${ARROW}</a></li>`)}</ul>`
+      ${e.dnp ? html`<span class="h-line h-dnp" title="Did not play"><b>DNP</b><small class="sr-only">Did not play</small></span>` : html`<span class="h-line"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span>`}${ARROW}</a></li>`)}</ul>`
       : html`<p class="empty">No friend games yet. Go make some friends. In the game.</p>`}
   </section>`;
 }
@@ -186,10 +187,10 @@ function news(home) {
   </section>`;
 }
 
-function teasers(draft, records) {
+function teasers(draft, records, players) {
   const board = draft?.big_board?.slice(0, 3) || [];
   const hof = [...(records?.hall_of_fame || [])].sort((a, b) => b.class - a.class)[0];
-  const rec = records?.season_records?.[0];
+  const rec = featuredRecord(records, players);
   return html`<div class="h-teasers">
     ${board.length ? html`<a class="h-tease h-draft rise" ${rise(9)} href="draft.html">
       <p class="caption">Draft ${draft.season} big board</p><h3>Scouts are drooling over</h3>
@@ -200,8 +201,8 @@ function teasers(draft, records) {
       ${hof.blurb ? html`<p class="h-quote">${hof.blurb}</p>` : ''}
       ${hof.honors?.length ? html`<ul class="h-honors">${hof.honors.slice(0, 3).map((x) => html`<li>${honor(x)}</li>`)}</ul>` : ''}
       <span class="h-go">Visit the wall ${ARROW}</span></a>` : ''}
-    ${rec ? html`<a class="h-tease h-rec rise" ${rise(11)} href="records.html?tab=season">
-      <p class="caption">${rec.label}</p><p class="h-rec-val num">${rec.value}</p><p class="h-rec-who">${rec.name}, ${rec.season}</p>
+    ${rec ? html`<a class="h-tease h-rec rise" ${rise(11)} href="records.html?league=${rec.league}${rec.part === 'career' ? '' : '&tab=' + rec.part}">
+      <p class="caption">${LEVELS[rec.league] || rec.league} record: ${rec.label.toLowerCase()}</p><p class="h-rec-val num">${valueText(rec.row.value, rec.part)}</p><p class="h-rec-who">${rec.row.name}${rec.row.season ? ', ' + rec.row.season : ''}</p>
       <span class="h-go">All records ${ARROW}</span></a>` : ''}
   </div>`;
 }
@@ -245,13 +246,13 @@ runPage(app, async () => {
   mount(app, html`
     <div class="h-top">
       ${hero(universe, home, games)}
-      ${got ? youCard(got, index, teams) : joinCard()}
+      ${got ? youCard(got, index, teams, home) : joinCard()}
     </div>
     ${scores(games, teams, home.day)}
     <div class="h-mid">${friendsCard(home, teams, byId)}${performers(home, teams)}</div>
     <div class="h-row h-row-lg" id="standings"><h2 class="h-h">Standings</h2><div id="league-pick"></div></div>
     <div class="h-leagues" id="league-grid">${universe.leagues.map((l, i) => leagueCard(l, standings[i], leaders[i], teams, friendTeams, i))}</div>
-    <div class="h-bottom">${news(home)}${teasers(draft, records)}</div>
+    <div class="h-bottom">${news(home)}${teasers(draft, records, index.players)}</div>
   `);
 
   startCountdown(document.getElementById('clock'), universe.next_sim_at);

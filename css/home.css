@@ -92,6 +92,7 @@
 .h-line, .h-big { flex: none; display: grid; justify-items: end; line-height: 1; }
 .h-line b, .h-big b { font-family: var(--display); font-size: 1.45rem; }
 .h-line small, .h-big small { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.h-line.h-dnp b { font-size: 1rem; letter-spacing: .04em; color: var(--ink-3); }
 .h-perf-grid { display: grid; gap: 6px; }
 .h-pcard { position: relative; margin: 0; padding: 8px 12px 8px 10px; background: linear-gradient(180deg, #fff, #f1f8fe); border-color: var(--pane-edge); }
 .h-pcard .grow { flex: 1 1 0; }

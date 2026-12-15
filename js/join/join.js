@@ -1,17 +1,17 @@
-import { loadGameData } from './data.js?v=662bc2f0fb';
+import { loadGameData } from './data.js?v=e98c5fcd4e';
 import { DEFAULT_AVATAR, randomAvatar, normalizeAvatar } from './avatar.js?v=761ba1e1e9';
-import { mountCreator } from './creator-ui.js?v=76480315dd';
+import { mountCreator } from './creator-ui.js?v=5ccbd700a0';
 import { mountInterview } from './interview-ui.js?v=e7c5ac0152';
-import { renderReveal } from './reveal-ui.js?v=b6bc5285fd';
-import { buildPlayer, buildPayload } from './build.js?v=b0dbe701a1';
-import { submitPlayer } from './submit.js?v=d0d8acf323';
+import { renderReveal } from './reveal-ui.js?v=99f385f3bd';
+import { buildPlayer, buildPayload } from './build.js?v=301f44015d';
+import { submitPlayer } from './submit.js?v=e42616dc3d';
 
 const DRAFT = 'cv_join_draft';
 const root = document.getElementById('join');
 const $ = (sel) => root.querySelector(sel);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-import('../lib/shell.js?v=09d1ba01fd').then((m) => m.initShell?.('join.html')).catch(() => {});
+import('../lib/shell.js?v=1c847fcb15').then((m) => m.initShell?.('join.html')).catch(() => {});
 
 function freshState() {
   return {
@@ -117,6 +117,7 @@ async function boot() {
     onDone: enterInterview,
   });
   root.classList.add('ready');
+  import('./cap.js?v=bb0f49ad37').then((m) => m.showPlayerCap(root)).catch(() => {});
   if (state.step !== 'create' && state.profile.first_name && state.profile.last_name) enterInterview();
   else showStep('create');
 }

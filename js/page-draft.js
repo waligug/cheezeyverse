@@ -1,8 +1,8 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=852d1f1cae';
 import { html, mount, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=09d1ba01fd';
+import { initShell } from './lib/shell.js?v=1c847fcb15';
 import { renderTabs } from './lib/tabs.js?v=4242da7da3';
-import { createTable } from './lib/table.js?v=3dd900454b';
+import { createTable } from './lib/table.js?v=982039669b';
 import { height, oneDecimal, rankMark, ratingLabel, teamHref, teamLink } from './lib/format.js?v=33de6c4aba';
 import { mountSprite } from './lib/avatar-slot.js?v=8857675254';
 import { meter } from './charts/mini.js?v=cc09425040';

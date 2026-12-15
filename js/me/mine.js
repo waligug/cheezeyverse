@@ -1,9 +1,9 @@
-import { initAuth } from '../lib/auth.js?v=a1eaae4bca';
-import { rpc } from '../lib/supabase.js?v=ecf5a7fe9a';
+import { initAuth } from '../lib/auth.js?v=2bb8ba327c';
+import { loadMe } from '../lib/players.js?v=29006ffbd2';
 import { loadUniverse } from '../lib/data.js?v=852d1f1cae';
-import { loadContentFile, loadGameFile } from '../join/data.js?v=662bc2f0fb';
-import { indexTree } from './rules.js?v=3fe336d4b4';
-import { createDemo } from './demo.js?v=067b79b15f';
+import { loadContentFile, loadGameFile } from '../join/data.js?v=e98c5fcd4e';
+import { indexTree } from './rules.js?v=a92b5e133b';
+import { createDemo } from './demo.js?v=24563bac4b';
 
 export async function loadMine() {
   const auth = await initAuth();
@@ -20,6 +20,6 @@ export async function loadMine() {
     return { me, index: indexTree(tree), mode: 'demo' };
   }
   if (!auth.session) return null;
-  const [me, tree] = await Promise.all([rpc('cv2_me'), loadGameFile('tree')]);
+  const [me, tree] = await Promise.all([loadMe(), loadGameFile('tree')]);
   return me?.player ? { me, index: indexTree(tree), mode: 'live' } : null;
 }

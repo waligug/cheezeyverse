@@ -18,6 +18,22 @@ function niceRange(values, floorZero) {
   return [floorZero ? 0 : Math.max(0, lo - pad), hi + pad];
 }
 
+export function axisTicks(lo, hi, format) {
+  const base = 10 ** Math.floor(Math.log10((hi - lo) / 3 || 1));
+  for (const m of [1, 2, 2.5, 5, 10, 20, 25, 50, 100]) {
+    const step = base * m;
+    if (step < (hi - lo) / 4) continue;
+    const ticks = [];
+    const first = Math.ceil(lo / step - 1e-9);
+    for (let k = first; k * step <= hi + 1e-9; k++) {
+      const v = Number((k * step).toPrecision(12)) + 0;
+      ticks.push({ v, text: String(format(v, true)) });
+    }
+    if (ticks.length && new Set(ticks.map((t) => t.text)).size === ticks.length) return ticks;
+  }
+  return [{ v: lo, text: String(format(lo, true)) }];
+}
+
 function runs(points) {
   const out = [];
   points.forEach((p, i) => {
@@ -54,11 +70,10 @@ export function lineChart(root, { points, format = (v) => v, selected = points.l
       const t = el('text', { x: left + 8, y: 13, class: 'lc-band-label' }, svg);
       t.textContent = LEVEL_NAME[r.level] || r.level;
     }
-    for (let k = 0; k <= 2; k++) {
-      const v = lo + ((hi - lo) * k) / 2;
+    for (const { v, text } of axisTicks(lo, hi, format)) {
       el('line', { x1: pad.l, x2: width - pad.r + 4, y1: y(v), y2: y(v), class: 'lc-grid' }, svg);
       const t = el('text', { x: width - 4, y: y(v) + 4, class: 'lc-axis', 'text-anchor': 'end' }, svg);
-      t.textContent = format(v, true);
+      t.textContent = text;
     }
     const list = runs(points);
     list.forEach((r, ri) => {
@@ -75,7 +90,7 @@ export function lineChart(root, { points, format = (v) => v, selected = points.l
     });
     points.forEach((p, i) => {
       const t = el('text', { x: x(i), y: height - 8, class: 'lc-x' + (i === current ? ' on' : ''), 'text-anchor': 'middle' }, svg);
-      t.textContent = p.label;
+      t.textContent = p.tick ?? p.label;
       if (p.mark) {
         const star = el('g', { class: 'lc-star', transform: `translate(${x(i)},${y(p.value) - 15})` }, svg);
         el('path', { d: 'M0,-5 L1.5,-1.5 L5,-1.5 L2.2,.8 L3.2,4.5 L0,2.3 L-3.2,4.5 L-2.2,.8 L-5,-1.5 L-1.5,-1.5 Z' }, star);

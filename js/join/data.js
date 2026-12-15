@@ -1,4 +1,4 @@
-import { withLines } from './build.js?v=b0dbe701a1';
+import { withLines } from './build.js?v=301f44015d';
 const GAME = [
   new URL('../../data/game/', import.meta.url),
   new URL('../../../game/', import.meta.url),

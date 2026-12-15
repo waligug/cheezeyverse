@@ -4,7 +4,7 @@ import { startCountdown } from '../lib/countdown.js?v=003059c6aa';
 import { renderAvatar } from '../join/avatar.js?v=761ba1e1e9';
 import { colbyPix } from '../join/colby.js?v=a7a9e50ed3';
 import { toCanvas } from '../join/pixel.js?v=676662ff72';
-import { todoList } from './todo.js?v=01048344b0';
+import { todoList } from './todo.js?v=b82c2eabe7';
 import { iconUrl } from './ui.js?v=95d373b988';
 import { scoutCard, scoutTake } from './scout.js?v=23122a93db';
 import { previousRatings } from './ratings-ui.js?v=f8ad0e92dc';
@@ -25,6 +25,22 @@ function colbyLine(ctx) {
   const usable = lines.filter((l) => [...l.matchAll(/\{(\w+)\}/g)].every((m) => fill[m[1]]));
   const line = usable[Math.floor(Math.random() * usable.length)] || 'Go get some points.';
   return line.replace(/\{(\w+)\}/g, (_, k) => fill[k]);
+}
+
+const MOOD_WORDS = [[35, 'Down'], [45, 'Meh'], [56, 'Steady'], [66, 'Good'], [101, 'Fired up']];
+
+function moodMeter(p) {
+  const mood = Math.max(0, Math.min(100, p.mood ?? 50));
+  const word = MOOD_WORDS.find(([top]) => mood < top)[1];
+  const pct = Math.round(Math.max(-25, Math.min(25, (mood - 50) / 2)));
+  const effect = pct === 0 ? 'Training sticks like normal.' : `Training sticks ${Math.abs(pct)}% ${pct > 0 ? 'better' : 'less'}.`;
+  return html`<div class="me-mood" title="Mood drifts back to steady by itself"><span class="lbl">Mood</span><span class="mood-bar"><i style="width:${mood}%"></i></span><b>${word}</b><span class="muted">${effect}</span></div>`;
+}
+
+function boostNote(p) {
+  const b = p.start_boost;
+  if (!b || !b.overall) return '';
+  return html`<p class="me-boost"><b>+${b.overall} overall</b> ${b.reason || 'Starting boost'}</p>`;
 }
 
 export function stripSection(ctx) {
@@ -48,9 +64,10 @@ export function headerSection(ctx) {
     <div class="me-id">
       <div class="me-avatar" id="me-avatar"></div>
       <div class="me-who">
-        <div class="me-badges">${pixelLevel(p.level)}${arch ? html`<span class="arch-chip">${arch.name}</span>` : ''}${take ? html`<button type="button" class="scout-chip" data-scout-tab aria-expanded="${open ? 'true' : 'false'}" aria-controls="scout"><img src="${iconUrl('eye')}" alt="" width="16" height="16">Scout's take</button>` : ''}</div>
+        <div class="me-badges">${pixelLevel(p.level)}${arch ? html`<span class="arch-chip">${arch.name}</span>` : ''}${(ctx.me.players || []).length > 1 ? html`<button type="button" class="scout-chip switch-chip" data-switch><img src="${iconUrl('team')}" alt="" width="16" height="16">Switch player</button>` : ''}${ctx.recapReady ? html`<button type="button" class="scout-chip" data-recap-open><img src="${iconUrl('star')}" alt="" width="16" height="16">Last sim</button>` : ''}${take ? html`<button type="button" class="scout-chip" data-scout-tab aria-expanded="${open ? 'true' : 'false'}" aria-controls="scout"><img src="${iconUrl('eye')}" alt="" width="16" height="16">Scout's take</button>` : ''}</div>
         <h1 id="me-name">${p.first_name} ${p.last_name}</h1>
-        <p class="me-meta"><span>#${p.jersey}</span><span>${p.position}</span><span>${height(p.height_in)}</span></p>
+        <p class="me-meta"><span>#${p.jersey}</span><span>${p.position}</span><span>${height(p.height_in)}</span>${p.public_id ? html`<a class="me-fans" href="fans.html?player=${encodeURIComponent(p.public_id)}" title="See your fans">${(p.fans ?? 0).toLocaleString()} fans</a>` : html`<span class="me-fans" title="Long-term fans">${(p.fans ?? 0).toLocaleString()} fans</span>`}</p>
+        ${moodMeter(p)}${boostNote(p)}
         <p class="me-team">${teamLabel(ctx)}</p>
       </div>
     </div>

@@ -5,9 +5,11 @@ const ICONS = {
   leagues: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c4 3 9 3 13 0M5.5 18.5c4-3 9-3 13 0"/>',
   players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.5 2.6 3.5 5.5"/>',
   records: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.5 4.5 3.5 4.5M17 6h3.5c0 3-1.5 4.5-3.5 4.5M12 14v4M8 21h8"/>',
+  index: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 15h6M14 18.5h6"/>',
   draft: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   join: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+  fans: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
@@ -16,9 +18,11 @@ const ICONS = {
 const MAIN = [
   ['index.html', 'Home', 'home'],
   ['leagues.html', 'Leagues', 'leagues'],
+  ['stats.html', 'Index', 'index'],
   ['players.html', 'Players', 'players'],
   ['records.html', 'Records', 'records'],
   ['draft.html', 'Draft', 'draft'],
+  ['fans.html', 'Fans', 'fans'],
 ];
 const TABS = [
   ['index.html', 'Home', 'home'],
@@ -27,8 +31,10 @@ const TABS = [
   ['me.html', 'Me', 'me'],
 ];
 const MORE = [
+  ['stats.html', 'Stat index', 'index', 'Every table: player and team stats, awards, bracket'],
   ['records.html', 'Records', 'records', 'All-time leaders and the Hall of Fame'],
   ['draft.html', 'Draft', 'draft', 'Big board, combine and signing day'],
+  ['fans.html', 'Fans', 'fans', 'Fan counts, sponsors and the leaderboard'],
   ['join.html', 'Join', 'join', 'Make your player and meet Colby'],
 ];
 
@@ -122,5 +128,14 @@ export function initShell(active) {
       openSearch();
     }
   });
-  import('./auth.js?v=a1eaae4bca').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
+  import('./auth.js?v=2bb8ba327c').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
+  document.addEventListener('click', openPickerFromMeLinks);
+}
+
+function openPickerFromMeLinks(e) {
+  const link = e.target.closest('a[href="me.html"]');
+  if (!link || document.documentElement.dataset.players !== 'many') return;
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  import('./player-picker.js?v=81d42a590f').then((m) => m.openPlayerPicker()).catch(() => { location.href = 'me.html'; });
 }

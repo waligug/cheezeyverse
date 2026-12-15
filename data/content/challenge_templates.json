@@ -1,0 +1,373 @@
+[
+ {
+  "id": "q_pts_game_1",
+  "stat": "pts",
+  "mode": "game",
+  "op": ">=",
+  "text": "Score {n} in a game, we believe in you.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_game_2",
+  "stat": "pts",
+  "mode": "game",
+  "op": ">=",
+  "text": "Put up {n} in one night.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_game_3",
+  "stat": "pts",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get {n} on the board in a single game and make your mom proud.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_games_1",
+  "stat": "pts",
+  "mode": "games",
+  "op": ">=",
+  "text": "Score {n} or more in {g} different games.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_games_2",
+  "stat": "pts",
+  "mode": "games",
+  "op": ">=",
+  "text": "Score {n} a night in {g} games and be Mr. Reliable.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_total_1",
+  "stat": "pts",
+  "mode": "total",
+  "op": ">=",
+  "text": "Score {n} total this sim.",
+  "positions": null
+ },
+ {
+  "id": "q_pts_total_2",
+  "stat": "pts",
+  "mode": "total",
+  "op": ">=",
+  "text": "Pile up {n} points across the whole sim.",
+  "positions": null
+ },
+ {
+  "id": "q_reb_game_1",
+  "stat": "reb",
+  "mode": "game",
+  "op": ">=",
+  "text": "Grab {n} board{s} in a game.",
+  "positions": null
+ },
+ {
+  "id": "q_reb_game_2",
+  "stat": "reb",
+  "mode": "game",
+  "op": ">=",
+  "text": "Pull down {n} rebound{s} in one night, just box somebody out.",
+  "positions": null
+ },
+ {
+  "id": "q_reb_games_1",
+  "stat": "reb",
+  "mode": "games",
+  "op": ">=",
+  "text": "Get {n} rebound{s} in {g} different games.",
+  "positions": null
+ },
+ {
+  "id": "q_reb_games_2",
+  "stat": "reb",
+  "mode": "games",
+  "op": ">=",
+  "text": "Grab {n} board{s} a night for {g} games and rent a room on the block.",
+  "positions": null
+ },
+ {
+  "id": "q_reb_total_1",
+  "stat": "reb",
+  "mode": "total",
+  "op": ">=",
+  "text": "Pull down {n} rebound{s} total this sim.",
+  "positions": null
+ },
+ {
+  "id": "q_ast_game_1",
+  "stat": "ast",
+  "mode": "game",
+  "op": ">=",
+  "text": "Hand out {n} assist{s} in one night.",
+  "positions": null
+ },
+ {
+  "id": "q_ast_game_2",
+  "stat": "ast",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get {n} assist{s} in a game and make your teammates look good.",
+  "positions": null
+ },
+ {
+  "id": "q_ast_games_1",
+  "stat": "ast",
+  "mode": "games",
+  "op": ">=",
+  "text": "Get {n} assist{s} in {g} different games and share the ball a little.",
+  "positions": null
+ },
+ {
+  "id": "q_ast_total_1",
+  "stat": "ast",
+  "mode": "total",
+  "op": ">=",
+  "text": "Rack up {n} assist{s} across the sim and keep the shooters fed.",
+  "positions": null
+ },
+ {
+  "id": "q_stl_game_1",
+  "stat": "stl",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get {n} steal{s} in a game with those raccoon hands.",
+  "positions": null
+ },
+ {
+  "id": "q_stl_game_2",
+  "stat": "stl",
+  "mode": "game",
+  "op": ">=",
+  "text": "Pick {n} pocket{s} in one game.",
+  "positions": null
+ },
+ {
+  "id": "q_stl_games_1",
+  "stat": "stl",
+  "mode": "games",
+  "op": ">=",
+  "text": "Get a steal in {g} different games.",
+  "positions": null,
+  "n": 1
+ },
+ {
+  "id": "q_stl_games_2",
+  "stat": "stl",
+  "mode": "games",
+  "op": ">=",
+  "text": "Swipe {n} in {g} separate games and be annoying on purpose.",
+  "positions": null
+ },
+ {
+  "id": "q_stl_total_1",
+  "stat": "stl",
+  "mode": "total",
+  "op": ">=",
+  "text": "Swipe {n} steal{s} total this sim.",
+  "positions": null
+ },
+ {
+  "id": "q_blk_game_1",
+  "stat": "blk",
+  "mode": "game",
+  "op": ">=",
+  "text": "Block {n} shot{s} in a game, not in your house.",
+  "positions": null
+ },
+ {
+  "id": "q_blk_game_2",
+  "stat": "blk",
+  "mode": "game",
+  "op": ">=",
+  "text": "Send back {n} shot{s} in one night.",
+  "positions": null
+ },
+ {
+  "id": "q_blk_games_1",
+  "stat": "blk",
+  "mode": "games",
+  "op": ">=",
+  "text": "Swat a shot in {g} separate games.",
+  "positions": null,
+  "n": 1
+ },
+ {
+  "id": "q_blk_total_1",
+  "stat": "blk",
+  "mode": "total",
+  "op": ">=",
+  "text": "Get {n} block{s} over the sim.",
+  "positions": null
+ },
+ {
+  "id": "q_tpm_game_1",
+  "stat": "tpm",
+  "mode": "game",
+  "op": ">=",
+  "text": "Hit {n} three{s} in one night, shooter.",
+  "positions": null
+ },
+ {
+  "id": "q_tpm_game_2",
+  "stat": "tpm",
+  "mode": "game",
+  "op": ">=",
+  "text": "Knock down {n} three{s} in a game and just let it fly.",
+  "positions": null
+ },
+ {
+  "id": "q_tpm_games_1",
+  "stat": "tpm",
+  "mode": "games",
+  "op": ">=",
+  "text": "Make {n} three{s} in {g} different games.",
+  "positions": null
+ },
+ {
+  "id": "q_tpm_total_1",
+  "stat": "tpm",
+  "mode": "total",
+  "op": ">=",
+  "text": "Make {n} three{s} across the whole sim.",
+  "positions": null
+ },
+ {
+  "id": "q_ftm_game_1",
+  "stat": "ftm",
+  "mode": "game",
+  "op": ">=",
+  "text": "Make {n} free throw{s} in a game, they're free for a reason.",
+  "positions": null
+ },
+ {
+  "id": "q_ftm_total_1",
+  "stat": "ftm",
+  "mode": "total",
+  "op": ">=",
+  "text": "Sink {n} free throw{s} this sim.",
+  "positions": null
+ },
+ {
+  "id": "q_fta_game_1",
+  "stat": "fta",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get to the line {n} time{s} in a game by going looking for contact.",
+  "positions": null
+ },
+ {
+  "id": "q_fgm_game_1",
+  "stat": "fgm",
+  "mode": "game",
+  "op": ">=",
+  "text": "Knock down {n} bucket{s} in one game, any kind counts.",
+  "positions": null
+ },
+ {
+  "id": "q_fgm_game_2",
+  "stat": "fgm",
+  "mode": "game",
+  "op": ">=",
+  "text": "Make {n} field goal{s} in a game.",
+  "positions": null
+ },
+ {
+  "id": "q_fgm_games_1",
+  "stat": "fgm",
+  "mode": "games",
+  "op": ">=",
+  "text": "Make {n} bucket{s} in {g} different games.",
+  "positions": null
+ },
+ {
+  "id": "q_oreb_game_1",
+  "stat": "oreb",
+  "mode": "game",
+  "op": ">=",
+  "text": "Grab {n} offensive board{s} in a game and clean up the misses.",
+  "positions": null
+ },
+ {
+  "id": "q_oreb_game_2",
+  "stat": "oreb",
+  "mode": "game",
+  "op": ">=",
+  "text": "Snag {n} offensive rebound{s} in one night, it's rude and it's great.",
+  "positions": null
+ },
+ {
+  "id": "q_oreb_total_1",
+  "stat": "oreb",
+  "mode": "total",
+  "op": ">=",
+  "text": "Grab {n} offensive board{s} across the sim.",
+  "positions": null
+ },
+ {
+  "id": "q_dreb_game_1",
+  "stat": "dreb",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get {n} defensive board{s} in a game and end their trip.",
+  "positions": null
+ },
+ {
+  "id": "q_dreb_total_1",
+  "stat": "dreb",
+  "mode": "total",
+  "op": ">=",
+  "text": "Pull down {n} defensive board{s} this sim.",
+  "positions": null
+ },
+ {
+  "id": "q_min_game_1",
+  "stat": "min",
+  "mode": "game",
+  "op": ">=",
+  "text": "Play {n} minute{s} in a game and earn every one.",
+  "positions": null
+ },
+ {
+  "id": "q_min_games_1",
+  "stat": "min",
+  "mode": "games",
+  "op": ">=",
+  "text": "Log {n} minute{s} in {g} different games.",
+  "positions": null
+ },
+ {
+  "id": "q_dd_game_1",
+  "stat": "dd",
+  "mode": "game",
+  "op": ">=",
+  "text": "Get a double-double, any combo works.",
+  "positions": null,
+  "n": 1
+ },
+ {
+  "id": "q_tov_game_1",
+  "stat": "tov",
+  "mode": "game",
+  "op": "<=",
+  "text": "Go a whole game with {n} turnover{s} or fewer.",
+  "positions": null
+ },
+ {
+  "id": "q_tov_game_2",
+  "stat": "tov",
+  "mode": "game",
+  "op": "<=",
+  "text": "Keep it to {n} turnover{s} or fewer in a game, be boring with the ball.",
+  "positions": null
+ },
+ {
+  "id": "q_tov_games_1",
+  "stat": "tov",
+  "mode": "games",
+  "op": "<=",
+  "text": "Have {g} games with {n} turnover{s} or fewer.",
+  "positions": null
+ }
+]

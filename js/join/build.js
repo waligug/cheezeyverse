@@ -203,6 +203,7 @@ export function buildPayload(profile, avatar, answers, built) {
     first_name: profile.first_name.trim(),
     last_name: profile.last_name.trim(),
     nationality: profile.nationality || 'US',
+    hometown: (profile.nationality || 'US') === 'US' ? profile.hometown || null : null,
     jersey: avatar.number,
     position: profile.position,
     height_in: built.size.height_in,

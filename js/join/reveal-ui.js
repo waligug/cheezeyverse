@@ -1,6 +1,6 @@
 import { renderAvatar } from './avatar.js?v=761ba1e1e9';
 import { renderIcon } from './icons.js?v=d5ba33e854';
-import { START_SLIDER_RANGE, formatHeight, positionOf } from './build.js?v=b0dbe701a1';
+import { START_SLIDER_RANGE, formatHeight, positionOf } from './build.js?v=301f44015d';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 

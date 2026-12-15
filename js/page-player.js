@@ -1,12 +1,12 @@
 import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=852d1f1cae';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=09d1ba01fd';
-import { createTable } from './lib/table.js?v=3dd900454b';
+import { initShell } from './lib/shell.js?v=1c847fcb15';
+import { createTable } from './lib/table.js?v=982039669b';
 import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=33de6c4aba';
 import { mountSprite } from './lib/avatar-slot.js?v=8857675254';
-import { lineChart } from './charts/line.js?v=0742c00362';
+import { lineChart } from './charts/line.js?v=889e4fb822';
 import { delta, meter, sparkline } from './charts/mini.js?v=cc09425040';
-import { deepShell, wireDeep } from './stats/player-deep.js?v=5e88704232';
+import { deepShell, wireDeep } from './stats/player-deep.js?v=3a4149a216';
 import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js?v=cefd8bcfd5';
 
 const app = document.getElementById('app');
@@ -66,12 +66,14 @@ function overall(r) {
 
 function ratingSnapshots(player, seasons) {
   const levelOf = (season) => seasons.filter((s) => s.season === season).pop()?.level || player.level;
-  const list = (player.rating_history || []).filter((h) => h.ratings && Object.keys(h.ratings).length)
-    .map((h) => ({ season: h.season, level: h.level || levelOf(h.season), ratings: h.ratings }));
+  const kept = (player.rating_history || []).filter((h) => h.ratings && Object.keys(h.ratings).length);
+  const many = new Set(kept.map((h) => h.season)).size > 1;
+  const list = kept.map((h) => ({ season: h.season, day: h.day, level: h.level || levelOf(h.season), ratings: h.ratings,
+    label: h.day == null ? short(h.season) : (many ? short(h.season) + ' ' : '') + 'D' + h.day }));
   const last = list[list.length - 1];
   const nowSeason = seasons.length ? seasons[seasons.length - 1].season : null;
-  if (player.ratings && Object.keys(player.ratings).length && (!last || last.season < nowSeason)) {
-    list.push({ season: nowSeason || 'Now', level: player.level, ratings: player.ratings });
+  if (player.ratings && Object.keys(player.ratings).length && (!last || (last.day == null && last.season < nowSeason))) {
+    list.push({ season: nowSeason || 'Now', level: player.level, ratings: player.ratings, label: nowSeason ? short(nowSeason) : 'Now' });
   }
   return list;
 }
@@ -93,7 +95,7 @@ function hero(player, team, teams, latest, career) {
     </div>
     <div class="pcard-body">
       <div class="ph-top"><div>
-      <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
+      <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span> <a class="badge friend" href="fans.html?player=${encodeURIComponent(player.id)}">Fans</a>` : ''}</div>
       <h1>${player.name}</h1></div>
       ${ovr != null ? html`<span class="orb ${ovrTier(ovr)}" role="img" aria-label="Overall ${ovr}"><b>${ovr}</b><small>OVR</small></span>` : ''}</div>
       <p class="ph-team">${player.team ? teamLink(teams, player.team) : 'No team yet'}</p>
@@ -127,7 +129,7 @@ function shootingHtml(row, career, title, mode, totals) {
   const items = [['Field goals', 'fg_pct', 'fgm', 'fga'], ['Threes', 'tp_pct', 'tpm', 'tpa'], ['Free throws', 'ft_pct', 'ftm', 'fta']];
   return html`<div class="panel-title"><h2 id="h-shoot">Shooting</h2><span class="muted">${title}</span></div>
     <ul class="splits">${items.map(([label, key, m, a]) => html`<li>
-      <div class="split-top"><span>${label}</span><b>${pctText(row[key])}</b></div>
+      <div class="split-top"><span>${label}</span><b>${row[a] ? pctText(row[key]) : '-'}</b></div>
       ${meter(row[key] || 0, { max: 1, compare: career?.[key], label, text: pctText(row[key]) })}
       <span class="split-sub">${num(shown[m], mode)} of ${num(shown[a], mode)}${mode === 'tot' ? '' : ' a game'}</span></li>`)}</ul>
     ${career ? html`<p class="split-legend"><span class="key-mark"></span>Career average</p>` : ''}`;
@@ -151,12 +153,15 @@ function ratingsHtml(player, snaps) {
   }
   const now = player.ratings;
   const first = snaps.length > 1 ? snaps[0].ratings : null;
+  const bySim = snaps.some((x) => x.day != null);
   const ovr = overall(now);
+  const growth = first ? ovr - overall(first) : 0;
+  const since = bySim && first ? html`<span class="delta ${growth > 0 ? 'up' : growth < 0 ? 'down' : 'flat'}">${growth ? (growth > 0 ? '+' : '') + growth : 'no change'} since day ${snaps[0].day ?? snaps[0].season}</span>` : '';
   const groupVal = (r, keys) => Math.round(keys.reduce((s, k) => s + (r[k] || 0), 0) / keys.length);
   const all = Object.entries({ ...player.ratings, ...player.tendencies });
   return html`<div class="panel-title"><h2 id="h-rate">Ratings</h2>
-      <span class="ovr"><span class="orb ${ovrTier(ovr)}" aria-hidden="true"><b>${ovr}</b></span><span class="sr-only">${ovr}</span> OVR ${first ? delta(ovr, overall(first), { digits: 0 }) : ''}</span></div>
-    ${snaps.length > 1 ? html`<p class="chart-cap">Overall by season</p><div class="lc-wrap small" id="ovr-chart"></div>` : ''}
+      <span class="ovr"><span class="orb ${ovrTier(ovr)}" aria-hidden="true"><b>${ovr}</b></span><span class="sr-only">${ovr}</span> OVR ${bySim ? since : first ? delta(ovr, overall(first), { digits: 0 }) : ''}</span></div>
+    ${snaps.length > 1 ? html`<p class="chart-cap">${bySim ? 'Overall after each sim' : 'Overall by season'}</p><div class="lc-wrap small" id="ovr-chart"></div>` : ''}
     <ul class="groups">${GROUPS.map(([label, keys]) => {
       const v = groupVal(now, keys);
       const grow = first ? v - groupVal(first, keys) : 0;
@@ -218,13 +223,13 @@ runPage(app, async () => {
       <div class="readout" id="readout" aria-live="polite"></div>
       <div class="lc-wrap" id="arc-chart"></div>
       <p class="chart-hint">Tap a season to pick it. Stars mark seasons with awards.</p>
-    </section>` : latest ? html`<section class="panel arc-soon"><b>Career arc</b><span>One season so far. The chart fills in once there is a second season to compare.</span></section>` : ''}
+    </section>` : ''}
     ${latest ? html`<section class="panel bests-panel" aria-labelledby="h-best" id="bests"></section>` : ''}
     ${latest ? deepShell(player) : ''}
     <div class="grid two pair">
       <div class="stack">
         ${latest ? html`<section class="panel" aria-labelledby="h-shoot" id="shooting"></section>` : ''}
-        <section class="panel" aria-labelledby="h-awards"><div class="panel-title"><h2 id="h-awards">Trophy case</h2><span class="muted">${(player.awards || []).length} total</span></div>${trophyCase(player.awards)}</section>
+        ${player.awards?.length ? html`<section class="panel" aria-labelledby="h-awards"><div class="panel-title"><h2 id="h-awards">Trophy case</h2><span class="muted">${player.awards.length} total</span></div>${trophyCase(player.awards)}</section>` : ''}
         ${contractHtml(player, latest)}
       </div>
       <section class="panel" aria-labelledby="h-rate">${ratingsHtml(player, snaps)}</section>
@@ -327,8 +332,8 @@ runPage(app, async () => {
   const ovrBox = document.getElementById('ovr-chart');
   if (ovrBox) {
     whenNear(ovrBox, () => lineChart(ovrBox, {
-      points: snaps.map((s) => ({ label: short(s.season), value: overall(s.ratings), level: s.level })),
-      format: (v) => String(Math.round(v)), height: 130, floorZero: false, label: 'Overall rating by season',
+      points: snaps.map((s) => ({ label: s.label, value: overall(s.ratings), level: s.level })),
+      format: (v) => String(Math.round(v)), height: 130, floorZero: false, label: snaps.some((x) => x.day != null) ? 'Overall rating after each sim' : 'Overall rating by season',
     }), '200px');
   }
 
