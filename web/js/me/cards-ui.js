@@ -1,5 +1,5 @@
 import { html, raw } from '../lib/dom.js';
-import { dateTime } from '../lib/format.js';
+import { dateTime, ratingLabel } from '../lib/format.js';
 import { iconUrl } from './ui.js';
 
 function deadline(deal, me) {
@@ -26,6 +26,51 @@ function cardView(deal, me) {
       ? html`<div class="cc-result"><span class="muted">You picked</span><b>${f(picked.label)}</b>${picked.result ? html`<p>${f(picked.result)}</p>` : html`<p>You'll see how it plays out after the sim.</p>`}</div>`
       : html`<div class="cc-options">${deal.options.map((o) => html`<button type="button" class="cc-opt" data-option="${o.id}">${f(o.label)}</button>`)}</div>`}
   </article>`;
+}
+
+const SLIDER_WORDS = { threes: 'Threes', attack_rim: 'Attack the rim', post_up: 'Post ups', pass_first: 'Pass first',
+  crash_boards: 'Crash the boards', gamble_defense: 'Gamble on D', physical: 'Physical' };
+
+function signed(n) {
+  return (n > 0 ? '+' : '') + n;
+}
+
+export function outcomeGains(effects = {}) {
+  const gains = [];
+  if (effects.points) gains.push({ tone: effects.points > 0 ? 'up' : 'down', text: signed(effects.points) + ' points' });
+  for (const [k, v] of Object.entries(effects.ratings || {})) if (v) gains.push({ tone: v > 0 ? 'up' : 'down', text: signed(v) + ' ' + ratingLabel(k) });
+  if (effects.fans) gains.push({ tone: effects.fans > 0 ? 'fans' : 'down', text: signed(effects.fans) + (Math.abs(effects.fans) === 1 ? ' fan' : ' fans') });
+  if (effects.morale) gains.push({ tone: effects.morale > 0 ? 'up' : 'down', text: effects.morale > 0 ? 'Mood up' : 'Mood down' });
+  for (const [k, v] of Object.entries(effects.sliders || {})) if (v) gains.push({ tone: 'style', text: (SLIDER_WORDS[k] || k) + (v > 0 ? ' more' : ' less') });
+  for (const [k, v] of Object.entries(effects.tendencies || {})) if (v) gains.push({ tone: 'style', text: ratingLabel(k) + (v > 0 ? ' up' : ' down') });
+  if (effects.team_move) gains.push({ tone: 'style', text: 'Wants a new team' });
+  return gains;
+}
+
+function freshOutcomes(me) {
+  const since = me.last_sim?.started_at ? new Date(me.last_sim.started_at).getTime() - 3600e3 : Date.now() - 36 * 3600e3;
+  return (me.recent_cards || []).filter((d) => d.result && d.resolved_at && new Date(d.resolved_at).getTime() >= since);
+}
+
+function outcomeView(deal, me) {
+  const f = filler(me);
+  const r = deal.result || {};
+  const picked = r.label || deal.options?.find((o) => o.id === (r.answer || deal.answer))?.label;
+  const gains = outcomeGains(r.effects);
+  return html`<article class="choice-card cc-outcome" aria-label="How ${f(deal.title)} played out">
+    <div class="cc-top"><span class="cc-kicker"><img src="${iconUrl('star')}" alt="" width="20" height="20">How it played out</span><span class="cc-due">${r.status === 'expired' ? 'No answer, safe pick' : 'Last sim'}</span></div>
+    <h3>${f(deal.title) || 'Your choice'}</h3>
+    ${picked ? html`<p class="cc-picked"><span class="muted">You picked</span> <b>${f(picked)}</b></p>` : ''}
+    ${r.text ? html`<p class="cc-story">${f(r.text)}</p>` : ''}
+    ${gains.length ? html`<ul class="cc-gains" aria-label="What changed">${gains.map((g) => html`<li class="g-${g.tone}">${g.text}</li>`)}</ul>` : html`<p class="muted cc-none">Nothing moved this time.</p>`}
+    ${r.lesson ? html`<p class="cc-lesson"><img src="${iconUrl('brain')}" alt="" width="18" height="18"><span><b>Take this with you</b>${f(r.lesson)}</span></p>` : ''}
+  </article>`;
+}
+
+export function outcomesSection(ctx) {
+  const done = freshOutcomes(ctx.me);
+  if (!done.length) return '';
+  return html`<section class="cards-wrap" aria-label="How your cards played out" id="outcomes">${done.map((d) => outcomeView(d, ctx.me))}</section>`;
 }
 
 export function cardsSection(ctx) {

@@ -7,7 +7,7 @@ def load_team_csv(path, league_key):
     """Rows of universe/teams.csv for one league as team dicts (id is the abbreviation)."""
     with Path(path).open(encoding="utf-8", newline="") as handle:
         return [{"id": r["abbrev"], "city": r["city"], "nickname": r["nickname"], "abbrev": r["abbrev"],
-                 "color": r["color"], "division": int(r["division"]), "arena": r["arena"]}
+                 "color": r["color"], "division": int(r["division"]), "arena": r["arena"], "state": r.get("state", "")}
                 for r in csv.DictReader(handle) if r["league"] == league_key]
 
 

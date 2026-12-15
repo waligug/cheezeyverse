@@ -286,8 +286,8 @@ def league_teams(hub, key):
 
 
 def ensure_seats(hub, key, wanted=SEATS):
-    """Every team in `key` keeps `wanted` reserve seats. Friends are seated from these, so they must exist before
-    pull_friends places anybody - on the very first run they did not, and every new friend bounced."""
+    """Every team in `key` keeps `wanted` open (unclaimed) reserve seats, so a friend can always be seated. They
+    must exist before pull_friends places anybody - on the very first run they did not, and every friend bounced."""
     uni = hub.uni
     slots = uni.setdefault("slots", {}).setdefault(key, {})
     taken = {s.get("fid") for seats in uni["slots"].values() for team in seats.values() for s in team}
@@ -295,7 +295,7 @@ def ensure_seats(hub, key, wanted=SEATS):
     added = False
     for t in league_teams(hub, key):
         seats = slots.setdefault(t["id"], [])
-        while len(seats) < wanted:
+        while sum(1 for s in seats if not s.get("claimed_by")) < wanted:
             n = len(seats) + 1
             seats.append({"fid": fid, "name": f"Open Seat {t['id']}{n}", "first": "Open", "last": f"Seat {t['id']}{n}",
                           "dob": f"1/{n}/2000", "height": 74, "weight": 185, "claimed_by": None})

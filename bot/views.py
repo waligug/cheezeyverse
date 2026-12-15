@@ -129,8 +129,11 @@ def when(value) -> str:
         return str(value)
 
 
-def me_embed(player: dict, universe: dict, links: Links) -> dict:
+def me_embed(player: dict, universe: dict, links: Links, others: list[dict] | None = None) -> dict:
     e = player_embed(player, links)
+    if others:
+        names = ", ".join(f"[{o.get('name', 'Player')}]({links.player(o['id'])})" for o in others if o.get("id"))
+        e.setdefault("fields", []).append({"name": "Your other player" + ("s" if len(others) > 1 else ""), "value": names, "inline": False})
     if universe.get("next_sim_at"):
         e.setdefault("fields", []).append({"name": "Next sim", "value": when(universe["next_sim_at"]), "inline": False})
     return e

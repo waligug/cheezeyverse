@@ -85,8 +85,11 @@ class Mapping:
         if pairs is None:
             return False
         self.by_discord = {}
+        self.all_by_discord = {}
         for d, p in pairs:
             self.by_discord.setdefault(d, p)
+            if p not in self.all_by_discord.setdefault(d, []):
+                self.all_by_discord[d].append(p)
         self.by_player = {p: d for d, p in pairs}
         self.loaded_at = self.clock()
         return True
@@ -98,6 +101,13 @@ class Mapping:
 
     def player_for(self, discord_id: int) -> str | None:
         return self.by_discord.get(int(discord_id))
+
+    def players_for(self, discord_id: int) -> list[str]:
+        found = getattr(self, "all_by_discord", {}).get(int(discord_id))
+        if found:
+            return list(found)
+        one = self.player_for(discord_id)
+        return [one] if one else []
 
     def discord_for(self, player_id: str) -> int | None:
         return self.by_player.get(player_id)

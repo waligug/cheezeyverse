@@ -9,6 +9,7 @@ const ICONS = {
   draft: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   join: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+  fans: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
@@ -21,6 +22,7 @@ const MAIN = [
   ['players.html', 'Players', 'players'],
   ['records.html', 'Records', 'records'],
   ['draft.html', 'Draft', 'draft'],
+  ['fans.html', 'Fans', 'fans'],
 ];
 const TABS = [
   ['index.html', 'Home', 'home'],
@@ -32,6 +34,7 @@ const MORE = [
   ['stats.html', 'Stat index', 'index', 'Every table: player and team stats, awards, bracket'],
   ['records.html', 'Records', 'records', 'All-time leaders and the Hall of Fame'],
   ['draft.html', 'Draft', 'draft', 'Big board, combine and signing day'],
+  ['fans.html', 'Fans', 'fans', 'Fan counts, sponsors and the leaderboard'],
   ['join.html', 'Join', 'join', 'Make your player and meet Colby'],
 ];
 
@@ -126,4 +129,13 @@ export function initShell(active) {
     }
   });
   import('./auth.js').then((m) => m.renderAuth(header.querySelector('#auth-slot'))).catch(() => {});
+  document.addEventListener('click', openPickerFromMeLinks);
+}
+
+function openPickerFromMeLinks(e) {
+  const link = e.target.closest('a[href="me.html"]');
+  if (!link || document.documentElement.dataset.players !== 'many') return;
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  import('./player-picker.js').then((m) => m.openPlayerPicker()).catch(() => { location.href = 'me.html'; });
 }

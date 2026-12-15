@@ -238,7 +238,7 @@ def test_seasons_end_to_end():
 
 
 def test_leagues_in_different_phases_end_to_end():
-    cfg, hub, gateway, svc, clock = setup(CV_REGULAR_DAYS_PRO="40", CV_REGULAR_DAYS_COLLEGE="30", CV_PLAYOFF_DAYS="14")
+    cfg, hub, gateway, svc, clock = setup(CV_REGULAR_DAYS_PRO="60", CV_REGULAR_DAYS_COLLEGE="44", CV_PLAYOFF_DAYS="14")
     start = hub.uni["calendar"]["season"]
     seen = []
     for _ in range(40):
@@ -250,9 +250,9 @@ def test_leagues_in_different_phases_end_to_end():
     phases = [c for c in svc.game.calls if c[0] == "phase"]
     by_league = {k: [(c[2], c[3]) for c in phases if c[1] == f"CV_{k.title()}"] for k in ("prep", "college", "pro")}
     assert by_league["prep"][:3] == [("preseason", 28), ("regular", 14), ("regular", 14)] and by_league["prep"][3] == ("playoffs", 14)
-    assert by_league["college"][1:4] == [("regular", 14), ("regular", 14), ("regular", 2)], by_league["college"]
-    assert [d for k, d in by_league["pro"] if k == "regular"] == [14, 14, 12] and by_league["pro"][-2][0] == "playoffs"
-    assert max(d for c in phases for d in [c[3]] if c[2] == "regular") <= 14
+    assert by_league["college"][1:4] == [("regular", 14), ("regular", 14), ("regular", 16)], by_league["college"]
+    assert [d for k, d in by_league["pro"] if k == "regular"] == [14, 14, 14, 18] and by_league["pro"][-2][0] == "playoffs"
+    assert max(d for c in phases for d in [c[3]] if c[2] == "regular") < 2 * 14, "the last regular sim stretches"
     mixed = [c for c in phases if c[2] == "playoffs"]
     assert mixed and all(c[4] is not None or c[2] != "regular" for c in phases)
     assert any(len({l["phase"] for l in leagues.values()}) > 1 for _, leagues in seen), "leagues sat in different phases"

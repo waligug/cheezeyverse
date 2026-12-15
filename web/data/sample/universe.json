@@ -15,7 +15,8 @@
      "abbrev": "SAS",
      "color": "#6B2D5C",
      "division": 1,
-     "arena": "The Berry Patch"
+     "arena": "The Berry Patch",
+     "state": "SK"
     },
     {
      "id": "WET",
@@ -24,7 +25,8 @@
      "abbrev": "WET",
      "color": "#C9A227",
      "division": 1,
-     "arena": "The Lot"
+     "arena": "The Lot",
+     "state": "AB"
     },
     {
      "id": "PIE",
@@ -33,7 +35,8 @@
      "abbrev": "PIE",
      "color": "#5C6672",
      "division": 1,
-     "arena": "Stonehouse Court"
+     "arena": "Stonehouse Court",
+     "state": "SD"
     },
     {
      "id": "LIN",
@@ -42,7 +45,8 @@
      "abbrev": "LIN",
      "color": "#1B3A2F",
      "division": 1,
-     "arena": "Railyard Fieldhouse"
+     "arena": "Railyard Fieldhouse",
+     "state": "NE"
     },
     {
      "id": "MTL",
@@ -51,7 +55,8 @@
      "abbrev": "MTL",
      "color": "#1F4E9C",
      "division": 2,
-     "arena": "The Royal Forum"
+     "arena": "The Royal Forum",
+     "state": "QC"
     },
     {
      "id": "ALB",
@@ -60,7 +65,8 @@
      "abbrev": "ALB",
      "color": "#C0397A",
      "division": 2,
-     "arena": "Tulip Garden"
+     "arena": "Tulip Garden",
+     "state": "NY"
     },
     {
      "id": "QUA",
@@ -69,7 +75,8 @@
      "abbrev": "QUA",
      "color": "#2E8B93",
      "division": 2,
-     "arena": "The Clam Shell"
+     "arena": "The Clam Shell",
+     "state": "RI"
     },
     {
      "id": "REN",
@@ -78,7 +85,8 @@
      "abbrev": "REN",
      "color": "#3A3A3A",
      "division": 2,
-     "arena": "Miners Hall"
+     "arena": "Miners Hall",
+     "state": "OH"
     },
     {
      "id": "LOU",
@@ -87,7 +95,8 @@
      "abbrev": "LOU",
      "color": "#8B1E26",
      "division": 3,
-     "arena": "Slugger Fieldhouse"
+     "arena": "Slugger Fieldhouse",
+     "state": "KY"
     },
     {
      "id": "MEM",
@@ -96,7 +105,8 @@
      "abbrev": "MEM",
      "color": "#4B2E83",
      "division": 3,
-     "arena": "Beale Street Arena"
+     "arena": "Beale Street Arena",
+     "state": "TN"
     },
     {
      "id": "LIT",
@@ -105,7 +115,8 @@
      "abbrev": "LIT",
      "color": "#7A6A53",
      "division": 3,
-     "arena": "The Quarry"
+     "arena": "The Quarry",
+     "state": "AR"
     },
     {
      "id": "JAC",
@@ -114,7 +125,8 @@
      "abbrev": "JAC",
      "color": "#2F4F4F",
      "division": 3,
-     "arena": "Generals Armory"
+     "arena": "Generals Armory",
+     "state": "MS"
     },
     {
      "id": "DAL",
@@ -123,7 +135,8 @@
      "abbrev": "DAL",
      "color": "#0F5132",
      "division": 4,
-     "arena": "Derrick Dome"
+     "arena": "Derrick Dome",
+     "state": "TX"
     },
     {
      "id": "JER",
@@ -132,7 +145,8 @@
      "abbrev": "JER",
      "color": "#D4A017",
      "division": 4,
-     "arena": "Lions Gate Arena"
+     "arena": "Lions Gate Arena",
+     "state": "ISR"
     },
     {
      "id": "ARI",
@@ -141,7 +155,8 @@
      "abbrev": "ARI",
      "color": "#5A8FBF",
      "division": 4,
-     "arena": "Spirit Hall"
+     "arena": "Spirit Hall",
+     "state": "ISR"
     },
     {
      "id": "FLE",
@@ -150,7 +165,8 @@
      "abbrev": "FLE",
      "color": "#1C1C2E",
      "division": 4,
-     "arena": "The Safehouse"
+     "arena": "The Safehouse",
+     "state": "CO"
     }
    ]
   },
@@ -165,7 +181,8 @@
      "abbrev": "MJW",
      "color": "#6B3FA0",
      "division": 1,
-     "arena": "The Jawbone"
+     "arena": "The Jawbone",
+     "state": "SK"
     },
     {
      "id": "FLN",
@@ -174,7 +191,8 @@
      "abbrev": "FLN",
      "color": "#C07F00",
      "division": 1,
-     "arena": "The Claim"
+     "arena": "The Claim",
+     "state": "MB"
     },
     {
      "id": "OSH",
@@ -183,7 +201,8 @@
      "abbrev": "OSH",
      "color": "#1F4E79",
      "division": 1,
-     "arena": "The Denim Dome"
+     "arena": "The Denim Dome",
+     "state": "WI"
     },
     {
      "id": "SHB",
@@ -192,7 +211,8 @@
      "abbrev": "SHB",
      "color": "#B5651D",
      "division": 1,
-     "arena": "The Casing"
+     "arena": "The Casing",
+     "state": "WI"
     },
     {
      "id": "HEL",
@@ -201,7 +221,8 @@
      "abbrev": "HEL",
      "color": "#8B0000",
      "division": 2,
-     "arena": "The Furnace"
+     "arena": "The Furnace",
+     "state": "MI"
     },
     {
      "id": "YPS",
@@ -210,7 +231,8 @@
      "abbrev": "YPS",
      "color": "#2E4057",
      "division": 2,
-     "arena": "Tower Hall"
+     "arena": "Tower Hall",
+     "state": "MI"
     },
     {
      "id": "KZO",
@@ -219,7 +241,8 @@
      "abbrev": "KZO",
      "color": "#E0A800",
      "division": 2,
-     "arena": "The Kazoo Dome"
+     "arena": "The Kazoo Dome",
+     "state": "MI"
     },
     {
      "id": "MUN",
@@ -228,7 +251,8 @@
      "abbrev": "MUN",
      "color": "#4F7942",
      "division": 2,
-     "arena": "The Lunchbox"
+     "arena": "The Lunchbox",
+     "state": "IN"
     },
     {
      "id": "YAZ",
@@ -237,7 +261,8 @@
      "abbrev": "YAZ",
      "color": "#3C6E71",
      "division": 3,
-     "arena": "The Delta"
+     "arena": "The Delta",
+     "state": "MS"
     },
     {
      "id": "OPK",
@@ -246,7 +271,8 @@
      "abbrev": "OPK",
      "color": "#5A3E85",
      "division": 3,
-     "arena": "The Roost"
+     "arena": "The Roost",
+     "state": "AL"
     },
     {
      "id": "OKE",
@@ -255,7 +281,8 @@
      "abbrev": "OKE",
      "color": "#2F6B3A",
      "division": 3,
-     "arena": "The Marsh"
+     "arena": "The Marsh",
+     "state": "FL"
     },
     {
      "id": "WKW",
@@ -264,7 +291,8 @@
      "abbrev": "WKW",
      "color": "#2E8B93",
      "division": 3,
-     "arena": "The Spring"
+     "arena": "The Spring",
+     "state": "FL"
     },
     {
      "id": "WAH",
@@ -273,7 +301,8 @@
      "abbrev": "WAH",
      "color": "#C9302C",
      "division": 4,
-     "arena": "The Hollering Post"
+     "arena": "The Hollering Post",
+     "state": "NE"
     },
     {
      "id": "CAN",
@@ -282,7 +311,8 @@
      "abbrev": "CAN",
      "color": "#5C6672",
      "division": 4,
-     "arena": "The Battery"
+     "arena": "The Battery",
+     "state": "ND"
     },
     {
      "id": "POC",
@@ -291,7 +321,8 @@
      "abbrev": "POC",
      "color": "#8B6B3D",
      "division": 4,
-     "arena": "The Root Cellar"
+     "arena": "The Root Cellar",
+     "state": "ID"
     },
     {
      "id": "WWA",
@@ -300,7 +331,8 @@
      "abbrev": "WWA",
      "color": "#C9B037",
      "division": 4,
-     "arena": "The Bulb"
+     "arena": "The Bulb",
+     "state": "WA"
     }
    ]
   },
@@ -315,7 +347,8 @@
      "abbrev": "GOU",
      "color": "#E0A100",
      "division": 1,
-     "arena": "The Wheelhouse"
+     "arena": "The Wheelhouse",
+     "state": "NLD"
     },
     {
      "id": "EDM",
@@ -324,7 +357,8 @@
      "abbrev": "EDM",
      "color": "#C0392B",
      "division": 1,
-     "arena": "The Wax Works"
+     "arena": "The Wax Works",
+     "state": "NLD"
     },
     {
      "id": "CHD",
@@ -333,7 +367,8 @@
      "abbrev": "CHD",
      "color": "#D9901A",
      "division": 1,
-     "arena": "Cheddar Gorge"
+     "arena": "Cheddar Gorge",
+     "state": "ENG"
     },
     {
      "id": "STL",
@@ -342,7 +377,8 @@
      "abbrev": "STL",
      "color": "#2C5F8A",
      "division": 1,
-     "arena": "The Blue Room"
+     "arena": "The Blue Room",
+     "state": "ENG"
     },
     {
      "id": "CHE",
@@ -351,7 +387,8 @@
      "abbrev": "CHE",
      "color": "#7B4FA0",
      "division": 1,
-     "arena": "The Grin"
+     "arena": "The Grin",
+     "state": "ENG"
     },
     {
      "id": "PAR",
@@ -360,7 +397,8 @@
      "abbrev": "PAR",
      "color": "#8B1A1A",
      "division": 2,
-     "arena": "The Curing Room"
+     "arena": "The Curing Room",
+     "state": "ITA"
     },
     {
      "id": "ASI",
@@ -369,7 +407,8 @@
      "abbrev": "ASI",
      "color": "#3E6B8A",
      "division": 2,
-     "arena": "The Plateau"
+     "arena": "The Plateau",
+     "state": "ITA"
     },
     {
      "id": "GOR",
@@ -378,7 +417,8 @@
      "abbrev": "GOR",
      "color": "#4A6FA5",
      "division": 2,
-     "arena": "The Marbling"
+     "arena": "The Marbling",
+     "state": "ITA"
     },
     {
      "id": "ROQ",
@@ -387,7 +427,8 @@
      "abbrev": "ROQ",
      "color": "#5B4B8A",
      "division": 2,
-     "arena": "The Cellar"
+     "arena": "The Cellar",
+     "state": "FRA"
     },
     {
      "id": "MNS",
@@ -396,7 +437,8 @@
      "abbrev": "MNS",
      "color": "#6B4423",
      "division": 2,
-     "arena": "The Abbey"
+     "arena": "The Abbey",
+     "state": "GER"
     },
     {
      "id": "COL",
@@ -405,7 +447,8 @@
      "abbrev": "COL",
      "color": "#F2B705",
      "division": 3,
-     "arena": "The Curd Barn"
+     "arena": "The Curd Barn",
+     "state": "WI"
     },
     {
      "id": "PLY",
@@ -414,7 +457,8 @@
      "abbrev": "PLY",
      "color": "#B5651D",
      "division": 3,
-     "arena": "The Exchange"
+     "arena": "The Exchange",
+     "state": "WI"
     },
     {
      "id": "MNR",
@@ -423,7 +467,8 @@
      "abbrev": "MNR",
      "color": "#C9302C",
      "division": 3,
-     "arena": "The Hole"
+     "arena": "The Hole",
+     "state": "WI"
     },
     {
      "id": "LCH",
@@ -432,7 +477,8 @@
      "abbrev": "LCH",
      "color": "#2F6B3A",
      "division": 3,
-     "arena": "The Millhouse"
+     "arena": "The Millhouse",
+     "state": "WI"
     },
     {
      "id": "THP",
@@ -441,7 +487,8 @@
      "abbrev": "THP",
      "color": "#7A6A53",
      "division": 3,
-     "arena": "The Thresher Floor"
+     "arena": "The Thresher Floor",
+     "state": "WI"
     },
     {
      "id": "MTY",
@@ -450,7 +497,8 @@
      "abbrev": "MTY",
      "color": "#1F6F8B",
      "division": 4,
-     "arena": "The Cannery"
+     "arena": "The Cannery",
+     "state": "CA"
     },
     {
      "id": "TIL",
@@ -459,7 +507,8 @@
      "abbrev": "TIL",
      "color": "#E07A00",
      "division": 4,
-     "arena": "The Creamery"
+     "arena": "The Creamery",
+     "state": "OR"
     },
     {
      "id": "PET",
@@ -468,7 +517,8 @@
      "abbrev": "PET",
      "color": "#D4A017",
      "division": 4,
-     "arena": "The Hatchery"
+     "arena": "The Hatchery",
+     "state": "CA"
     },
     {
      "id": "FER",
@@ -477,7 +527,8 @@
      "abbrev": "FER",
      "color": "#3E7A4E",
      "division": 4,
-     "arena": "The Grove"
+     "arena": "The Grove",
+     "state": "CA"
     },
     {
      "id": "SON",
@@ -486,7 +537,8 @@
      "abbrev": "SON",
      "color": "#6B2D5C",
      "division": 4,
-     "arena": "The Crushpad"
+     "arena": "The Crushpad",
+     "state": "CA"
     }
    ]
   }

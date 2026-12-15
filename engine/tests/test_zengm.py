@@ -213,8 +213,10 @@ def test_seasons_through_the_runner():
     universe = json.loads((cfg.web_data_dir / "universe.json").read_text())
     assert [l["key"] for l in universe["leagues"]] == ["prep", "college", "pro"]
     records = json.loads((cfg.web_data_dir / "records.json").read_text())
-    assert records["all_time"][0]["rows"], "career totals feed the all-time tables"
-    page = json.loads(next((cfg.web_data_dir / "players").glob("*.json")).read_text())
+    assert [b["key"] for b in records["leagues"]] == ["prep", "college", "pro"], "records split by league"
+    careers = [r for b in records["leagues"] for r in b["career"][0]["rows"]]
+    assert careers and any("-" in r["span"] for r in careers), "career totals span real seasons"
+    page = json.loads(next((cfg.web_data_dir / "players").glob("p_*.json")).read_text())
     assert page["ratings_kind"] == "numbers" and page["game_log"]["rows"]
     events = {e["type"] for e in hub.events.read()}
     assert {"draft_pick", "signing", "award"} <= events, events

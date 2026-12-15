@@ -33,7 +33,9 @@ def main():
     placed = [p for p in hub.uni["players"].values() if p["status"] == "active"]
     assert len(placed) == 3 and all(p["level"] == "prep" and p["slot"]["league"] == "prep" for p in placed)
     assert {len(s) for s in hub.uni["slots"]["prep"].values()} == {SEATS}
-    assert not ensure_seats(hub, "prep"), "seats are made once, not every pull"
+    assert ensure_seats(hub, "prep"), "claimed seats are replaced so every team keeps open ones"
+    assert {sum(not s["claimed_by"] for s in team) for team in hub.uni["slots"]["prep"].values()} == {SEATS}
+    assert not ensure_seats(hub, "prep"), "nothing to add once every team has its open seats"
 
     old = FakeHub("fbpb3")
     fr.pull_friends(old)

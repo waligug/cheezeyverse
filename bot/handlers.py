@@ -39,11 +39,21 @@ class Handlers:
         pid = self.mapping.player_for(discord_id)
         return self.site.player(pid) if pid else None
 
+    def _own_players(self, discord_id: int) -> list[dict]:
+        self.mapping.ensure_fresh()
+        found, seen = [], set()
+        for pid in self.mapping.players_for(discord_id):
+            player = self.site.player(pid)
+            if player and player.get("id") not in seen:
+                seen.add(player.get("id"))
+                found.append(player)
+        return found
+
     def me(self, discord_id: int) -> dict:
-        player = self._own_player(discord_id)
-        if not player:
+        players = self._own_players(discord_id)
+        if not players:
             return views.not_found("I can not find your player. Link your Discord on the site first.")
-        return views.me_embed(player, self.site.universe(), self.links)
+        return views.me_embed(players[0], self.site.universe(), self.links, others=players[1:])
 
     def player(self, query: str) -> dict:
         direct = self.site.player(query) if query.startswith("p_") else None

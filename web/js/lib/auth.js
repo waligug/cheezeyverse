@@ -62,7 +62,11 @@ export async function renderAuth(slot) {
   const name = esc(displayName(session));
   slot.innerHTML = `<button type="button" class="btn small ghost who-pill" aria-expanded="false" title="${name}" aria-label="Account: ${name}">${pic ? `<img src="${esc(pic)}" alt="">` : DISCORD}</button>
     <div class="auth-menu" hidden><p class="auth-name">${name}</p><button type="button" class="btn small" data-signout>Sign out</button></div>`;
-  rpc('cv2_my_player_ids').then((ids) => { if (Array.isArray(ids) && ids.length) document.documentElement.dataset.player = 'yes'; }).catch(() => null);
+  rpc('cv2_my_player_ids').then((ids) => {
+    if (!Array.isArray(ids) || !ids.length) return;
+    document.documentElement.dataset.player = 'yes';
+    if (ids.length > 1) document.documentElement.dataset.players = 'many';
+  }).catch(() => null);
   const pill = slot.querySelector('.who-pill');
   const menu = slot.querySelector('.auth-menu');
   pill.addEventListener('click', () => {

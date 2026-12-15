@@ -35,6 +35,13 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `draft_start` | draft (paced) | `season`, `league`, `picks_total` |
 | `draft_pick` | draft (paced) | `rank` (board rank), `slot`, `pick`, `round`, `team`, `team_color`, `player_id`, `name`, `pos`, `school`, `line`, `avatar` |
 | `draft_end` | draft (paced) | `season` |
+| `move_request` | daily, ping | `player_id`, `name`, `kind` (transfer, portal, trade), `level`, `team`, `season`. A buried friend asked out |
+| `transfer_offers` | daily, ping | `player_id`, `name`, `kind`, `count`, `teams` (full names), `team`, `season` |
+| `transfer` | milestones, ping | `player_id`, `name`, `team` (new), `from_team`, `level`, `would_be` (projected depth spot), `season` |
+| `trade` | milestones, ping | same as `transfer`, plus `partner` (the AI player who went the other way) |
+| `move_denied` | daily, ping | `player_id`, `name`, `kind`, `reason` (no_offers, no_deal, no_fit, no_pick, no_seat, too_late, moved_on), `team`, `season` |
+| `fan_milestone` | milestones, ping | `player_id`, `name`, `fans` (the mark passed: 250, 1000, 2500 ... 1M), `total` (his count now), `level`, `text`. Fans v2 only, once per mark per player |
+| `brand_deal_signed` | milestones, ping | `player_id`, `name`, `brand`, `pay` (points a sim), `sims`, `level`, `text`. Fans v2 only, posted the sim after he signs |
 
 `draft_start`, `draft_pick` and `draft_end` go into a queue and post one every
 `CV_DRAFT_PICK_SECONDS` (default 20). Write the whole draft in one go, in pick order. The

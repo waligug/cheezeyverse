@@ -9,6 +9,7 @@ EVENT_TYPES = frozenset({
     "sim_started", "sim_finished", "sim_failed", "recap", "milestone", "card_dealt",
     "challenge_result", "signing_day_start", "signing", "draft_start", "draft_pick",
     "draft_end", "award", "highlight", "audit",
+    "move_request", "transfer_offers", "transfer", "trade", "move_denied", "fan_milestone", "brand_deal_signed",
 })
 KEEP_IDS = 5000
 

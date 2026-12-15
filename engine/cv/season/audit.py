@@ -52,10 +52,11 @@ def rating_audit(uni):
 
 
 def stat_audit(world, min_games=10):
-    """One league's season so far (world.json). Skips lines until teams have played min_games."""
+    """One league's season so far (world.json). Skips lines until teams have played min_games regular-season games."""
     key, problems = world["league"], []
     bands = STAT_BANDS.get(key)
-    games = [r for gid, r in world["results"].items()]
+    phase = {str(g["gid"]): g["phase"] for g in world.get("schedule", [])}
+    games = [r for gid, r in world["results"].items() if phase.get(gid, "regular") == "regular"]
     if not bands or len(games) < min_games * len(world["teams"]) // 2:
         return problems
     pts = [r["home"] + r["away"] for r in games]
@@ -64,8 +65,8 @@ def stat_audit(world, min_games=10):
     if not lo <= team_ppg <= hi:
         problems.append(f"{key} teams average {team_ppg:.1f} points, outside {lo} to {hi}")
     stats = [s for s in world["stats"].values() if s["gp"] >= min_games]
-    for stat, band in (("pts", "top_ppg"), ("reb", "top_rpg"), ("ast", "top_apg")):
-        top = max((s[stat] / s["gp"] for s in stats), default=0)
+    for stat, band in (("pts", "top_ppg"), ("reb", "top_rpg"), ("ast", "top_apg")) if stats else ():
+        top = max(s[stat] / s["gp"] for s in stats)
         lo, hi = bands[band]
         if not lo <= top <= hi:
             problems.append(f"{key} {stat} leader averages {top:.1f}, outside {lo} to {hi}")

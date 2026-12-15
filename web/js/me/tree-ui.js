@@ -1,6 +1,6 @@
 import { html, mount, raw, whenNear } from '../lib/dom.js';
 import { renderTabs } from '../lib/tabs.js';
-import { BIG_KINDS, LEVEL_NAME, LEVEL_RANK, closesFor, nodeState } from './rules.js';
+import { BIG_KINDS, LEVEL_NAME, LEVEL_RANK, closesFor, nodeState, sideOpen, sideRules } from './rules.js';
 import { edgeShape, levelLayout } from './tree-layout.js';
 import { PATH_ICON, iconUrl, nodeIcon } from './ui.js';
 import { openNodeSheet } from './tree-sheet.js';
@@ -15,18 +15,45 @@ BADGE.later = BADGE.locked;
 const KIND_LABEL = { path: 'Path', specialty: 'Specialty', signature: 'Signature' };
 const LEGEND = [['owned', 'Yours'], ['buyable', 'Can take'], ['expensive', 'Need points'], ['locked', 'Locked'], ['blocked', 'Closed']];
 
-function banner(level, player) {
-  if (LEVEL_RANK[level] > LEVEL_RANK[player.level]) return 'These open when you reach ' + LEVEL_NAME[level] + '. Look around and plan ahead.';
-  if (level === 'prep') return player.path ? 'You went ' + player.path[0].toUpperCase() + player.path.slice(1) + '. Keep building.' : 'Your path is the big one. Pick one of five and the other four close for good.';
-  if (level === 'college') return player.specialty ? 'Specialty locked in. Go deep on it.' : 'Pick one specialty inside your path. Only one.';
-  return player.signature ? 'Signature move: done. Now stack the rest.' : 'You get one signature move. Choose well.';
+function sideLine(player, index) {
+  if (!player.path) return '';
+  if (player.side_path) return ' Side path: ' + (index.paths.get(player.side_path)?.name || player.side_path) + '.';
+  const opens = LEVEL_NAME[sideRules(index).opens_at];
+  return sideOpen(player, index) ? ' You can open a side path now. Tap Make it my side path on one below.' : ' In ' + opens + ' you get to add a side path.';
 }
 
-function laneTag(lane, player) {
-  if (lane.id === 'core') return '';
-  if (player.path === lane.id) return html`<span class="lane-tag mine">Your path</span>`;
-  if (player.path) return html`<span class="lane-tag shut">Closed</span>`;
+function banner(level, player, index) {
+  if (LEVEL_RANK[level] > LEVEL_RANK[player.level]) return 'These open when you reach ' + LEVEL_NAME[level] + '. Look around and plan ahead.';
+  if (level === 'prep') return player.path ? 'You went ' + (index.paths.get(player.path)?.name || player.path) + '.' + sideLine(player, index) : 'Pick a main path. In ' + LEVEL_NAME[sideRules(index).opens_at] + ' you can add a second one on the side.';
+  if (level === 'college') return (player.specialty ? 'Specialty locked in. Go deep on it.' : 'Pick one specialty inside your path. Only one.') + sideLine(player, index);
+  return (player.signature ? 'Signature move: done. Now stack the rest.' : 'You get one signature move. Choose well.') + sideLine(player, index);
+}
+
+function laneRole(lane, player) {
+  if (lane.id === 'core' || !player.path) return 'open';
+  if (player.path === lane.id) return 'mine';
+  if (player.side_path === lane.id) return 'side';
+  return 'other';
+}
+
+function laneTag(role) {
+  if (role === 'mine') return html`<span class="lane-tag mine">Your path</span>`;
+  if (role === 'side') return html`<span class="lane-tag side">Side path</span>`;
   return '';
+}
+
+function foldedLane(lane, ctx) {
+  const { player } = ctx.me;
+  const rules = sideRules(ctx.index);
+  const peek = ctx.treePeek === lane.id;
+  let action = html`<span class="fold-note">Not your path</span>`;
+  if (!player.side_path && sideOpen(player, ctx.index)) {
+    action = html`<button type="button" class="btn small go" data-side="${lane.id}">Make it my side path · ${rules.open_cost} pts</button>`;
+  } else if (!player.side_path) {
+    action = html`<span class="fold-note">Side path option in ${LEVEL_NAME[rules.opens_at]}</span>`;
+  }
+  return html`<header class="lane-head"><img src="${iconUrl(PATH_ICON[lane.id] || 'star')}" alt="" width="28" height="28"><div><b>${lane.name}</b><small>${lane.blurb}</small></div></header>
+    <div class="lane-fold">${action}<button type="button" class="chip" data-peek="${lane.id}" aria-expanded="${peek ? 'true' : 'false'}">${peek ? 'Hide skills' : 'Peek at skills'}</button></div>`;
 }
 
 function needsTag(node, st, grid, owned, index) {
@@ -44,7 +71,7 @@ function nodeButton(node, st, index, owned, grid, x) {
     <span class="bub"><img src="${iconUrl(nodeIcon(node))}" alt="" width="32" height="32">${BADGE[st.state] ? html`<span class="nb">${raw(BADGE[st.state])}</span>` : ''}</span>
     ${big ? html`<span class="kind-tag">${KIND_LABEL[node.kind]}</span>` : ''}
     <span class="nname">${node.name}</span>
-    <span class="ncost ${closes ? 'warn' : ''}">${st.state === 'owned' ? 'Owned' : node.cost + ' pts'}</span>
+    <span class="ncost ${closes ? 'warn' : ''}">${st.state === 'owned' ? 'Owned' : (st.cost ?? node.cost) + ' pts'}</span>
     ${needsTag(node, st, grid, owned, index)}
   </button>`;
 }
@@ -52,11 +79,15 @@ function nodeButton(node, st, index, owned, grid, x) {
 function boardHtml(ctx, level) {
   const { index, me } = ctx;
   const owned = new Set(me.nodes);
-  const lanes = levelLayout(index, level);
+  const order = { open: 0, mine: 1, side: 2, other: 3 };
+  const lanes = levelLayout(index, level).map((lane, i) => ({ lane, i, role: laneRole(lane, me.player) }))
+    .sort((a, b) => (a.lane.id === 'core' ? -1 : b.lane.id === 'core' ? 1 : order[a.role] - order[b.role] || a.i - b.i));
   ctx.states = new Map();
-  ctx.lanes = lanes;
-  const lanesHtml = lanes.map((lane) => html`<section class="lane ${me.player.path === lane.id ? 'mine' : ''} ${me.player.path && lane.id !== 'core' && me.player.path !== lane.id ? 'shut' : ''}" data-lane="${lane.id}" aria-label="${lane.name}">
-    <header class="lane-head"><img src="${iconUrl(PATH_ICON[lane.id] || 'star')}" alt="" width="28" height="28"><div><b>${lane.name}</b><small>${lane.blurb}</small></div>${laneTag(lane, me.player)}</header>
+  ctx.lanes = lanes.filter(({ lane, role }) => role !== 'other' || ctx.treePeek === lane.id).map(({ lane }) => lane);
+  const lanesHtml = lanes.map(({ lane, role }) => role === 'other' && ctx.treePeek !== lane.id
+    ? html`<section class="lane folded" data-folded="${lane.id}" aria-label="${lane.name}">${foldedLane(lane, ctx)}</section>`
+    : html`<section class="lane ${role === 'mine' ? 'mine' : ''} ${role === 'side' ? 'side' : ''} ${role === 'other' ? 'shut' : ''}" data-lane="${lane.id}" aria-label="${lane.name}">
+    ${role === 'other' ? foldedLane(lane, ctx) : html`<header class="lane-head"><img src="${iconUrl(PATH_ICON[lane.id] || 'star')}" alt="" width="28" height="28"><div><b>${lane.name}</b><small>${lane.blurb}</small></div>${laneTag(role)}</header>`}
     <div class="lane-body" style="--cols:${lane.grid.tracks}"><svg class="edges" aria-hidden="true"></svg>
       ${lane.grid.rows.map((row, r) => html`<div class="trow" data-row="${r}">${row.map(({ n, x }) => {
         const st = nodeState(n, me.player, owned, index);
@@ -64,8 +95,8 @@ function boardHtml(ctx, level) {
         return nodeButton(n, st, index, owned, lane.grid, x);
       })}</div>`)}
     </div></section>`);
-  return html`<p class="tree-banner">${banner(level, me.player)}</p>
-    <div class="lane-chips" role="group" aria-label="Jump to">${lanes.map((l) => html`<button type="button" class="chip" data-jump="${l.id}">${l.name}</button>`)}</div>
+  return html`<p class="tree-banner">${banner(level, me.player, index)}</p>
+    <div class="lane-chips" role="group" aria-label="Jump to">${lanes.map(({ lane: l }) => html`<button type="button" class="chip" data-jump="${l.id}">${l.name}</button>`)}</div>
     <div class="board" id="board">${lanesHtml}</div>`;
 }
 
@@ -94,7 +125,7 @@ function measureLane(laneEl, ctx) {
 
 function drawEdges(board, ctx) {
   const owned = new Set(ctx.me.nodes);
-  const measured = [...board.querySelectorAll('.lane')].map((el) => measureLane(el, ctx));
+  const measured = [...board.querySelectorAll('.lane[data-lane]')].map((el) => measureLane(el, ctx));
   for (const { lane, body, left, trackW, spot, w, h } of measured) {
     const X = (c) => left + c * trackW;
     const tops = [];
@@ -127,7 +158,8 @@ function trackChips(host, board) {
     const left = board.scrollLeft + 8;
     let current = lanes[0];
     for (const lane of lanes) if (lane.offsetLeft - board.offsetLeft <= left) current = lane;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.jump === current?.dataset.lane)));
+    const id = current?.dataset.lane || current?.dataset.folded;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.jump === id)));
   };
   let ticking = false;
   board.addEventListener('scroll', () => {
@@ -149,7 +181,7 @@ export function treeSection(ctx) {
   </section>`;
 }
 
-export function wireTree(root, ctx, { buy }) {
+export function wireTree(root, ctx, { buy, pickSide }) {
   const host = root.querySelector('#tree-host');
   const levels = ['prep', 'college', 'pro'];
   const show = (level) => {
@@ -174,10 +206,19 @@ export function wireTree(root, ctx, { buy }) {
   if (ctx.treeReady) start();
   else whenNear(host, () => { ctx.treeReady = true; start(); }, '600px', false);
   host.addEventListener('click', (e) => {
+    const peek = e.target.closest('[data-peek]');
+    if (peek) {
+      ctx.treePeek = ctx.treePeek === peek.dataset.peek ? null : peek.dataset.peek;
+      ctx.treeScroll = { ...ctx.treeScroll, [ctx.treeLevel]: host.querySelector('#board').scrollLeft };
+      show(ctx.treeLevel);
+      return;
+    }
+    const side = e.target.closest('[data-side]');
+    if (side) return pickSide(side.dataset.side);
     const jump = e.target.closest('[data-jump]');
     if (jump) {
       const board = host.querySelector('#board');
-      const lane = board.querySelector(`[data-lane="${jump.dataset.jump}"]`);
+      const lane = board.querySelector(`[data-lane="${jump.dataset.jump}"], [data-folded="${jump.dataset.jump}"]`);
       board.scrollTo({ left: lane.offsetLeft - board.offsetLeft - 8, behavior: 'smooth' });
       return;
     }

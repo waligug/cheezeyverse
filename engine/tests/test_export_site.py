@@ -112,7 +112,7 @@ def test_end_to_end_export_is_valid_and_stable(tmp):
     summary = export_site([source], out, state, friends=friends, ran_at="2030-04-01T00:00:00Z")
     check(summary["players"] == 11, summary)
     for name in ("universe", "home", "records"):
-        check(json.loads((out / f"{name}.json").read_text())["season" if name != "records" else "all_time"] is not None, name)
+        check(json.loads((out / f"{name}.json").read_text())["season"] is not None, name)
     league = out / "leagues" / "prep"
     for name in ("standings", "schedule", "leaders", "rosters", "transactions", "awards", "champions"):
         json.loads((league / f"{name}.json").read_text())

@@ -1,5 +1,5 @@
 import { initAuth } from '../lib/auth.js';
-import { rpc } from '../lib/supabase.js';
+import { loadMe } from '../lib/players.js';
 import { loadUniverse } from '../lib/data.js';
 import { loadContentFile, loadGameFile } from '../join/data.js';
 import { indexTree } from './rules.js';
@@ -20,6 +20,6 @@ export async function loadMine() {
     return { me, index: indexTree(tree), mode: 'demo' };
   }
   if (!auth.session) return null;
-  const [me, tree] = await Promise.all([rpc('cv2_me'), loadGameFile('tree')]);
+  const [me, tree] = await Promise.all([loadMe(), loadGameFile('tree')]);
   return me?.player ? { me, index: indexTree(tree), mode: 'live' } : null;
 }

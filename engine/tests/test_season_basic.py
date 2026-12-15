@@ -104,13 +104,13 @@ def test_calendar_flow():
         state = cal.apply_sim(state, plan)
         if plan.completes_phase:
             break
-    assert days == [14, 14, 2]
+    assert days == [14, 16], days
     try:
         cal.apply_sim(state, plan)
         raise AssertionError("stale")
     except cal.StaleSim:
         pass
-    assert state.sims_in_season == 3
+    assert state.sims_in_season == 2
     for expected in ("playoffs", "offseason", "preseason"):
         state = cal.advance_phase(state, cfg)
         assert state.phase == expected

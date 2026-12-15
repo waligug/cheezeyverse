@@ -10,6 +10,7 @@ from ..export.writer import read_json, write_json
 from .draftdata import build_draft
 from .hub import get_hub
 from .teams import directory, team_rows
+from ..export.build_players import RATING_KEYS
 from ..export.context import LEAGUE_NAMES
 from ..season.roles import depth_info
 from ..season.util import identity
@@ -39,6 +40,7 @@ class SiteExporter:
     def _site(self, sources, out, uni):
         state = self.config.data_dir
         friends = self._friends(sources, uni, state)
+        add_rating_seeds(friends, out, self.config.backups_dir, {s.key: self.config.save_dir(s.key).name for s in sources})
         codec = {}
         for source in sources:
             path = self.config.save_dir(source.key) / "league.dat"
@@ -72,7 +74,8 @@ class SiteExporter:
                 for p in roster["players"]:
                     friend = mine.get((source.key, str(p["fbpb_id"])))
                     if friend and friend["save"]["team"] == tid:
-                        found[f"{source.key}:{p['fbpb_id']}"] = {"avatar": friend.get("avatar") or None, "bio": None}
+                        found[f"{source.key}:{p['fbpb_id']}"] = {"avatar": friend.get("avatar") or None, "bio": None,
+                                                                 "id": friend["id"]}
                         idmap.entries[idmap.key(source.key, p["fbpb_id"], p["name"])] = friend["id"]
                         idmap.dirty = True
         carry_by_universe(idmap, sources)
@@ -110,6 +113,26 @@ def carry_by_universe(idmap, sources):
                 if idmap.entries.get(key) != pid or idmap.entries.get(ukey) != pid:
                     idmap.entries[key] = idmap.entries[ukey] = pid
                     idmap.dirty = True
+
+
+def add_rating_seeds(friends, out, backups_dir, folders):
+    """A friend page with fewer than two rating points gets one per sim from the run backups (each holds the
+    world as it stood before that sim)."""
+    wanted = {}
+    for key, info in friends.items():
+        page = read_json(Path(out) / "players" / f'{info["id"]}.json') or {}
+        if len(page.get("rating_history") or []) < 2:
+            league, sid = key.split(":", 1)
+            wanted.setdefault(league, {})[sid] = info
+    for league, seats in wanted.items():
+        for path in sorted(Path(backups_dir).glob(f"*/{folders.get(league, '-')}/world.json")):
+            world = read_json(path) or {}
+            for sid, info in seats.items():
+                p = world.get("players", {}).get(sid)
+                if p and p.get("uni") == info["id"] and p.get("ratings"):
+                    info.setdefault("rating_seed", []).append({
+                        "season": world["season"], "day": world["day"], "level": league, "height": p.get("height"),
+                        "weight": p.get("weight"), "ratings": {k: p["ratings"][k] for k in RATING_KEYS if k in p["ratings"]}})
 
 
 def copy_rules(repo, out):

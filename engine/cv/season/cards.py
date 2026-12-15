@@ -77,13 +77,17 @@ def apply_effects(player, effects, sim_id=None, card_id="card"):
     for name, delta in effects.get("ratings", {}).items():
         player["ratings"][name] = int(clamp(player["ratings"].get(name, 50) + delta, 1, RATING_MAX))
     tend = ensure(player, "tendencies", {})
+    base = ensure(player, "base_tendencies", {})
     for name, delta in effects.get("tendencies", {}).items():
-        tend[name] = tend.get(name, 50) + delta
+        base[name] = int(clamp(base.get(name, tend.get(name, 50)) + delta, 0, 100))
+        tend[name] = int(clamp(tend.get(name, 50) + delta, 0, 100))
     sliders = ensure(player, "sliders", {})
     for style, delta in effects.get("sliders", {}).items():
         sliders[style] = int(clamp(sliders.get(style, 0) + delta, -2, 2))
     if effects.get("morale"):
         player["morale"] = int(clamp(player.get("morale", 50) + effects["morale"], 0, 100))
+    if effects.get("fans"):
+        player["fans"] = max(0, int(player.get("fans", 0)) + int(effects["fans"]))
     if effects.get("team_move"):
         player["wants_move"] = True
     if effects.get("points") and sim_id:

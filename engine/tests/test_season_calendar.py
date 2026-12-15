@@ -36,21 +36,21 @@ def test_config_per_league_defaults_and_env():
     assert default.preseason_for("prep") == 14 and default.regular_for("college") == 172
 
 
-def test_prep_measured_lengths_clip_the_last_sim():
+def test_prep_last_regular_sim_runs_to_the_end():
     cfg = cal.CalendarConfig(leagues=(PREP,))
     sims, _ = run_season(cfg, cal.CalendarState(season=1), 40)
     assert sims[0][2:] == ("preseason", {"prep": ("preseason", 14)})
     regular = [s[3]["prep"][1] for s in sims if s[2] == "regular"]
-    assert regular == [14] * 12 + [4] and sum(regular) == 172, regular
+    assert regular == [14] * 11 + [18] and sum(regular) == 172, regular
 
 
 def test_leagues_end_regular_season_on_different_sims():
     cfg = cal.CalendarConfig(leagues=(PREP, COLLEGE, PRO))
     sims, state = run_season(cfg, cal.CalendarState(season=1))
     by_sim = {s[1]: s[3] for s in sims}
-    assert by_sim["s1-regular-13"] == {"prep": ("regular", 4), "college": ("regular", 4), "pro": ("regular", 14)}
-    mixed = by_sim["s1-regular-14"]
-    assert mixed == {"prep": ("playoffs", 58), "college": ("playoffs", 58), "pro": ("regular", 8)}, mixed
+    assert by_sim["s1-regular-12"] == {"prep": ("regular", 18), "college": ("regular", 18), "pro": ("regular", 14)}
+    mixed = by_sim["s1-regular-13"]
+    assert mixed == {"prep": ("playoffs", 58), "college": ("playoffs", 58), "pro": ("regular", 22)}, mixed
     assert "s1-playoffs-1" in by_sim and by_sim["s1-playoffs-1"] == {"pro": ("playoffs", 58)}
     assert by_sim["s1-offseason-1"].keys() == {"prep", "college", "pro"}
     assert sum(l[1] for s in sims if s[0] == 1 for l in [s[3]["pro"]] if l[0] == "regular") == 190

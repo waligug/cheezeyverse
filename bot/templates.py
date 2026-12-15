@@ -40,6 +40,10 @@ BUILTIN = {
         "award": ["{name}, you won {award}."],
         "career_high": ["{name}, new career high."],
         "highlight": ["{name}, you made the highlight reel."],
+        "move_request": ["{name}, your ask is in. Nothing moves until the offseason."],
+        "transfer_offers": ["{name}, teams want you. Go pick one before the offseason sim."],
+        "moved": ["{name}, you have a new team. Go earn those minutes."],
+        "move_denied": ["{name}, no move this time. You stay put."],
     },
     "news": {"default": ["{headline}"]},
     "new_player": {

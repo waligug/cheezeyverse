@@ -50,19 +50,19 @@ def test_full_cycle_from_day_245():
     season = rehearsal.RehearsalSeason(cfg, read_day=days.get, log=lambda *_: None)
     svc = rehearsal.services(cfg, game, season)
     assert svc.config.publish is False and svc.spawn_publish is None
-    assert rehearsal.rehearse(svc, 17, log=lambda *_: None, sleep=lambda s: None) == 0
+    assert rehearsal.rehearse(svc, 16, log=lambda *_: None, sleep=lambda s: None) == 0
     history = season.load()["history"]
     steps = []
     for row in history:
         if not steps or steps[-1][0] != row["step"]:
             steps.append((row["step"], row["kind"], row["planned"]))
     kinds = [k for _, k, _ in steps]
-    assert kinds == ["offseason", "preseason"] + ["regular"] * 13 + ["playoffs", "offseason"], kinds
-    assert [d for _, k, d in steps if k == "regular"] == [14] * 12 + [4]
+    assert kinds == ["offseason", "preseason"] + ["regular"] * 12 + ["playoffs", "offseason"], kinds
+    assert [d for _, k, d in steps if k == "regular"] == [14] * 11 + [18]
     assert [d for _, k, d in steps if k == "playoffs"] == [58]
     assert days == {"prep": 245, "college": 1, "pro": 1}
     assert game.leagues_seen[:3] == ["prep", "college", "pro"] and set(game.leagues_seen) == set(COPIES)
-    assert game.count("html") == 15 * 3, "no HTML export after an offseason sim"
+    assert game.count("html") == 14 * 3, "no HTML export after an offseason sim"
     assert not cfg.journal_path.exists()
 
 

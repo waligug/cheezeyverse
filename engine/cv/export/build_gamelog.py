@@ -1,4 +1,5 @@
 from .build_league import game_id
+from .qualify import leader_rules, team_games
 
 GAME_LOG_COLS = ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk",
                  "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"]
@@ -67,7 +68,7 @@ def game_highs(log, old=None):
     return highs
 
 
-def _totals(season):
+def season_totals(season):
     games = season.get("gp", 0)
     whole = lambda key: round((season.get(key) or 0) * games)
     out = {k: whole(k) for k in ("pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf")}
@@ -89,8 +90,9 @@ def build_league_stats(ctx):
             season = p["season"]
             if not season.get("gp"):
                 continue
-            totals = _totals(season)
+            totals = season_totals(season)
             rows.append([ctx.player_id(p["fbpb_id"], p["name"]), p["name"], team, p["pos"], 1 if ctx.is_friend(p["fbpb_id"]) else 0,
                          season["gp"], season.get("gs", 0)] + [totals[k] for k in STATS_COLS[7:]])
-    team_games = max((r["w"] + r["l"] for r in ctx.source.rosters.values()), default=0)
-    return {"league": ctx.key, "season": ctx.season, "team_games": team_games, "cols": STATS_COLS, "rows": rows}
+    games = team_games(ctx.source)
+    return {"league": ctx.key, "season": ctx.season, "team_games": games, "qualify": leader_rules(ctx.key, games),
+            "cols": STATS_COLS, "rows": rows}

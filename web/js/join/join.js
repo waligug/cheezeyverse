@@ -117,6 +117,7 @@ async function boot() {
     onDone: enterInterview,
   });
   root.classList.add('ready');
+  import('./cap.js').then((m) => m.showPlayerCap(root)).catch(() => {});
   if (state.step !== 'create' && state.profile.first_name && state.profile.last_name) enterInterview();
   else showStep('create');
 }

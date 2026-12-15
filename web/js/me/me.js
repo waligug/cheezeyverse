@@ -2,21 +2,25 @@ import { html, mount, errorMessage, loadingMessage } from '../lib/dom.js';
 import { initShell } from '../lib/shell.js';
 import { getJson, loadUniverse } from '../lib/data.js';
 import { initAuth } from '../lib/auth.js';
-import { rpc, signIn } from '../lib/supabase.js';
+import { select, signIn } from '../lib/supabase.js';
+import { callForPlayer, loadMe, rememberPlayer } from '../lib/players.js';
 import { loadContentFile, loadGameFile } from '../join/data.js';
 import { colbyPix } from '../join/colby.js';
 import { toCanvas } from '../join/pixel.js';
-import { indexTree } from './rules.js';
+import { indexTree, sideRules } from './rules.js';
 import { createDemo } from './demo.js';
 import { confirmSheet, toast } from './ui.js';
 import { headerSection, stripSection, wireHeader } from './header-ui.js';
 import { freshDraft, weekSection, wireWeek } from './week-ui.js';
-import { cardsSection, declareSection, respecSection } from './cards-ui.js';
+import { cardsSection, declareSection, outcomesSection, respecSection } from './cards-ui.js';
 import { collegeSection, wireOffers } from './offers-ui.js';
 import { contractSection } from './contracts-ui.js';
+import { costLine, minutesSection, rankedOffers } from './moves-ui.js';
 import { loadSpot, spotSection } from './spot-ui.js';
 import { treeSection, wireTree } from './tree-ui.js';
-import { ratingsSection } from './ratings-ui.js';
+import { previousRatings, ratingsSection } from './ratings-ui.js';
+import { buildRecap, hasNews, seenKey, shouldShow } from './recap.js';
+import { openRecap } from './recap-ui.js';
 
 initShell('me.html');
 const app = document.getElementById('app');
@@ -65,15 +69,17 @@ function render() {
     ${respecSection(ctx)}
     ${declareSection(ctx)}
     ${headerSection(ctx)}
+    ${outcomesSection(ctx)}
     ${cardsSection(ctx)}
     ${weekSection(ctx)}
     ${collegeSection(ctx)}
     ${contractSection(ctx)}
+    ${minutesSection(ctx)}
     ${treeSection(ctx)}
     <div class="grid two me-bottom">${ratingsSection(ctx)}${spotSection(ctx)}</div>`);
   wireHeader(app, ctx);
   wireWeek(app, ctx, { redraw: redrawWeek, save: saveWeek });
-  wireTree(app, ctx, { buy });
+  wireTree(app, ctx, { buy, pickSide });
   wireOffers(app);
 }
 
@@ -87,8 +93,14 @@ function redrawWeek(from) {
   if (key) app.querySelector('#week ' + key)?.focus({ preventScroll: true });
 }
 
+async function loadMove() {
+  const live = ctx.me?.player?.status === 'active';
+  ctx.me.move = live ? await ctx.backend.call('cv2_my_move', {}).catch(() => null) : null;
+}
+
 async function refresh() {
   ctx.me = await ctx.backend.me();
+  await loadMove();
   if (!ctx.draft || !ctx.draft.dirty) ctx.draft = freshDraft(ctx.me);
   render();
 }
@@ -106,6 +118,17 @@ async function act(name, args, good) {
 }
 
 const buy = (node) => act('cv2_buy_node', { node_id: node.id }, node.name + ' is yours.');
+
+async function pickSide(pathId) {
+  const path = ctx.index.paths.get(pathId);
+  const rules = sideRules(ctx.index);
+  const yes = await confirmSheet({
+    title: 'Make ' + (path?.name || pathId) + ' your side path?',
+    text: 'You can learn its plain skills for ' + rules.price_mult + 'x the price. Specialties and signature moves stay with full ' + (path?.name || pathId) + ' players. Opening it costs ' + rules.open_cost + ' points, and you only get one.',
+    yes: 'Open it for ' + rules.open_cost,
+  });
+  if (yes) act('cv2_pick_side_path', { path_id: pathId }, (path?.name || pathId) + ' is your side path.');
+}
 
 async function saveWeek() {
   const d = ctx.draft;
@@ -138,6 +161,23 @@ app.addEventListener('click', async (e) => {
     if (yes) act('cv2_pick_college', { offer_id: Number(offer.dataset.offer) }, 'Committed. Big day.');
     return;
   }
+  if (e.target.closest('[data-move-ask]')) {
+    const ask = e.target.closest('[data-move-ask]').textContent.trim();
+    const yes = await confirmSheet({ title: ask + '?', text: costLine(ctx.me.move) + ' You get a roster spot somewhere new, not minutes. Those you earn. Nothing moves until the offseason, and you only get one ask a season.', yes: ask, no: 'Not yet' });
+    if (yes) act('cv2_request_move', {}, 'Request filed. Now we wait.');
+    return;
+  }
+  if (e.target.closest('[data-move-withdraw]')) {
+    const yes = await confirmSheet({ title: 'Pull your request?', text: 'You stay where you are. The fans and mood you spent do not come back, and this season\'s ask is used up.', yes: 'Pull it', no: 'Keep it' });
+    if (yes) act('cv2_withdraw_move', {}, 'Request pulled. You stay put.');
+    return;
+  }
+  const move = e.target.closest('[data-move-pick]');
+  if (move) {
+    const yes = await confirmSheet({ title: 'Pick ' + move.dataset.team + '?', text: 'You move there in the offseason if a seat is still open. You can switch until then. A roster spot, not a starting job.', yes: 'Pick them', no: 'Not yet' });
+    if (yes) act('cv2_pick_transfer', { offer_id: Number(move.dataset.movePick) }, 'Picked. Pack a bag.');
+    return;
+  }
   const deal = e.target.closest('[data-contract]');
   if (deal) {
     const yes = await confirmSheet({ title: 'Sign with ' + deal.dataset.team + '?', text: 'You can still switch until free agency runs.', yes: 'Sign it', no: 'Not yet' });
@@ -153,11 +193,34 @@ app.addEventListener('click', async (e) => {
     if (yes) act('cv2_declare_early', { declare_flag: going }, going ? 'You are in the draft.' : 'You are staying put.');
     return;
   }
+  if (e.target.closest('[data-recap-open]')) return openRecap(ctx);
+  if (e.target.closest('[data-switch]')) {
+    import('../lib/player-picker.js').then((m) => m.openPlayerPicker());
+    return;
+  }
   if (e.target.closest('[data-respec]')) {
     const yes = await confirmSheet({ title: 'Reset your skill tree?', text: 'Your path, specialty and signature skills go back and you get those points, minus the reset cost. Your core skills stay. Your path, specialty and signature open up again.', yes: 'Reset it' });
     if (yes) act('cv2_respec', {}, 'Tree reset. Fresh start.');
   }
 });
+
+app.addEventListener('change', (e) => {
+  if (e.target.matches('[data-move-rank]')) act('cv2_rank_trade', { offer_ids: rankedOffers(app) }, 'Rankings saved.');
+});
+
+function loadFanRows(demo) {
+  if (demo) return ctx.backend.fanLog?.() || null;
+  const id = encodeURIComponent(ctx.me.player.id);
+  return select('cv2_fan_log', `player_id=eq.${id}&select=sim_id,total,sources,moments&order=sim_id.desc&limit=2`).catch(() => null);
+}
+
+function prepRecap(pub, fanRows, schedule, demo) {
+  const a = Date.parse(ctx.universe?.next_sim_at || '');
+  const b = Date.parse(ctx.me.next_sim?.scheduled_at || '');
+  ctx.recapFresh = demo || !ctx.me.next_sim || Math.abs(a - b) < 120e3;
+  ctx.recap = buildRecap({ me: ctx.me, publicPlayer: ctx.recapFresh ? pub : null, schedule, fanRows, prevRatings: previousRatings(ctx.me) });
+  ctx.recapReady = hasNews(ctx.recap);
+}
 
 async function boot() {
   loadingMessage(app, 'Getting your player...');
@@ -168,22 +231,30 @@ async function boot() {
     const demo = auth.mode === 'demo';
     const loaded = await loadData(demo);
     Object.assign(ctx, loaded, { mode: auth.mode, index: indexTree(loaded.data.tree) });
-    ctx.backend = demo ? createDemo(loaded.data) : { mode: 'live', me: () => rpc('cv2_me'), call: (name, args) => rpc(name, args) };
+    ctx.backend = demo ? createDemo(loaded.data) : { mode: 'live', me: loadMe, call: (name, args) => callForPlayer(name, args, ctx.me?.player?.id) };
     ctx.me = await ctx.backend.me();
+    if (ctx.me?.player) await loadMove();
     if (!ctx.me?.player) {
       mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn go" href="join.html">Make my player</a></section>`);
       return;
     }
+    if (['pending', 'active'].includes(ctx.me.player.status)) rememberPlayer(ctx.me.player.id);
     const prep = ctx.me.player.level === 'prep' && (ctx.me.college_offers || []).length;
-    const [pub, spot, college] = await Promise.all([
+    const level = ctx.me.player.level;
+    const [pub, spot, college, fanRows, schedule] = await Promise.all([
       findPublic(ctx.me, demo),
       loadSpot(ctx).catch(() => null),
       prep ? getJson('leagues/college/standings.json').catch(() => null) : null,
+      loadFanRows(demo),
+      level ? getJson('leagues/' + level + '/schedule.json').catch(() => null) : null,
     ]);
     Object.assign(ctx, { publicPlayer: pub, spot, collegeStandings: college });
     ctx.draft = freshDraft(ctx.me);
     ctx.treeLevel = ctx.me.player.level;
+    prepRecap(pub, fanRows, schedule, demo);
     render();
+    const seen = localStorage.getItem(seenKey(ctx.me.player.id));
+    if (ctx.recapReady && shouldShow(seen, ctx.recap.simId, ctx.recapFresh)) setTimeout(() => openRecap(ctx), 450);
   } catch (err) {
     console.error(err);
     errorMessage(app, 'Could not load your player. Try again in a minute.');

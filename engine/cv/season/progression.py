@@ -5,6 +5,7 @@ from . import draft as draft_mod
 from . import height as height_mod
 from .constants import LEAGUE_YEARS
 from . import journal as jr
+from . import moves
 from . import placement
 from .generate import develop_ai, new_player, overall
 from .audit import rating_audit
@@ -227,7 +228,9 @@ STEPS = (
     ("draft_declare", step_declare),
     ("draft", step_draft),
     ("free_agency", step_free_agency),
+    ("trades", moves.step_trades),
     ("place_prep_grads", step_place_prep),
+    ("transfers", moves.step_transfers),
     ("age_up", step_age_up),
     ("growth", step_growth),
     ("balance_rosters", step_balance),

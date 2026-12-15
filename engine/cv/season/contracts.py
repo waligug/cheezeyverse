@@ -3,6 +3,7 @@ agency where AI teams bid and friends pick from offers. A contract is a list of 
 season it covers, the same shape the site already shows."""
 from __future__ import annotations
 
+from .fans import contract_boost
 from .generate import overall
 from .seats import Seats, league_teams, season_of
 from .util import clamp, rng_for
@@ -104,7 +105,7 @@ def make_offers(uni, cfg):
         if not p.get("friend") or book.get(p["id"], {}).get("season") == season:
             continue
         rng = rng_for(cfg.seed, "fa_offers", season, p["id"])
-        value = market_value(p)
+        value = market_value(p) * contract_boost(uni, p)
         bids = []
         for tid in league_teams(uni, "pro"):
             space = room(seats.rosters[tid], season + 1) + (salary_in(p, season) if tid == p["team"] else 0)

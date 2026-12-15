@@ -129,6 +129,31 @@ def test_draft_events_are_queued_not_posted():
     assert "title" not in items[1]["embed"]
 
 
+def test_move_events_post_and_ping_the_owner():
+    tmp = tempfile.mkdtemp()
+    cfg, store, feed, ann, queue = make(tmp)
+    team = {"name": "Wheel City", "abbr": "WHL", "color": "#2255cc"}
+    old = {"name": "Brie Town", "abbr": "BRT", "color": "#aa3300"}
+    base = {"player_id": "p_aaaa1111", "name": "Cheddar Jones", "season": 1}
+    posts = {
+        "move_request": ann.handle(event("m1", "move_request", kind="portal", level="college", team=old, **base)),
+        "transfer_offers": ann.handle(event("m2", "transfer_offers", kind="portal", count=2, teams=["Wheel City", "X"], **base)),
+        "transfer": ann.handle(event("m3", "transfer", team=team, from_team=old, would_be=4, level="college", **base)),
+        "trade": ann.handle(event("m4", "trade", team=team, from_team=old, partner="Gouda Smith", **base)),
+        "move_denied": ann.handle(event("m5", "move_denied", kind="trade", reason="no_deal", **base)),
+    }
+    for kind, out in posts.items():
+        assert len(out) == 1 and out[0].mention_ids == [555], kind
+    assert posts["transfer"][0].channel == "milestones" and "No. 4" in posts["transfer"][0].embed["description"]
+    assert "Gouda Smith" in posts["trade"][0].embed["description"]
+    assert posts["move_denied"][0].channel == "daily"
+    stranger = dict(base, player_id="p_zzzz9999")
+    assert ann.handle(event("m6", "move_denied", reason="no_deal", **stranger)) == []
+    assert ann.handle(event("m7", "trade", team=team, from_team=old, **stranger))[0].mention_ids == []
+    write_events(tmp, [event("m8", "transfer", **base)])
+    assert [e["type"] for e in feed.new_events()] == ["transfer"]
+
+
 def test_web_data_env_matches_the_engine():
     from bot.config import Config
     assert Config.from_env({"CV_WEB_DATA_DIR": "/srv/data"}).web_data == "/srv/data"

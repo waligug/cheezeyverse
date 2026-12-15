@@ -31,7 +31,7 @@ function sheetHtml(ctx, node, st, stage) {
       <span>${st.state === 'owned' ? 'You have this.' : st.reason}</span>
     </div>
     ${closes.length ? html`<p class="ns-closes"><b>Taking this closes:</b> ${list(closes)}.</p>` : ''}
-    ${st.state === 'owned' ? '' : html`<p class="ns-cost"><b class="num">${node.cost}</b> points <span class="muted">· you have ${points}</span></p>`}
+    ${st.state === 'owned' ? '' : html`<p class="ns-cost"><b class="num">${st.cost ?? node.cost}</b> points <span class="muted">· you have ${points}</span></p>`}
     <div class="sheet-actions">${actions(st, node, closes, stage)}</div>
   </div>`;
 }
@@ -44,7 +44,7 @@ function actions(st, node, closes, stage) {
     return html`<p class="ns-sure">This can't be undone unless you respec later. Still want it?</p>
       <button type="button" class="btn go" data-buy>Yes, take it</button><button type="button" class="btn ghost" data-back>Let me think</button>`;
   }
-  return html`<button type="button" class="btn go" data-buy="${closes.length ? 'ask' : ''}">Take it for ${node.cost} points</button>`;
+  return html`<button type="button" class="btn go" data-buy="${closes.length ? 'ask' : ''}">Take it for ${st.cost ?? node.cost} points</button>`;
 }
 
 export function openNodeSheet(ctx, node, st, buy) {

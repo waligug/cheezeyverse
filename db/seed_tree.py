@@ -58,6 +58,8 @@ drop table public.cv2_seed_nodes;""")
         settings["respec_cost"] = tree["respec_cost"]
     if "prestige" in tree:
         settings["prestige"] = tree["prestige"]
+    if "side_path" in tree:
+        settings["side_path"] = tree["side_path"]
     if training:
         settings["focus_ids"] = [f["id"] for f in training.get("focuses", [])]
     if archetypes:

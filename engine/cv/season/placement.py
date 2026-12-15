@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from . import points
+from .fans import college_extra
 from .generate import overall
 from .seats import SeatError, league_teams
 from .tree import prestige_gain
@@ -50,7 +51,7 @@ def make_college_offers(uni, cfg, seats):
         scored = sorted(((fit_score(p, tid, uni, seats, rng, leaving), tid)
                          for tid in league_teams(uni, "college")), reverse=True)
         offers[pid] = {"season": season, "pick": None,
-                       "options": [{"team": tid, "score": s} for s, tid in scored[:OFFER_COUNT]]}
+                       "options": [{"team": tid, "score": s} for s, tid in scored[:OFFER_COUNT + college_extra(uni, p)]]}
         made.append(pid)
     return made
 

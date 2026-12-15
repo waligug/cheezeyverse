@@ -1,384 +1,6991 @@
 {
- "all_time": [
+ "version": 2,
+ "season": 2026,
+ "leagues": [
   {
-   "key": "pts",
-   "label": "Career points",
-   "rows": [
-    {
-     "name": "Nina Okonkwo",
-     "player_id": "p_f662222e",
-     "value": 4100,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Theo Mills",
-     "player_id": null,
-     "value": 3874,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Tyrese Duarte",
-     "player_id": "p_1c444d36",
-     "value": 3649,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Micah Rowe",
-     "player_id": "p_daf6c342",
-     "value": 3423,
-     "span": "2021-2028"
-    },
-    {
-     "name": "Andre Lund",
-     "player_id": null,
-     "value": 3198,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Jaylen Ward",
-     "player_id": null,
-     "value": 2972,
-     "span": "2024-2028"
-    },
-    {
-     "name": "Owen Dunmore",
-     "player_id": null,
-     "value": 2746,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Caleb Boone",
-     "player_id": null,
-     "value": 2521,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Jaylen Fenn",
-     "player_id": null,
-     "value": 2296,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Nico Okafor",
-     "player_id": "p_05e80be4",
-     "value": 2070,
-     "span": "2022-2028"
-    }
-   ]
-  },
-  {
-   "key": "reb",
-   "label": "Career rebounds",
-   "rows": [
-    {
-     "name": "Marcus Mills",
-     "player_id": null,
-     "value": 2600,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Nico Tran",
-     "player_id": null,
-     "value": 2457,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Micah Whitlock",
-     "player_id": null,
-     "value": 2314,
-     "span": "2024-2028"
-    },
-    {
-     "name": "Tyrese Sato",
-     "player_id": "p_88a92e3c",
-     "value": 2171,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Quinn Mills",
-     "player_id": null,
-     "value": 2028,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Micah Rowe",
-     "player_id": "p_daf6c342",
-     "value": 1885,
-     "span": "2021-2028"
-    },
-    {
-     "name": "Owen Kimball",
-     "player_id": "p_c95fbbf0",
-     "value": 1741,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Reggie Duarte",
-     "player_id": "p_e62ee61c",
-     "value": 1599,
-     "span": "2020-2026"
-    },
-    {
-     "name": "Gus Okafor",
-     "player_id": null,
-     "value": 1456,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Nico Kimball",
-     "player_id": null,
-     "value": 1313,
-     "span": "2023-2028"
-    }
-   ]
-  },
-  {
-   "key": "ast",
-   "label": "Career assists",
-   "rows": [
-    {
-     "name": "Tyrese Sato",
-     "player_id": "p_88a92e3c",
-     "value": 1900,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Quinn Crane",
-     "player_id": "p_ee2227bb",
-     "value": 1795,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Nico Okafor",
-     "player_id": "p_05e80be4",
-     "value": 1691,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Devon Fenn",
-     "player_id": null,
-     "value": 1586,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Gus Dunmore",
-     "player_id": null,
-     "value": 1482,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Caleb Duarte",
-     "player_id": "p_84b9bda5",
-     "value": 1377,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Gus Kimball",
-     "player_id": null,
-     "value": 1272,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Malik Rowe",
-     "player_id": null,
-     "value": 1168,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Bo Dunmore",
-     "player_id": null,
-     "value": 1064,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Eli Kimball",
-     "player_id": null,
-     "value": 959,
-     "span": "2023-2028"
-    }
-   ]
-  },
-  {
-   "key": "stl",
-   "label": "Career steals",
-   "rows": [
-    {
-     "name": "Jaylen Marsh",
-     "player_id": null,
-     "value": 480,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Reggie Duarte",
-     "player_id": "p_e62ee61c",
-     "value": 453,
-     "span": "2020-2026"
-    },
-    {
-     "name": "Lamar Becker",
-     "player_id": "p_5e6e383a",
-     "value": 427,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Ravi Baptiste",
-     "player_id": null,
-     "value": 400,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Isaiah Pratt",
-     "player_id": null,
-     "value": 374,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Quinn Marsh",
-     "player_id": null,
-     "value": 348,
-     "span": "2024-2028"
-    },
-    {
-     "name": "Colin Ames",
-     "player_id": null,
-     "value": 321,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Nina Okonkwo",
-     "player_id": "p_f662222e",
-     "value": 295,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Theo Okafor",
-     "player_id": null,
-     "value": 268,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Rudy Boone",
-     "player_id": "p_d7d29ac4",
-     "value": 242,
-     "span": "2020-2028"
-    }
-   ]
-  },
-  {
-   "key": "blk",
-   "label": "Career blocks",
-   "rows": [
-    {
-     "name": "Gus Whitlock",
-     "player_id": null,
-     "value": 520,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Theo Quill",
-     "player_id": null,
-     "value": 491,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Quinn Sato",
-     "player_id": "p_310afae0",
-     "value": 462,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Micah Rowe",
-     "player_id": "p_daf6c342",
-     "value": 434,
-     "span": "2021-2028"
-    },
-    {
-     "name": "Eli Ames",
-     "player_id": null,
-     "value": 405,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Andre Dunmore",
-     "player_id": null,
-     "value": 377,
-     "span": "2024-2028"
-    },
-    {
-     "name": "Colin Ward",
-     "player_id": null,
-     "value": 348,
-     "span": "2022-2028"
-    },
-    {
-     "name": "Owen Kimball",
-     "player_id": "p_c95fbbf0",
-     "value": 319,
-     "span": "2020-2027"
-    },
-    {
-     "name": "Tyrese Boone",
-     "player_id": null,
-     "value": 291,
-     "span": "2023-2028"
-    },
-    {
-     "name": "Caleb Duarte",
-     "player_id": "p_84b9bda5",
-     "value": 262,
-     "span": "2020-2027"
-    }
-   ]
-  }
- ],
- "season_records": [
-  {
-   "label": "Points in a game",
-   "value": 61,
-   "name": "Nico Okafor",
-   "player_id": "p_05e80be4",
-   "season": 2025,
-   "league": "pro"
-  },
-  {
-   "label": "Rebounds in a game",
-   "value": 29,
-   "name": "Micah Tully",
-   "player_id": null,
+   "key": "prep",
+   "name": "Prep League",
    "season": 2026,
-   "league": "college"
+   "rules": {
+    "season_games": 9,
+    "length": 24,
+    "played": 12,
+    "final": false
+   },
+   "career": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 867,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 2,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 704,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 3,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 639,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 3,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 639,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 5,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 562,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 6,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 561,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 7,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 487,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 8,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 456,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 9,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 434,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 10,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 430,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 278,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 2,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 248,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 3,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 232,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 4,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 226,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 5,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 195,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 6,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 194,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 7,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 158,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 8,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 151,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 9,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 128,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 10,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 118,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 245,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 2,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 229,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 3,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 218,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 4,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 213,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 5,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 182,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 6,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 180,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 7,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 178,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 8,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 169,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 9,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 157,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 10,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 140,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 36,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 18,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 87,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 2,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 81,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 3,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 73,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 4,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 66,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 5,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 64,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 6,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 55,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 7,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 53,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 8,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 42,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 9,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 32,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 10,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 16,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 11,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 6,
+       "gp": 36,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 26.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 2,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 26.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 3,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 22.8,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 4,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 22.4,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 5,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 19.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 6,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 18.8,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 7,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 18.7,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 8,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 18.1,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 9,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 17.2,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 10,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 16.4,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 12,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 15.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 15,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 12.4,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 16,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 11.4,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 17,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 11.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 10.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 2,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 8.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 3,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 8.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 4,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 7.7,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 4,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 7.7,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 6,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 7.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 7,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 7.4,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 8,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 7.3,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 9,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 6.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 9,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 6.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 19,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 2.9,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 22,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 2.1,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 8.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 2,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 7.6,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 3,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 7.1,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 4,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 6.9,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 5,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 6.7,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 6,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 6.6,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 6,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 6.6,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 8,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 6.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 9,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 5.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 10,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 5.4,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 13,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 4.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 14,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 4.3,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 24,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 0.8,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 0.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 1,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 1,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 1,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_231b3e14",
+       "rank": 1,
+       "name": "Lamar Dunmore",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 1,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_bb2313f5",
+       "rank": 1,
+       "name": "Theo Crane",
+       "friend": false,
+       "value": 0.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 2.8,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 2,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 2.7,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_679a44dd",
+       "rank": 2,
+       "name": "Marcus Fenn",
+       "friend": false,
+       "value": 2.7,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 4,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 2.5,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_3853933d",
+       "rank": 5,
+       "name": "Isaiah Okafor",
+       "friend": false,
+       "value": 2.3,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 5,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 2.3,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 7,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 2.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 7,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 2.2,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 9,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 2.1,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_fa6672cd",
+       "rank": 10,
+       "name": "Devon Baptiste",
+       "friend": false,
+       "value": 1.8,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 13,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 1.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 19,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 0.2,
+       "gp": 12,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 19,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 0.2,
+       "gp": 24,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_65dc9f50",
+       "rank": 23,
+       "name": "Big Dave Mercer",
+       "friend": true,
+       "value": 0.1,
+       "gp": 24,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 44,
+       "season": 2025,
+       "day": 11,
+       "game": "g_prep_11_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 44,
+       "season": 2025,
+       "day": 2,
+       "game": "g_prep_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 44,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 44,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 5,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 43,
+       "season": 2025,
+       "day": 7,
+       "game": "g_prep_7_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 5,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 43,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 17,
+       "season": 2026,
+       "day": 11,
+       "game": "g_prep_11_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 5,
+       "game": "g_prep_5_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 6,
+       "game": "g_prep_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 4,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 16,
+       "season": 2025,
+       "day": 10,
+       "game": "g_prep_10_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 4,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 16,
+       "season": 2025,
+       "day": 10,
+       "game": "g_prep_10_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 6,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 15,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 9,
+       "game": "g_prep_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 3,
+       "game": "g_prep_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 2,
+       "game": "g_prep_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 8,
+       "game": "g_prep_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 3,
+       "game": "g_prep_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_3f98e277",
+       "rank": 6,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 12,
+       "season": 2025,
+       "day": 10,
+       "game": "g_prep_10_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 6,
+       "season": 2025,
+       "day": 7,
+       "game": "g_prep_7_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 4,
+       "game": "g_prep_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_prep_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 3,
+       "game": "g_prep_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 12,
+       "game": "g_prep_12_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 5,
+       "game": "g_prep_5_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_prep_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 3,
+       "game": "g_prep_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_prep_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 4,
+       "game": "g_prep_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 6,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 9,
+       "game": "g_prep_9_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_3f98e277",
+       "rank": 1,
+       "name": "Cheezey Jr",
+       "friend": true,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_99c94309",
+       "rank": 1,
+       "name": "Dante Becker",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_ece80799",
+       "rank": 1,
+       "name": "Malik Okafor",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_53740902",
+       "rank": 1,
+       "name": "Marcus Okafor",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_a4aa07b4",
+       "rank": 1,
+       "name": "Micah Prater",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e5316960",
+       "rank": 1,
+       "name": "Owen Sato",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_prep_1_0",
+       "opp": "RID"
+      }
+     ]
+    }
+   ]
   },
   {
-   "label": "Assists in a game",
-   "value": 24,
-   "name": "Sam Hollis",
-   "player_id": "p_57675f82",
-   "season": 2024,
-   "league": "pro"
-  },
-  {
-   "label": "Points per game, season",
-   "value": 31.4,
-   "name": "Devon Okafor",
-   "player_id": null,
-   "season": 2027,
-   "league": "pro"
-  },
-  {
-   "label": "Steals in a game",
-   "value": 11,
-   "name": "Rudy Boone",
-   "player_id": "p_d7d29ac4",
-   "season": 2025,
-   "league": "prep"
-  },
-  {
-   "label": "Blocks in a game",
-   "value": 14,
-   "name": "Jaylen Baptiste",
-   "player_id": null,
+   "key": "college",
+   "name": "College League",
    "season": 2026,
-   "league": "college"
+   "rules": {
+    "season_games": 11,
+    "length": 30,
+    "played": 15,
+    "final": false
+   },
+   "career": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 1089,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 2,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 894,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 3,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 846,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 4,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 842,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 5,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 822,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 6,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 624,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 7,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 622,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 8,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 581,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 9,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 544,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 10,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 444,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 375,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 2,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 353,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 3,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 348,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 4,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 333,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 5,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 330,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 6,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 303,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 7,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 246,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 8,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 207,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 9,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 183,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 10,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 161,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 285,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 2,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 260,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 3,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 248,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 4,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 222,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 5,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 189,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 6,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 149,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 7,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 137,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 8,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 134,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 9,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 128,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 10,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 99,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 1,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 1,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 1,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 1,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 45,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 1,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 1,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 1,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 1,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 23,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 100,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 2,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 99,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 3,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 88,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 4,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 82,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 5,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 78,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 6,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 52,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 6,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 52,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 8,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 51,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 9,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 48,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 10,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 40,
+       "gp": 45,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 26.6,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 2,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 26.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 3,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 25.1,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 4,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 22.4,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 5,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 19.8,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 6,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 19.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 7,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 19.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 8,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 17.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 9,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 15.4,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 10,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 15.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 20,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 9.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 10.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 2,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 10.4,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 3,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 9.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 4,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 9.4,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 5,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 9.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 6,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 8.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 7,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 6.9,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 8,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 6.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 9,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 6.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 10,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 6.3,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 13,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 5.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 7.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 2,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 6.9,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 3,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 6.7,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 4,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 6.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 5,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 6.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 6,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 5.8,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 7,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 5.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 8,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 5.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 9,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 4.6,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 10,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 4.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 10,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 4.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 22,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 1,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 1,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 1,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 1,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 1.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 1,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 1,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 1,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 1,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 1.0,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 1,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 1,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 1,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bde3a6e4",
+       "rank": 1,
+       "name": "Ravi Crane",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 1,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 1,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 13,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 0.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 13,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 0.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 2.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2ed6d460",
+       "rank": 2,
+       "name": "Marcus Sato",
+       "friend": false,
+       "value": 2.8,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 2,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 2.8,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_d54ea035",
+       "rank": 4,
+       "name": "Reggie Baptiste",
+       "friend": false,
+       "value": 2.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 5,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 2.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 6,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 2.1,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 7,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 1.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_310afae0",
+       "rank": 8,
+       "name": "Quinn Sato",
+       "friend": false,
+       "value": 1.7,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 9,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 1.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_8ea4dc66",
+       "rank": 10,
+       "name": "Isaiah Prater",
+       "friend": false,
+       "value": 1.5,
+       "gp": 30,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_41cbcc3a",
+       "rank": 13,
+       "name": "Tobias Quill",
+       "friend": true,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 19,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 0.3,
+       "gp": 30,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 44,
+       "season": 2026,
+       "day": 6,
+       "game": "g_college_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 2,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 43,
+       "season": 2025,
+       "day": 12,
+       "game": "g_college_12_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 3,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 42,
+       "season": 2026,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 4,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 40,
+       "season": 2026,
+       "day": 4,
+       "game": "g_college_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 4,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 40,
+       "season": 2025,
+       "day": 2,
+       "game": "g_college_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 6,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 37,
+       "season": 2026,
+       "day": 3,
+       "game": "g_college_3_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 5,
+       "game": "g_college_5_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 9,
+       "game": "g_college_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 8,
+       "game": "g_college_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_e200d218",
+       "rank": 4,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 16,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 4,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 16,
+       "season": 2025,
+       "day": 3,
+       "game": "g_college_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 6,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 14,
+       "season": 2025,
+       "day": 7,
+       "game": "g_college_7_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 2,
+       "game": "g_college_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 13,
+       "season": 2026,
+       "day": 8,
+       "game": "g_college_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 4,
+       "game": "g_college_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 11,
+       "game": "g_college_11_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 6,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 12,
+       "season": 2025,
+       "day": 4,
+       "game": "g_college_4_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 5,
+       "game": "g_college_5_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 7,
+       "game": "g_college_7_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 6,
+       "season": 2025,
+       "day": 3,
+       "game": "g_college_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 6,
+       "game": "g_college_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 4,
+       "game": "g_college_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 2,
+       "game": "g_college_2_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_college_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 8,
+       "game": "g_college_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 6,
+       "season": 2025,
+       "day": 3,
+       "game": "g_college_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 11,
+       "game": "g_college_11_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_college_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 7,
+       "game": "g_college_7_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_e200d218",
+       "rank": 1,
+       "name": "Lamar Baptiste",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_5e6e383a",
+       "rank": 1,
+       "name": "Lamar Becker",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_f662222e",
+       "rank": 1,
+       "name": "Nina Okonkwo",
+       "friend": true,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_6c7be37e",
+       "rank": 1,
+       "name": "Quinn Prater",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_bdd104d7",
+       "rank": 1,
+       "name": "Theo Prater",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_60307b75",
+       "rank": 1,
+       "name": "Tyrese Marsh",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_college_1_0",
+       "opp": "RID"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pro",
+   "name": "Pro League",
+   "season": 2026,
+   "rules": {
+    "season_games": 29,
+    "length": 82,
+    "played": 41,
+    "final": false
+   },
+   "career": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 2825,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 2,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 2533,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 3,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 2502,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 4,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 2005,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 5,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 2001,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 6,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 1705,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 7,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 1656,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 8,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 1472,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 9,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 1364,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 10,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 1362,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 1222,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 2,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 1189,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 3,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 1054,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 4,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 1037,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 5,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 1034,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 6,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 959,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 7,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 833,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 8,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 804,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 9,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 787,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 10,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 775,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 898,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 2,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 684,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 3,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 652,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 4,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 607,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 5,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 570,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 6,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 513,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 7,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 467,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 8,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 435,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 9,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 397,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 10,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 328,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 1,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 1,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 1,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 123,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 1,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 1,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 1,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 61,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 261,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 2,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 249,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 3,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 241,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 4,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 229,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 5,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 208,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 6,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 180,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 7,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 167,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 8,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 159,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 9,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 151,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 10,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 147,
+       "gp": 123,
+       "seasons": 2,
+       "from": 2025,
+       "to": 2026,
+       "span": "2025-2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 25.4,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 2,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 24.8,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 3,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 24.6,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 4,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 24.3,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 5,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 22.3,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 6,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 21.4,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 6,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 21.4,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 8,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 20.3,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 9,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 20.2,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 10,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 15.1,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 28,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 4.2,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 10.8,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 2,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 10.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 3,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 10.4,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 3,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 10.4,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 5,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 10.1,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 5,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 10.1,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 7,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 10.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 8,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 9.8,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 9,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 9.5,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 10,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 9.3,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 21,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 4.4,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 7.9,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 2,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 7.6,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 3,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 7.5,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 4,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 7.1,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 5,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 7.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 6,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 6.8,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 7,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 6.7,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 8,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 5.6,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 9,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 5.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 10,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 4.3,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 12,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 4.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 1,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 1,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 1,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 1,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 1,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 1,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 1.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_84b9bda5",
+       "rank": 1,
+       "name": "Caleb Duarte",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 1,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 1,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_c95fbbf0",
+       "rank": 1,
+       "name": "Owen Kimball",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_ee2227bb",
+       "rank": 1,
+       "name": "Quinn Crane",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 1,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 1,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 0.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 15,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 0.5,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 2.9,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 2,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 2.9,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_170da6a5",
+       "rank": 3,
+       "name": "Dante Quill",
+       "friend": false,
+       "value": 2.8,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_e62ee61c",
+       "rank": 3,
+       "name": "Reggie Duarte",
+       "friend": false,
+       "value": 2.8,
+       "gp": 82,
+       "season": 2025,
+       "team": "RID",
+       "live": false
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 5,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 2.7,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      },
+      {
+       "player_id": "p_1c444d36",
+       "rank": 6,
+       "name": "Tyrese Duarte",
+       "friend": false,
+       "value": 2.5,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 7,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 2.2,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_407e6767",
+       "rank": 8,
+       "name": "Eli Tran",
+       "friend": false,
+       "value": 2.1,
+       "gp": 41,
+       "season": 2026,
+       "team": "RID",
+       "live": true
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 9,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 2.0,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 10,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 1.5,
+       "gp": 82,
+       "season": 2025,
+       "team": "HAR",
+       "live": false
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 27,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 0.1,
+       "gp": 41,
+       "season": 2026,
+       "team": "HAR",
+       "live": true
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 44,
+       "season": 2025,
+       "day": 6,
+       "game": "g_pro_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 2,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 43,
+       "season": 2025,
+       "day": 6,
+       "game": "g_pro_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 2,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 43,
+       "season": 2026,
+       "day": 11,
+       "game": "g_pro_11_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 4,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 42,
+       "season": 2026,
+       "day": 9,
+       "game": "g_pro_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 4,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 42,
+       "season": 2026,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 6,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 41,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 7,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 40,
+       "season": 2026,
+       "day": 3,
+       "game": "g_pro_3_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 8,
+       "game": "g_pro_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 7,
+       "game": "g_pro_7_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 3,
+       "game": "g_pro_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 8,
+       "game": "g_pro_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 17,
+       "season": 2025,
+       "day": 3,
+       "game": "g_pro_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_2c10514f",
+       "rank": 6,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 16,
+       "season": 2026,
+       "day": 6,
+       "game": "g_pro_6_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 6,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 6,
+       "game": "g_pro_6_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 13,
+       "season": 2026,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 4,
+       "game": "g_pro_4_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 9,
+       "game": "g_pro_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 3,
+       "game": "g_pro_3_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 13,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 9,
+       "game": "g_pro_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 7,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 12,
+       "season": 2025,
+       "day": 10,
+       "game": "g_pro_10_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 6,
+       "season": 2026,
+       "day": 10,
+       "game": "g_pro_10_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 8,
+       "game": "g_pro_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 7,
+       "game": "g_pro_7_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 6,
+       "game": "g_pro_6_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 6,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 9,
+       "game": "g_pro_9_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 8,
+       "game": "g_pro_8_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 10,
+       "game": "g_pro_10_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 6,
+       "season": 2025,
+       "day": 2,
+       "game": "g_pro_2_0",
+       "opp": "RID"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_2c10514f",
+       "rank": 1,
+       "name": "Marcy Delgado",
+       "friend": true,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_daf6c342",
+       "rank": 1,
+       "name": "Micah Rowe",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_05e80be4",
+       "rank": 1,
+       "name": "Nico Okafor",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_942b6eb2",
+       "rank": 1,
+       "name": "Quinn Quill",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_d7d29ac4",
+       "rank": 1,
+       "name": "Rudy Boone",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_57675f82",
+       "rank": 1,
+       "name": "Sam Hollis",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      },
+      {
+       "player_id": "p_88a92e3c",
+       "rank": 1,
+       "name": "Tyrese Sato",
+       "friend": false,
+       "value": 1,
+       "season": 2025,
+       "day": 1,
+       "game": "g_pro_1_0",
+       "opp": "RID"
+      }
+     ]
+    }
+   ]
   }
  ],
  "hall_of_fame": [

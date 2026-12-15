@@ -1,5 +1,7 @@
 import math
 
+from .qualify import leaders_of
+
 TOP_RATED_COUNT = 50
 MIN_GAMES_SHARE = 0.25
 
@@ -20,7 +22,8 @@ def team_games(roster):
 
 def notable_players(source, friend_ids):
     """{fbpb_id: [reasons]} - friends always; AI players when they start regularly (GS at least half of
-    his team's games), made an all-league team, won a season award, or rate in the league's top 50."""
+    his team's games), made an all-league team, won a season award, sit on a league leader board, or rate in the
+    league's top 50."""
     reasons = {}
 
     def add(fbpb_id, why):
@@ -44,6 +47,9 @@ def notable_players(source, friend_ids):
                 rated.append((score, p["fbpb_id"]))
     for _, fbpb_id in sorted(rated, reverse=True)[:TOP_RATED_COUNT]:
         add(fbpb_id, "top_rated")
+    for category in leaders_of(source):
+        for row in category["rows"]:
+            add(row.get("fbpb_id"), "leader")
     for award in source.season_awards:
         if award["group"] == "staff":
             continue

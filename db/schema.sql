@@ -273,3 +273,109 @@ insert into public.cv2_settings (key, value) values
   ('prestige', '{"per_points_spent":0.05,"max":6}')
 on conflict (key) do nothing;
 delete from public.cv2_settings where key = 'position_heights';
+
+drop index if exists public.cv2_players_one_live_idx;
+create index if not exists cv2_players_profile_idx on public.cv2_players (profile_id, status);
+alter table public.cv2_players add column if not exists fans int not null default 0;
+alter table public.cv2_players add column if not exists side_path text;
+insert into public.cv2_settings (key, value) values
+  ('max_live_players', '2'),
+  ('side_path', '{"opens_at":"college","open_cost":25,"price_mult":1.5,"tiers":{"college":["prep"],"pro":["prep","college"]}}')
+on conflict (key) do nothing;
+
+alter table public.cv2_players add column if not exists mood int not null default 50;
+alter table public.cv2_players add column if not exists hometown text;
+alter table public.cv2_players add column if not exists start_boost jsonb;
+
+alter table public.cv2_players add column if not exists move_eligible boolean not null default false;
+alter table public.cv2_players add column if not exists move_watch jsonb not null default '{}'::jsonb;
+
+create table if not exists public.cv2_move_requests (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  season int not null,
+  level text not null check (level in ('prep','college','pro')),
+  kind text not null check (kind in ('transfer','portal','trade')),
+  status text not null default 'open' check (status in ('open','offered','moved','stayed','withdrawn')),
+  prefs jsonb not null default '[]'::jsonb,
+  pick text,
+  cost jsonb not null default '{}'::jsonb,
+  filed_sim_id bigint references public.cv2_sims(id) on delete set null,
+  result jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (player_id, season)
+);
+
+create table if not exists public.cv2_transfer_offers (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  request_id bigint not null references public.cv2_move_requests(id) on delete cascade,
+  season int not null,
+  team text not null,
+  kind text not null,
+  sim_id bigint references public.cv2_sims(id) on delete set null,
+  details jsonb not null default '{}'::jsonb,
+  rank int,
+  status text not null default 'offered' check (status in ('offered','picked','declined','expired')),
+  picked_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (player_id, season, team)
+);
+create index if not exists cv2_transfer_offers_request_idx on public.cv2_transfer_offers (request_id);
+
+insert into public.cv2_settings (key, value) values
+  ('moves_enabled', 'false'),
+  ('move_cost', '{"fans":30,"mood":3}')
+on conflict (key) do nothing;
+
+-- Fans v2 (same as migrations/2026-12-16-fans.sql)
+alter table public.cv2_players add column if not exists fan_split jsonb not null default '{}'::jsonb;
+
+create table if not exists public.cv2_fan_log (
+  id bigint generated always as identity primary key,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  sim_id bigint not null references public.cv2_sims(id) on delete cascade,
+  season int,
+  level text check (level in ('prep','college','pro')),
+  team text,
+  total int not null default 0,
+  split jsonb not null default '{}'::jsonb,
+  sources jsonb not null default '{}'::jsonb,
+  moments jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now(),
+  unique (player_id, sim_id)
+);
+alter table public.cv2_fan_log add column if not exists team text;
+create index if not exists cv2_fan_log_player_idx on public.cv2_fan_log (player_id, sim_id);
+
+create table if not exists public.cv2_brand_deals (
+  id bigint generated always as identity primary key,
+  key text not null unique,
+  player_id uuid not null references public.cv2_players(id) on delete cascade,
+  brand_id text not null,
+  name text not null,
+  blurb text,
+  level text not null check (level in ('prep','college','pro')),
+  tier int not null default 1 check (tier between 1 and 5),
+  pay int not null check (pay between 0 and 20),
+  sims int not null check (sims between 1 and 40),
+  sims_left int not null,
+  exposure int not null default 0,
+  goal jsonb not null default '{}'::jsonb,
+  status text not null default 'offered' check (status in ('offered','active','done','dropped','expired','passed')),
+  offered_sim_id bigint references public.cv2_sims(id) on delete set null,
+  expires_seq int,
+  paid int not null default 0,
+  goals_hit int not null default 0,
+  drop_fans int,
+  picked_at timestamptz,
+  ended_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists cv2_brand_deals_player_idx on public.cv2_brand_deals (player_id, status);
+
+insert into public.cv2_settings (key, value) values
+  ('fans_v2_enabled', 'false'),
+  ('brand_rules', '{"slots":{"prep":1,"college":1,"pro":2},"drop":{"pct":0.02,"min":5}}')
+on conflict (key) do nothing;

@@ -96,6 +96,7 @@ def ingest(uni, step, feed, results):
             flags = sim["flags"].setdefault(friend["id"], {})
             sim["ctx"][friend["id"]] = update_form(friend, lines, flags)
             sim["boxes"][friend["id"]] = lines
+            sim.setdefault("peer_lines", {})[friend["id"]] = peer_lines(data["box"], lines)
             book_career(friend, lines)
             if friend["id"] in data["ratings"]:
                 refresh_from_save(friend, data["ratings"][friend["id"]])
@@ -112,6 +113,15 @@ def ingest(uni, step, feed, results):
                 uni["awards_seen"].append(key)
                 sim["flags"].setdefault(friend["id"], {})["player_of_week"] = True
     return sim
+
+
+def peer_lines(box, lines, spread=5, limit=40):
+    """Games by players who got about his minutes, for building quests before he has his own history."""
+    played = [l.get("min", 0) for l in lines if l.get("min", 0) > 0]
+    mine = sum(played) / len(played) if played else 2
+    near = [l for ls in box.values() for l in ls if l.get("min", 0) > 0 and abs(l["min"] - mine) <= spread]
+    near.sort(key=lambda l: (abs(l["min"] - mine), -l.get("pts", 0)))
+    return [{k: v for k, v in l.items() if isinstance(v, (int, float))} for l in near[:limit]]
 
 
 def recent_games(uni, lines):

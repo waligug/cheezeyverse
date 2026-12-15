@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from .config import Config
 from .draftq import DraftQueue, Post
+from .fan_events import FanEvents
 from .links import CHEDDAR, Links, color_value, embed, team_color, team_name
 from .mapping import Mapping
 from .templates import TemplateBook
@@ -33,7 +34,7 @@ def pick_situation(pick, rnd, rank) -> str:
     return "top_five" if pick <= 5 else "lottery" if pick <= 14 else "late_first"
 
 
-class Announcer:
+class Announcer(FanEvents):
     def __init__(self, cfg: Config, book: TemplateBook, mapping: Mapping, links: Links, queue: DraftQueue):
         self.cfg = cfg
         self.book = book
@@ -155,6 +156,54 @@ class Announcer:
             return []
         body = embed(title="Challenge done", description=f"{p.get('challenge', '')} ({p.get('tier', '')}): +{p.get('points', 0)} points".strip(),
                      url=self.links.player(p.get("player_id", "")))
+        return [Post("daily", content, body, ids)]
+
+    MOVE_WORDS = {"transfer": "a transfer", "portal": "the transfer portal", "trade": "a trade"}
+    DENIED = {"no_offers": "Nobody had a spot where he would play more.", "no_deal": "No team made a deal this time.",
+              "no_fit": "The deal fell apart. The money or the roster did not work.",
+              "no_pick": "He never picked a team, so he stays.", "no_seat": "Every team he liked filled up first.",
+              "too_late": "He asked too late for offers this year.", "moved_on": "He already moved on."}
+
+    def on_move_request(self, p, ev):
+        content, ids = self.ping("move_request", p)
+        body = embed(title=f"{p.get('name', '?')} wants out", url=self.links.page("me.html"),
+                     description=f"He asked for {self.MOVE_WORDS.get(p.get('kind'), 'a move')} from {team_name(p.get('team'))}. "
+                                 "It plays out in the offseason.", color=team_color(p.get("team"), CHEDDAR))
+        return [Post("daily", content, body, ids)]
+
+    def on_transfer_offers(self, p, ev):
+        content, ids = self.ping("transfer_offers", p)
+        teams = ", ".join(str(t) for t in (p.get("teams") or [])[:3])
+        body = embed(title="Offers are in", url=self.links.page("me.html"),
+                     description=(f"Interested: {teams}." if teams else "Some teams are interested.")
+                     + (" He can rank them." if p.get("kind") == "trade" else " Pick one before the offseason sim."))
+        return [Post("daily", content, body, ids)]
+
+    def _moved(self, p, title, text):
+        pid, _ = self.friend(p)
+        content, ids = self.ping("moved", p)
+        depth = p.get("would_be")
+        tail = f" Projected No. {depth} on the depth chart." if isinstance(depth, int) else ""
+        body = embed(title=title, description=text + tail + " The minutes are his to earn.",
+                     color=team_color(p.get("team"), CHEDDAR), url=self.links.player(pid) if pid else "",
+                     thumbnail=self.links.asset(p.get("avatar")), footer="Moves")
+        return [Post("milestones", content, body, ids)]
+
+    def on_transfer(self, p, ev):
+        return self._moved(p, f"{p.get('name', '?')} transfers",
+                           f"{p.get('name', '?')} leaves {team_name(p.get('from_team'))} for {team_name(p.get('team'))}.")
+
+    def on_trade(self, p, ev):
+        partner = f" for {p['partner']}" if p.get("partner") else ""
+        return self._moved(p, f"{p.get('name', '?')} traded",
+                           f"{team_name(p.get('from_team'))} send {p.get('name', '?')} to {team_name(p.get('team'))}{partner}.")
+
+    def on_move_denied(self, p, ev):
+        content, ids = self.ping("move_denied", p)
+        if not ids:
+            return []
+        body = embed(title="No move this time", description=self.DENIED.get(p.get("reason"), "He stays where he is."),
+                     url=self.links.page("me.html"))
         return [Post("daily", content, body, ids)]
 
     def on_signing_day_start(self, p, ev):

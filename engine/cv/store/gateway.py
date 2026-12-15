@@ -3,21 +3,23 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+from .fans_gateway import FansMemory, FansRest
 from .rest import in_list
 
 LIVE = ("pending", "active")
+MOVE_OPEN = ("open", "offered")
 
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-class MemoryGateway:
+class MemoryGateway(FansMemory):
     def __init__(self, players=None):
         self.players = {p["id"]: dict(p) for p in (players or [])}
         self.nodes, self.weeks, self.deals, self.sims = {}, {}, {}, {}
         self.ledger, self.offers, self.results, self.college = {}, {}, {}, {}
-        self.contracts = {}
+        self.contracts, self.moves, self.transfer_offers = {}, {}, {}
         self.draft, self.news, self.settings_data, self.updates = {}, {}, {}, []
         self.balances = {p["id"]: p.get("points", 0) for p in (players or [])}
         self._ids = {"sim": 0, "deal": 0}
@@ -123,8 +125,20 @@ class MemoryGateway:
             self.players[pid].update(fields)
             self.updates.append((pid, dict(fields)))
 
+    def move_requests(self, season):
+        return [dict(r) for _, r in sorted(self.moves.items()) if r["season"] == season]
 
-class RestGateway:
+    def put_transfer_offers(self, rows):
+        for r in rows:
+            self.transfer_offers.setdefault((r["player_id"], r["season"], r["team"]), dict(r, status="offered"))
+
+    def update_move_requests(self, updates):
+        for rid, fields in updates.items():
+            if self.moves.get(rid, {}).get("status") in MOVE_OPEN:
+                self.moves[rid].update(fields)
+
+
+class RestGateway(FansRest):
     def __init__(self, rest):
         self.rest = rest
 
@@ -221,3 +235,13 @@ class RestGateway:
     def update_players(self, updates):
         for pid, fields in updates.items():
             self.rest.patch("cv2_players", {"id": pid}, fields)
+
+    def move_requests(self, season):
+        return self.rest.select("cv2_move_requests", match={"season": season}, order="id.asc")
+
+    def put_transfer_offers(self, rows):
+        self.rest.insert("cv2_transfer_offers", rows, conflict="player_id,season,team", ignore=True)
+
+    def update_move_requests(self, updates):
+        for rid, fields in updates.items():
+            self.rest.patch("cv2_move_requests", {"id": rid}, fields, extra={"status": in_list(MOVE_OPEN)})

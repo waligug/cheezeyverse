@@ -57,13 +57,19 @@ def friend_from_row(row, seed="cv"):
         "pos": row["position"], "avatar": row.get("avatar") or {}, "height": row["height_in"], "weight": row["weight"], "jersey": row["jersey"],
         "ratings": ratings, "potentials": starting_potentials(ratings, pid, seed),
         "tendencies": dict(tendencies), "base_tendencies": dict(tendencies),
-        "points": row.get("points", 0), "history": [], "nodes": [], "week": {}, "sliders": {},
+        "points": row.get("points", 0), "fans": row.get("fans") or 0, "morale": 50 if row.get("mood") is None else row["mood"],
+        "hometown": row.get("hometown"), "history": [], "nodes": [], "week": {}, "sliders": {},
         "slot": None, "save": None, "last_focus": row.get("last_focus") or focus_for(row),
     }, row)
 
 
 def sync_from_row(friend, row, week, season_sim_db_id=None):
     friend["points"] = row.get("points", friend.get("points", 0))
+    friend["fans"] = row.get("fans") if row.get("fans") is not None else friend.get("fans", 0)
+    if row.get("mood") is not None and "morale" not in friend:
+        friend["morale"] = row["mood"]
+    if row.get("hometown") and not friend.get("hometown"):
+        friend["hometown"] = row["hometown"]
     friend["nodes"] = list(row.get("nodes", []))
     friend["path"] = row.get("path")
     sliders = dict(row.get("sliders") or {})
@@ -93,13 +99,20 @@ def player_update(friend, respec_until=None):
     update = {"ratings": ratings, "ratings_prev": friend.get("ratings_last") or ratings, "public_id": friend["id"],
               "last_focus": friend.get("last_focus"), "declare_early": bool(friend.get("declare_early")),
               "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {})),
-              "height_in": friend["height"]}
+              "height_in": friend["height"], "fans": int(friend.get("fans", 0)), "mood": int(friend.get("morale", 50)),
+              **({"start_boost": friend["start_boost"]} if friend.get("start_boost") else {})}
     if friend["status"] in ("active", "retired"):
         update["status"] = friend["status"]
     if friend.get("save") and friend["save"].get("fid") is not None:
         update["game_player_id"] = f"{friend['save']['league']}:{friend['save']['fid']}"
     if friend.get("respec_until"):
         update["respec_until"] = friend["respec_until"]
+    if isinstance(friend.get("fan_split"), dict):
+        update["fan_split"] = {k: int(friend["fan_split"].get(k, 0)) for k in ("home", "local", "national")}
+    watch = friend.get("move_watch")
+    if watch:
+        update["move_eligible"] = bool(watch.get("eligible"))
+        update["move_watch"] = {k: watch.get(k) for k in ("season", "buried", "need", "last", "rank", "mpg")}
     return update
 
 
@@ -108,9 +121,13 @@ def ledger_row(db_id, entry):
 
 
 def challenge_offer_rows(friend, challenges):
-    return [{"player_id": friend["db_id"], "challenge_id": cid, "tier": challenges[cid]["tier"],
-             "text": challenges[cid]["text"], "stat_check": challenges[cid]["stat_check"]}
-            for cid in friend.get("challenge_offers", [])]
+    specs = friend.get("challenge_specs", {})
+    rows = []
+    for cid in friend.get("challenge_offers", []):
+        spec = specs.get(cid) or challenges[cid]
+        rows.append({"player_id": friend["db_id"], "challenge_id": cid, "tier": spec["tier"],
+                     "text": spec["text"], "stat_check": spec["stat_check"]})
+    return rows
 
 
 def challenge_result_row(friend, result, tier, points):
@@ -127,5 +144,6 @@ def deal_row(friend, deal, filled, dealt_sim_id):
 
 def deal_result(deal, card, status):
     option = next((o for o in card["options"] if o["id"] == deal["answer"]), {})
-    return {"status": status, "answer": deal["answer"], "text": option.get("result", ""),
+    return {"status": status, "answer": deal["answer"], "label": option.get("label", ""),
+            "text": option.get("result", ""), "lesson": option.get("lesson", ""),
             "effects": option.get("effects", {})}

@@ -306,8 +306,112 @@ def check_college_pitches():
     return {"college_pitches": len(every)}
 
 
+QUEST_STATS = {"pts", "reb", "ast", "stl", "blk", "tpm", "ftm", "fta", "fgm", "oreb", "dreb", "min", "tov", "dd"}
+
+
+def check_quest_templates():
+    rel = "challenge_templates.json"
+    items = load(rel) or []
+    seen = set()
+    for t in items:
+        where = f"{rel}:{t.get('id')}"
+        if t.get("id") in seen:
+            fail(where, "duplicate id")
+        seen.add(t.get("id"))
+        if t.get("stat") not in QUEST_STATS:
+            fail(where, f"unknown stat {t.get('stat')}")
+        if t.get("mode") not in ("game", "games", "total") or t.get("op") not in (">=", "<="):
+            fail(where, "mode must be game/games/total and op >= or <=")
+        text = t.get("text", "")
+        if t.get("n") is None and "{n}" not in text:
+            fail(where, "text needs {n} or a fixed n")
+        if ("{g}" in text) != (t.get("mode") == "games"):
+            fail(where, "{g} belongs in games mode only")
+        if "\u2014" in text or "!" in text:
+            fail(where, "no dashes or exclamation marks")
+    tiers_ok = {s for s in (t.get("stat") for t in items)}
+    if len(tiers_ok) < 6:
+        fail(rel, "needs at least 6 different stats so each tier can pick a different one")
+    return {"quest templates": len(items)}
+
+
+REAL_BRANDS = ("nike", "adidas", "reebok", "puma", "under armour", "jordan", "gatorade", "powerade", "coca", "pepsi",
+               "sprite", "red bull", "monster", "mcdonald", "burger king", "wendy", "taco bell", "subway", "domino",
+               "pizza hut", "papa john", "kfc", "doritos", "lay's", "ford", "toyota", "chevy", "chevrolet", "honda",
+               "verizon", "at&t", "t-mobile", "sprint", "geico", "state farm", "allstate", "progressive", "apple",
+               "samsung", "google", "amazon", "chase", "wells fargo", "bank of america", "visa", "mastercard", "foot locker")
+BRAND_STATS = ("pts", "reb", "ast", "stl", "blk", "tpm")
+
+
+def check_brand_deals():
+    rel = "brand_deals.json"
+    data = load(rel)
+    if not isinstance(data, dict):
+        return {}
+    rules, brands = data.get("rules") or {}, data.get("brands") or []
+    levels = ("prep", "college", "pro")
+    for key in ("slots", "pay_cap", "tiers"):
+        if set(rules.get(key) or {}) != set(levels):
+            fail(rel, f"rules.{key} needs prep, college and pro")
+    for level in levels:
+        tiers = (rules.get("tiers") or {}).get(level) or []
+        if len(tiers) != 3 or tiers != sorted(tiers) or len(set(tiers)) != 3:
+            fail(rel, f"{level} needs three rising fan tiers, got {tiers}")
+    for key in ("offer_count", "offer_sims", "cooldown_sims"):
+        if not isinstance(rules.get(key), int) or rules[key] < 1:
+            fail(rel, f"rules.{key} must be a whole number above zero")
+    schema = (ROOT.parent / "db" / "schema.sql").read_text(encoding="utf-8")
+    m = re.search(r"\('brand_rules', '(\{.*?\})'\)", schema)
+    mirror = json.loads(m.group(1)) if m else None
+    if not mirror or mirror.get("slots") != rules.get("slots") or mirror.get("drop") != rules.get("drop"):
+        fail(rel, "rules.slots and rules.drop must match the brand_rules setting in db/schema.sql")
+    seen_ids, seen_names = set(), set()
+    for i, b in enumerate(brands):
+        where = f"{rel}[{b.get('id', i)}]"
+        for key in ("id", "name", "level", "tier", "pay", "sims", "exposure", "pitch", "goal"):
+            if key not in b:
+                fail(where, f"missing {key}")
+        if b.get("id") in seen_ids or b.get("name") in seen_names:
+            fail(where, "duplicate id or name")
+        seen_ids.add(b.get("id"))
+        seen_names.add(b.get("name"))
+        level = b.get("level")
+        if level not in levels:
+            fail(where, f"unknown level {level}")
+            continue
+        if b.get("tier") not in (1, 2, 3):
+            fail(where, "tier must be 1, 2 or 3")
+        cap = rules.get("pay_cap", {}).get(level, 0)
+        if not isinstance(b.get("pay"), int) or not 1 <= b["pay"] <= cap:
+            fail(where, f"pay must be 1..{cap} (the level's per-sim cap)")
+        if not isinstance(b.get("sims"), int) or not 3 <= b["sims"] <= 15:
+            fail(where, "sims must be 3..15")
+        lower = b.get("name", "").lower()
+        for real in REAL_BRANDS:
+            if re.search(r"\b" + re.escape(real) + r"\b", lower):
+                fail(where, f"looks like a real company ({real}); sponsors must be made up")
+        check_text(where + ".name", b.get("name"), set())
+        check_text(where + ".pitch", b.get("pitch"), set())
+        goal = b.get("goal") or {}
+        if goal.get("stat") not in BRAND_STATS:
+            fail(where, f"goal stat must be one of {BRAND_STATS}")
+        if "{n}" not in goal.get("text", ""):
+            fail(where, "goal text needs {n}")
+        check_text(where + ".goal", goal.get("text"), {"n", "s"})
+        if not isinstance(goal.get("n"), int) or goal["n"] < 1 or goal.get("bonus") not in (1, 2):
+            fail(where, "goal needs a default n of at least 1 and a bonus of 1 or 2")
+    for level in levels:
+        if {b.get("tier") for b in brands if b.get("level") == level} != {1, 2, 3}:
+            fail(rel, f"{level} needs sponsors at tiers 1, 2 and 3")
+        if sum(1 for b in brands if b.get("level") == level and b.get("tier") == 1) < rules.get("offer_count", 3):
+            fail(rel, f"{level} needs at least {rules.get('offer_count', 3)} tier 1 sponsors so a first batch fills up")
+    return {"brand deals": len(brands)}
+
+
 def main():
     counts = {}
+    counts.update(check_quest_templates())
+    counts.update(check_brand_deals())
     counts.update(check_college_pitches())
     counts.update(check_challenges())
     counts.update(check_colby())

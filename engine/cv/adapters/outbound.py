@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from ..season.points import CHALLENGE_PAY
 from ..store import rows
-from . import phases
+from . import fans_io, phases
 
 KEEP_EVENT_IDS = 400
 
@@ -120,6 +120,29 @@ def push_news(hub, sim_db_id):
         n["pushed"] = True
 
 
+def push_moves(hub, sim_db_id):
+    uni = hub.uni
+    if not uni.get("moves_enabled"):
+        return
+    offers, updates = [], {}
+    for pid, req in sorted(uni.get("move_requests", {}).items()):
+        friend = uni["players"].get(pid) or {}
+        if not friend.get("db_id"):
+            continue
+        if req["offers"] and not req.get("offers_pushed"):
+            offers += [{"player_id": friend["db_id"], "request_id": req["db_id"], "season": req["season"], "team": o["team"],
+                        "kind": req["kind"], "sim_id": sim_db_id,
+                        "details": {k: o[k] for k in ("now", "would_be", "friends", "score")}} for o in req["offers"]]
+            req["offers_pushed"] = True
+        if req["status"] != req.get("pushed"):
+            updates[req["db_id"]] = {"status": req["status"], "result": req.get("result") or {}}
+            req["pushed"] = req["status"]
+    if offers:
+        hub.gateway.put_transfer_offers(offers)
+    if updates:
+        hub.gateway.update_move_requests(updates)
+
+
 def push_players(hub):
     updates = {}
     for p in hub.uni["players"].values():
@@ -158,5 +181,7 @@ def sync_out(hub, step, next_plan, summary):
     push_contract_offers(hub, sim_db_id)
     push_draft(hub)
     push_news(hub, sim_db_id)
+    push_moves(hub, sim_db_id)
+    fans_io.push(hub, sim_db_id)
     push_players(hub)
     gw.finish_sim(sim_db_id, "done", summary)

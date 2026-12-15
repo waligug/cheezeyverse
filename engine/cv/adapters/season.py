@@ -4,13 +4,15 @@ from __future__ import annotations
 from ..runner.protocols import Step
 from ..season import calendar as cal
 from ..season import journal as jr
+from ..season import moves
 from ..season import postsim
 from ..season import progression as prog
 from ..season import stories
 from ..season.seats import league_teams
+from ..season.states import place_name
 from ..season.util import rng_for
 from . import friends as fr
-from . import ingest, leagueclock, outbound, phases
+from . import fans_io, ingest, leagueclock, outbound, phases
 from .hub import get_hub
 from .season_begin import ensure_sim_begun
 
@@ -82,6 +84,7 @@ class SeasonAdapter:
         uni.setdefault("now_for", {})[step.key] = uni["now"]
         fr.pull_friends(hub)
         ensure_sim_begun(hub)
+        fans_io.pull(hub)
         plan, after, next_plan, sims_before = self._plans(step)
         run_id = f"rec:{step.key}"
         once = lambda name, fn: jr.run_step(uni, run_id, name, {"step": step.key, "name": name}, fn, hub.save)
@@ -89,8 +92,8 @@ class SeasonAdapter:
         sim = uni["sims"][step.key]
         sim.update(sim_id=step.key, next_sim_id=next_plan["key"], sims_in_season=sims_before + 1,
                    contexts=self._contexts(plan, next_plan), player_ctx=sim["ctx"],
-                   pays_awards=plan.phase == "offseason")
-        content = dict(hub.content, filler=lambda card, player, u: self._fill_values(player, u))
+                   pays_awards=plan.phase == "offseason", league_phases={k: leg["phase"] for k, leg in plan.legs.items()})
+        content = dict(hub.content, filler=lambda card, player, u: self._fill_values(player, u), progress=self.progress)
         postsim.process_sim(uni, sim, sim["boxes"], sim["flags"], content, hub.save)
         once("phase", lambda work: self._phase(work, step, plan, sim))
         once("stories", lambda work: self._stories(work, step, plan, sim))
@@ -141,7 +144,7 @@ class SeasonAdapter:
         rivals = [p for p in uni["players"].values() if p["level"] == player["level"] and p["id"] != player["id"] and p["status"] == "active"]
         others = [t for t in league_teams(uni, player["level"]) if t != player.get("team")]
         coach = rng.choice(("Duffy", "Marsh", "Okoye", "Reyes", "Lindqvist", "Hale", "Brandt", "Castillo"))
-        return {"name": player["name"], "coach": f"Coach {coach}", "city": player.get("hometown") or "Wheel City",
+        return {"name": player["name"], "coach": f"Coach {coach}", "city": place_name(player.get("hometown")) or "Wheel City",
                 "team": stories.full_name(uni["teams"][rng.choice(others)]) if others else "",
                 "rival": rng.choice(rivals)["name"] if rivals else "the other guy"}
 
@@ -151,6 +154,7 @@ class SeasonAdapter:
             phases.finish_regular(work, self.progress, self.hub)
         if playoff:
             phases.finish_playoffs(work, sim, playoff)
+            moves.make_offers(work, self.progress, playoff)
         elif plan.phase == "offseason":
             phases.run_offseason(work, self.progress, self.hub)
         return {}

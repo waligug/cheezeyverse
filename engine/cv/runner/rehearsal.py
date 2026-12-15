@@ -8,6 +8,7 @@ from dataclasses import replace
 
 from ..adapters import leagueclock as lc
 from ..config import DEFAULT_LEAGUES, REPO
+from ..season.calendar import regular_days
 from .adapters import NullExporter, NullStore, NullWriter, Services
 from .daily import EXIT_OK, run_daily
 from .notify import EventLog
@@ -44,7 +45,7 @@ class RehearsalSeason:
             playoff = lc.read_clock(self.config, key).get("first_playoff") or lc.FIRST_PLAYOFF
             left = playoff - day
             if left > 0:
-                return phase, min(self.config.days_per_sim, left), left, day
+                return phase, regular_days(self.config, left), left, day
             phase = "playoffs"
         days = {"preseason": lc.PRESEASON_DAYS, "playoffs": lc.PLAYOFF_DAYS}.get(phase, 0)
         return phase, days, days, day

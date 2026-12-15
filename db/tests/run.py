@@ -147,10 +147,24 @@ def buy_chain(conn, nodes, node):
     return call(conn, "cv2_buy_node", node["id"])
 
 
+def fresh_database(dsn):
+    data = Path(tempfile.mkdtemp(prefix="cvpg_"))
+    admin = psycopg.connect(dsn, autocommit=True)
+    admin.execute("drop database if exists cv_test with (force)")
+    admin.execute("create database cv_test")
+    admin.close()
+    return data, lambda cmd: None, psycopg.conninfo.make_conninfo(dsn, dbname="cv_test")
+
+
 def main():
-    data, sh = start_cluster()
+    dsn = os.environ.get("CV_TEST_DSN")
+    if dsn:
+        data, sh, target = fresh_database(dsn)
+    else:
+        data, sh = start_cluster()
+        target = f"host={data} port={PORT} user=postgres dbname=postgres"
     try:
-        conn = psycopg.connect(f"host={data} port={PORT} user=postgres dbname=postgres", autocommit=True)
+        conn = psycopg.connect(target, autocommit=True)
         fixture = HERE / "tree_fixture.json"
         tree = DB.parent / "game" / "tree.json"
         src = tree if tree.exists() and "--fixture" not in sys.argv else fixture
@@ -163,9 +177,14 @@ def main():
         check("schema, functions, policies, seed apply twice", True)
         run_tests(conn, src is fixture)
         run_admin_tests(conn)
+        run_multi_tests(conn)
+        run_fans_tests(conn)
+        from moves_tests import run_moves_tests
+        run_moves_tests(conn, sys.modules[__name__])
         conn.close()
     finally:
-        sh(f"{BIN}/pg_ctl -D {data}/d -m immediate stop")
+        if not dsn:
+            sh(f"{BIN}/pg_ctl -D {data}/d -m immediate stop")
         shutil.rmtree(data, ignore_errors=True)
     print(f"\n{RESULTS['ok']} passed, {RESULTS['fail']} failed")
     sys.exit(1 if RESULTS["fail"] else 0)
@@ -188,7 +207,6 @@ def run_tests(conn, fixture):
     check("create_player stores nationality", p.get("nationality") == "NG")
     check("create_player stores dream height, growth and second archetype",
           (p["height_in"], p["height_target"], p["growth"], p["archetype2"]) == (76, 86, "normal", "slasher"), str(p))
-    expect_error(conn, "second player refused", "already have a player", "select public.cv2_create_player(%s)", [psycopg.types.json.Jsonb(good_payload())])
 
     as_user(conn, bob, {"user_name": "bob"})
     bad = [
@@ -541,6 +559,210 @@ def run_admin_tests(conn):
     except errors.InsufficientPrivilege:
         check("anon cannot read is_admin", True)
     conn.execute("reset role")
+
+
+def call_kw(conn, fn, **kw):
+    marks = ", ".join(f"{k} => %s" for k in kw)
+    vals = [psycopg.types.json.Jsonb(v) if isinstance(v, (dict, list)) else v for v in kw.values()]
+    return conn.execute(f"select public.{fn}({marks})", vals).fetchone()[0]
+
+
+def run_multi_tests(conn):
+    carol = "00000000-0000-0000-0000-00000000000c"
+    bob = "00000000-0000-0000-0000-00000000000b"
+    as_admin(conn)
+    conn.execute("insert into auth.users (id, email) values (%s, 'c@x.com') on conflict do nothing", [carol])
+    as_user(conn, carol, {"user_name": "carol"})
+    expect_error(conn, "a bad hometown is refused", "state code", "select public.cv2_create_player(%s)",
+                 [psycopg.types.json.Jsonb(good_payload(first_name="Carla", hometown="Colorado"))])
+    first = call(conn, "cv2_create_player", good_payload(first_name="Carla", hometown="co"))
+    check("hometown is stored as a state code", first["hometown"] == "CO", str(first.get("hometown")))
+    check("mood starts steady", first["mood"] == 50)
+    second = call(conn, "cv2_create_player", good_payload(first_name="Cass", jersey=12))
+    check("hometown is optional", second["hometown"] is None)
+    check("a friend can make a second player", first["id"] != second["id"])
+    expect_error(conn, "third player refused at the cap", "max for now", "select public.cv2_create_player(%s)",
+                 [psycopg.types.json.Jsonb(good_payload(first_name="Cleo"))])
+    mine = call(conn, "cv2_my_players")
+    check("my_players lists both, oldest first", [p["first_name"] for p in mine] == ["Carla", "Cass"], str(mine))
+    check("my_players carries mood", all("mood" in p for p in mine))
+    check("my_players summary has what the picker needs",
+          all(k in mine[0] for k in ("points", "fans", "level", "team", "avatar", "open_cards", "public_id")), str(mine[0]))
+    expect_error(conn, "an action without a player id asks which one", "Pick which player", "select public.cv2_respec()")
+    me = call_kw(conn, "cv2_me", for_player=first["id"])
+    check("cv2_me picks the asked-for player", me["player"]["id"] == first["id"] and len(me["players"]) == 2 and me["max_players"] == 2)
+    me = call(conn, "cv2_me")
+    check("cv2_me without an id falls back to the newest", me["player"]["id"] == second["id"])
+
+    as_user(conn, bob)
+    expect_error(conn, "someone else's player is refused in cv2_me", "not yours", "select public.cv2_me(for_player => %s)", [first["id"]])
+    expect_error(conn, "someone else's player is refused in actions", "not yours",
+                 "select public.cv2_respec(for_player => %s)", [first["id"]])
+
+    as_admin(conn)
+    nodes = load_nodes(conn)
+    core = min((n for n in nodes.values() if n["path"] == "core" and n["level"] == "prep" and not n["requires"]
+                and n["kind"] == "node"), key=lambda n: n["cost"])
+    conn.execute("update cv2_players set points = 1000 where profile_id = %s", [carol])
+    as_user(conn, carol)
+    call_kw(conn, "cv2_buy_node", node_id=core["id"], for_player=second["id"])
+    owned = {r[0]: r[1] for r in conn.execute("select player_id::text, count(*) from cv2_player_nodes where player_id in (%s, %s) group by 1",
+                                             [first["id"], second["id"]]).fetchall()}
+    check("a buy only touches the chosen player", owned.get(second["id"]) == 1 and first["id"] not in owned, str(owned))
+
+    paths = sorted({n["path"] for n in nodes.values() if n["kind"] == "path"})
+    main, side = paths[0], paths[1]
+    pick_main = next(n for n in nodes.values() if n["kind"] == "path" and n["path"] == main)
+    side_root = min((n for n in nodes.values() if n["path"] == side and n["kind"] == "node" and n["level"] == "prep"
+                     and n["requires"] == [next(x["id"] for x in nodes.values() if x["kind"] == "path" and x["path"] == side)]),
+                    key=lambda n: n["cost"])
+    side_college = next(n for n in nodes.values() if n["path"] == side and n["kind"] == "node" and n["level"] == "college" and not n["specialty"])
+    side_spec = next(n for n in nodes.values() if n["path"] == side and n["kind"] == "specialty")
+    call_kw(conn, "cv2_buy_node", node_id=pick_main["id"], for_player=first["id"])
+    expect_error(conn, "side path closed in prep", "open in college", "select public.cv2_pick_side_path(%s, %s)", [side, first["id"]])
+    expect_error(conn, "other path still closed without a side path", "unlock", "select public.cv2_buy_node(%s, %s)", [side_root["id"], first["id"]])
+    as_admin(conn)
+    conn.execute("update cv2_players set level = 'college' where id = %s", [first["id"]])
+    as_user(conn, carol)
+    expect_error(conn, "main path can't be the side path", "already your main path", "select public.cv2_pick_side_path(%s, %s)", [main, first["id"]])
+    before = call_kw(conn, "cv2_me", for_player=first["id"])["player"]["points"]
+    res = call_kw(conn, "cv2_pick_side_path", path_id=side, for_player=first["id"])
+    check("opening a side path costs points", res["side_path"] == side and res["points"] == before - res["cost"] and res["cost"] > 0, str(res))
+    expect_error(conn, "only one side path", "already have a side path", "select public.cv2_pick_side_path(%s, %s)", [paths[2], first["id"]])
+    got = call_kw(conn, "cv2_buy_node", node_id=side_root["id"], for_player=first["id"])
+    check("side path nodes cost more and skip the path pick", got["side"] is True and got["cost_paid"] == -(-side_root["cost"] * 3 // 2), str(got))
+    check("buying a side node keeps the main path", got["path"] == main, str(got))
+    expect_error(conn, "side path college nodes wait a level", "next level", "select public.cv2_buy_node(%s, %s)", [side_college["id"], first["id"]])
+    expect_error(conn, "side path specialties stay closed", "plain skills", "select public.cv2_buy_node(%s, %s)", [side_spec["id"], first["id"]])
+    as_admin(conn)
+    conn.execute("update cv2_players set level = 'pro' where id = %s", [first["id"]])
+    as_user(conn, carol)
+    got = call_kw(conn, "cv2_buy_node", node_id=side_college["id"], for_player=first["id"]) if not [
+        r for r in side_college["requires"] if r not in {side_root["id"]} and not nodes[r]["kind"] == "path"] else {"side": True}
+    check("side path college nodes open in pro", got["side"] is True, str(got))
+    as_admin(conn)
+    conn.execute("update cv2_players set respec_until = now() + interval '1 day' where id = %s", [first["id"]])
+    as_user(conn, carol)
+    call_kw(conn, "cv2_respec", for_player=first["id"])
+    pl = call_kw(conn, "cv2_me", for_player=first["id"])["player"]
+    check("respec clears the side path", pl["side_path"] is None and pl["path"] is None, str(pl))
+
+    as_admin(conn)
+    conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, title, options, answer, resolved, resolved_at, result)
+        values (%s, 'cc_001', 'The Lucky Socks', '[{"id":"a","label":"Wash"}]', 'a', true, now(),
+        '{"text":"Clean socks.","lesson":"Smell matters.","effects":{"points":3,"fans":5}}')""", [second["id"]])
+    as_user(conn, carol)
+    me = call_kw(conn, "cv2_me", for_player=second["id"])
+    check("cv2_me returns how recent cards played out", len(me["recent_cards"]) == 1 and me["recent_cards"][0]["result"]["lesson"] == "Smell matters.", str(me["recent_cards"]))
+    check("cv2_me returns the last finished sim key", "last_sim" in me)
+    other = call_kw(conn, "cv2_me", for_player=first["id"])
+    check("recent cards stay with their player", other["recent_cards"] == [])
+    as_admin(conn)
+
+
+def run_fans_tests(conn):
+    dave, erin = "00000000-0000-0000-0000-00000000000d", "00000000-0000-0000-0000-00000000000e"
+    as_admin(conn)
+    for uid, mail in ((dave, "d@x.com"), (erin, "e@x.com")):
+        conn.execute("insert into auth.users (id, email) values (%s, %s) on conflict do nothing", [uid, mail])
+    as_user(conn, dave, {"user_name": "dave"})
+    mine = call(conn, "cv2_create_player", good_payload(first_name="Dave", hometown="ne"))
+    other = call(conn, "cv2_create_player", good_payload(first_name="Dot", jersey=3))
+    as_user(conn, erin, {"user_name": "erin"})
+    hers = call(conn, "cv2_create_player", good_payload(first_name="Erin", jersey=9))
+    as_admin(conn)
+    conn.execute("""update cv2_players set status = 'active', level = 'prep', fans = 1000, public_id = 'p_fan' || jersey,
+        fan_split = '{"home": 300, "local": 690, "national": 10}' where id in (%s, %s, %s)""", [mine["id"], other["id"], hers["id"]])
+    conn.execute("update cv2_sims set status = 'done' where status = 'scheduled'")
+    done = conn.execute("insert into cv2_sims (kind, status, seq) values ('regular', 'done', 4) returning id").fetchone()[0]
+    conn.execute("insert into cv2_sims (kind, status, seq, scheduled_at) values ('regular', 'scheduled', 5, now() + interval '1 day')")
+    conn.execute("""insert into cv2_fan_log (player_id, sim_id, season, level, total, split, sources, moments)
+        values (%s, %s, 2031, 'prep', 1000, '{"home":300,"local":690,"national":10}', '{"games":40}', '["Dropped 31 on Ridge"]')""",
+                 [mine["id"], done])
+
+    def offer(pid, brand, expires=6, level="prep", status="offered"):
+        return conn.execute("""insert into cv2_brand_deals (key, player_id, brand_id, name, level, tier, pay, sims, sims_left,
+            exposure, goal, status, expires_seq) values (%s, %s, %s, %s, %s, 1, 1, 6, 6, 2, '{"text":"Score 8 in a game"}', %s, %s)
+            returning id""", [f"t:{pid}:{brand}", pid, brand, brand.title(), level, status, expires]).fetchone()[0]
+    a, b, c = offer(mine["id"], "gooch"), offer(mine["id"], "dales"), offer(mine["id"], "spin")
+    old, stale = offer(mine["id"], "fade", level="college"), offer(mine["id"], "pete", expires=4)
+    theirs = offer(hers["id"], "lou")
+    two = offer(other["id"], "ruth")
+
+    as_user(conn, dave)
+    expect_error(conn, "brand deals wait for the switch", "not open yet", "select public.cv2_pick_deal(%s, %s)", [a, mine["id"]])
+    as_admin(conn)
+    conn.execute("update cv2_settings set value = 'true' where key = 'fans_v2_enabled'")
+    as_user(conn, dave)
+    expect_error(conn, "a deal pick with two players asks which one", "Pick which player", "select public.cv2_pick_deal(%s)", [a])
+    expect_error(conn, "an expired offer is refused", "expired", "select public.cv2_pick_deal(%s, %s)", [stale, mine["id"]])
+    expect_error(conn, "an old level offer is refused", "old level", "select public.cv2_pick_deal(%s, %s)", [old, mine["id"]])
+    expect_error(conn, "someone else's offer is refused", "not yours", "select public.cv2_pick_deal(%s, %s)", [theirs, mine["id"]])
+    expect_error(conn, "an offer for my other player is refused", "not yours", "select public.cv2_pick_deal(%s, %s)", [two, mine["id"]])
+    expect_error(conn, "a pick for someone else's player is refused", "not yours", "select public.cv2_pick_deal(%s, %s)", [theirs, hers["id"]])
+    as_admin(conn)
+    busy = conn.execute("insert into cv2_sims (kind, status, seq) values ('regular', 'running', 99) returning id").fetchone()[0]
+    as_user(conn, dave)
+    expect_error(conn, "no deal picks while a sim is running", "sim is running", "select public.cv2_pick_deal(%s, %s)", [a, mine["id"]])
+    as_admin(conn)
+    conn.execute("delete from cv2_sims where id = %s", [busy])
+    as_user(conn, dave)
+    got = call_kw(conn, "cv2_pick_deal", offer_id=a, for_player=mine["id"])
+    check("picking a deal makes it active", got["status"] == "active" and got["sims_left"] == 6, str(got))
+    st = dict(conn.execute("select id, status from cv2_brand_deals where player_id = %s", [mine["id"]]).fetchall())
+    check("the one prep slot passes on the other offers", st[b] == "passed" and st[c] == "passed", str(st))
+    expect_error(conn, "a passed offer cannot be picked", "no longer open", "select public.cv2_pick_deal(%s, %s)", [b, mine["id"]])
+    check("the other player's offer is untouched",
+          conn.execute("select status from cv2_brand_deals where id = %s", [two]).fetchone()[0] == "offered")
+    as_admin(conn)
+    busy = conn.execute("insert into cv2_sims (kind, status, seq) values ('regular', 'running', 99) returning id").fetchone()[0]
+    as_user(conn, dave)
+    expect_error(conn, "no deal drops while a sim is running", "sim is running", "select public.cv2_drop_deal(%s, %s)", [a, mine["id"]])
+    as_admin(conn)
+    conn.execute("delete from cv2_sims where id = %s", [busy])
+    as_user(conn, dave)
+    got = call_kw(conn, "cv2_drop_deal", deal_id=a, for_player=mine["id"])
+    row = conn.execute("select fans, fan_split from cv2_players where id = %s", [mine["id"]]).fetchone()
+    check("dropping a deal costs 2 percent of fans", got["fans_lost"] == 20 and row[0] == 980, str((got, row)))
+    check("the drop comes out of national fans first", row[1] == {"home": 300, "local": 680, "national": 0}, str(row[1]))
+    expect_error(conn, "a dropped deal cannot be dropped twice", "not active", "select public.cv2_drop_deal(%s, %s)", [a, mine["id"]])
+    page = call(conn, "cv2_fans_page", "p_fan7")
+    check("the owner's fan page carries deals and offers", page["owner"] is True and page["deals"] and "offers" in page
+          and page["drop_cost"] >= 5, str(page)[:300])
+    as_user(conn, erin)
+    check("users only see their own brand deals", conn.execute("select count(*) from cv2_brand_deals").fetchone()[0] == 1)
+    page = call(conn, "cv2_fans_page", "p_fan7")
+    check("someone else's fan page hides the deals", page["owner"] is False and "offers" not in page and "deals" not in page)
+
+    as_admin(conn)
+    conn.execute("set role anon")
+    page = call(conn, "cv2_fans_page", "p_fan7")
+    check("anon reads a fan page with the log", page["player"]["fans"] == 980 and page["log"][0]["moments"] == ["Dropped 31 on Ridge"]
+          and page["log"][0]["kind"] == "regular" and "offers" not in page, str(page)[:300])
+    check("anon reads the fan log", conn.execute("select count(*) from cv2_fan_log").fetchone()[0] >= 1)
+    check("anon reads fan splits", conn.execute("select count(fan_split) from cv2_players").fetchone()[0] >= 1)
+    board = call(conn, "cv2_fan_leaderboard", None)
+    check("anon reads the fan leaderboard, biggest first", [r["fans"] for r in board] == sorted((r["fans"] for r in board), reverse=True)
+          and any(r["public_id"] == "p_fan7" for r in board), str(board)[:300])
+    check("the leaderboard filters by level", call(conn, "cv2_fan_leaderboard", "pro") == [])
+    for sql, name in [("select * from cv2_brand_deals", "anon cannot read brand offers"),
+                      ("select public.cv2_pick_deal(1, null)", "anon cannot pick a deal"),
+                      ("insert into cv2_fan_log (player_id, sim_id) values (gen_random_uuid(), 1)", "anon cannot write the fan log")]:
+        try:
+            conn.execute(sql)
+            check(name, False)
+        except errors.InsufficientPrivilege:
+            check(name, True)
+    as_admin(conn)
+    conn.execute("update cv2_players set status = 'pending' where id = %s", [hers["id"]])
+    conn.execute("set role anon")
+    check("a pending player has no public fan page", call(conn, "cv2_fans_page", "p_fan9") is None)
+    as_admin(conn)
+    for _ in range(2):
+        apply(conn, DB / "migrations" / "2026-12-16-fans.sql")
+    check("the fans migration runs twice on a live database",
+          conn.execute("select fans from cv2_players where id = %s", [mine["id"]]).fetchone()[0] == 980)
+    conn.execute("update cv2_settings set value = 'false' where key = 'fans_v2_enabled'")
 
 
 if __name__ == "__main__":

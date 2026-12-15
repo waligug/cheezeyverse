@@ -2,18 +2,23 @@ import { getJson, loadUniverse, param, setParams } from './lib/data.js';
 import { html, mount, runPage, whenNear } from './lib/dom.js';
 import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
-import { honor, levelBadge, oneDecimal, teamHref } from './lib/format.js';
+import { LEVELS, honor, oneDecimal, plural, teamAbbr, teamHref } from './lib/format.js';
 import { mountSprite } from './lib/avatar-slot.js';
+import { friendsOnly, mountFriendToggle } from './lib/friend-filter.js';
+import { PARTS, TOP, boardRows, defaultLeague, gapText, isFriendRow, leaguesOf, seasonRule, valueText } from './stats/records.js';
 
 const app = document.getElementById('app');
 initShell('records.html');
 
 let avatars = {};
 let teams = {};
+let friendIds = new Set();
+const VIEWS = { career: 'career', season: 'season', game: 'game', hof: 'hof' };
+const ARCHIVE = 'archive/v1/index.html';
 
 function nameCell(r) {
-  if (!r.player_id) return html`<span class="lb-name plain">${r.name}</span>`;
-  return html`<a class="lb-name" href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}<span class="go" aria-hidden="true">&rsaquo;</span></a>`;
+  if (!r.player_id) return html`<span class="rb-name plain">${r.name}</span>`;
+  return html`<a class="rb-name" href="player.html?id=${encodeURIComponent(r.player_id)}">${r.name}</a>`;
 }
 
 function paintAvatars(root) {
@@ -22,38 +27,91 @@ function paintAvatars(root) {
   });
 }
 
-function allTime(view, records) {
-  mount(view, html`<div class="lb-grid">${records.all_time.map((cat, ci) => {
-    const top = cat.rows[0]?.value || 1;
-    return html`<section class="panel lb" style="--i:${ci}" aria-labelledby="lb-${cat.key}">
-      <div class="panel-title"><h2 id="lb-${cat.key}">${cat.label}</h2>${cat.rows.length ? html`<span class="muted">Top ${cat.rows.length}</span>` : ''}</div>
-      ${cat.rows.length ? '' : html`<p class="muted">Nobody on the board yet. First full season fills this in.</p>`}
-      <ol class="lb-list">${cat.rows.map((r, i) => html`<li class="${i < 3 ? 'medal m' + (i + 1) : ''}">
-        <span class="lb-rank">${i + 1}</span>
-        ${i < 3 ? html`<span class="lb-av" data-av="${r.player_id || ''}" data-seed="${r.name}" data-name="${r.name}"></span>` : ''}
-        <span class="lb-who">${nameCell(r)}<span class="lb-span">${r.span}</span></span>
-        <b class="lb-val">${r.value.toLocaleString()}</b>
-        <span class="lb-bar" style="--w:${((r.value / top) * 100).toFixed(1)}%" aria-hidden="true"></span>
-      </li>`)}</ol>${cat.rows.length > 5 ? html`<button type="button" class="lb-more" aria-expanded="false">Show top ${cat.rows.length}</button>` : ''}</section>`;
-  })}</div>`);
-  paintAvatars(view);
-  view.onclick = (e) => {
-    const btn = e.target.closest('.lb-more');
-    if (!btn) return;
-    const open = btn.closest('.lb').classList.toggle('all');
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Show top 5' : 'Show top ' + btn.closest('.lb').querySelectorAll('li').length;
-  };
+function meta(r, part, live = false) {
+  if (part === 'career') return html`${r.span} <span class="dotsep"></span> ${plural(r.gp, 'game')}`;
+  if (part === 'season') {
+    return html`${r.season}${r.team ? html` <span class="dotsep"></span> ${teamAbbr(teams, r.team)}` : ''} <span class="dotsep"></span> ${r.gp} games${live && r.live ? html` <span class="rb-live">So far</span>` : ''}`;
+  }
+  return html`${r.season} <span class="dotsep"></span> Day ${r.day}${r.opp ? html` vs ${teamAbbr(teams, r.opp)}` : ''}`;
 }
 
-function seasonRecords(view, records) {
-  mount(view, html`<div class="rec-grid">${records.season_records.map((r, i) => html`
-    <article class="rec lv-${r.league}" style="--i:${i}">
-      <span class="rec-label">${r.label}</span>
-      <b class="rec-val">${typeof r.value === 'number' && !Number.isInteger(r.value) ? oneDecimal(r.value) : r.value}</b>
-      <span class="rec-who">${nameCell(r)}</span>
-      <span class="rec-meta"><span class="num">${r.season}</span> ${levelBadge(r.league)}</span>
-    </article>`)}</div>`);
+function rankLabel(r, ties) {
+  return (ties.get(r.rank) > 1 ? 'T' : '') + r.rank;
+}
+
+function rowHtml(r, part, top, ties, only, table, live) {
+  const friend = isFriendRow(r, friendIds);
+  const medal = !only && r.rank <= 3 ? 'medal m' + r.rank : '';
+  const width = top > 0 ? Math.max(3, (r.value / top) * 100) : 0;
+  return html`<li class="${medal} ${friend ? 'is-friend' : ''}">
+    <span class="rb-rank" title="${only ? 'League rank' : ''}">${only ? '#' + r.rank : rankLabel(r, ties)}</span>
+    <span class="rb-who">${nameCell(r)}<span class="rb-meta">${meta(r, part, live)}</span>
+      ${only && r.rank > TOP ? html`<span class="rb-gap">${gapText(r, table, part)}</span>` : ''}</span>
+    <b class="rb-val">${valueText(r.value, part)}</b>
+    <span class="rb-bar" style="--w:${width.toFixed(1)}%" aria-hidden="true"></span>
+  </li>`;
+}
+
+function board(table, part, i, only) {
+  const rows = boardRows(table, { friends: only, friendIds });
+  const lead = (table.rows || [])[0];
+  const top = lead?.value || 0;
+  const ties = new Map();
+  for (const r of table.rows || []) ties.set(r.rank, (ties.get(r.rank) || 0) + 1);
+  const id = 'rb-' + part + '-' + table.key;
+  const live = new Set((table.rows || []).map((r) => r.season)).size > 1;
+  const rest = only ? rows : rows.slice(1, TOP);
+  const tied = only ? 0 : rows.length - TOP;
+  let body;
+  if (!lead) body = html`<p class="rb-none">${part === 'season' ? 'Nobody has played enough games yet.' : 'Nobody on this board yet.'}</p>`;
+  else if (only && !rows.length) body = html`<p class="rb-none">No friends on this board yet. The record is ${valueText(lead.value, part)}.</p>`;
+  else {
+    body = html`${only ? html`<p class="rb-ref">Record: <b>${valueText(lead.value, part)}</b> by ${nameCell(lead)}</p>` : html`
+      <div class="rb-hold ${isFriendRow(lead, friendIds) ? 'is-friend' : ''}">
+        <span class="rb-av" data-av="${lead.player_id || ''}" data-seed="${lead.name}" data-name="${lead.name}"></span>
+        <span class="rb-hold-who"><span class="rb-crown">${ties.get(1) > 1 ? 'Shared record' : 'Record'}</span>${nameCell(lead)}<span class="rb-meta">${meta(lead, part, live)}</span></span>
+        <b class="rb-big">${valueText(lead.value, part)}</b>
+      </div>`}
+      ${rest.length ? html`<ol class="rb-list">${rest.map((r) => rowHtml(r, part, top, ties, only, table, live))}</ol>` : ''}
+      ${tied > 0 ? html`<p class="rb-tied">Plus ${tied} more tied inside the top 10.</p>` : ''}
+      ${!only && rest.length > 4 ? html`<button type="button" class="rb-more" aria-expanded="false" data-n="${rest.length + 1}">Show top ${rest.length + 1}</button>` : ''}`;
+  }
+  return html`<section class="panel rb" style="--i:${i}" aria-labelledby="${id}">
+    <div class="rb-head"><h2 id="${id}">${table.label}</h2></div>${body}</section>`;
+}
+
+function intro(league, part) {
+  const r = league.rules || {};
+  const when = r.final ? 'final' : r.played ? r.played + ' of ' + r.length + ' games played' : 'not started';
+  const note = {
+    career: html`Totals from every v2 season a player spent in the ${LEVELS[league.key] || league.name} league. Older history lives in the <a href="${ARCHIVE}">v1 archive</a>.`,
+    season: html`${seasonRule(r)}${r.final ? '' : ' Marks from this season can still move.'}`,
+    game: html`Regular-season games only. Each player's best game is listed once.`,
+  }[part];
+  return html`<div class="rb-intro lv-${league.key}">
+    <p class="rb-kicker"><span class="rb-dot"></span><b>${league.name}</b><span>${league.season} season, ${when}</span></p>
+    <p class="rb-note">${note}</p></div>`;
+}
+
+function leagueView(view, league, part, only, leagues, go) {
+  const tables = league[PARTS[part].key] || [];
+  if (only && !tables.some((t) => boardRows(t, { friends: true, friendIds }).length)) {
+    const elsewhere = leagues.filter((l) => l.key !== league.key && (l[PARTS[part].key] || []).some((t) => boardRows(t, { friends: true, friendIds }).length));
+    mount(view, html`${intro(league, part)}<div class="panel empty rb-empty"><p>None of your friends are on the ${LEVELS[league.key] || league.name} boards yet.</p>
+      ${elsewhere.length ? html`<p class="rb-go">${elsewhere.map((l) => html`<button type="button" class="btn small ghost" data-go="${l.key}">See ${LEVELS[l.key] || l.name}</button>`)}</p>` : ''}</div>`);
+    view.onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); };
+    return;
+  }
+  mount(view, html`${intro(league, part)}<div class="rb-grid">${tables.map((t, i) => board(t, part, i, only))}</div>`);
+  paintAvatars(view);
+  view.onclick = (e) => {
+    const more = e.target.closest('.rb-more');
+    if (!more) return;
+    const card = more.closest('.rb');
+    const open = card.classList.toggle('all');
+    more.setAttribute('aria-expanded', open);
+    more.textContent = 'Show top ' + (open ? 5 : more.dataset.n);
+  };
 }
 
 function teamDots(list) {
@@ -136,17 +194,38 @@ document.addEventListener('keydown', (e) => {
 runPage(app, async () => {
   const [records, universe, index] = await Promise.all([getJson('records.json'), loadUniverse(), getJson('players/index.json').catch(() => ({ players: [] }))]);
   teams = universe.teams;
-  avatars = Object.fromEntries((index.players || []).filter((p) => p.avatar).map((p) => [p.id, p.avatar]));
-  mount(app, html`<div class="page-head"><h1>Records</h1><p>The best marks across all three leagues. Tap a name to open their card.</p></div>
-    <div id="tabs"></div><div id="view" role="tabpanel"></div>`);
+  const players = index.players || [];
+  avatars = Object.fromEntries(players.filter((p) => p.avatar).map((p) => [p.id, p.avatar]));
+  friendIds = new Set(players.filter((p) => p.friend).map((p) => p.id));
+  const leagues = leaguesOf(records);
+  const state = { league: defaultLeague(leagues, players, param('league')), tab: VIEWS[param('tab')] || (leagues.length ? 'career' : 'hof') };
+
+  mount(app, html`<div class="page-head"><h1>Records</h1><p>The best marks in each league. Tap a name to open their card.</p></div>
+    <div class="page-tabs"><div id="league-tabs"></div><div id="view-tabs"></div></div>
+    <div class="ff-bar" id="rec-ff"></div><div id="view" role="tabpanel"></div>`);
   const view = document.getElementById('view');
-  const views = { alltime: allTime, season: seasonRecords, hof: hallOfFame };
-  const start = views[param('tab')] ? param('tab') : 'alltime';
-  renderTabs(document.getElementById('tabs'), [
-    { id: 'alltime', label: 'Leaders' }, { id: 'season', label: 'Season bests' }, { id: 'hof', label: 'Hall of Fame' },
-  ], start, (id) => {
-    setParams({ tab: id === 'alltime' ? '' : id });
+  const bar = document.getElementById('rec-ff');
+  const leagueTabs = document.getElementById('league-tabs');
+
+  const show = () => {
+    const hof = state.tab === 'hof';
+    setParams({ league: hof ? '' : state.league, tab: state.tab === 'career' ? '' : state.tab });
+    bar.hidden = hof;
+    leagueTabs.hidden = hof;
     view.onclick = null;
-    views[id](view, records);
-  }, { label: 'Records', panelId: 'view' });
+    const league = leagues.find((l) => l.key === state.league);
+    if (hof) return hallOfFame(view, records);
+    if (!league) return mount(view, html`<div class="panel empty">Records start after the first night of games.</div>`);
+    leagueView(view, league, state.tab, friendsOnly(), leagues, pick);
+  };
+  const drawLeagues = () => renderTabs(leagueTabs, leagues.map((l) => ({ id: l.key, label: LEVELS[l.key] || l.name, className: 'lv-' + l.key })),
+    state.league, (id) => { state.league = id; show(); }, { label: 'League', panelId: 'view' });
+  const pick = (key) => { state.league = key; drawLeagues(); leagueTabs.querySelector('[aria-selected="true"]')?.focus(); };
+
+  mountFriendToggle(bar, show);
+  if (leagues.length) drawLeagues();
+  else leagueTabs.hidden = true;
+  const viewTabs = [...(leagues.length ? [{ id: 'career', label: 'Career' }, { id: 'season', label: 'Season' }, { id: 'game', label: 'One game' }] : []),
+    { id: 'hof', label: 'Hall of Fame' }];
+  renderTabs(document.getElementById('view-tabs'), viewTabs, state.tab, (id) => { state.tab = id; show(); }, { label: 'Record type', panelId: 'view', className: 'sub' });
 }, { empty: 'Nobody has set any records yet, which means the first one could be yours.' });

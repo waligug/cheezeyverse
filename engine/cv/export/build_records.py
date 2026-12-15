@@ -1,81 +1,109 @@
-from .build_players import career_totals
+"""records.json: per league, career totals, best season averages and single-game highs from the record book."""
+from .context import LEAGUE_NAMES
+from .qualify import season_record_floor
 
-ALL_TIME = [("pts", "Career points", "pts_total"), ("reb", "Career rebounds", "reb_total"),
-            ("ast", "Career assists", "ast_total"), ("stl", "Career steals", "stl_total"),
-            ("blk", "Career blocks", "blk_total")]
-GAME_HIGHS = [("pts", "Points in a game"), ("reb", "Rebounds in a game"), ("ast", "Assists in a game"),
-              ("stl", "Steals in a game"), ("blk", "Blocks in a game"), ("tpm", "Threes in a game")]
-SEASON_BESTS = [("pts", "Points per game in a season"), ("reb", "Rebounds per game in a season"),
-                ("ast", "Assists per game in a season")]
+CAREER = (("pts", "Points"), ("reb", "Rebounds"), ("ast", "Assists"), ("stl", "Steals"), ("blk", "Blocks"),
+          ("tpm", "Threes made"))
+SEASON = (("pts", "Points per game"), ("reb", "Rebounds per game"), ("ast", "Assists per game"),
+          ("stl", "Steals per game"), ("blk", "Blocks per game"), ("tpm", "Threes per game"))
+GAME = (("pts", "Points"), ("reb", "Rebounds"), ("ast", "Assists"), ("stl", "Steals"), ("blk", "Blocks"),
+        ("tpm", "Threes made"))
+PARTS = ("career", "season_bests", "game_highs")
 TOP_ROWS = 10
+LEAGUE_ORDER = ("prep", "college", "pro")
 
 
-def _ident(row):
-    return row.get("player_id") or row["name"]
+def _ranked(rows):
+    """Best first, ties share a rank. Keeps the top ten plus every friend further down."""
+    rows.sort(key=lambda r: (-r["_sort"], r.get("gp", 0), r["name"]))
+    out, last, rank = [], None, 0
+    for i, row in enumerate(rows, 1):
+        if row["_sort"] != last:
+            rank, last = i, row["_sort"]
+        if rank <= TOP_ROWS or row["friend"]:
+            out.append({"rank": rank, **{k: v for k, v in row.items() if k != "_sort"}})
+    return out
 
 
-def career_rows(contexts):
-    rows = {key: [] for key, _, _ in ALL_TIME}
-    for ctx in contexts:
-        for fbpb_id, (player, _, _) in ctx.players.items():
-            games = player["career"].get("gp", 0)
-            if not games:
-                continue
-            totals = career_totals(player["career"])
-            for key, _, field in ALL_TIME:
-                rows[key].append({"name": player["name"], "player_id": ctx.player_id(fbpb_id, player["name"]),
-                                  "value": totals[field], "span": f'{ctx.season - player["exp"]}-{ctx.season}'})
-    return rows
+def _who(key, entry):
+    return {"_key": key, "name": entry["name"], "friend": bool(entry.get("friend"))}
 
 
-def merge_rows(previous, fresh):
-    merged = {_ident(r): r for r in previous}
-    for row in fresh:
-        old = merged.get(_ident(row))
-        merged[_ident(row)] = row if old is None or row["value"] >= old["value"] else old
-    return sorted(merged.values(), key=lambda r: (-r["value"], r["name"]))[:TOP_ROWS]
+def _span(first, last):
+    return str(first) if first == last else f"{first}-{last}"
 
 
-def game_records(contexts):
-    best = {}
-    for ctx in contexts:
-        for game in ctx.source.games:
-            box = ctx.source.boxes.get(game["box"]) if game["box"] else None
-            for side in (box or {}).get("teams", []):
-                for p in side["players"]:
-                    for key, label in GAME_HIGHS:
-                        if p.get(key, 0) > best.get(label, {"value": 0})["value"]:
-                            best[label] = {"label": label, "value": p[key], "name": p["name"],
-                                           "player_id": ctx.player_id(p["fbpb_id"], p["name"]), "season": ctx.season,
-                                           "league": ctx.key}
-    return list(best.values())
+def career_tables(entries):
+    tables = []
+    for key, label in CAREER:
+        rows = []
+        for who, e in entries:
+            seasons = sorted(e["seasons"].items(), key=lambda kv: int(kv[0]))
+            value = sum(s.get(key, 0) for _, s in seasons)
+            if value > 0:
+                first, last = int(seasons[0][0]), int(seasons[-1][0])
+                rows.append({**_who(who, e), "value": value, "_sort": value, "gp": sum(s["gp"] for _, s in seasons),
+                             "seasons": len(seasons), "from": first, "to": last, "span": _span(first, last)})
+        tables.append({"key": key, "label": label, "rows": _ranked(rows)})
+    return tables
 
 
-def season_records(contexts):
-    best = {}
-    for ctx in contexts:
-        for player, roster, _ in ctx.players.values():
-            games = roster["w"] + roster["l"]
-            stats = player["season"]
-            if not games or stats.get("gp", 0) < games / 2:
-                continue
-            for key, label in SEASON_BESTS:
-                if stats.get(key, 0) > best.get(label, {"value": 0})["value"]:
-                    best[label] = {"label": label, "value": stats[key], "name": player["name"],
-                                   "player_id": ctx.player_id(player["fbpb_id"], player["name"]), "season": ctx.season,
-                                   "league": ctx.key}
-    return list(best.values())
+def season_tables(entries, info_of, current):
+    tables = []
+    for key, label in SEASON:
+        rows = []
+        for who, e in entries:
+            for season, s in e["seasons"].items():
+                info = info_of(season) or {}
+                floor = season_record_floor(info.get("played", s["gp"]), info.get("length", 0), info.get("final", True))
+                if s["gp"] < floor or not s.get(key):
+                    continue
+                average = s[key] / s["gp"]
+                rows.append({**_who(who, e), "value": round(average, 1), "_sort": round(average, 4), "gp": s["gp"],
+                             "season": int(season), "team": s.get("team"),
+                             "live": int(season) == current and not info.get("final", True)})
+        tables.append({"key": key, "label": label, "rows": _ranked(rows)})
+    return tables
 
 
-def build_records(contexts, previous=None):
-    previous = previous or {}
-    fresh = career_rows(contexts)
-    old_tables = {t["key"]: t["rows"] for t in previous.get("all_time", [])}
-    all_time = [{"key": key, "label": label, "rows": merge_rows(old_tables.get(key, []), fresh[key])}
-                for key, label, _ in ALL_TIME]
-    records = {r["label"]: r for r in previous.get("season_records", [])}
-    for row in game_records(contexts) + season_records(contexts):
-        if row["label"] not in records or row["value"] > records[row["label"]]["value"]:
-            records[row["label"]] = row
-    return {"all_time": all_time, "season_records": list(records.values()),
-            "hall_of_fame": previous.get("hall_of_fame", [])}
+def game_tables(entries):
+    tables = []
+    for key, label in GAME:
+        rows = [{**_who(who, e), "value": e["highs"][key]["v"], "_sort": e["highs"][key]["v"],
+                 **{k: e["highs"][key][k] for k in ("season", "day", "game", "opp")}}
+                for who, e in entries if key in e.get("highs", {})]
+        tables.append({"key": key, "label": label, "rows": _ranked(rows)})
+    return tables
+
+
+def league_records(book, key, season):
+    entries = book.entries(key)
+    info = book.season_info(key, season) or {}
+    floor = season_record_floor(info.get("played", 0), info.get("length", 0), info.get("final", False))
+    return {"key": key, "name": LEAGUE_NAMES.get(key, key), "season": season,
+            "rules": {"season_games": floor, "length": info.get("length", 0), "played": info.get("played", 0),
+                      "final": bool(info.get("final"))},
+            "career": career_tables(entries),
+            "season_bests": season_tables(entries, lambda s: book.season_info(key, s), season),
+            "game_highs": game_tables(entries)}
+
+
+def holders(book, key, season):
+    """Book keys of everyone in a league's top ten anywhere, so each one gets a player page."""
+    block = league_records(book, key, season)
+    return {r["_key"] for part in PARTS for t in block[part] for r in t["rows"] if r["rank"] <= TOP_ROWS}
+
+
+def build_records(book, seasons, link, previous=None):
+    """`seasons` maps league key to its current season; `link(league, book_key)` gives a page id or None."""
+    keys = sorted(set(book.leagues) | set(seasons), key=lambda k: (LEAGUE_ORDER.index(k) if k in LEAGUE_ORDER else 9, k))
+    current = max(seasons.values(), default=0)
+    leagues = []
+    for key in keys:
+        block = league_records(book, key, seasons.get(key, current))
+        for part in PARTS:
+            for table in block[part]:
+                table["rows"] = [{"player_id": link(key, r["_key"]), **{k: v for k, v in r.items() if k != "_key"}}
+                                 for r in table["rows"]]
+        leagues.append(block)
+    return {"version": 2, "season": current, "leagues": leagues, "hall_of_fame": (previous or {}).get("hall_of_fame", [])}

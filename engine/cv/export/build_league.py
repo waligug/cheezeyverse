@@ -1,3 +1,6 @@
+from .qualify import leader_rules, leaders_of, team_games
+
+
 def _iso(day):
     return day.isoformat() if day else None
 
@@ -39,13 +42,15 @@ def build_schedule(ctx):
 
 def build_leaders(ctx):
     categories = []
-    for category in ctx.source.leaders:
+    for category in leaders_of(ctx.source):
         rows = [{"player_id": ctx.player_id(r["fbpb_id"], r["name"]), "name": r["name"],
-                 "team": ctx.team_id(r["team_name"], r["team_ref"]), "value": r["value"]} for r in category["rows"]]
+                 "team": ctx.team_id(r["team_name"], r["team_ref"]), "value": r["value"],
+                 **{k: r[k] for k in ("made", "tried") if k in r}} for r in category["rows"]]
         categories.append({"key": category["key"], "label": category["label"], "rows": rows})
     teams = [{"label": c["label"], "rows": [{"team": ctx.team_id(r["team_name"], r["team_ref"]), "value": r["value"]}
                                             for r in c["rows"]]} for c in ctx.source.team_leaders]
-    return {"league": ctx.key, "season": ctx.season, "categories": categories, "team_categories": teams}
+    return {"league": ctx.key, "season": ctx.season, "qualify": leader_rules(ctx.key, team_games(ctx.source)),
+            "categories": categories, "team_categories": teams}
 
 
 def build_box(ctx, game):

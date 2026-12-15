@@ -2,8 +2,8 @@ import { html, mount, raw } from './dom.js';
 
 let tableCount = 0;
 
-function cellValue(column, row) {
-  return column.render ? column.render(row) : row[column.key];
+function cellValue(column, row, state) {
+  return column.render ? column.render(row, state) : row[column.key];
 }
 
 function compare(column, dir) {
@@ -29,7 +29,7 @@ export function createTable(container, { columns, rows, sortKey = null, sortDir 
     const sorted = column ? [...rows].sort(compare(column, state.sortDir)) : rows;
     const cell = (c, row, tag = 'td') => {
       const side = c.left || c === shown[0] ? 'left' : '';
-      return html`<${raw(tag)} class="${side} ${c.strong ? 'strong' : ''}">${cellValue(c, row)}</${raw(tag)}>`;
+      return html`<${raw(tag)} class="${side} ${c.strong ? 'strong' : ''}">${cellValue(c, row, state)}</${raw(tag)}>`;
     };
     const head = shown.map((c) => {
       const sort = c.key === state.sortKey ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none';

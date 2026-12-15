@@ -41,6 +41,7 @@
   "respec_cost": {"college": 30, "pro": 60},
   "respec": {"when": "promotion", "refunds": "path, specialty and signature nodes", "keeps": "core nodes"},
   "prestige": {"per_points_spent": 0.05, "max": 40, "gives": "points"},
+  "side_path": {"opens_at": "college", "open_cost": 25, "price_mult": 1.5, "tiers": {"college": ["prep"], "pro": ["prep", "college"]}},
   "aging_cap": 0.5,
   "potential_soft_cap": {"above": 100, "keep": 0.35},
   "nodes": [

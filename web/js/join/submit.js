@@ -1,3 +1,4 @@
+import { rememberPlayer } from '../lib/players.js';
 import { getConfig, rpc, signIn } from '../lib/supabase.js';
 import { initAuth } from '../lib/auth.js';
 
@@ -37,5 +38,6 @@ export async function submitPlayer(draft) {
   }
   await rpc('cv2_ensure_profile');
   const data = await rpc('cv2_create_player', { payload: draft });
+  if (data?.id) rememberPlayer(data.id);
   return { mode: 'remote', data };
 }

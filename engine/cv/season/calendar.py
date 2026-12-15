@@ -15,10 +15,10 @@ class StaleSim(Exception):
 
 @dataclass(frozen=True)
 class CalendarConfig:
-    """Phase lengths per league: (key, preseason days, regular-season days). A regular sim is at most
-    days_per_sim and is clipped to what is left of that league's regular season. Preseason, playoffs and
-    the offseason are one sim each; playoff_days is only the planned length (the driver sims until END SEASON
-    shows, measured at 58 days, day 187 to 245, in every league)."""
+    """Phase lengths per league: (key, preseason days, regular-season days). A regular sim is days_per_sim, and
+    the last one runs to the end of that league's regular season (172 days: 11 sims of 14, then one of 18).
+    Preseason, playoffs and the offseason are one sim each; playoff_days is only the planned length (the driver
+    sims until END SEASON shows, measured at 58 days, day 187 to 245, in every league)."""
     days_per_sim: int = 14
     playoff_days: int = 58
     offseason_days: int = 14
@@ -111,6 +111,12 @@ def league_phases(state, cfg):
     return {k: p["phase"] for k, p in positions(state, cfg).items()}
 
 
+def regular_days(cfg, remaining):
+    """A full sim, or all that is left when what would remain after it is shorter than a full sim: the last
+    regular sim stretches to the end of the season instead of leaving a short one behind."""
+    return remaining if remaining < 2 * cfg.days_per_sim else cfg.days_per_sim
+
+
 def plan_sim(state, cfg):
     if phase_complete(state, cfg):
         raise PhaseComplete(f"{state.phase} is finished, call advance_phase")
@@ -120,7 +126,7 @@ def plan_sim(state, cfg):
     for k in acting:
         p = pos[k]
         remaining = cfg.length(k, p["phase"]) - p["day"]
-        days = remaining if p["phase"] in ONE_GO else min(cfg.days_per_sim, remaining)
+        days = remaining if p["phase"] in ONE_GO else regular_days(cfg, remaining)
         legs[k] = {"phase": p["phase"], "start": p["day"], "days": days, "done": days == remaining}
     phase, _ = _earliest(pos)
     completes = all(legs[k]["done"] for k, p in pos.items() if p["phase"] == phase)

@@ -19,6 +19,7 @@ def load_content(repo=REPO):
     raw_tree = _json(game / "tree.json")
     return {
         "challenges": {c["id"]: c for c in _json(content / "challenges.json")},
+        "quest_templates": _json(content / "challenge_templates.json") if (content / "challenge_templates.json").exists() else [],
         "cards": {c["id"]: c for c in _json(content / "choice_cards.json")["cards"]},
         "tree": tree_mod.index_tree(raw_tree),
         "raw_tree": raw_tree,

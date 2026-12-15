@@ -82,6 +82,21 @@ def raise_potential(player, rating):
         pots[name] = player["ratings"][rating]
 
 
+MOOD_NEUTRAL = 50
+MOOD_SPAN = 200
+MOOD_DRIFT_PER_SIM = 1
+
+
+def mood_mult(player):
+    return clamp(1.0 + (player.get("morale", MOOD_NEUTRAL) - MOOD_NEUTRAL) / MOOD_SPAN, 0.75, 1.25)
+
+
+def drift_mood(player, sims=1):
+    mood = player.get("morale", MOOD_NEUTRAL)
+    pull = min(abs(mood - MOOD_NEUTRAL), MOOD_DRIFT_PER_SIM * sims)
+    player["morale"] = int(mood - pull if mood > MOOD_NEUTRAL else mood + pull)
+
+
 def apply_focus(player, rules, sims=1):
     focus_id = resolve_focus(player)
     focus = rules["focuses"].get(focus_id)
@@ -92,8 +107,9 @@ def apply_focus(player, rules, sims=1):
     level = rules["level_mult"].get(player["level"], 1.0)
     age = age_mult(rules, player.get("age", 20))
     bonus = 1.0 + focus_bonus(player, rules, focus_id)
+    mood = mood_mult(player)
     for rating in focus["ratings"]:
-        step = focus["per_sim"] * level * age * rating_mult(rules, player["ratings"].get(rating, 50)) * bonus
+        step = focus["per_sim"] * level * age * rating_mult(rules, player["ratings"].get(rating, 50)) * bonus * mood
         change = _credit(player, rating, sims * scale * step)
         if change:
             gained[rating] = change
@@ -144,4 +160,5 @@ def apply_sim_training(player, rules, sliders, sims=1):
     gained = apply_focus(player, rules, sims)
     for rating, change in apply_sliders(player, rules, sliders, sims).items():
         gained[rating] = gained.get(rating, 0) + change
+    drift_mood(player, sims)
     return {"ratings": gained, "tendencies": apply_tendencies(player, sliders)}

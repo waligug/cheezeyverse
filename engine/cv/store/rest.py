@@ -1,6 +1,10 @@
 import os
+import time
 
 import requests
+
+RETRY_STATUS = {429, 502, 503, 504, 520, 521, 522, 523, 524}
+RETRY_WAITS = (2, 5, 10)
 
 
 def _eq(match):
@@ -23,8 +27,22 @@ class HttpRest:
 
     def _send(self, method, path, params=None, body=None, prefer=None):
         headers = dict(self.headers, **({"Prefer": prefer} if prefer else {}))
-        response = self.http.request(method, f"{self.url}/rest/v1/{path}", params=params, json=body,
-                                     headers=headers, timeout=self.timeout)
+        safe = method in ("GET", "PATCH", "DELETE") or bool((params or {}).get("on_conflict"))
+        for wait in RETRY_WAITS + (None,):
+            try:
+                response = self.http.request(method, f"{self.url}/rest/v1/{path}", params=params, json=body,
+                                             headers=headers, timeout=self.timeout)
+            except requests.exceptions.ConnectTimeout:
+                if wait is None:
+                    raise
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                if wait is None or not safe:
+                    raise
+            else:
+                gateway = response.status_code in (502, 520, 521, 522, 523, 525) or response.status_code == 429
+                if wait is None or response.status_code not in RETRY_STATUS or not (safe or gateway):
+                    break
+            time.sleep(wait)
         if response.status_code >= 300:
             raise RuntimeError(f"supabase {method} {path} {response.status_code}: {response.text[:300]}")
         return response.json() if response.text else []

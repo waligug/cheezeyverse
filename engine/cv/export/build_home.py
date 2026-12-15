@@ -71,14 +71,21 @@ def friend_lines(ctx):
         if not ctx.is_friend(fbpb_id):
             continue
         player, _, team = ctx.players[fbpb_id]
-        game_line = None
-        for game in last_day_results(ctx):
-            for side in (ctx.source.boxes.get(game["box"]) or {}).get("teams", []):
-                for p in side["players"]:
-                    if p["fbpb_id"] == fbpb_id:
-                        game_line = f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast'
-        out.append({"player_id": ctx.player_id(fbpb_id, player["name"]), "name": player["name"], "team": team["id"],
-                    "league": ctx.key, "line": game_line or stat_line(player["season"])})
+        game_line, dnp = None, False
+        for game in (g for g in last_day_results(ctx) if g["phase"] != "allstar"):
+            sides = (ctx.source.boxes.get(game["box"]) or {}).get("teams", [])
+            mine = [p for side in sides for p in side["players"] if p["fbpb_id"] == fbpb_id]
+            team_played = any(ctx.team_id(side["name"]) == team["id"] for side in sides)
+            if mine and mine[0].get("min", 1):
+                p = mine[0]
+                game_line, dnp = f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast', False
+            elif (mine or team_played) and game_line is None:
+                dnp = True
+        entry = {"player_id": ctx.player_id(fbpb_id, player["name"]), "name": player["name"], "team": team["id"],
+                 "league": ctx.key, "line": "Did not play" if dnp else game_line or stat_line(player["season"])}
+        if dnp:
+            entry["dnp"] = True
+        out.append(entry)
     return out
 
 

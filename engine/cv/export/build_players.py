@@ -1,4 +1,5 @@
 from .build_gamelog import game_highs, game_log_block, merge_game_log
+from .build_league import last_played_day
 from .notable import efficiency
 
 RATING_KEYS = ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness", "PostDefense",
@@ -119,6 +120,21 @@ def merge_previous(new, old, season):
     return new
 
 
+def sim_history(old, seed, point):
+    """A ratings point for every sim that changed something, oldest first. Repeats of the last point are dropped."""
+    points = {}
+    for h in (seed or []) + (old or []):
+        if h.get("ratings"):
+            points[(h["season"], h.get("day") if h.get("day") is not None else -1)] = h
+    points[(point["season"], point["day"])] = point
+    out = []
+    for key in sorted(points):
+        h = points[key]
+        if not out or (out[-1]["ratings"], out[-1].get("height")) != (h["ratings"], h.get("height")):
+            out.append(h)
+    return out
+
+
 def attach_game_log(out, ctx, rows, previous):
     log = merge_game_log(game_log_block(ctx, rows or []), (previous or {}).get("game_log"))
     old_highs = (previous or {}).get("game_highs") or {}
@@ -151,6 +167,11 @@ def build_player(ctx, fbpb_id, previous=None, log_rows=None):
         out["rating_history"] = [{"season": r["season"], "height": r["height"], "weight": r["weight"],
                                   "ratings": {k: r["ratings"][k] for k in RATING_KEYS if k in r.get("ratings", {})}}
                                  for r in codec["archive"]]
+        if not codec["archive"] and ratings:
+            out["rating_history"] = sim_history(
+                (previous or {}).get("rating_history"), (friend or {}).get("rating_seed"),
+                {"season": ctx.season, "day": last_played_day(ctx.source), "level": ctx.key, "height": player["height"],
+                 "weight": player["weight"], "ratings": ratings})
     out["path"] = path_history(out["seasons"])
     attach_game_log(out, ctx, log_rows, previous)
     out = merge_previous(out, previous, ctx.season)

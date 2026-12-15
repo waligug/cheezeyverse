@@ -94,11 +94,13 @@ def test_mapping_from_supabase_and_fallback():
     def fetch(table, query):
         assert table == "cv2_players" and "status=in." in query
         return [{"id": "uuid-1", "public_id": "p_aaaa1111", "profile_id": "u1"},
-                {"id": "uuid-2", "public_id": None, "profile_id": "u2"}, {"id": "uuid-3", "profile_id": "u3"}]
+                {"id": "uuid-2", "public_id": None, "profile_id": "u2"}, {"id": "uuid-3", "profile_id": "u3"},
+                {"id": "uuid-4", "public_id": "p_bbbb2222", "profile_id": "u1"}]
 
     m = Mapping("http://x", "k", fetch=fetch, fetch_users=users)
     assert m.refresh() and m.player_for(555) == "p_aaaa1111" and m.mention("p_aaaa1111") == "<@555>"
     assert m.mention("uuid-1") == "<@555>" and m.player_for(777) == "uuid-2" and m.discord_for("uuid-3") is None
+    assert m.players_for(555) == ["p_aaaa1111", "uuid-1", "p_bbbb2222", "uuid-4"] and m.mention("p_bbbb2222") == "<@555>"
 
     f = Path(tempfile.mkdtemp()) / "m.json"
     f.write_text(json.dumps([{"discord_id": "9", "player_id": "p_9"}]))

@@ -4,7 +4,9 @@ import { initShell } from './lib/shell.js';
 import { renderTabs } from './lib/tabs.js';
 import { createTable } from './lib/table.js';
 import { decode, trueShooting } from './stats/calc.js';
+import { qualifies, qualifyRules } from './stats/qualify.js';
 import { LEVELS, height, oneDecimal, pct, playerLink, teamAbbr, teamCell, teamLink, teamName } from './lib/format.js';
+import { friendsOnly, mountFriendToggle, overallRankOf, overallTag, withOverallRank } from './lib/friend-filter.js';
 
 const app = document.getElementById('app');
 initShell('stats.html');
@@ -23,9 +25,10 @@ const rate = (a, b) => (b ? a / b : null);
 const sign = (v) => (v == null ? '-' : (v > 0 ? '+' : '') + v.toFixed(1));
 const head = (title, sub = '') => html`<div class="panel-title"><h2>${title}</h2>${sub ? html`<span class="muted">${sub}</span>` : ''}</div>`;
 
-function rankTable(title, rows, cell, value) {
+function rankTable(title, rows, cell, value, emptyText = '') {
+  if (!rows.length && emptyText) return html`<section class="idx-board"><h3>${title}</h3><p class="ff-empty">${emptyText}</p></section>`;
   return html`<section class="idx-board"><h3>${title}</h3><div class="table-wrap x"><table class="data idx-rank"><thead><tr><th>#</th><th class="left">${cell.label}</th>${cell.team ? html`<th class="left">Team</th>` : ''}<th>${value.label}</th></tr></thead>
-    <tbody>${rows.map((r, i) => html`<tr class="${r.friend ? 'mine' : ''}"><td>${i + 1}</td><td class="left">${cell.render(r)}</td>${cell.team ? html`<td class="left">${cell.team(r)}</td>` : ''}<td class="strong">${value.render(r)}</td></tr>`)}</tbody></table></div></section>`;
+    <tbody>${rows.map((r, i) => html`<tr class="${r.friend ? 'mine' : ''}"><td>${i + 1}</td><td class="left">${cell.render(r)}${overallTag(r.overall)}</td>${cell.team ? html`<td class="left">${cell.team(r)}</td>` : ''}<td class="strong">${value.render(r)}</td></tr>`)}</tbody></table></div></section>`;
 }
 
 function standingsTable(rows, teams, marks) {
@@ -73,58 +76,83 @@ function scheduleView(host, schedule, league, teams) {
 const LEADER_CATS = [
   ['min', 'Minutes'], ['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['stl', 'Steals'], ['blk', 'Blocks'],
   ['tov', 'Turnovers'], ['tpm', '3-pointers made'], ['oreb', 'Offensive rebounds'],
-  ['fg', 'FG%', 'fgm', 'fga', 3], ['tp', '3P%', 'tpm', 'tpa', 1], ['ft', 'FT%', 'ftm', 'fta', 1.5], ['ts', 'True shooting %', null, 'fga', 3],
+  ['fg', 'FG%', 'fgm', 'fga'], ['tp', '3P%', 'tpm', 'tpa'], ['ft', 'FT%', 'ftm', 'fta'], ['ts', 'True shooting %', null, 'fga'],
 ];
 
 function leadersView(host, stats, teams) {
   if (!stats?.rows?.length) return mount(host, empty('Leaders show up after the first night of games.'));
   const players = decode(stats);
-  const minGames = Math.max(1, Math.ceil((stats.team_games || 0) * 0.5));
-  const boards = LEADER_CATS.map(([key, label, made, att, perGame]) => {
-    const pool = players.filter((p) => p.gp >= minGames && (!att || p[att] >= perGame * p.gp));
+  const rules = qualifyRules(stats);
+  const minGames = rules.games;
+  const ranked = LEADER_CATS.map(([key, label, made, att]) => {
+    const pool = players.filter((p) => qualifies(p, rules, att));
     const value = (p) => (key === 'ts' ? trueShooting(p) : made ? rate(p[made], p[att]) : per(p[key], p.gp));
-    const rows = pool.map((p) => ({ ...p, v: value(p) })).filter((p) => p.v != null).sort((a, b) => b.v - a.v).slice(0, TOP);
-    return rankTable(label, rows, { label: 'Player', render: (r) => playerLink(r.id, r.name), team: (r) => teamAbbr(teams, r.team) },
-      { label: att ? 'Pct' : 'Avg', render: (r) => (att ? pct(r.v) : oneDecimal(r.v)) });
+    return { label, att, rows: pool.map((p) => ({ ...p, v: value(p) })).filter((p) => p.v != null).sort((a, b) => b.v - a.v) };
   });
-  mount(host, html`<section class="panel">${head('League leaders', 'Top ' + TOP + ', at least ' + minGames + ' games')}<div class="idx-boards">${boards}</div></section>`);
+  mount(host, html`<section class="panel">${head('League leaders', 'At least ' + minGames + ' games')}<div class="ff-bar" id="ff"></div><div id="boards"></div></section>`);
+  const body = host.querySelector('#boards');
+  const draw = (only) => {
+    const boards = ranked.map(({ label, att, rows }) => ({ label, att, rows: only ? withOverallRank(rows, (p) => p.friend) : rows.slice(0, TOP) }));
+    if (only && !boards.some((b) => b.rows.length)) {
+      return mount(body, html`<p class="ff-empty">None of your friends have played ${minGames} games yet. Check back soon.</p>`);
+    }
+    mount(body, html`<p class="ff-note">${only ? 'Ranked among friends, with their league rank next to the name.' : 'Top ' + TOP + ' in each stat.'} Shooting boards also need ${rules.fga} shots, ${rules.tpa} threes or ${rules.fta} free throws.</p>
+      <div class="idx-boards">${boards.map((b) => rankTable(b.label, b.rows, { label: 'Player', render: (r) => playerLink(r.id, r.name), team: (r) => teamAbbr(teams, r.team) },
+      { label: b.att ? 'Pct' : 'Avg', render: (r) => (b.att ? pct(r.v) : oneDecimal(r.v)) }, only ? 'No friends qualify here yet.' : ''))}</div>`);
+  };
+  mountFriendToggle(host.querySelector('#ff'), draw);
+  draw(friendsOnly());
 }
 
 function playersView(host, stats, teams) {
   if (!stats?.rows?.length) return mount(host, empty('Player stats show up after the first night of games.'));
   const rows = decode(stats).map((p) => ({ ...p, fg_pct: rate(p.fgm, p.fga), tp_pct: rate(p.tpm, p.tpa), ft_pct: rate(p.ftm, p.fta), ts: trueShooting(p) }));
+  const friends = rows.filter((r) => r.friend);
   mount(host, html`<section class="panel flush"><div class="panel-title"><h2>Player stats</h2>
     <div class="seg" role="radiogroup" aria-label="Per game or totals" id="ps-mode">
       <button type="button" role="radio" data-mode="pg" aria-checked="true">Per game</button>
-      <button type="button" role="radio" data-mode="tot" aria-checked="false">Totals</button></div></div><div id="ps"></div></section>`);
+      <button type="button" role="radio" data-mode="tot" aria-checked="false">Totals</button></div></div><div class="ff-bar" id="ps-ff"></div><div id="ps"></div></section>`);
   const seg = host.querySelector('#ps-mode');
-  const draw = (mode) => {
+  const view = { mode: 'pg', only: friendsOnly() };
+  const draw = () => {
+    const { mode, only } = view;
+    const slot = host.querySelector('#ps');
+    if (only && !friends.length) return mount(slot, html`<p class="ff-empty pad">None of your friends have played in this league yet.</p>`);
     const num = (key) => ({ key, sortValue: (r) => (mode === 'pg' ? per(r[key], r.gp) : r[key]),
       render: (r) => (mode === 'pg' ? oneDecimal(per(r[key], r.gp)) : r[key]) });
     const pc = (key, label) => ({ key, label, render: (r) => (r[key] == null ? '-' : pct(r[key])), extra: true });
-    createTable(host.querySelector('#ps'), {
-      caption: 'Player stats', rows, sortKey: 'pts', rowClass: (r) => (r.friend ? 'mine' : ''),
-      columns: [
-        { key: 'name', label: 'Player', render: (r) => playerLink(r.id, r.name, !!r.friend), strong: true },
-        { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
-        { key: 'pos', label: 'Pos', left: true, extra: true },
-        { key: 'gp', label: 'GP' }, { key: 'gs', label: 'GS', extra: true },
-        { ...num('min'), label: 'Min', extra: true }, { ...num('pts'), label: 'Pts', strong: true },
-        { ...num('reb'), label: 'Reb' }, { ...num('ast'), label: 'Ast' },
-        { ...num('stl'), label: 'Stl', extra: true }, { ...num('blk'), label: 'Blk', extra: true },
-        { ...num('tov'), label: 'TO', extra: true }, { ...num('oreb'), label: 'OReb', extra: true },
-        { ...num('tpm'), label: '3PM', extra: true }, { ...num('pf'), label: 'PF', extra: true },
-        pc('fg_pct', 'FG%'), pc('tp_pct', '3P%'), pc('ft_pct', 'FT%'), pc('ts', 'TS%'),
-      ],
-    });
+    const columns = [
+      { key: 'name', label: 'Player', render: (r) => playerLink(r.id, r.name, !only && !!r.friend), strong: true },
+      ...(only ? [{ key: 'overall', label: 'Overall', sortable: false, title: 'League rank in the stat you sort by', render: (r, st) => overallCell(r, st, columns, rows) }] : []),
+      { key: 'team', label: 'Team', left: true, render: (r) => teamAbbr(teams, r.team) },
+      { key: 'pos', label: 'Pos', left: true, extra: true },
+      { key: 'gp', label: 'GP' }, { key: 'gs', label: 'GS', extra: true },
+      { ...num('min'), label: 'Min', extra: true }, { ...num('pts'), label: 'Pts', strong: true },
+      { ...num('reb'), label: 'Reb' }, { ...num('ast'), label: 'Ast' },
+      { ...num('stl'), label: 'Stl', extra: true }, { ...num('blk'), label: 'Blk', extra: true },
+      { ...num('tov'), label: 'TO', extra: true }, { ...num('oreb'), label: 'OReb', extra: true },
+      { ...num('tpm'), label: '3PM', extra: true }, { ...num('pf'), label: 'PF', extra: true },
+      pc('fg_pct', 'FG%'), pc('tp_pct', '3P%'), pc('ft_pct', 'FT%'), pc('ts', 'TS%'),
+    ];
+    createTable(slot, { caption: only ? 'Friend stats' : 'Player stats', rows: only ? friends : rows, sortKey: 'pts', rowClass: (r) => (!only && r.friend ? 'mine' : ''), columns });
   };
   seg.onclick = (e) => {
     const b = e.target.closest('[data-mode]');
     if (!b) return;
     seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    draw(b.dataset.mode);
+    view.mode = b.dataset.mode;
+    draw();
   };
-  draw('pg');
+  mountFriendToggle(host.querySelector('#ps-ff'), (on) => { view.only = on; draw(); });
+  draw();
+}
+
+function overallCell(row, state, columns, rows) {
+  const sorted = columns.find((c) => c.key === state.sortKey);
+  const column = sorted && !sorted.left && sorted !== columns[0] ? sorted : columns.find((c) => c.key === 'pts');
+  const read = column.sortValue || ((r) => r[column.key]);
+  const rank = overallRankOf(row, rows, read);
+  return rank ? '#' + rank : '-';
 }
 
 function teamsView(host, leaders, teams) {

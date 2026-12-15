@@ -38,10 +38,24 @@ function focusNote(ctx) {
   return html`<p class="focus-note"><b>${f.name}.</b> ${f.blurb}${carry ? html` <span class="tag">Carried over from last week</span>` : ''}</p>`;
 }
 
+const STAT_WORDS = { pts: 'pts', reb: 'reb', ast: 'ast', stl: 'stl', blk: 'blk', tpm: '3s', ftm: 'FT', fta: 'FTA', fgm: 'FG', oreb: 'off reb', dreb: 'def reb', min: 'min', tov: 'TO', dd: 'double-doubles' };
+
+function myNumbers(offers) {
+  const seen = new Map();
+  for (const o of offers) {
+    const c = o.stat_check || {};
+    if (c.avg == null || seen.has(c.stat)) continue;
+    seen.set(c.stat, `${c.avg} ${STAT_WORDS[c.stat] || c.stat}`);
+  }
+  if (!seen.size) return '';
+  const g = offers.find((o) => o.stat_check?.games_next)?.stat_check.games_next;
+  return html`<p class="my-numbers"><span>Your recent games</span>${[...seen.values()].map((v) => html`<b>${v}</b>`)}${g ? html`<span class="next-games">At least ${g} games this sim</span>` : ''}</p>`;
+}
+
 function challengeCards(ctx, locked) {
   const offers = [...ctx.me.challenge_offers].sort((a, b) => CHALLENGE_PAY[a.tier] - CHALLENGE_PAY[b.tier]);
   if (!offers.length) return html`<p class="muted">No challenges yet. They show up after the next sim is scheduled.</p>`;
-  return html`<div class="challenge-list">${offers.map((o) => html`
+  return html`${myNumbers(offers)}<div class="challenge-list">${offers.map((o) => html`
     <button type="button" class="challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
       <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}</span><span class="pay num">+${CHALLENGE_PAY[o.tier] || 0}</span>
     </button>`)}</div>`;

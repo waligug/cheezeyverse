@@ -1,5 +1,6 @@
 import { renderAvatar, randomAvatar, COLORS, POSE_FRAMES } from './avatar.js';
 import { positionOf, formatHeight, sizeOf, weightRange } from './build.js';
+import { STATES } from './states.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const NAME_OK = /^[A-Za-z][A-Za-z .'-]*$/;
@@ -50,6 +51,10 @@ function basicsSections(creator) {
         <div class="from-list" id="from-list" role="listbox" aria-label="Countries"></div>
       </div>
     </div>
+    <label class="input home-state" id="home-wrap"><span>Hometown state <em>optional</em></span>
+      <select id="home-state"><option value="">Skip, surprise me</option>${STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select>
+      <small>New players start on the closest team with an open seat.</small>
+    </label>
     <div class="jersey-row">
       <span class="lbl">Jersey number</span>
       <div class="stepper">
@@ -281,6 +286,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
     const home = country(state.profile.nationality || 'US');
     $('#from-flag').textContent = home.flag;
+    $('#home-wrap').hidden = (state.profile.nationality || 'US') !== 'US';
+    $('#home-state').value = state.profile.hometown || '';
     $('#from-name').textContent = home.name;
     $('#tag-name').textContent = `${home.flag ? home.flag + ' ' : ''}${name || 'New kid'}`;
     $('#tag-line').textContent = `#${a.number} · ${pos.id} · ${formatHeight(state.profile.height_in)} now, ${formatHeight(state.profile.dream_in)} dream · ${state.profile.weight} lb · ${buildName}`;
@@ -335,6 +342,12 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     frame = 0;
     paint();
   }
+
+  root.addEventListener('change', (e) => {
+    if (e.target.id !== 'home-state') return;
+    state.profile.hometown = e.target.value || null;
+    onChange();
+  });
 
   root.addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
