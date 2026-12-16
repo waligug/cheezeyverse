@@ -1,5 +1,5 @@
-import { Pix, shade } from './pixel.js?v=676662ff72';
-import { OUTLINE } from './avatar-parts.js?v=568dd07d2b';
+import { Pix, shade } from './pixel.js?v=0d6f0f46e0';
+import { OUTLINE } from './avatar-parts.js?v=ee26a4f724';
 
 export const CW = 36;
 export const CH = 54;

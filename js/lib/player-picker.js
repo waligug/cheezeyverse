@@ -1,7 +1,7 @@
-import { esc } from './dom.js?v=fe694eb2db';
-import { LEVELS } from './format.js?v=33de6c4aba';
-import { loadUniverse } from './data.js?v=852d1f1cae';
-import { chosenPlayerId, loadMyPlayers, overall, playerHref, rememberPlayer } from './players.js?v=29006ffbd2';
+import { esc } from './dom.js?v=f1078e2427';
+import { LEVELS } from './format.js?v=017155518b';
+import { loadUniverse } from './data.js?v=4887853df1';
+import { chosenPlayerId, loadMyPlayers, overall, playerHref, rememberPlayer } from './players.js?v=02201e2d97';
 
 const STYLE = `
 .pp-back { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(10,40,70,.34); opacity: 0; transition: opacity .18s; }
@@ -65,7 +65,7 @@ function cardHtml(p, teams, current) {
 }
 
 async function drawFaces(box, players) {
-  const mod = await import('../join/avatar.js?v=761ba1e1e9').catch(() => null);
+  const mod = await import('../join/avatar.js?v=7c815eeba1').catch(() => null);
   if (!mod) return;
   for (const p of players) {
     const slot = box.querySelector(`[data-face="${CSS.escape(p.id)}"]`);

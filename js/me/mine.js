@@ -1,9 +1,10 @@
-import { initAuth } from '../lib/auth.js?v=2bb8ba327c';
-import { loadMe } from '../lib/players.js?v=29006ffbd2';
-import { loadUniverse } from '../lib/data.js?v=852d1f1cae';
+import { initAuth } from '../lib/auth.js?v=829a35a507';
+import { loadMe } from '../lib/players.js?v=02201e2d97';
+import { loadUniverse } from '../lib/data.js?v=4887853df1';
 import { loadContentFile, loadGameFile } from '../join/data.js?v=e98c5fcd4e';
 import { indexTree } from './rules.js?v=a92b5e133b';
-import { createDemo } from './demo.js?v=24563bac4b';
+import { createDemo } from './demo.js?v=66a2fa4ccf';
+import { timed } from './due.js?v=6b138427d7';
 
 export async function loadMine() {
   const auth = await initAuth();
@@ -16,10 +17,11 @@ export async function loadMine() {
       fresh ? loadContentFile('challenges') : null,
       loadUniverse({ orEmpty: true }),
     ]);
-    const me = await createDemo({ tree, cards, challenges, universe: uni.universe }).me();
-    return { me, index: indexTree(tree), mode: 'demo' };
+    const demo = createDemo({ tree, cards, challenges, universe: uni.universe });
+    const me = await timed(() => demo.me());
+    return { me, index: indexTree(tree), mode: 'demo', call: (name, args) => demo.call(name, args) };
   }
   if (!auth.session) return null;
-  const [me, tree] = await Promise.all([loadMe(), loadGameFile('tree')]);
+  const [me, tree] = await Promise.all([timed(loadMe), loadGameFile('tree')]);
   return me?.player ? { me, index: indexTree(tree), mode: 'live' } : null;
 }

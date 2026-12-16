@@ -2,11 +2,22 @@ export function createTyper(el, { speed = 24 } = {}) {
   let timer = null;
   let full = '';
   let done = null;
+  let instant = false;
+  const shown = document.createElement('span');
+  const ghost = document.createElement('span');
+  ghost.className = 'typer-rest';
+  ghost.setAttribute('aria-hidden', 'true');
+
+  function paint(i) {
+    if (shown.parentNode !== el) el.replaceChildren(shown, ghost);
+    shown.textContent = full.slice(0, i);
+    ghost.textContent = full.slice(i);
+  }
 
   function finish() {
     clearTimeout(timer);
     timer = null;
-    el.textContent = full;
+    paint(full.length);
     const cb = done;
     done = null;
     cb?.();
@@ -16,13 +27,13 @@ export function createTyper(el, { speed = 24 } = {}) {
     clearTimeout(timer);
     full = text;
     done = onDone;
-    el.textContent = '';
+    paint(0);
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return finish();
+    if (reduce || instant) return finish();
     let i = 0;
     const step = () => {
       i += 1;
-      el.textContent = full.slice(0, i);
+      paint(i);
       if (i >= full.length) return finish();
       const ch = full[i - 1];
       timer = setTimeout(step, '.!?'.includes(ch) ? speed * 8 : ch === ',' ? speed * 4 : speed);
@@ -34,5 +45,7 @@ export function createTyper(el, { speed = 24 } = {}) {
     type,
     skip() { if (timer) finish(); },
     get busy() { return timer !== null; },
+    get instant() { return instant; },
+    set instant(on) { instant = on; if (on && timer) finish(); },
   };
 }

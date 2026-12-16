@@ -1,8 +1,8 @@
-import { html, mount, raw } from '../lib/dom.js?v=fe694eb2db';
-import { ratingLabel } from '../lib/format.js?v=33de6c4aba';
-import { renderAvatar } from '../join/avatar.js?v=761ba1e1e9';
-import { todoList } from './todo.js?v=b82c2eabe7';
-import { seenKey, seenValue } from './recap.js?v=8ea7ab9359';
+import { html, mount, raw } from '../lib/dom.js?v=f1078e2427';
+import { ratingLabel } from '../lib/format.js?v=017155518b';
+import { renderAvatar } from '../join/avatar.js?v=7c815eeba1';
+import { dueCount, todoList } from './todo.js?v=14437b111f';
+import { seenValue, writeSeen } from './recap.js?v=8023e4f813';
 
 const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString();
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,7 +39,7 @@ function ratingsBlock(r) {
 
 function pointsBlock(p) {
   if (!p.rows.length) return '';
-  return html`<section class="rc-sec"><h3>Where your points came from</h3>
+  return html`<section class="rc-sec"><h3>Where your skill points came from</h3>
     <ul class="rc-pay">${p.rows.map((r) => html`<li><span>${r.label}</span><b class="${r.delta < 0 ? 'down' : ''}">${signed(r.delta)}</b></li>`)}</ul>
   </section>`;
 }
@@ -59,15 +59,15 @@ function cardsBlock(cards) {
 
 function body(ctx, recap) {
   const p = ctx.me.player;
-  const todos = todoList(ctx.me, ctx.index).length;
-  const blocks = [gamesBlock(recap.games, ctx.teams), ratingsBlock(recap.ratings), pointsBlock(recap.points), fansBlock(recap.fans), cardsBlock(recap.cards)].filter(Boolean);
+  const todos = dueCount(todoList(ctx.me, ctx.index, ctx.summer));
+  const tiles = html`<div class="rc-tiles">${tile('skill points', recap.points.rows.length ? recap.points.total : null, 'gold')}${tile('fans', recap.fans ? recap.fans.gain : null, 'aqua')}${tile('overall', recap.ratings.ovr || null, 'sky')}</div>`;
+  const blocks = [gamesBlock(recap.games, ctx.teams), tiles, ratingsBlock(recap.ratings), pointsBlock(recap.points), fansBlock(recap.fans), cardsBlock(recap.cards)].filter(Boolean);
   return html`<button type="button" class="rc-x" data-recap-close aria-label="Close">${raw('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')}</button>
     <header class="rc-head rc-in" style="--i:0"><div class="rc-av" id="rc-av"></div>
       <div><p class="rc-kicker">While you were away</p><h2 id="recap-h">${recap.title}</h2><p class="rc-sub">${p.first_name} ${p.last_name}${recap.kicker ? ' · ' + recap.kicker : ''}</p></div></header>
-    <div class="rc-tiles rc-in" style="--i:1">${tile('points', recap.points.rows.length ? recap.points.total : null, 'gold')}${tile('fans', recap.fans ? recap.fans.gain : null, 'aqua')}${tile('overall', recap.ratings.ovr || null, 'sky')}</div>
-    ${blocks.map((b, i) => html`<div class="rc-in" style="--i:${i + 2}">${b}</div>`)}
-    <footer class="rc-foot rc-in" style="--i:${blocks.length + 2}">
-      ${todos ? html`<button type="button" class="btn ghost" data-recap-go="#me-todo">${todos} to do</button>` : ''}
+    ${blocks.map((b, i) => html`<div class="rc-in" style="--i:${i + 1}">${b}</div>`)}
+    <footer class="rc-foot rc-in" style="--i:${blocks.length + 1}">
+      ${todos ? html`<button type="button" class="btn ghost" data-recap-go="#me-todo">${todos} due</button>` : ''}
       <button type="button" class="btn go" data-recap-close>Let's go</button>
     </footer>`;
 }
@@ -101,7 +101,7 @@ export function openRecap(ctx) {
   document.body.append(dlg);
   const p = ctx.me.player;
   renderAvatar(dlg.querySelector('#rc-av'), { ...p.avatar, number: p.jersey, height_in: p.height_in, build: p.build }, 64, { crop: 'bust', label: p.first_name });
-  localStorage.setItem(seenKey(p.id), seenValue(recap.simId, ctx.recapFresh));
+  writeSeen(p.id, seenValue(recap.simId, ctx.recapFresh));
   let closing = false;
   const close = (go) => {
     if (closing) return;

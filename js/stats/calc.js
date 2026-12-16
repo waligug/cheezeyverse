@@ -11,6 +11,8 @@ export function decode(block) {
   });
 }
 
+export const GMSC_HINT = 'GmSc is game score: a whole night in one number. 10 is solid, 20 is great.';
+
 const n = (v) => v || 0;
 
 export function trueShooting(s) {

@@ -1,5 +1,6 @@
-import { getJson } from '../lib/data.js?v=852d1f1cae';
-import { getConfig, getSession, rpc } from '../lib/supabase.js?v=ecf5a7fe9a';
+import { getJson } from '../lib/data.js?v=4887853df1';
+import { getConfig, getSession, rpc } from '../lib/supabase.js?v=996be4daca';
+import { dbRefusal, timed } from '../me/due.js?v=6b138427d7';
 
 const demo = { pages: new Map() };
 
@@ -12,7 +13,7 @@ async function signedIn() {
 }
 
 export async function loadPage(publicId) {
-  if (await live()) return rpc('cv2_fans_page', { public_id: publicId });
+  if (await live()) return timed(() => rpc('cv2_fans_page', { public_id: publicId }));
   if (!demo.pages.has(publicId)) {
     demo.pages.set(publicId, getJson('fans/' + encodeURIComponent(publicId) + '.json').then((d) => structuredClone(d)).catch(() => null));
   }
@@ -31,8 +32,12 @@ export async function loadMine() {
   return Array.isArray(list) ? list : [];
 }
 
-function demoPage(publicId) {
-  return demo.pages.get(publicId);
+// The demo refuses what the database refuses: no sim set, a sim running, or past the start time.
+async function demoPage(publicId) {
+  const p = await demo.pages.get(publicId);
+  const why = dbRefusal({ next_sim: p?.next_sim ?? (p?.next_seq != null ? { seq: p.next_seq, status: 'scheduled' } : null), sim_running: p?.sim_running });
+  if (why) throw new Error(why);
+  return p;
 }
 
 export async function pickDeal(page, offerId) {

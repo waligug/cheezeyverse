@@ -1,5 +1,5 @@
-import { renderAvatar } from './avatar.js?v=761ba1e1e9';
-import { renderIcon } from './icons.js?v=d5ba33e854';
+import { renderAvatar } from './avatar.js?v=7c815eeba1';
+import { renderIcon } from './icons.js?v=f2ce1b4fe2';
 import { START_SLIDER_RANGE, formatHeight, positionOf } from './build.js?v=301f44015d';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -30,7 +30,9 @@ function sliderRows(creator, sliders) {
   }).join('');
 }
 
-export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit }) {
+const SAVE = { demo: 'Save him (demo)', signin: 'Save with Discord', ready: 'Sign him up' };
+
+export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit, onSignIn, mode: modeP, resume }) {
   const { creator } = data;
   const pos = positionOf(creator, state.profile.position);
   const build = creator.builds.find((b) => b.id === state.profile.build);
@@ -59,35 +61,53 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
           ${built.secondary ? `<p class="arch-side"><span>with a side of</span> ${esc(built.secondary.name)}</p>` : ''}
           <p class="arch-blurb">${esc(built.archetype.blurb)}${built.secondary ? ` ${esc(built.secondary.blurb)}` : ''}</p>
         </div>
-        <p class="report">${esc(built.report)}</p>
         <p class="note"><b>Colby's note:</b> ${esc(built.note)}</p>
-        <h3 class="sub">Starting ratings</h3>
-        <p class="tier-key"><span><i class="g"></i>50+ gold</span><span><i class="s"></i>44+ silver</span><span><i class="b"></i>38+ bronze</span></p>
-        <div class="ratings">${ratingRows(creator, built.ratings)}</div>
-        <h3 class="sub">How he plays</h3>
-        <div class="sliders">${sliderRows(creator, built.sliders)}</div>
-        <p class="fine muted">Ratings grow with games, training and your choices. Nobody starts great. That's the fun.</p>
         <div class="actions">
-          <button type="button" class="btn cheddar big sign">Sign me up</button>
+          <button type="button" class="btn cheddar big sign" disabled>Save him</button>
           <div class="actions-row">
             <button type="button" class="btn small ghost redo">Redo interview</button>
             <button type="button" class="btn small ghost edit">Change my look</button>
           </div>
           <p class="save-note" role="status" hidden></p>
         </div>
+        <h3 class="sub">Starting ratings</h3>
+        <p class="tier-key"><span><i class="g"></i>50+ gold</span><span><i class="s"></i>44+ silver</span><span><i class="b"></i>38+ bronze</span></p>
+        <div class="ratings">${ratingRows(creator, built.ratings)}</div>
+        <h3 class="sub">How he plays</h3>
+        <div class="sliders">${sliderRows(creator, built.sliders)}</div>
+        <p class="fine muted">Ratings grow with games, training and your choices. Nobody starts great. That's the fun.</p>
       </div>
     </article>`;
   renderAvatar(qa.querySelector('#reveal-bust'), state.avatar, 0, { crop: 'bust' });
   renderIcon(qa.querySelector('#arch-icon'), built.archetype.icon);
   const card = qa.querySelector('.clipboard');
-  requestAnimationFrame(() => card.classList.add('flipped'));
+  setTimeout(() => card.classList.add('flipped'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
   const note = qa.querySelector('.save-note');
   const sign = qa.querySelector('.sign');
+  let mode = 'ready';
+  Promise.resolve(modeP).catch(() => 'ready').then((m) => {
+    mode = m || 'ready';
+    sign.textContent = SAVE[mode];
+    sign.disabled = false;
+    if (mode === 'signin') {
+      note.className = 'save-note';
+      note.textContent = 'Discord keeps him yours. He waits right here while you sign in, then saves.';
+      note.hidden = false;
+    }
+    if (resume && mode === 'ready') sign.click();
+  });
 
   sign.addEventListener('click', async () => {
     sign.disabled = true;
-    sign.textContent = 'Signing...';
     note.hidden = true;
+    if (mode === 'signin') {
+      sign.textContent = 'Opening Discord...';
+      note.className = 'save-note';
+      note.textContent = 'Off to Discord. He saves the moment you come back.';
+      note.hidden = false;
+      return onSignIn();
+    }
+    sign.textContent = 'Saving...';
     try {
       const res = await onSubmit();
       note.className = 'save-note good';
@@ -102,7 +122,7 @@ export function renderReveal(qa, data, state, built, { onSubmit, onRedo, onEdit 
       note.textContent = `That didn't go through: ${err.message || err}. Try again in a sec.`;
       note.hidden = false;
       sign.disabled = false;
-      sign.textContent = 'Sign me up';
+      sign.textContent = SAVE[mode];
     }
   });
   qa.querySelector('.redo').addEventListener('click', onRedo);

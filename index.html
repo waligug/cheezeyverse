@@ -4,18 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home - Cheezeyverse</title>
-<meta name="description" content="Scores, standings and the next sim countdown for the Cheezeyverse.">
+<meta name="description" content="Run one basketball player from Prep to the pros with your Discord friends. Games run every night.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>
+try {
+  var d = document.documentElement, ls = localStorage, ss = sessionStorage;
+  if (ls.getItem('cv_session') || ls.getItem('cv_demo_player')) d.dataset.session = '1';
+  var hint = JSON.parse(ss.getItem('cv2.authHint') || '{}');
+  ['auth', 'player', 'players'].forEach(function (k) { if (hint[k]) d.dataset[k] = hint[k]; });
+  var fresh = Object.keys(ss).some(function (k) { return /^cv2\.json:.*universe\.json$/.test(k) && Date.now() - JSON.parse(ss.getItem(k)).t < 15000; });
+  if (!fresh) ['universe.json', 'home.json', 'players/index.json'].forEach(function (f) {
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = 'data/' + f; document.head.appendChild(l);
+  });
+} catch (e) {}
+</script>
+<link rel="preload" href="img/logo.svg" as="image">
+<link rel="modulepreload" href="js/page-home.js?v=3663720d3a">
+<link rel="modulepreload" href="js/lib/shell.js?v=3201227ae6">
+<link rel="modulepreload" href="js/lib/dom.js?v=f1078e2427">
+<link rel="modulepreload" href="js/lib/data.js?v=4887853df1">
+<link rel="modulepreload" href="js/lib/countdown.js?v=de97c88ce4">
+<link rel="modulepreload" href="js/lib/tabs.js?v=c41c697b3b">
+<link rel="modulepreload" href="js/lib/format.js?v=017155518b">
+<link rel="modulepreload" href="js/lib/avatar-slot.js?v=ab74a8b180">
+<link rel="modulepreload" href="js/stats/records.js?v=5712d20be7">
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":".nav a, .tb-in a, .brand"},{"not":{"href_matches":["*me.html*","*join.html*","*admin.html*","*fans.html*"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="stylesheet" href="css/tokens.css?v=ca972c69b9">
+<link rel="stylesheet" href="css/base.css?v=eb3241ecea">
+<link rel="stylesheet" href="css/components.css?v=456d78c4a1">
+<link rel="stylesheet" href="css/pages.css?v=8d56646374">
+<link rel="stylesheet" href="css/home.css?v=b19f79faa2">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tokens.css?v=6bf7783646">
-<link rel="stylesheet" href="css/base.css?v=0b91cf98d1">
-<link rel="stylesheet" href="css/components.css?v=2041f3a338">
-<link rel="stylesheet" href="css/pages.css?v=7f5342b233">
-<link rel="stylesheet" href="css/home.css?v=e6c19d7c81">
 </head>
 <body>
-<main class="page" id="app"></main>
-<script type="module" src="js/page-home.js?v=cb32c52fb8"></script>
+<header class="site-head" data-shell-ph><div class="head-in"><a class="brand" href="index.html" aria-label="Cheezeyverse home"><img src="img/logo.svg" alt="" width="36" height="36"><span>Cheezeyverse</span></a><nav class="nav" aria-label="Main"><a href="index.html" title="Home" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a><a href="leagues.html" title="Leagues"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.5 5.5c4 3 9 3 13 0M5.5 18.5c4-3 9-3 13 0"></path></svg><span>Leagues</span></a><a href="stats.html" title="Stats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><path d="M14 15h6M14 18.5h6"></path></svg><span>Stats</span></a><a href="players.html" title="Players"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.5 2.6 3.5 5.5"></path></svg><span>Players</span></a><a href="records.html" title="Records"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.5 4.5 3.5 4.5M17 6h3.5c0 3-1.5 4.5-3.5 4.5M12 14v4M8 21h8"></path></svg><span>Records</span></a><a href="draft.html" title="Draft"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Draft</span></a><a href="fans.html" title="Fans"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z"></path><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg><span>Fans</span></a></nav><div class="head-actions"><button type="button" class="search-btn" data-search="" aria-label="Search players and teams" aria-keyshortcuts="/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span class="sb-text">Search</span><kbd>/</kbd></button><a class="head-join" href="join.html">Join</a><a class="head-me" href="me.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"></path></svg><span>My Player</span></a><div class="auth-slot" id="auth-slot"></div></div></div></header>
+<nav class="tabbar" data-shell-ph aria-label="Quick links"><div class="tb-in"><a href="index.html" aria-current="page"><span class="tb-orb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span><span>Home</span></a><a href="leagues.html"><span class="tb-orb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3v18M5.5 5.5c4 3 9 3 13 0M5.5 18.5c4-3 9-3 13 0"></path></svg></span><span>Leagues</span></a><a href="players.html"><span class="tb-orb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.5 2.6 3.5 5.5"></path></svg></span><span>Players</span></a><a href="me.html"><span class="tb-orb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"></path></svg></span><span>Me</span></a><button type="button" data-more><span class="tb-orb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></span><span>More</span></button></div></nav>
+<main class="page home" id="app" aria-busy="true">
+<h1 class="sr-only">Cheezeyverse</h1>
+<div class="h-top">
+  <section class="h-hero h-pitch" id="h-pitch" aria-labelledby="h-pitch-title">
+    <span class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <p class="caption h-kicker">Basketball with your Discord friends</p>
+    <h2 id="h-pitch-title" class="h-pitch-title">Run one player from Prep to the pros.</h2>
+    <div class="h-night" id="h-night" aria-busy="true"><p class="h-night-cap"><span>&nbsp;</span></p><ul class="h-night-pair" aria-hidden="true"><li><span class="h-night-who"><span class="h-night-sprite"></span><b>&nbsp;</b></span><span class="h-night-line">&nbsp;</span></li><li><span class="h-night-who"><span class="h-night-sprite"></span><b>&nbsp;</b></span><span class="h-night-line">&nbsp;</span></li></ul><p class="h-night-score" aria-hidden="true"><span>&nbsp;</span></p></div>
+    <div class="h-cta"><a class="btn go" href="join.html">Create my player</a></div>
+    <p class="h-fine">Free. Games sim every night. Discord saves your player.</p>
+  </section>
+  <section class="panel h-you h-skel" id="h-you-slot" aria-label="Your player" aria-busy="true"><div class="h-skel-you" aria-hidden="true"><span></span><span></span><span></span></div></section>
+  <p class="h-status" id="h-status" aria-busy="true" data-needs-core><span class="h-st-day">Checking the last sim...</span></p>
+  <section class="panel h-friends" id="h-crew" aria-labelledby="h-friends" data-needs-core>
+    <div class="panel-title"><h2 id="h-friends">Friends</h2><a href="players.html?friends=1">All friends</a></div>
+    <ul class="h-list" id="h-crew-list" aria-busy="true"><li class="h-skel-row" aria-hidden="true"><span></span><span></span></li><li class="h-skel-row" aria-hidden="true"><span></span><span></span></li><li class="h-skel-row" aria-hidden="true"><span></span><span></span></li><li class="h-skel-row" aria-hidden="true"><span></span><span></span></li></ul>
+  </section>
+</div>
+<div id="h-outage" hidden></div>
+<section class="h-scores h-skel" id="h-scores" aria-labelledby="h-scores-t" data-needs-core><div class="h-row"><h2 id="h-scores-t" class="h-h">Last sim scores</h2></div><div class="h-skel-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div></section>
+<div class="h-mid h-skel" id="h-perf" data-needs-core></div>
+<div data-needs-core>
+  <div class="h-row h-row-lg" id="standings"><h2 class="h-h">Standings</h2><div id="league-pick"></div></div>
+  <div class="h-leagues" id="league-grid"></div>
+  <div class="h-bottom"><div id="h-news"></div><div class="h-teasers" id="h-teasers"></div></div>
+</div>
+</main>
+<script type="module" src="js/page-home.js?v=3663720d3a"></script>
 </body>
 </html>

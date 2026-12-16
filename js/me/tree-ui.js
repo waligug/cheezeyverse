@@ -1,9 +1,10 @@
-import { html, mount, raw, whenNear } from '../lib/dom.js?v=fe694eb2db';
-import { renderTabs } from '../lib/tabs.js?v=4242da7da3';
+import { html, mount, raw, whenNear } from '../lib/dom.js?v=f1078e2427';
+import { renderTabs } from '../lib/tabs.js?v=c41c697b3b';
 import { BIG_KINDS, LEVEL_NAME, LEVEL_RANK, closesFor, nodeState, sideOpen, sideRules } from './rules.js?v=a92b5e133b';
 import { edgeShape, levelLayout } from './tree-layout.js?v=35d7eac0c5';
-import { PATH_ICON, iconUrl, nodeIcon } from './ui.js?v=95d373b988';
-import { openNodeSheet } from './tree-sheet.js?v=2a5771e2ca';
+import { PATH_ICON, iconUrl, nodeIcon } from './ui.js?v=08f9c71f49';
+import { openNodeSheet } from './tree-sheet.js?v=010612c29b';
+import { spendBlock } from './spend-ui.js?v=709882ffed';
 
 const BADGE = {
   owned: '<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -13,7 +14,7 @@ const BADGE = {
 BADGE.later = BADGE.locked;
 
 const KIND_LABEL = { path: 'Path', specialty: 'Specialty', signature: 'Signature' };
-const LEGEND = [['owned', 'Yours'], ['buyable', 'Can take'], ['expensive', 'Need points'], ['locked', 'Locked'], ['blocked', 'Closed']];
+const LEGEND = [['owned', 'Yours'], ['buyable', 'Can take'], ['expensive', 'Need skill points'], ['locked', 'Locked'], ['blocked', 'Closed']];
 
 function sideLine(player, index) {
   if (!player.path) return '';
@@ -48,7 +49,7 @@ function foldedLane(lane, ctx) {
   const peek = ctx.treePeek === lane.id;
   let action = html`<span class="fold-note">Not your path</span>`;
   if (!player.side_path && sideOpen(player, ctx.index)) {
-    action = html`<button type="button" class="btn small go" data-side="${lane.id}">Make it my side path · ${rules.open_cost} pts</button>`;
+    action = html`<button type="button" class="btn small go" data-side="${lane.id}">Make it my side path · ${rules.open_cost} skill points</button>`;
   } else if (!player.side_path) {
     action = html`<span class="fold-note">Side path option in ${LEVEL_NAME[rules.opens_at]}</span>`;
   }
@@ -71,7 +72,7 @@ function nodeButton(node, st, index, owned, grid, x) {
     <span class="bub"><img src="${iconUrl(nodeIcon(node))}" alt="" width="32" height="32">${BADGE[st.state] ? html`<span class="nb">${raw(BADGE[st.state])}</span>` : ''}</span>
     ${big ? html`<span class="kind-tag">${KIND_LABEL[node.kind]}</span>` : ''}
     <span class="nname">${node.name}</span>
-    <span class="ncost ${closes ? 'warn' : ''}">${st.state === 'owned' ? 'Owned' : (st.cost ?? node.cost) + ' pts'}</span>
+    <span class="ncost ${closes ? 'warn' : ''}">${st.state === 'owned' ? 'Owned' : (st.cost ?? node.cost) + ' skill points'}</span>
     ${needsTag(node, st, grid, owned, index)}
   </button>`;
 }
@@ -151,8 +152,23 @@ function drawEdges(board, ctx) {
   }
 }
 
+function fitBoard(board, lane) {
+  const swipes = board.scrollWidth > board.clientWidth + 4;
+  if (!swipes || !lane) { board.style.height = ''; return; }
+  const cs = getComputedStyle(board);
+  board.style.height = Math.ceil(lane.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
+}
+
+function centerChip(row, chip) {
+  if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
+  const left = chip.offsetLeft - row.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  row.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+}
+
 function trackChips(host, board) {
   const chips = [...host.querySelectorAll('[data-jump]')];
+  let shown = null;
   const mark = () => {
     const lanes = [...board.querySelectorAll('.lane')];
     const left = board.scrollLeft + 8;
@@ -160,6 +176,11 @@ function trackChips(host, board) {
     for (const lane of lanes) if (lane.offsetLeft - board.offsetLeft <= left) current = lane;
     const id = current?.dataset.lane || current?.dataset.folded;
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.jump === id)));
+    if (id !== shown) {
+      shown = id;
+      centerChip(host.querySelector('.lane-chips'), chips.find((c) => c.dataset.jump === id));
+    }
+    fitBoard(board, current);
   };
   let ticking = false;
   board.addEventListener('scroll', () => {
@@ -173,11 +194,14 @@ function trackChips(host, board) {
 export function treeSection(ctx) {
   const n = ctx.me.nodes.length;
   return html`<section class="panel tree-panel" aria-labelledby="h-tree" id="tree">
-    <div class="panel-title"><h2 id="h-tree">Skill tree</h2><span class="muted"><b class="num">${ctx.me.player.points ?? 0}</b> points to spend</span></div>
-    <p class="muted tree-sub">${n ? 'You own ' + n + ' skill' + (n === 1 ? '' : 's') + '.' : 'Tap any bubble to see what it does.'}</p>
-    <div id="tree-tabs"></div>
-    <div class="legend">${LEGEND.map(([k, label]) => html`<span class="lg st-${k}"><i></i>${label}</span>`)}</div>
-    <div id="tree-host" role="tabpanel"></div>
+    <div class="panel-title"><h2 id="h-tree">Skill tree</h2><span class="muted">${n ? 'You own ' + n + ' skill' + (n === 1 ? '' : 's') : 'Nothing bought yet'}</span></div>
+    ${spendBlock(ctx)}
+    <details class="fold tree-fold" id="tree-fold" ${ctx.treeOpen ? raw('open') : ''}>
+      <summary><span>${ctx.me.player.path ? 'See the whole tree' : 'Pick your path in the whole tree'}</span><small>Paths, specialties, every skill</small></summary>
+      <div id="tree-tabs"></div>
+      <div class="legend">${LEGEND.map(([k, label]) => html`<span class="lg st-${k}"><i></i>${label}</span>`)}</div>
+      <div id="tree-host" role="tabpanel"></div>
+    </details>
   </section>`;
 }
 
@@ -186,6 +210,7 @@ export function wireTree(root, ctx, { buy, pickSide }) {
   const levels = ['prep', 'college', 'pro'];
   const show = (level) => {
     ctx.treeLevel = level;
+    ctx.treeHiddenDraw = !host.offsetWidth;
     mount(host, boardHtml(ctx, level));
     const board = host.querySelector('#board');
     const keep = ctx.treeScroll?.[level];
@@ -201,10 +226,25 @@ export function wireTree(root, ctx, { buy, pickSide }) {
     });
     board.addEventListener('scroll', () => { ctx.treeScroll = { ...ctx.treeScroll, [level]: board.scrollLeft }; }, { passive: true });
   };
+  ctx.treeShow = show;
   const start = () => renderTabs(root.querySelector('#tree-tabs'), levels.map((l) => ({ id: l, label: LEVEL_NAME[l], className: 'lv-' + l })),
     ctx.treeLevel || ctx.me.player.level || 'prep', show, { label: 'Tree level', panelId: 'tree-host', className: 'sub' });
+  ctx.treeStart = () => { if (!ctx.treeReady) { ctx.treeReady = true; start(); } };
+  const fold = root.querySelector('#tree-fold');
+  fold?.addEventListener('toggle', () => {
+    ctx.treeOpen = fold.open;
+    if (!fold.open) return;
+    if (!ctx.treeReady) ctx.treeStart();
+    else if (ctx.treeHiddenDraw) show(ctx.treeLevel);
+  });
   if (ctx.treeReady) start();
-  else whenNear(host, () => { ctx.treeReady = true; start(); }, '600px', false);
+  else if (fold?.open) whenNear(host, ctx.treeStart, '600px', false);
+  root.querySelector('#spend')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-node]');
+    if (!btn) return;
+    const node = ctx.index.byId.get(btn.dataset.node);
+    openNodeSheet(ctx, node, nodeState(node, ctx.me.player, new Set(ctx.me.nodes), ctx.index), buy);
+  });
   host.addEventListener('click', (e) => {
     const peek = e.target.closest('[data-peek]');
     if (peek) {
@@ -235,4 +275,31 @@ export function wireTree(root, ctx, { buy, pickSide }) {
     if (board) drawEdges(board, ctx);
   });
   ctx.resizeObserver.observe(host);
+}
+
+/** Open the tree on the lane that holds this skill and put it in front of him. */
+export function focusNode(root, ctx, nodeId) {
+  const node = ctx.index.byId.get(nodeId);
+  if (!node) return;
+  const fold = root.querySelector('#tree-fold');
+  if (fold && !fold.open) {
+    ctx.treeOpen = true;
+    fold.open = true;
+  }
+  ctx.treeStart?.();
+  if (node.path && node.path !== 'core' && ctx.me.player.path && ![ctx.me.player.path, ctx.me.player.side_path].includes(node.path)) ctx.treePeek = node.path;
+  const tab = root.querySelector(`#tree-tabs [data-id="${node.level}"]`);
+  if (ctx.treeLevel !== node.level && tab) tab.click();
+  else ctx.treeShow?.(node.level);
+  const btn = root.querySelector(`#board [data-node="${CSS.escape(node.id)}"]`);
+  if (!btn) return;
+  const board = btn.closest('.board');
+  const lane = btn.closest('.lane');
+  board.scrollLeft = lane.offsetLeft - board.offsetLeft - 8;
+  fitBoard(board, lane);
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.scrollIntoView({ block: 'center', inline: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
+  btn.focus({ preventScroll: true });
+  btn.classList.add('ping');
+  setTimeout(() => btn.classList.remove('ping'), 1800);
 }

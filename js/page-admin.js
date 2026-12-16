@@ -1,10 +1,10 @@
-import { html, mount, runPage } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=1c847fcb15';
-import { createTable } from './lib/table.js?v=982039669b';
-import { dateTime } from './lib/format.js?v=33de6c4aba';
-import { initAuth } from './lib/auth.js?v=2bb8ba327c';
-import { signIn } from './lib/supabase.js?v=ecf5a7fe9a';
-import { fetchAdminStatus, pauseSims, resumeSims, runSimNow } from './lib/api.js?v=f580999086';
+import { html, mount, runPage } from './lib/dom.js?v=f1078e2427';
+import { initShell } from './lib/shell.js?v=3201227ae6';
+import { createTable } from './lib/table.js?v=eebb46bc80';
+import { dateTime } from './lib/format.js?v=017155518b';
+import { initAuth } from './lib/auth.js?v=829a35a507';
+import { signIn } from './lib/supabase.js?v=996be4daca';
+import { fetchAdminStatus, pauseSims, resumeSims, runSimNow } from './lib/api.js?v=625db11d69';
 
 const app = document.getElementById('app');
 initShell('');

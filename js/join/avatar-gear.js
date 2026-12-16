@@ -1,21 +1,25 @@
-import { shade } from './pixel.js?v=676662ff72';
-import { earAnchors, headRow } from './avatar-parts.js?v=568dd07d2b';
-import { ellipse } from './avatar-hair.js?v=b02b5a8750';
+import { shade } from './pixel.js?v=0d6f0f46e0';
+import { ramp } from './avatar-palette.js?v=0b2b25e484';
+import { earAnchors, headRow } from './avatar-parts.js?v=ee26a4f724';
+import { ellipse } from './avatar-hair.js?v=c6a87c7df6';
 
 export const COVERS_HAIR = new Set(['durag', 'beanie', 'capback']);
 
 function band(p, hx, hy, y, h, col) {
+  const r = ramp(col);
   p.rect(hx - 1, hy + y, 16, h, col);
-  p.rect(hx - 1, hy + y, 16, 1, shade(col, 0.3));
-  p.rect(hx + 13, hy + y, 2, h, shade(col, -0.2));
+  p.rect(hx, hy + y, 9, 1, r.light);
+  p.rect(hx + 2, hy + y, 4, 1, r.shine);
+  p.rect(hx + 12, hy + y, 3, h, r.dark);
+  p.set(hx + 14, hy + y + h - 1, r.deep);
 }
 
 function dome(p, hx, hy, top, to, colFn) {
   for (let r = top; r <= to; r++) {
-    const row = r < 0 ? [Math.min(5, 2 - r * 2) - 1, Math.max(8, 11 + r * 2) + 1] : headRow(r);
+    const row = r < 0 ? [-r, 13 + r] : headRow(r);
     if (!row) continue;
-    const a = r >= 0 ? row[0] - 1 : row[0];
-    const b = r >= 0 ? row[1] + 1 : row[1];
+    const a = r >= 0 ? -1 : row[0];
+    const b = r >= 0 ? 14 : row[1];
     for (let i = a; i <= b; i++) p.set(hx + i, hy + r, colFn(i, r));
   }
 }
@@ -45,7 +49,8 @@ export const HEADWEAR = {
     p.rect(hx, hy + 3, 14, 1, shade(col, -0.1));
   },
   durag(p, hx, hy, col) {
-    dome(p, hx, hy, -2, 3, (i, r) => ((i * 2 + r) % 5 === 0 ? shade(col, 0.25) : col));
+    const t = ramp(col);
+    dome(p, hx, hy, -2, 3, (i, r) => i > 10 ? t.dark : i === 7 ? t.deep : i + r < 4 ? t.light : col);
     p.rect(hx - 1, hy + 3, 16, 1, shade(col, -0.2));
     for (let j = 0; j < 9; j++) p.rect(hx + 14 + (j > 4 ? 1 : 0), hy + 3 + j, 2, 1, j % 2 ? shade(col, -0.2) : col);
   },
@@ -55,16 +60,21 @@ export const HEADWEAR = {
     [[15, 2], [16, 1], [16, 3], [17, 4]].forEach(([x, y]) => p.set(hx + x, hy + y, col));
   },
   capback(p, hx, hy, col) {
-    dome(p, hx, hy, -2, 2, (i) => (i < 3 ? shade(col, 0.15) : col));
+    const t = ramp(col);
+    dome(p, hx, hy, -2, 2, (i) => i < 4 ? t.light : i > 10 ? t.dark : col);
+    p.rect(hx + 15, hy + 1, 3, 1, col);
+    p.rect(hx + 14, hy + 2, 5, 1, t.deep);
     p.rect(hx - 1, hy + 2, 16, 1, shade(col, -0.25));
     p.recolor(hx + 5, hy + 1, 4, 2, () => '#2a2f38');
     p.rect(hx + 5, hy + 2, 4, 1, '#c3ccd5');
     p.set(hx + 6, hy - 3, shade(col, -0.2)); p.set(hx + 7, hy - 3, shade(col, -0.2));
   },
   beanie(p, hx, hy, col) {
-    dome(p, hx, hy, -3, 3, (i) => (i % 2 ? shade(col, -0.12) : col));
+    const t = ramp(col);
+    dome(p, hx, hy, -3, 3, (i, y) => i > 10 ? t.dark : i + y < 4 ? t.light : col);
     p.rect(hx - 1, hy + 2, 16, 2, shade(col, -0.25));
-    ellipse(p, hx + 6.5, hy - 5, 2.2, 1.8, () => '#f4f7fa');
+    for (let i = 0; i < 13; i += 2) p.set(hx + i, hy + 2, col);
+    ellipse(p, hx + 6.5, hy - 5, 2.2, 1.8, (x, y) => x + y > 2 ? '#b3c2dd' : '#f4f7fa');
   },
 };
 
@@ -134,17 +144,17 @@ export function drawEarrings(p, hx, hy, id) {
 
 export function drawChain(p, cx, top, id) {
   if (!id || id === 'none') return;
-  const pts = [[-4, 0], [-4, 1], [-3, 2], [-2, 3], [-1, 3], [0, 3], [1, 3], [2, 2], [3, 1], [3, 0]];
+  const pts = [[-5, 0], [-5, 1], [-4, 2], [-3, 2], [-2, 3], [-1, 3], [0, 3], [1, 3], [2, 2], [3, 2], [4, 1], [4, 0]];
   const metal = id === 'silver' || id === 'ball' || id === 'ice' ? METAL.silver : METAL.gold;
   pts.forEach(([x, y], i) => {
     let col = i % 2 ? metal[0] : metal[1];
     if (id === 'beads') col = ['#e0408a', '#3fc7e8', '#f3d23c', '#9ad13a'][i % 4];
     if (id === 'ice') col = i % 3 === 0 ? '#ffffff' : '#bfe8ff';
     p.set(cx + x, top + y, col);
-    if (id === 'cuban') p.set(cx + x, top + y + 1, metal[1]);
+    if (id === 'cuban') p.set(cx + x, top + y - 1, metal[1]);
   });
-  if (id === 'cheese') p.art(cx - 2, top + 4, ['..y', '.yy', 'yoy'], { y: '#ffcf5a', o: '#f5a623' });
-  if (id === 'ball') { p.rect(cx - 1, top + 4, 2, 2, '#e8742a'); p.set(cx - 1, top + 4, '#ffa25a'); }
-  if (id === 'ice') { p.rect(cx - 1, top + 4, 2, 2, '#ffffff'); p.set(cx, top + 5, '#9fdcff'); }
-  if (id === 'gold') p.set(cx - 1, top + 4, metal[0]);
+  if (id === 'cheese') p.art(cx - 2, top + 1, ['..y', '.yy', 'yoy'], { y: '#ffcf5a', o: '#f5a623' });
+  if (id === 'ball') p.art(cx - 1, top + 2, ['ho', 'od'], { h: '#ffa25a', o: '#e8742a', d: '#a23b20' });
+  if (id === 'ice') p.art(cx - 1, top + 2, ['ww', 'wb'], { w: '#ffffff', b: '#9fdcff' });
+  if (id === 'gold') p.set(cx - 1, top + 3, '#fff1a4');
 }

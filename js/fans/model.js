@@ -1,6 +1,6 @@
 export const SOURCES = [
   ['games', 'Games'], ['wins', 'Wins'], ['playoffs', 'Playoffs'], ['awards', 'Awards'],
-  ['highlights', 'Highlights'], ['cards', 'Cards'], ['deals', 'Sponsors'], ['decay', 'Drift'], ['other', 'Other'],
+  ['highlights', 'Highlights'], ['cards', 'Cards'], ['deals', 'Sponsors'], ['summer', 'Summer'], ['move', 'Moved teams'], ['decay', 'Drift'], ['other', 'Other'],
 ];
 export const KINDS = [['home', 'Hometown'], ['local', 'Local'], ['national', 'National']];
 export const MILESTONES = [250, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
@@ -72,8 +72,44 @@ export function nextMilestone(fans) {
 
 export function bestMoments(log, count = 6) {
   return (log || []).filter((row) => (row.moments || []).length && gainOf(row) > 0)
-    .map((row) => ({ text: row.moments.join('. '), label: simLabel(row), level: row.level, gain: gainOf(row), sim_id: row.sim_id }))
+    .map((row) => ({ text: row.moments.map(momentText).join('. '), label: simLabel(row), when: momentWhen(row), level: row.level, gain: gainOf(row),
+      sim_id: row.sim_id, season: row.season, kind: row.kind, number: row.number, moments: row.moments }))
     .sort((a, b) => (b.gain - a.gain) || (b.sim_id - a.sim_id)).slice(0, count);
+}
+
+// Spelled out for the moment lists, so a preseason game never reads like a regular season one.
+export function momentWhen(row) {
+  const yr = "'" + String(row.season ?? '').slice(-2);
+  if (row.kind === 'preseason') return yr + ' preseason';
+  if (row.kind === 'regular') return yr + ' week ' + (row.number ?? '');
+  if (row.kind === 'playoff') return yr + ' playoffs, round ' + (row.number ?? '');
+  return yr + ' offseason';
+}
+
+// Moments are { text, g, day } for a game, { text, pre: true } for a preseason game, { text } otherwise. Old rows are strings.
+export const momentText = (m) => (m && typeof m === 'object' ? String(m.text ?? '') : String(m ?? ''));
+
+export const teamFullName = (t) => (t ? t.name || [t.city, t.nickname].filter(Boolean).join(' ') : '');
+const tripleDouble = (g) => ['pts', 'reb', 'ast', 'stl', 'blk'].filter((k) => (g[k] || 0) >= 10).length >= 3;
+
+// A game moment names one game. New rows carry its id and day; old text rows ("Dropped 33 on Wahoo Wahoos") are matched
+// against the player's game log for that season. The log also supplies the score. null when it is not a game moment;
+// { text } alone when nothing places the game.
+export function momentGame(moment, row, gameLog, teams = {}) {
+  const text = momentText(moment);
+  const pre = Boolean(moment?.pre) || row.kind === 'preseason';
+  const games = () => (gameLog?.rows || []).map((r) => Object.fromEntries(gameLog.cols.map((c, i) => [c, r[i]])));
+  if (moment?.g) {
+    const hit = games().find((g) => g.g === moment.g);
+    return { text, pre, game: { ...hit, g: moment.g, day: moment.day ?? hit?.day, league: row.level || gameLog?.level } };
+  }
+  const m = /^Dropped (\d+) on (.+)$/.exec(text) || /^Triple-double against (.+)$/.exec(text);
+  if (!m) return moment?.pre ? { text, pre } : null;
+  const pts = m.length === 3 ? Number(m[1]) : null;
+  const opp = m[m.length - 1];
+  if (!gameLog?.rows || gameLog.season !== row.season || (row.level && gameLog.level && gameLog.level !== row.level)) return { text, pre };
+  const hit = games().find((g) => teamFullName(teams[g.opp]) === opp && (pts == null ? tripleDouble(g) : g.pts === pts));
+  return hit ? { text, pre, game: { ...hit, league: gameLog.level } } : { text, pre, missing: true };
 }
 
 export function topMarks(points, count = 8) {
@@ -115,4 +151,50 @@ export function thinPoints(points, max = 40) {
   for (let x = 0; keep.size < max && x < points.length; x += step) keep.add(Math.round(x));
   const out = [...keep].filter((i) => i >= 0 && i < points.length).sort((a, b) => a - b).map((i) => points[i]);
   return out.map((p, i) => ({ ...p, tick: i === 0 || out[i - 1].row?.season !== p.row?.season ? "'" + String(p.row?.season ?? '').slice(-2) : '' }));
+}
+
+export function friendsOnly(rows) {
+  return (Array.isArray(rows) ? rows : []).filter((r) => r?.public_id && r.friend !== false && !r.cpu);
+}
+
+export function crowdBoard(rows, logs, level = 'all') {
+  const ranked = leaderboard(friendsOnly(rows), level);
+  const warming = ranked.length > 0 && !ranked.some((r) => r.fans > 0);
+  const moments = [];
+  const players = ranked.map((r) => {
+    const log = warming ? [] : logs.get(r.public_id) || [];
+    const points = growthPoints(log).slice(-12);
+    const best = bestMoments(points.map((p) => p.row), 1)[0];
+    for (const m of bestMoments(log, log.length)) moments.push({ ...m, player: r });
+    return { ...r, best, points };
+  });
+  const phases = Object.keys(PHASE);
+  moments.sort((a, b) => b.season - a.season || phases.indexOf(b.kind) - phases.indexOf(a.kind)
+    || b.number - a.number || b.sim_id - a.sim_id || b.gain - a.gain);
+  return { players, warming, moments: moments.slice(0, 6) };
+}
+
+// Compare the same number of recent observations, even for new players.
+export function fanRace(players) {
+  const ready = players.filter((p) => p.points.length >= 2);
+  if (ready.length < 2) return null;
+  const length = Math.min(...ready.map((p) => p.points.length));
+  const percent = ready.every((p) => p.points.at(-length).value > 0);
+  const lines = ready.map((player) => {
+    const points = player.points.slice(-length);
+    const start = points[0].value;
+    const values = points.map((p) => (p.value - start) * (percent ? 100 / start : 1));
+    return { player, values };
+  });
+  return { length, percent, lines };
+}
+
+export function plotLines(series, width, height) {
+  const values = series.flat();
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const lines = series.map((line) => line.map((v, i) => [
+    width * i / (line.length - 1), high === low ? height / 2 : height * (high - v) / (high - low),
+  ]));
+  return { low, high, lines };
 }

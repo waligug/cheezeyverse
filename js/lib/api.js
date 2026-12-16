@@ -1,5 +1,5 @@
-import { getJson } from './data.js?v=852d1f1cae';
-import { getConfig, rpc, select } from './supabase.js?v=ecf5a7fe9a';
+import { getJson } from './data.js?v=4887853df1';
+import { getConfig, rpc, select } from './supabase.js?v=996be4daca';
 
 function fromRow(row) {
   return {

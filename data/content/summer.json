@@ -1,0 +1,4843 @@
+{
+ "version": 2,
+ "math": "a12bedcd5c121e89",
+ "weeks": 4,
+ "energy": {
+  "start": 3,
+  "max": 5
+ },
+ "growth": {
+  "budget": 50000,
+  "age": [
+   [
+    27,
+    10000
+   ],
+   [
+    30,
+    9500
+   ],
+   [
+    33,
+    8500
+   ],
+   [
+    99,
+    7000
+   ]
+  ],
+  "rating": [
+   [
+    60,
+    10000
+   ],
+   [
+    70,
+    9000
+   ],
+   [
+    80,
+    8000
+   ],
+   [
+    90,
+    6500
+   ],
+   [
+    100,
+    5000
+   ],
+   [
+    999,
+    3000
+   ]
+  ]
+ },
+ "placeholders": {
+  "{name}": "The player's character name.",
+  "{city}": "His hometown.",
+  "{coach}": "His head coach, like 'Coach Duffy'.",
+  "{crew}": "The name of the crew he picked, like 'The Gym Rats'."
+ },
+ "kinds": {
+  "work": "Work",
+  "people": "People",
+  "life": "Life",
+  "nothing": "Rest"
+ },
+ "default": {
+  "crew": "family",
+  "weeks": {
+   "prep": [
+    "p_camp",
+    "p_family",
+    "p_friends",
+    "p_driveway"
+   ],
+   "college": [
+    "c_machine",
+    "c_home",
+    "c_kidcamp",
+    "c_lake"
+   ],
+   "pro": [
+    "x_body",
+    "x_family",
+    "x_camp",
+    "x_trip"
+   ],
+   "vet": [
+    "x_body",
+    "x_family",
+    "x_camp",
+    "v_mentor"
+   ]
+  }
+ },
+ "endings": {
+  "variety": {
+   "kinds": 3,
+   "effects": {
+    "points": 6
+   },
+   "lines": [
+    "You worked, and you did not only work. Four different weeks. That is a whole summer, and it paid a little.",
+    "No two weeks looked the same. You come back with stories and a bit extra in the bank.",
+    "A little sweat and a lot of other stuff. The summer was full and it shows.",
+    "You did not spend the whole summer in one place doing one thing. Good. That is worth something.",
+    "Some gym, some everything else, nothing twice. A full summer pays for itself."
+   ],
+   "need": "work"
+  },
+  "fresh": {
+   "energy": 4,
+   "effects": {
+    "morale": 3
+   },
+   "lines": [
+    "You show up for the new season rested. Your legs feel like somebody else's good legs.",
+    "First day back, you are the only one not yawning. Rest was the right call.",
+    "You walk into the gym with a full tank. Everybody else looks like August happened to them.",
+    "Your body has no complaints. For once the first week back does not hurt.",
+    "You slept, you ate, you healed. You start the year feeling brand new."
+   ]
+  },
+  "cooked": {
+   "energy": 0,
+   "effects": {
+    "morale": -3
+   },
+   "lines": [
+    "You show up for the new season already tired. Summer took more than it gave back.",
+    "First day back and your legs file a complaint. You never really stopped to rest.",
+    "You emptied the tank in July and nobody refilled it. The new season starts on fumes.",
+    "You did a lot. Maybe too much. You yawn through the first team meeting.",
+    "Your body kept the receipts from this summer. You start the year worn down."
+   ]
+  },
+  "unplanned": {
+   "lines": [
+    "You never made a plan, so the summer made one for you. It was fine. It was not yours.",
+    "No plan from you, so your family filled in the calendar. You went where the van went.",
+    "You forgot to plan your summer. The summer went ahead anyway, the way summers do.",
+    "Nobody heard from you about the summer, so it got the standard package. Plan it next year.",
+    "Your summer was whatever was already on the fridge calendar. Next year, write on the calendar."
+   ]
+  },
+  "partial": {
+   "lines": [
+    "You started your summer and then stopped making the calls. Your family finished it for you. Those weeks were not yours.",
+    "You played part of your summer and let the rest happen to you. The part you played was the good part.",
+    "You got some of your summer in before you went quiet. The rest went the way summers go when nobody is driving.",
+    "Half a plan is still a plan. The half you did not make went nowhere.",
+    "You made the first calls, then went quiet. The summer kept going without your input and it shows."
+   ]
+  }
+ },
+ "crews": [
+  {
+   "id": "grinders",
+   "names": {
+    "prep": "The Gym Rats",
+    "college": "The Gym Rats",
+    "pro": "The Workout Group",
+    "vet": "The Old Heads"
+   },
+   "blurbs": {
+    "prep": "They text you at 6am. Work weeks go better. Lazy weeks go worse.",
+    "college": "First in the gym, loud about it. Work weeks go better. Lazy weeks go worse.",
+    "pro": "Four pros and a trainer who never smiles. Work weeks go better. Lazy weeks go worse.",
+    "vet": "Guys your age who still care. Work weeks go better. Lazy weeks go worse."
+   },
+   "great": {
+    "work": 0.15
+   },
+   "bust": {
+    "nothing": 0.15
+   },
+   "effects": {},
+   "lines": {}
+  },
+  {
+   "id": "family",
+   "names": {
+    "prep": "Your Family",
+    "college": "Your Family",
+    "pro": "Your Family",
+    "vet": "Your Family"
+   },
+   "blurbs": {
+    "prep": "Home cooking and an early curfew. People weeks go better, and you end the summer happier.",
+    "college": "They missed you. People weeks go better, and you end the summer happier.",
+    "pro": "The people who knew you before the money. People weeks go better, and you end the summer happier.",
+    "vet": "They have waited a long time for a summer with you. People weeks go better, and you end the summer happier."
+   },
+   "great": {
+    "people": 0.2
+   },
+   "bust": {},
+   "effects": {
+    "morale": 2
+   },
+   "lines": {
+    "prep": [
+     "You spent the summer at home with an early curfew. You ate at the table every night, and it turns out you like these people.",
+     "Home cooking all summer. Your mom remembered your favorite dinner and your dad learned to knock. You're in a good mood.",
+     "Your grandma stayed for all of July and taught you a card game you still can't beat her at. You feel lighter going back to school.",
+     "A whole summer of bed by ten and pancakes in the morning. You'd never tell your friends, but you feel great."
+    ],
+    "college": [
+     "You spent the summer with people who still cut your sandwiches diagonally. You headed back to campus lighter in the head.",
+     "Your family asked about your classes, your sleep and whether you eat vegetables. You do not. You went back to the dorm feeling loved.",
+     "Your mom packed you a cooler for the drive back and cried a little in the driveway. So did you, once you hit the highway.",
+     "A summer of Sunday dinners and your dad's bad jokes did something no workout does. You felt like yourself again."
+    ],
+    "pro": [
+     "A whole summer around the people who knew you before the money. Your mom still makes you take out the trash. You needed that.",
+     "Your family did not ask about basketball once all summer. They asked if you were eating. You go back lighter in the head.",
+     "Your dad came to watch you work out one morning and dozed off in a folding chair. Having them around made the summer feel like yours.",
+     "You spent the summer getting bossed around by people who love you. Nobody at home cares what you make. It was a relief."
+    ],
+    "vet": [
+     "They waited a long time for a whole summer with you and you finally showed up for one. Every dinner, every night. You are a happier old man.",
+     "Your family watched you ice your knees on the porch all summer and brought you things without being asked. Home is a good place to be old.",
+     "You were home so much this summer that the dog stopped barking at you. Everyone at the table was glad you were there. So were you.",
+     "A summer of grocery runs, swim lesson carpools and being nobody special in your own kitchen. You have not felt this good in years."
+    ]
+   }
+  },
+  {
+   "id": "fun",
+   "names": {
+    "prep": "The Fun Ones",
+    "college": "The Fun Ones",
+    "pro": "The Fun Ones",
+    "vet": "The Fun Ones"
+   },
+   "blurbs": {
+    "prep": "Everybody knows them. Fun weeks and odd jobs go better and you pick up fans. Work weeks go a bit worse.",
+    "college": "They know every party on campus. Fun weeks and side gigs go better and you pick up fans. Work weeks go a bit worse.",
+    "pro": "They have a guy for everything. Fun weeks and appearances go better and you pick up fans. Work weeks go a bit worse.",
+    "vet": "They never grew up and it is working for them. Fun weeks and appearances go better and you pick up fans. Work weeks go a bit worse."
+   },
+   "great": {
+    "people": 0.15,
+    "life": 0.15
+   },
+   "bust": {
+    "work": 0.1
+   },
+   "effects": {
+    "fans": 15
+   },
+   "lines": {
+    "prep": [
+     "You spent the summer with the kids everybody knows. Now everybody knows you too, including people's moms.",
+     "Your friends dragged you to every cookout, birthday and fireworks show in {city}. A lot of new people say hi to you now.",
+     "The loud kids put you in every video they made this summer. Strangers at the mall have started nodding at you.",
+     "You rode to everything all summer in the back of somebody's mom's van. By August, kids from other schools knew your name."
+    ],
+    "college": [
+     "Three months of other people's plans. The guy at the taco truck now starts your order when he sees you coming.",
+     "Your friends dragged you to every cookout and rooftop near campus. You shook a lot of hands and people remember your name now.",
+     "Your friends introduced you as 'the hooper' all summer. It stuck. Strangers on the quad say it now.",
+     "Your friends threw a birthday party for a stranger's dog and you gave the speech. Half the campus was there. They like you."
+    ],
+    "pro": [
+     "Your friends had a guy for everything this summer, including a guy who films everything. You are in a lot of videos now. People like them.",
+     "The fun ones dragged you to every cookout, ribbon cutting and charity kickball game in town. A lot more people know your face than did in June.",
+     "Your friends got you onto a local morning show to make pancakes. You burned them. The clip did well and you picked up some fans.",
+     "You spent the summer with people who know every doorman by name. You shook a lot of hands and took a lot of pictures. Some of it stuck."
+    ],
+    "vet": [
+     "Your friends never grew up and this summer you joined them. A video of you losing a go-kart race to a man in a banana suit won you new fans.",
+     "The fun ones put you in a charity dunk tank at your age. You sat in it for three hours. People lined up, and a lot of them stuck around.",
+     "You spent the summer with grown men who own trampolines. The younger crowd found the videos. They call you 'unc', but they are watching.",
+     "Your friends talked you into telling dad jokes at an open mic in a pizza place. You killed. For an old guy, you made a lot of new fans."
+    ]
+   }
+  },
+  {
+   "id": "jerkoffs",
+   "names": {
+    "prep": "The Jerk-Offs",
+    "college": "The Jerk-Offs",
+    "pro": "The Jerk-Offs",
+    "vet": "The Jerk-Offs"
+   },
+   "blurbs": {
+    "prep": "They have never been on time for anything. Doing nothing has never felt better. Work weeks go worse and your coach hears about it.",
+    "college": "Fifth-year seniors with no classes. Doing nothing has never felt better. Work weeks go worse and your coach hears about it.",
+    "pro": "Old friends with no jobs and big ideas. Doing nothing has never felt better. Work weeks go worse and your coach hears about it.",
+    "vet": "Retired guys with boats. Doing nothing has never felt better. Work weeks go worse and your coach hears about it."
+   },
+   "great": {
+    "nothing": 0.3
+   },
+   "bust": {
+    "work": 0.2
+   },
+   "effects": {
+    "morale": 3,
+    "trust": -2
+   },
+   "lines": {
+    "prep": [
+     "Your friends were late to everything all summer and so were you. It was a blast. {coach} has been keeping a list.",
+     "You spent the summer with kids who treat an alarm clock like a suggestion. You have never laughed harder, and {coach} heard all about it.",
+     "Your friends got banned from the mini golf place in June and the bowling alley in July. Great summer. {coach} knows both managers.",
+     "You and your friends skipped two team workouts to build a bike ramp behind somebody's garage. Great ramp. {coach} was less impressed."
+    ],
+    "college": [
+     "You spent the summer with fifth-year seniors who own one couch and no clocks. You have never been so relaxed. {coach} knows who you run with.",
+     "Your friends talked you out of every early morning and into every late one. You felt great. {coach} asked an assistant who those guys are.",
+     "The fifth-years taught you a card game with no rules and no end. Best summer in years. {coach} heard about it and was less thrilled.",
+     "You laughed all summer with guys whose only plan is lunch. It was good for you. It was less good when {coach} drove past the porch."
+    ],
+    "pro": [
+     "Your old friends had no jobs and one big idea, a food truck that only sells cereal. You laughed all summer. {coach} heard where your time went.",
+     "You spent the summer in a garage with guys who think noon is early. You have not been this relaxed in years. {coach} has not been this annoyed.",
+     "Your buddies missed every plan they made and you missed a few of yours with them. It was a great time. The staff kept a list for {coach}.",
+     "The summer was lawn chairs, bad ideas and a business plan drawn on a pizza box. You feel fantastic. Word of all of it reached {coach}."
+    ],
+    "vet": [
+     "You spent the summer on boats with retired guys who do not own watches. You feel years younger. {coach} heard you were hard to reach.",
+     "Your retired friends taught you that lunch can last four hours. You are happy and well rested. {coach} called the dock twice looking for you.",
+     "The boat guys kept asking why you are still playing. You had no answer and a great time. {coach} got wind of which crowd you ran with.",
+     "A summer of drifting around a lake with men who quit working on purpose. Your shoulders finally dropped. {coach} did not love the reports."
+    ]
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "p_travel",
+   "bands": [
+    "prep"
+   ],
+   "kind": "work",
+   "name": "Travel Ball",
+   "blurb": "Three games a day in gyms with no air. Big gains if your legs hold up.",
+   "energy": -2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "focus": 3,
+      "fans": 30,
+      "trust": 1
+     },
+     "lines": [
+      "You got better in the early game, the noon game and the late game. A stranger's dad asked your mom for your name.",
+      "Something clicked in a gym with one working fan. By Sunday the kids on the next court had stopped their own warmups to watch you.",
+      "You were the best player in a gym that smelled like floor wax and nachos. Somebody sent {coach} a clip before you got to the van.",
+      "Your travel coach called {coach} from the parking lot just to brag about you. You heard it through the van window and acted like you didn't.",
+      "You figured something out on a court with a dead spot near the free throw line. A little kid asked you to sign his wristband.",
+      "Your legs held up through a whole weekend of gyms with no air. What you had been working on finally showed up with people watching."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "focus": 2,
+      "fans": 10
+     },
+     "lines": [
+      "You were solid in a high school gym two hours away. You got a little better and ate a gas station sandwich in the back seat.",
+      "You played well enough that the scorekeeper's grandma learned your name. She yelled it wrong all weekend, but she yelled it.",
+      "Nothing fancy. You showed up, did your job between the lines and picked up one small thing you get to keep.",
+      "The tournament ran three hours behind. You ate two soft pretzels waiting, then put together your best stretch of the week.",
+      "You shared one hotel bed with two teammates and a bag of ice. The ball part went okay, and a little of it stuck.",
+      "Your mom drove four hours each way and only complained twice. You gave her a decent weekend to watch and came home a bit sharper."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -2
+     },
+     "lines": [
+      "You spent most of the weekend at the end of the bench holding everyone's warmup shirts. The ride home was very quiet.",
+      "Your travel coach's son never came off the floor. You got a lot of practice clapping, which nobody asked for.",
+      "The water fountain just hummed and the scoreboard was a man with flip cards. Nothing you tried worked, and everybody's parents saw it.",
+      "You left your shoes at the hotel and played in a teammate's backup pair, two sizes up. It went how you'd think.",
+      "The van broke down an hour outside {city}. You got there late and spent the rest of the day thinking about the van.",
+      "A kid a year younger than you got the better of you all weekend. His whole family wore matching shirts with his face on them."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You had nothing left before the first tip. By the third game of the day you were jogging and calling it defense.",
+    "You fell asleep in the bleachers between games with a towel on your face. Your teammates took a team photo around you.",
+    "Your legs quit somewhere on Saturday afternoon. You asked to come out, which you have never done before.",
+    "You were so worn out you ran back on defense to the wrong end. Twice. Your travel coach just sat down."
+   ],
+   "twists": [
+    {
+     "text": "Saturday night the team sleeps at a motel off the highway. The older guys plan to sneak into the closed pool and film it. Your roommate wants to watch game film on his cracked phone.",
+     "options": [
+      {
+       "label": "Watch film on his cracked phone",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Sneak into the closed pool",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 10,
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "There is a three hour gap between the noon game and the late game. The tournament director needs somebody to run the scoreboard for the little kids. He pays cash and a hot dog.",
+     "options": [
+      {
+       "label": "Run the scoreboard for cash",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "points": 3
+       }
+      },
+      {
+       "label": "Nap under the bleachers",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} drove up to watch Sunday's games. He invites you to breakfast at six to talk about next season. The rest of the team is sleeping in and hitting the waffle place at nine.",
+     "options": [
+      {
+       "label": "Breakfast with {coach}",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Waffles with the team",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A pack of little kids from the next bracket corner you in the hotel lobby. They swear a ref robbed them and want a replay review on somebody's tablet. The team bus leaves in five minutes.",
+     "options": [
+      {
+       "label": "Run the replay review",
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Catch the team bus",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_camp",
+   "bands": [
+    "prep"
+   ],
+   "kind": "work",
+   "name": "Basketball Camp",
+   "blurb": "A week of stations and a whistle. Coaches talk to each other.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "focus": 1,
+      "ratings": {
+       "Passing": 1
+      },
+      "trust": 1
+     },
+     "lines": [
+      "You won the passing station three days running. The camp director knows {coach} and made sure he heard about it.",
+      "A counselor showed you a wraparound pass and you had it by lunch. He told {coach} you were the one kid who listened.",
+      "You quit forcing shots in the scrimmages and started finding the open kid. Every coach on the baseline wrote something down.",
+      "Camp gave you the hustle award, which is a trophy of a little gold man with no arms. {coach} knew about it before you got home.",
+      "You threw a no-look pass in the last-day scrimmage and it actually got there. The whole week went like that.",
+      "You asked the old coach at the bounce pass station so many questions he skipped his lunch. Your passes came home crisper."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "focus": 1
+     },
+     "lines": [
+      "Five days of stations and a whistle. You came home with a camp T-shirt, a blister and one thing that finally makes sense.",
+      "You were in the middle group all week. Not the kids they film, not the kids they forget. You picked up something small anyway.",
+      "The counselor at your station was a college kid who mostly talked about his own career. One thing he said did help.",
+      "You ate the same cafeteria pizza five days in a row and improved a little between slices. That is camp.",
+      "Your drill partner wore jeans to camp all five days and never explained it. You both improved. Only one of you was comfortable.",
+      "You did every drill the way they showed it, even the silly one with the tennis balls. Some of it stuck."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "They put you in the wrong age group by mistake and nobody fixed it. You spent the week in layup lines with fifth graders.",
+      "You jammed a finger on day one and spent the other four as the kid who rebounds for everybody else.",
+      "The camp was mostly a man with a whistle talking about his playing days. You touched a ball for maybe ten minutes a day.",
+      "You lost the knockout final to a kid half your size and the whole camp cheered for him. You get it. It still stung.",
+      "Your mom forgot pickup on Wednesday. You sat on the curb for an hour with a counselor who clearly wanted to go home.",
+      "You got stuck with a ball hog in every scrimmage and stood in the corner all week. Your eyes are closed in the camp photo."
+     ]
+    }
+   },
+   "tired_lines": [
+    "Your legs were gone by the second station every morning. You did the defensive slide drill mostly standing up.",
+    "You were so tired you got in the lunch line during the morning water break and stood there until somebody explained.",
+    "You came in worn out and it showed. The counselors moved you to the easy group and were very nice about it, which was worse.",
+    "You had no gas left for the afternoon scrimmages, so you volunteered to run the scoreboard. Nobody argued."
+   ],
+   "twists": [
+    {
+     "text": "Attendance for the dawn agility session is a counselor yelling names at the door. Your bunkmate says he can yell 'here' for you while you sleep. The director knows {coach}.",
+     "options": [
+      {
+       "label": "Let him say here for you",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "trust": -1,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Drag yourself to agility",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your cabin is doing a skit about the camp director for the last night show and they need somebody tall to play him. The director is also begging for help with folding chairs.",
+     "options": [
+      {
+       "label": "Play the director in the skit",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "fans": 15,
+        "morale": 1,
+        "trust": -1
+       }
+      },
+      {
+       "label": "Set up the folding chairs",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "trust": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "At lunch the director announces a camper dunk contest. Your knees already ache from defensive slides, and the whole camp is sitting on the gym floor waiting for a volunteer.",
+     "options": [
+      {
+       "label": "Volunteer for the dunk contest",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Clap from the gym floor",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Lights out was an hour ago. The cabin next door is planning a shaving cream raid and your bunkmates want somebody tall to lead it. The counselor sleeps with one eye open.",
+     "options": [
+      {
+       "label": "Join the shaving cream raid",
+       "energy": -1,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Pull the blanket over your head",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_park",
+   "bands": [
+    "prep"
+   ],
+   "kind": "work",
+   "name": "Runs At The Park",
+   "blurb": "Pickup against grown men who foul on purpose.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "InsideScoring": 1,
+       "Quickness": 1
+      }
+     },
+     "lines": [
+      "A grown man in a knee brace fouled you on every drive and you kept finishing anyway. By Friday he picked you first.",
+      "You learned to get to the rim before the big guy in work boots could get his hands up. He called you 'young fella' with respect.",
+      "The regulars stopped giving you the baseline, so you got quicker and took it. One asked how old you were and didn't like the answer.",
+      "You held the court all afternoon with a team of dads. Your first step was the fastest thing in the park, including the dogs.",
+      "An old guy named Mr. Lyle showed you how to use the rim to hide from shot blockers. You used it on him ten minutes later.",
+      "You played so many runs your feet got quick out of self-defense. By the weekend you were scoring at the rim on men with mortgages."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Stealing": 1
+      }
+     },
+     "lines": [
+      "You couldn't score on the grown men, so you started picking their pockets instead. One of them asked you to cut it out.",
+      "A mailman on his lunch break dribbled too high and you took it from him three trips in a row. He was a good sport about it.",
+      "You waited an hour for next and got run off after one game. But you did poke a couple of balls loose, and that was new.",
+      "The old heads throw lazy passes and you started reading them. You got your hands on a lot of balls and got yelled at for most of it.",
+      "Nobody passes to the kid, so you got your touches by taking the ball away from people. Your hands got quicker out of pure need.",
+      "You guarded a man in jeans who talked the whole time. You stripped him clean once and he went silent for a full possession."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -2
+     },
+     "lines": [
+      "A man twice your age called a foul every time you scored. Nobody argued with him, including you.",
+      "You never got picked. You shot at the side hoop with the bent rim for three hours and then walked home.",
+      "You caught an elbow in the first run and sat out with a paper towel on your lip. Your mom had questions.",
+      "The regulars gave you a nickname and it was 'Homework.' You did not earn a better one this week.",
+      "A guy with a gray beard blocked your shot into the tennis courts. You had to go get it while everyone waited.",
+      "It rained four days out of five. On the fifth there was a puddle at the free throw line and nobody showed up but you."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You had no legs, and the grown men could tell. They put the oldest guy in the park on you and he did fine.",
+    "You called next and then caught yourself hoping nobody would pick you. Nobody did. You walked home slowly and grateful.",
+    "You were too gassed to get back on defense, and the park lets you hear about that. Loudly, from several directions.",
+    "You came in worn out and lasted one run. You spent the rest of the day keeping score for men who argue about the score."
+   ],
+   "twists": [
+    {
+     "text": "A man in a knee brace says you only get next if you run with him. His team is him, his cousin and a guy playing in jeans. The good run is two games away.",
+     "options": [
+      {
+       "label": "Run with the guy in jeans",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "label": "Sit and wait for the good run",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your mom texts that she will pay you to cut the grass, but only if it is done before she gets home. The regulars just learned your name and a good run is forming.",
+     "options": [
+      {
+       "label": "Stay for one more run",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Go home and mow for Mom",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The man who runs the court sells drinks out of a cooler. His back is out today, so he asks if you will work the cooler while he sits in his truck with the windows down.",
+     "options": [
+      {
+       "label": "Work the cooler for him",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "label": "Keep playing in the heat",
+       "energy": -1,
+       "edge": 0.15
+      }
+     ]
+    },
+    {
+     "text": "A college player home for the summer walks onto the court and the whole park gets quiet. He wants to run with whoever is next. Your mom needs the car back in twenty minutes.",
+     "options": [
+      {
+       "label": "Run with the college guy",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Bring Mom the car on time",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_weights",
+   "bands": [
+    "prep"
+   ],
+   "kind": "work",
+   "name": "Eat And Lift",
+   "blurb": "Second dinners and the school weight room. You are 14 to 17. Grow.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "Strength": 2
+      }
+     },
+     "lines": [
+      "You ate two dinners a night and lived in the school weight room. Your mom had to buy you new shirts and acted annoyed about it.",
+      "You finally got the big plates on the bar. The football coach walked by, stopped and asked what grade you're in.",
+      "Your grandma looked at you on Sunday and said 'who is this man.' The peanut butter and the squats are both working.",
+      "You moved the pin down the stack on every machine in the room. The janitor started saving you the good bench.",
+      "You carried all the groceries in from the car in one trip and nothing shook. Your dad tried to match it and needed two.",
+      "You ate a whole rotisserie chicken in the car after lifting, every day, like a job. Your shoulders showed up this week."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Strength": 1
+      }
+     },
+     "lines": [
+      "You added a little weight to the bar and a lot of eggs to breakfast. Slow progress is still progress.",
+      "The weight room radio only gets one station and it is polka. You got your lifts in anyway and came out a bit stronger.",
+      "You followed the program taped to the wall, the one from some other decade. It mostly works. You're a little stronger.",
+      "Your mom caught you drinking milk straight from the jug and let it go this once. The lifting was steady and so was the growing.",
+      "You could not finish the second dinner on Thursday, but you never missed a lift. A little more of you came home than left.",
+      "You spotted a senior all week and squeezed your own sets in between his. Your arms are still thin, just less thin."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "You tried to lift what the seniors lift and got pinned under the bar. Two of them had to peel it off you.",
+      "The weight room was locked all week and nobody could find the guy with the key. You did pushups in the parking lot twice and quit.",
+      "You ate so much on Monday you felt sick until Thursday. The scale says you weigh exactly what you weighed before.",
+      "You got so sore after day one that you couldn't raise your arms to wash your hair. Your little sister thought it was hilarious.",
+      "You spent the week doing curls in the mirror and skipped everything else. Nothing changed, and the mirror would know.",
+      "You dropped a plate and the whole room turned to look. You spent the rest of the week on the light machines in the corner."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You came in with nothing and the bar felt bolted to the rack. You did half the workout and lay on the mat for the other half.",
+    "You spent most of the week sitting on a bench 'resting between sets.' There were not many sets.",
+    "You were too tired to eat the second dinner and too tired to lift anything after the first one. The week went nowhere.",
+    "Your arms started shaking during the warmup set. The warmup set. You racked it and went and sat by the fan."
+   ],
+   "twists": [
+    {
+     "text": "The football team has the weight room booked all morning. Their strength coach says you can lift with them if you also push the sled. The sled has a tire on it.",
+     "options": [
+      {
+       "label": "Push the sled with football",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Watch from the door with a bagel",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "An older kid at the weight room swears by a chalky protein powder from the gas station. The tub has a lion on it and the label is mostly exclamation points.",
+     "options": [
+      {
+       "label": "Try the lion powder",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Stick to eggs and milk",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} walks into the weight room pushing a dolly. The old trophy case has to move down the hall, and he asks who has strong legs and nowhere to be.",
+     "options": [
+      {
+       "label": "Help move the trophy case",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Keep your headphones in",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The gym owner is filming a commercial and needs a big kid in the background doing curls. He wants twelve takes. Your real workout is sitting on the bench getting cold.",
+     "options": [
+      {
+       "label": "Be the big kid in the ad",
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Do your real workout",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_driveway",
+   "bands": [
+    "prep"
+   ],
+   "kind": "people",
+   "name": "Driveway With Dad",
+   "blurb": "Free throws until the porch light comes on. He has notes.",
+   "energy": 0,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "FtShot": 1
+      },
+      "morale": 3
+     },
+     "lines": [
+      "Dad made you shoot free throws until the porch light came on. By Thursday you couldn't miss and he ran out of notes.",
+      "Your dad fixed your elbow with one sentence and a broom handle. The free throws started dropping and you both played it cool.",
+      "You made so many free throws in a row that your dad quit rebounding and just sat on the bumper smiling.",
+      "Dad bet you a milkshake you couldn't make ten free throws straight. It was a very good milkshake.",
+      "Dad chalked a line on the driveway and held dinner until your routine looked the same every time. Now it does. Cold dinner, worth it.",
+      "The neighbor came out to complain about the bouncing and stayed to watch you bury free throws. Dad told him your whole life story."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 2
+     },
+     "lines": [
+      "Your dad had notes. A lot of notes. But he also rebounded every miss and never once looked at his phone.",
+      "You and Dad played horse until dark and he won with a hook shot from behind the trash cans. He will bring it up forever.",
+      "Dad told the same story about his high school team four times. You shot around and let him. It was a nice week.",
+      "The ball rolled under the car about forty times. Dad went and got it every time and groaned a little louder each trip.",
+      "Mostly you shot and Dad talked about work. Nothing about your form changed, but you'd do the week over again.",
+      "Dad swept the driveway before every session like it was a real court. It was more hanging out than practice, and that was fine."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "Dad's notes turned into a speech and the speech turned into an argument about your elbow. You both went inside early.",
+      "You broke the garage window on a long rebound. You spent the rest of the week holding a ladder.",
+      "Dad filmed your free throws to 'break them down' and played the video at dinner. Your sister provided commentary.",
+      "Every miss got a sigh. By Wednesday you could hear the sigh before the ball left your hand.",
+      "Dad tweaked his back rebounding on the first day and coached from a lawn chair after that. Mostly he coached your attitude.",
+      "The rim came loose from the garage on Tuesday. Dad said he'd fix it himself, so that was the end of the week."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your dad wants to film your free throws on his tablet and draw lines on them. The neighbor kids are hanging on the fence, begging you to play them in horse.",
+     "options": [
+      {
+       "label": "Let Dad film and draw lines",
+       "energy": 0,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Play horse with the neighbor kids",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "It is ten at night and the porch light is full of bugs. Dad says he will keep rebounding until you make enough in a row, however long that takes.",
+     "options": [
+      {
+       "label": "Keep shooting under the bugs",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Tell Dad you're done",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your uncle shows up to the cookout with opinions about your shot. He played one year of junior college and wants to go one on one in front of the whole family.",
+     "options": [
+      {
+       "label": "Take your uncle one on one",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Eat a burger and nod a lot",
+       "energy": 1,
+       "edge": -0.1
+      }
+     ]
+    },
+    {
+     "text": "Dad bought a rebounding net off a guy from church. It came with no instructions and a bag of extra bolts. He wants you to hold the pole while he figures it out.",
+     "options": [
+      {
+       "label": "Help Dad build the net",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Shoot on the old hoop",
+       "energy": 1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_job",
+   "bands": [
+    "prep"
+   ],
+   "kind": "life",
+   "name": "Summer Job",
+   "blurb": "Real money for a kid. Real boredom too.",
+   "energy": -1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "points": 12,
+      "fans": 10
+     },
+     "lines": [
+      "You bagged groceries so fast the manager gave you the good register. Half of {city} came through your line to say hi.",
+      "You mowed lawns up and down your street and every neighbor tipped. One lady paid extra just to hear about basketball.",
+      "You scooped ice cream all week with a line out the door. Kids asked for 'the tall one' and the tip jar filled up twice.",
+      "You worked the snack bar at the rec center and the regulars loved you. Your boss slipped you a little extra on Friday.",
+      "You refereed little kid soccer for cash. The parents liked you so much that one of them brought you a sandwich.",
+      "You washed cars at your uncle's lot and he paid you like a grown man. Customers kept asking if you were {name}."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "points": 8
+     },
+     "lines": [
+      "You stocked shelves for a week. The pay was real and the store played the same nine songs.",
+      "You pulled weeds for the lady down the street. She paid in cash and watched you through the blinds the whole time.",
+      "You folded pizza boxes in a back room for five days. You are now very fast at folding pizza boxes, and you got paid.",
+      "You walked three dogs for a family on vacation. One of them hated you. The envelope on the counter made up for it.",
+      "You painted a fence with your cousin. It took all week and you both smell like paint, but money is money.",
+      "You handed out towels at the gym front desk. Nothing happened for five days and then they paid you."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "points": 4,
+      "morale": -2
+     },
+     "lines": [
+      "You wore a hot dog costume outside a car wash in July. They cut your hours on Wednesday and you were not even sad about that part.",
+      "You dropped a full tray of drinks on your first shift and got moved to dishes. The pay came out smaller than promised.",
+      "Your boss was a kid one grade above you with a clipboard and a lot of opinions. You made a little money and no friends.",
+      "You hit a sprinkler head with the mower. Most of what you earned went straight to the man who owned the sprinkler.",
+      "You got sent home early three days in a row because it was slow. Your mom still had to drive you there and back every time.",
+      "You delivered papers on your bike at dawn and a dog chased you every single morning. Same dog. The pay was thin."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your boss asks if you can work all day Saturday too. The money is good, but {coach} is grilling for the team at the park that afternoon.",
+     "options": [
+      {
+       "label": "Work all day Saturday",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "points": 4
+       }
+      },
+      {
+       "label": "Go to the team cookout",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "trust": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A little kid recognizes you from the paper while you are working. His mom wants a picture of the two of you, and there is a lot of work left before you can go home.",
+     "options": [
+      {
+       "label": "Pose for the picture",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Wave and hustle back to work",
+       "energy": -1,
+       "edge": 0.15
+      }
+     ]
+    },
+    {
+     "text": "Your boss leaves early Friday and the other summer kid wants a water balloon fight out back. There is still a whole list of chores taped to the door.",
+     "options": [
+      {
+       "label": "Start the water balloon fight",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "label": "Finish the chore list",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A lady leaves her purse on the counter and drives off. Your manager says whoever catches her gets a long break. The ice cream line is already out the door.",
+     "options": [
+      {
+       "label": "Sprint after the purse",
+       "energy": -1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Keep scooping cones",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    }
+   ],
+   "tired_lines": [
+    "You showed up so tired you clocked in and fell asleep in the break room. They sent you home without pay.",
+    "You were too wiped to make your shifts. Somebody else took them, and you did not see a dime.",
+    "You yawned through the interview for the good shift and did not get it. No shifts, no money, no week.",
+    "You dragged yourself to one shift and left early. The manager kept the schedule and you kept nothing."
+   ]
+  },
+  {
+   "id": "p_family",
+   "bands": [
+    "prep"
+   ],
+   "kind": "people",
+   "name": "Family Road Trip",
+   "blurb": "Nine hours in the van. Nobody asks about your jump shot.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 5,
+      "points": 4
+     },
+     "lines": [
+      "Nine hours in the van and nobody asked about basketball once. You saw a waterfall and beat your whole family at mini golf.",
+      "Your dad let you pick the music for one full state. Your grandma knew every word to a song she had no business knowing.",
+      "You and your little brother caught a fish the size of a shoe and the whole family acted like it was a shark.",
+      "The motel had a waffle machine and a vending machine that gave two for one by accident. You could have lived there.",
+      "You got lost for two hours and found the best roadside pie in the country. Your mom still won't admit it was her wrong turn.",
+      "Your family stopped at the world's largest rocking chair and you all fit in it. It's the best photo any of you have ever taken."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3,
+      "points": 2
+     },
+     "lines": [
+      "You saw four states, mostly through a window. Your sister kicked your seat for two of them. Still a good trip.",
+      "Your dad pulled over at every historical marker and read each one out loud. You learned a lot about one canal.",
+      "The cabin had no signal, so you played cards with your grandpa every night. He cheats. He's also very good.",
+      "You slept on a pull-out couch with a bar across the middle of your back. The beach made up for most of it.",
+      "Your mom packed a cooler for the whole trip and by day three it was all the same sandwich. You ate them anyway.",
+      "You spent the week at your aunt's house being told how tall you are by people you don't remember meeting."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1
+     },
+     "lines": [
+      "It rained the whole week at the lake. You did one puzzle with a missing piece and watched your uncle nap.",
+      "Your little brother got carsick an hour in and the van smelled like it the rest of the way. The destination was okay.",
+      "The big attraction was closed for repairs. Your dad took a family photo in front of the 'closed' sign and called it a memory.",
+      "You got a sunburn shaped like your tank top on the first day and spent the rest under an umbrella in a hoodie.",
+      "The air in the van quit in the desert. Everyone stopped talking around noon. The gas station slushie was the high point.",
+      "You shared a tent with your dad, who snores like a leaf blower. You barely slept. The stars were nice, though."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "A giant concrete dinosaur stands next to the highway and your little sister needs a picture with it. Your dad says stopping means getting to the motel after dark.",
+     "options": [
+      {
+       "label": "Vote to pull over",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Let the dinosaur go by",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The motel has a hoop in the parking lot with no net. Some local kids are playing, and one dares you to dunk in your flip-flops while the rest get their phones out.",
+     "options": [
+      {
+       "label": "Dunk in your flip-flops",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Sit by the ice machine with Grandma",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your grandpa offers you cash to carry every bag from the van to the third floor. The motel only has stairs, and they smell like chlorine. Your cousins are already in the pool.",
+     "options": [
+      {
+       "label": "Haul the bags for Grandpa",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "points": 3
+       }
+      },
+      {
+       "label": "Run straight for the pool",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "Dad takes a wrong turn and the van ends up at a county fair. There is a hoop booth with a giant stuffed banana for a prize. Mom wants to keep driving.",
+     "options": [
+      {
+       "label": "Win the giant banana",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Keep driving with Mom",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_friends",
+   "bands": [
+    "prep"
+   ],
+   "kind": "people",
+   "name": "Pool With Your Friends",
+   "blurb": "Sun, snacks and zero basketball. Good for the head.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 4,
+      "fans": 20
+     },
+     "lines": [
+      "You did a cannonball that soaked the lifeguard and the whole pool gave you a standing ovation. People were still talking about it Friday.",
+      "{crew} took over the pool basketball hoop with you all week. Little kids lined up to get dunked on and went home telling everybody.",
+      "Somebody's older sister posted a video of a goose chasing you across the pool deck. Half of {city} has seen it, and you love it.",
+      "You won the breath-holding contest, the diving-for-rings contest and the snack bar eating contest. The pool has a new legend.",
+      "A whole birthday party of ten-year-olds recognized you and wanted you for pool volleyball. You said yes, obviously.",
+      "You floated on a raft shaped like a slice of pizza for five days and thought about nothing. Everyone at the pool learned your name."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3
+     },
+     "lines": [
+      "Sun, snacks and zero basketball. You came home every day smelling like chlorine and fell asleep before dinner.",
+      "You spent the whole week trying to do a backflip off the diving board. You never got it. You never stopped laughing either.",
+      "Your friends made up a game with a tennis ball and too many rules. Nobody knows who won. It was great.",
+      "You ate a frozen candy bar from the snack bar every day at the same time, like medicine. Good week.",
+      "You lost your towel on Monday and dried off with your shirt the rest of the week. Otherwise, no complaints at all.",
+      "You only got out of the water when the whistle blew for adult swim, then sat on the hot concrete complaining with everyone else."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1,
+      "trust": -1
+     },
+     "lines": [
+      "You got kicked out for a day for doing flips off the lifeguard chair. The lifeguard's dad knows {coach}.",
+      "{coach} drove past the pool on three different days and your chair was the first thing he saw every time. He mentioned it.",
+      "You skipped an open gym for the pool and posted a picture from the diving board. {coach} can use a phone, it turns out.",
+      "You got the whistle for running on the deck so many times the manager called your mom. Somehow {coach} heard about it too.",
+      "It was fun until you told {coach}'s neighbor that summer workouts were 'optional.' That one got back to him by dinner.",
+      "A teammate's mom asked where you'd been all week, right in front of {coach}. Your friends answered for you. Loudly, with details."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "{crew} had one plan for the pool: the tallest chicken fight tower it has ever seen. They need somebody big on the bottom. The new lifeguard has not blown his whistle once yet.",
+     "options": [
+      {
+       "label": "Be the bottom of the tower",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Guard the snacks in the shade",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} texts that the gym is open tonight for anyone who wants shots. The pool is staying open late for movie night and somebody is bringing a cooler of popsicles.",
+     "options": [
+      {
+       "label": "Leave early for open gym",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Stay for movie night",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your friend's mom is selling lemonade at the pool fence and needs somebody loud to yell about it. She pays cash and all the lemonade you can drink.",
+     "options": [
+      {
+       "label": "Yell about the lemonade",
+       "energy": 0,
+       "edge": -0.1,
+       "effects": {
+        "points": 2,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Float on a noodle all day",
+       "energy": 1,
+       "edge": 0
+      }
+     ]
+    },
+    {
+     "text": "The pool is holding a cannonball contest and {crew} signed you up without asking. The judges are three lifeguards and a toddler who is very hard to impress.",
+     "options": [
+      {
+       "label": "Do the biggest cannonball",
+       "energy": -1,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Judge from the shade",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p_nothing",
+   "bands": [
+    "prep"
+   ],
+   "kind": "nothing",
+   "name": "Do Nothing",
+   "blurb": "The couch, the fan, the same four videos. Rest is real. So is rust.",
+   "energy": 2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 4
+     },
+     "lines": [
+      "You did not put on shoes for seven days. The couch has a dent shaped like you now and you have never felt better.",
+      "You watched every movie ever made about a talking dog. Your brain is empty and rested and happy.",
+      "You slept until noon every day and nobody stopped you. Your mom checked once to see if you were breathing.",
+      "You and the box fan had a perfect week. You ate cereal three meals a day and beat a video game you started two years ago.",
+      "You lay in the backyard in a plastic kiddie pool that barely fit your legs. It was the best idea you've had all year.",
+      "You did nothing so completely that your dog started copying you. The two of you changed rooms twice all week."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 2
+     },
+     "lines": [
+      "The couch, the fan, the same four videos. You got up for snacks and the mail. It was fine.",
+      "You meant to do nothing and mostly did. Your mom made you take out the trash twice, which broke the streak.",
+      "You stayed up too late and got up too late and by Friday you didn't know what day it was. Rested, though.",
+      "You rewatched a cartoon from when you were seven. It doesn't hold up. You watched all of it anyway.",
+      "You spent a week in your room with the blinds shut. Your grandma called it a waste. Your legs called it a vacation.",
+      "You got roped into one trip to the hardware store with your dad. Other than that, a clean week of nothing."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1,
+      "trust": -1
+     },
+     "lines": [
+      "You missed three texts from {coach} because your phone was under a couch cushion. He did not find that funny.",
+      "Doing nothing got boring by Wednesday and you kept at it. You told {coach} you'd been 'working on stuff.' He asked what stuff.",
+      "{coach} ran into your mom at the grocery store and asked how your summer work was going. She told him the truth.",
+      "You stayed in so long you felt worse, not better. {coach} mailed out a summer workout sheet and yours is still in the envelope.",
+      "The power went out for two days, so it was the couch with no fan and no videos. A teammate stopped by and reported back to {coach}.",
+      "Your little brother told {coach}'s kid you hadn't left the house since school let out. Little kids repeat everything."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "{coach} texts asking what you have been working on. You have been working on a nap. He can see that you read it.",
+     "options": [
+      {
+       "label": "Tell him the truth",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "trust": 1,
+        "morale": -1
+       }
+      },
+      {
+       "label": "Send a flexing emoji",
+       "energy": 0,
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your little brother wants a ninth straight hour of the racing game. Your mom wants somebody to walk the dog, and the dog is already sitting by the door looking at you.",
+     "options": [
+      {
+       "label": "Walk the dog the long way",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "fans": 10
+       }
+      },
+      {
+       "label": "Ninth hour of racing",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Half of {city} is going to the fireworks at the park tonight and your friends keep texting. The couch has never been this comfortable and the fan is on the perfect setting.",
+     "options": [
+      {
+       "label": "Go see the fireworks",
+       "energy": -1,
+       "edge": 0,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Stay glued to the couch",
+       "energy": 1,
+       "edge": 0,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The ice cream truck has circled your street all afternoon. Your little brother says he will do your dishes for a week if you chase it down on foot. The couch is very warm.",
+     "options": [
+      {
+       "label": "Chase the ice cream truck",
+       "energy": -1,
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Send your brother after it",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_strength",
+   "bands": [
+    "college"
+   ],
+   "kind": "work",
+   "name": "Strength Coach's Program",
+   "blurb": "Sleds at dawn. He counts your reps out loud, wrong, on purpose.",
+   "energy": -2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "Strength": 1,
+       "Jumping": 1,
+       "Stamina": 1
+      },
+      "trust": 1
+     },
+     "lines": [
+      "You pushed the sled the length of the turf and asked for more plates. The strength coach wrote your name on the board where {coach} would see it.",
+      "You touched a mark on the jump tester you had never reached. The strength coach texted {coach} a photo before you landed.",
+      "You were still standing after the last stair run. Everyone else was lying on the turf. The strength coach mentioned that to {coach}.",
+      "The strength coach miscounted your squats on purpose. You did the extras without a word and got stronger. {coach} heard about it by lunch.",
+      "You lifted the dusty bar nobody had touched all year. The strength coach rang his cowbell and called {coach} down to look.",
+      "Your shirts got tight in the shoulders and the dorm stairs got easy. The strength coach told {coach} you were his favorite. He says that to nobody."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Strength": 1,
+       "Stamina": 1
+      }
+     },
+     "lines": [
+      "You got through every dawn session and added a plate to your squat. You also ate four dining hall breakfasts a day.",
+      "You hated the sled all week and got stronger anyway. The strength coach called your last rep 'seven' six times in a row.",
+      "You carried sandbags up the stadium steps until it stopped feeling like punishment. Your lungs caught up by Thursday.",
+      "You did the whole program in a weight room with one working fan. You left a little stronger and smelling like rubber mats.",
+      "You stopped needing the handrail after leg day at some point this week. Small win. You took it.",
+      "You outlasted the walk-on who talks during planks. Your grip got stronger too, mostly from hauling your own water jug."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -2
+     },
+     "lines": [
+      "You dropped a plate on your own toe on Monday and limped through the week mad at a piece of iron.",
+      "You threw up in the trash can by the sled track on day one. It became your trash can. Someone labeled it.",
+      "The strength coach made you redo the warmup three times for sloppy form. You never touched a real weight and went home fuming.",
+      "You were four minutes late on Monday and paid for it all week with bear crawls in the parking lot. Nothing grew except your grudge.",
+      "You got stuck under the bench press bar and a volleyball player had to rescue you. She was very nice about it. That made it worse.",
+      "The strength coach skipped a number in your count and you lost your temper. You argued math with a man holding a stopwatch. You lost."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You had nothing left when the sleds came out. You pushed one about a car length and lay down next to it.",
+    "Your legs quit on the second set of squats. The strength coach sent you to stretch in the corner like a grandpa.",
+    "You yawned in the middle of a squat and the strength coach pulled the plates off himself. You finished the week lifting the empty bar.",
+    "You showed up at dawn already empty. You held a plank for about as long as a sneeze, and the strength coach wrote that down."
+   ],
+   "twists": [
+    {
+     "text": "Thursday the strength coach chains a car tire to the sled. He says the tire is optional in the voice of a man who has never meant that word.",
+     "options": [
+      {
+       "label": "Drag the tire",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Say your hamstring feels tight",
+       "energy": 1,
+       "effects": {
+        "trust": -1,
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your squat rack is right by the window on the campus tour route. A tour guide stops a group of parents and starts pointing at you.",
+     "options": [
+      {
+       "label": "Wave and hit a flex for the tour",
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Ignore them and finish the set",
+       "energy": -1,
+       "edge": 0.1
+      }
+     ]
+    },
+    {
+     "text": "The strength coach plays one power ballad on repeat and sings the high parts himself. Today he stops the music and points at you for the chorus.",
+     "options": [
+      {
+       "label": "Belt out the chorus",
+       "effects": {
+        "trust": 1,
+        "morale": -1,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Pretend your earbuds are in",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The strength coach brought a whiteboard. Whoever does the most pull ups gets their name on it in permanent marker. The name up there now belongs to a walk-on named Gus.",
+     "options": [
+      {
+       "label": "Go for the whiteboard",
+       "energy": -1,
+       "effects": {
+        "trust": 1,
+        "fans": 5
+       }
+      },
+      {
+       "label": "Let Gus keep his name",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_runs",
+   "bands": [
+    "college"
+   ],
+   "kind": "work",
+   "name": "Open Gym With The Pros",
+   "blurb": "Pros come back to campus in July. You guard one.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "focus": 2,
+      "fans": 20
+     },
+     "lines": [
+      "You guarded a pro for a whole afternoon and he asked your name after. Something clicked, and campus was talking about it by dinner.",
+      "A pro showed you one small trick between runs and it changed everything. By Friday students were watching from the track upstairs.",
+      "You held your own all week and the pros started picking you early. You got better fast, and the bleachers filled up for an open gym.",
+      "A pro waved off the switch because he wanted to go at you again. You held up, learned plenty and heard students whispering about it.",
+      "You stayed after with a pro who fixed two bad habits in twenty minutes. On the way out a kid asked you to sign his cast.",
+      "A pro stopped the run to show everyone what you had just done right. You left a better player, and more people know your name."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "focus": 1
+     },
+     "lines": [
+      "You got cooked by a pro on Monday and less cooked by Friday. That counts. You picked up a thing or two.",
+      "You mostly passed to the pros and watched what they did with it. Some of it stuck.",
+      "A pro told you to stop apologizing after every mistake. It was good advice and you were better for it.",
+      "You ran with the second group, the one with the pros' cousins. Still good work. You left a little sharper.",
+      "You got picked last every day and played hard anyway. One pro nodded at you once. You learned more than you expected.",
+      "You spent the week chasing a pro around screens. You never caught him, but you know more than you did on Monday."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -2
+     },
+     "lines": [
+      "A pro scored on you so many times that he started apologizing. You walked back to the dorm the long way.",
+      "You sat on the side waiting for next all week. The pros kept winning and never came off. You touched the ball in warmups.",
+      "You called a foul on a pro and the whole gym went quiet. You did not get the call. You did not get picked again.",
+      "A pro called you 'ball boy' all week and once handed you his towel. You held it. That one stung.",
+      "You got crossed over and somebody had a phone out. You have now watched it from four angles, none of them good.",
+      "The pros changed the open gym time and nobody told you. You showed up to an empty gym three days in a row."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You had no legs for the pros. By the second run you were guarding the water cooler, and it scored on you too.",
+    "You were out of gas before the first run ended. A pro asked if you needed to sit down, and he asked it gently.",
+    "You came in worn out and it showed. You spent the week a step late to everything, including the huddle.",
+    "You were too tired to get back on defense, so you stayed down at one end and waited. The pros noticed. They said so."
+   ],
+   "twists": [
+    {
+     "text": "A pro who left campus a few years ago wants to play you one on one after the run. He is already smiling about it, which is not a great sign.",
+     "options": [
+      {
+       "label": "Play him one on one",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Ice your knees and ask questions",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Students start filling the running track above the court. One of them has a phone out and is clearly waiting for somebody to get dunked on.",
+     "options": [
+      {
+       "label": "Try to dunk on a pro",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Make the boring right pass",
+       "edge": 0.15,
+       "effects": {
+        "morale": -2
+       }
+      }
+     ]
+    },
+    {
+     "text": "The pros pick teams and leave you off. A side court has a game going with walk-ons and a professor in a headband. Next on the main court could be an hour.",
+     "options": [
+      {
+       "label": "Wait an hour for the main court",
+       "edge": 0.1,
+       "effects": {
+        "morale": -2
+       }
+      },
+      {
+       "label": "Run with the professor",
+       "energy": -1,
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "A pro brought his little nephew to open gym and the kid wants to guard you. He comes up to your belt and takes it very seriously. The pros are watching to see what you do.",
+     "options": [
+      {
+       "label": "Let the nephew lock you up",
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 2
+       }
+      },
+      {
+       "label": "Go guard a real pro",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_machine",
+   "bands": [
+    "college"
+   ],
+   "kind": "work",
+   "name": "Shooting Machine At 6am",
+   "blurb": "The machine does not get tired. You do.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "JumpShot": 1,
+       "3pShot": 1
+      }
+     },
+     "lines": [
+      "You and the machine found a rhythm before the sun came up. Your shot from deep stopped being a question.",
+      "The janitor stopped mopping to watch you make a long string of jumpers. He nodded once and went back to his bucket.",
+      "You fixed the hitch in your release on Tuesday and could not miss from deep by Friday. The net sounded different.",
+      "You shot until the machine's counter rolled over. Your jumper came out of the week smooth, and your threes came with it.",
+      "You moved back a step every morning and the ball kept going in. By Friday you were shooting from the logo and meaning it.",
+      "A shooter from the women's team gave you one tip about your feet. Your jumper and your threes both thanked her all week."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "FtShot": 1
+      }
+     },
+     "lines": [
+      "The machine jammed, so you shot free throws for an hour instead. That turned out to be the useful part of the week.",
+      "You ended every morning with free throws on tired arms. The jumper was so-so. The free throws got automatic.",
+      "You were half asleep for most of it, but you built a free throw routine you actually like. Three dribbles, one breath.",
+      "You missed a lot of jumpers at 6am. You made the free throws after, and those are the ones that stuck.",
+      "A manager rebounded your free throws while eating a breakfast burrito. You both got better at your jobs.",
+      "You bet a teammate a breakfast sandwich on free throws every morning and stopped losing by Thursday. That part stuck."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "The machine fired a ball into your face while you were tying your shoe. You shot the rest of the week with one eye watering.",
+      "You set five alarms and beat none of them. You made it to the gym twice and the machine was unplugged both times.",
+      "You could not buy a bucket all week. The machine kept feeding you anyway, which felt personal.",
+      "Somebody left the machine aimed at the bleachers. You spent most of the week fetching balls from row twelve.",
+      "The gym lights are on a timer and nobody told you. You shot in the dark until seven every morning and it went how you would guess.",
+      "You tinkered with your form all week and ended up right where you started, just grumpier."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You sat down under the basket to rest your eyes. The machine kept passing to nobody for most of an hour.",
+    "Your arms were gone by the second rack. Everything came up short, and the machine does not do sympathy.",
+    "You were so tired you shot at the wrong basket for a while. The machine was pointed at the other one.",
+    "You dragged yourself in at 6am with nothing in the tank. You made a few, yawned through the rest and left early."
+   ],
+   "twists": [
+    {
+     "text": "You get to the gym at six and a walk-on is already on the machine. He offers to split the hour. He narrates every shot he takes.",
+     "options": [
+      {
+       "label": "Come back an hour earlier",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Split it with the narrator",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "The machine has a dial setting called Game Speed. The sticker under it says not to use it without a staff member. No staff member is awake.",
+     "options": [
+      {
+       "label": "Crank it to Game Speed",
+       "edge": 0.15,
+       "effects": {
+        "trust": -1
+       }
+      },
+      {
+       "label": "Leave the dial alone",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Two kids from the day camp wander in with their dad and ask if they can watch. The dad already has his phone up, filming sideways.",
+     "options": [
+      {
+       "label": "Let the kids feed you balls",
+       "edge": -0.1,
+       "effects": {
+        "fans": 10,
+        "morale": 2
+       }
+      },
+      {
+       "label": "Politely clear the gym",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The machine jams and starts firing balls at the ceiling. A janitor says he can fix it in half an hour if you hold his ladder. Your bed is a short walk away and still warm.",
+     "options": [
+      {
+       "label": "Hold the ladder and wait",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Go back to bed",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_film",
+   "bands": [
+    "college"
+   ],
+   "kind": "work",
+   "name": "Film With An Assistant",
+   "blurb": "A dark room, a clicker and every mistake you made last year.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "Passing": 1,
+       "PerimeterDefense": 1
+      },
+      "trust": 2
+     },
+     "lines": [
+      "You started calling out the plays before the assistant clicked. He told {coach} you see the floor like a senior.",
+      "You watched every pass you threw away last year and found the open man each time. The assistant told {coach} you asked for more tape.",
+      "You finally saw why your man kept getting loose off the ball. The assistant paused the tape, grinned and went to find {coach}.",
+      "You filled a whole notebook with passing angles and closeouts. {coach} borrowed it and has not given it back.",
+      "The assistant quizzed you on rotations for an hour and you missed one. {coach} heard and came down to sit in on the next session.",
+      "You asked to rewatch your ugliest defensive clips, twice. You saw the fix both times. The assistant told {coach} that takes guts."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Passing": 1
+      },
+      "trust": 1
+     },
+     "lines": [
+      "The assistant made you narrate every clip out loud like an announcer. You see the skip pass now. He told {coach} you never missed a day.",
+      "The assistant talked more than the film did, but you learned where the cutter goes. He told {coach} you were on time and awake.",
+      "You learned that you stare at whoever you are about to pass to. You fixed some of it. The assistant put in a good word with {coach}.",
+      "You watched one play forty times until you saw the open man. Slow going, but it stuck, and {coach} liked that you came in.",
+      "The clicker broke, so the assistant acted out the plays himself. Oddly, the passing lanes made more sense. {coach} got a decent report.",
+      "You brought popcorn to film and got yelled at. The pocket pass lesson still landed. The assistant only told {coach} about that part."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "You watched your own mistakes on a big screen for five days. Nothing sank in except the feeling.",
+      "The assistant paused on your worst turnover and left it up while he took a phone call. Eleven minutes. You counted.",
+      "The projector only showed the left half of the court. You learned a lot about that half and none of it was flattering.",
+      "You and the assistant argued about one closeout for two days. Nobody won. The clicker got thrown.",
+      "The assistant loaded the wrong year and you watched a stranger's mistakes all week. Nobody noticed until Thursday. You felt robbed.",
+      "The film room was freezing and smelled like old coffee. You took notes you cannot read and left feeling worse about last year."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You fell asleep in the film room with the lights off. The assistant let the tape run and recorded your snoring for the group chat.",
+    "You were too tired to follow the clicker. The assistant rewound the same play six times and you nodded at all six without seeing it.",
+    "You were so tired you gave the assistant the same answer to every question. The answer was 'help side.' It was right once.",
+    "You came in with nothing left and the dark room finished the job. Your notes from the week are one line that trails off the page."
+   ],
+   "twists": [
+    {
+     "text": "The assistant steps out to take a call and leaves the clicker on the table. Your worst game of last season is up next.",
+     "options": [
+      {
+       "label": "Skip the ugly clips",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      },
+      {
+       "label": "Watch every single one",
+       "energy": -1,
+       "edge": 0.1
+      }
+     ]
+    },
+    {
+     "text": "It is eight at night and the room smells like old popcorn. The assistant asks if you want to stay and help him cut tape for next season.",
+     "options": [
+      {
+       "label": "Stay and cut tape with him",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Go catch the dining hall",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The room is dark, the chair is soft and the assistant has a very calm voice. Your eyes start closing during a clip of you closing out late.",
+     "options": [
+      {
+       "label": "Pinch yourself awake",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Rest your eyes for a minute",
+       "energy": 1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The assistant drew up a new play and named it after you. It has nine passes and a part where you run backward. He wants to walk through it in the dark gym right now.",
+     "options": [
+      {
+       "label": "Walk through your play",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Ask to see it on paper",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_kidcamp",
+   "bands": [
+    "college"
+   ],
+   "kind": "life",
+   "name": "Work The Kids' Camp",
+   "blurb": "Forty nine-year-olds and one whistle. They will remember you.",
+   "energy": 0,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "points": 6,
+      "fans": 40,
+      "morale": 2
+     },
+     "lines": [
+      "A nine-year-old asked you to sign his shoe, then his other shoe, then his little brother. The paycheck was a bonus on a week like that.",
+      "You let the smallest kid at camp dunk on the low rim off your shoulders. His mom cried. You got paid for this somehow.",
+      "Your station had the longest line all week. One kid told his dad you were his favorite player. The dad shook your hand and tipped you.",
+      "The campers made up a chant with your name in it and did it at pickup every day. You cashed the check smiling.",
+      "You taught a shy kid to make a layup and the whole camp went nuts. He hugged your leg. They paid you and you felt overpaid.",
+      "You lost at knockout to a nine-year-old on purpose, and then once not on purpose. The kids loved you for both. Fun week, real money."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "points": 4,
+      "fans": 20
+     },
+     "lines": [
+      "You ran the dribbling station for five days and blew a whistle about a thousand times. A few kids asked for a photo. The check cleared.",
+      "You learned eleven campers' names and called the rest 'big guy.' They did not mind. You got paid on Friday.",
+      "A camper asked if you were famous. You said a little. He told everyone you said yes. The pay was fine too.",
+      "You spent the week tying shoes and refilling the water jug. Some of those kids will remember you. The money was small but real.",
+      "You refereed the Friday scrimmage and got booed by parents. The kids still wanted autographs. You pocketed your pay.",
+      "You handed out camp T-shirts in the wrong sizes all morning. Nobody cared. A few kids left as fans and you left with a check."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "points": 2
+     },
+     "lines": [
+      "It rained all week and camp moved into a cafeteria. You watched forty kids dribble around lunch tables. They paid you a little.",
+      "A nine-year-old asked who you were, then asked if you knew anyone good. You got a little money for your trouble.",
+      "You got put on snack duty instead of a station. You handed out orange slices for five days and took home a thin envelope.",
+      "Half the camp caught a stomach bug by Wednesday and everyone got sent home. You were paid for half a week.",
+      "You lost your whistle on day one and your voice on day two. The kids ran wild. The check was small and you earned every bit.",
+      "The camp director had you pumping up basketballs in a closet most of the week. You met almost no kids. The pay matched."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "A camper's dad corners you at pickup. He is sure his son is the next big thing and offers cash for private lessons on weekends.",
+     "options": [
+      {
+       "label": "Take the weekend lessons",
+       "energy": -1,
+       "effects": {
+        "points": 4
+       }
+      },
+      {
+       "label": "Keep your weekends free",
+       "energy": 1
+      }
+     ]
+    },
+    {
+     "text": "The camp director goes home sick and hands you the clipboard, the whistle and forty nine-year-olds. They are all looking at you.",
+     "options": [
+      {
+       "label": "Run the whole camp yourself",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Put a movie on in the gym",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "It is Beat The Counselor day. A kid in a headband challenges you to one on one in front of the whole camp and every parent at pickup.",
+     "options": [
+      {
+       "label": "Lose to him, dramatically",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Block it into the bleachers",
+       "edge": -0.1,
+       "effects": {
+        "morale": 2,
+        "fans": 10
+       }
+      }
+     ]
+    },
+    {
+     "text": "It is parents' day at camp. A dad who played in high school wants a game of counselors against parents, and he is already untying his dress shoes. The kids are chanting your name.",
+     "options": [
+      {
+       "label": "Play the parents",
+       "energy": -1,
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Keep score with the kids",
+       "energy": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_intern",
+   "bands": [
+    "college"
+   ],
+   "kind": "life",
+   "name": "Internship",
+   "blurb": "A lanyard, a desk and a boss who played a little in high school.",
+   "energy": -1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "points": 14
+     },
+     "lines": [
+      "Your boss found out you hoop and you never made another copy. He walked you around the whole floor and paid you well for it.",
+      "You fixed the office printer on your second day and became a legend. They gave you a bonus and a mug with your name spelled right.",
+      "You built one spreadsheet that actually worked and the whole floor started using it. Your boss slipped you extra on the last day.",
+      "Your boss challenged you to a shootout on the mini hoop in his office. You kept it close. He was thrilled, and the paycheck showed it.",
+      "You sat in on a real meeting and said one smart thing. They kept inviting you back and paid you like a person with a real job.",
+      "The lanyard got you into the good break room with the free snacks. You did honest work, ate well and went home with a fat envelope."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "points": 9
+     },
+     "lines": [
+      "You wore the lanyard, answered the phone and learned where the good pens are. It paid what it said it would.",
+      "Your boss told you about his high school playing days at least once a day. You nodded through all of it and collected a paycheck.",
+      "You spent the week moving numbers from one sheet to another sheet. Nobody explained why. The money was fine.",
+      "You went to six meetings and understood one. You still got paid for all six.",
+      "You alphabetized a filing cabinet that had not been opened in years. Your boss said nice job without looking. Payday came anyway.",
+      "You ate lunch at your desk and got good at looking busy. The work was dull. The direct deposit was not."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "points": 4,
+      "morale": -2
+     },
+     "lines": [
+      "You hit reply all on something you should not have. The office was polite about it in a way that hurt. You still got paid a little.",
+      "Your boss made you the lunch runner. You fetched eleven salads in the rain and got one order wrong. He remembered which one.",
+      "They sat you at a desk facing a wall next to the loud printer. Nobody learned your name. The paycheck was as small as you felt.",
+      "You jammed the copier so badly they called a repair guy. He was there two days. You spent them hiding in the supply room.",
+      "You wore a tie all week in an office where nobody wears ties. Someone asked if you had court. The pay barely covered the tie.",
+      "You spilled coffee into your keyboard on Monday and they never gave you another one. You sat there four days. It paid almost nothing."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your boss invites you to the office softball game. He had a jersey made with your name on the back. It is spelled almost right.",
+     "options": [
+      {
+       "label": "Play office softball",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "fans": 10,
+        "morale": -1
+       }
+      },
+      {
+       "label": "Invent a family thing",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your boss asks if you can finish a spreadsheet by morning. You have never made a spreadsheet. You hear yourself say no problem.",
+     "options": [
+      {
+       "label": "Teach yourself overnight",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Call your mom for help",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A teammate texts that {coach} is running a voluntary workout Friday afternoon. You are supposed to be at your desk until five.",
+     "options": [
+      {
+       "label": "Sneak out for the workout",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Stay until five like a pro",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The office printer jams and starts smoking a little. Everyone turns to look at the intern. The trainer on campus expects you for treatment soon and hates when you are late.",
+     "options": [
+      {
+       "label": "Fix the smoking printer",
+       "energy": -1,
+       "effects": {
+        "points": 3
+       }
+      },
+      {
+       "label": "Leave for treatment on time",
+       "effects": {
+        "trust": 1
+       }
+      }
+     ]
+    }
+   ],
+   "tired_lines": [
+    "You were too tired to make it in most days. The office stopped expecting you and paid you nothing.",
+    "You fell asleep at your desk on Monday and they did not ask you back. The week paid nothing.",
+    "You called in sick twice and meant it both times. An unpaid week, and a boss who forgot your name.",
+    "You missed the Monday meeting, then the Tuesday one. By Friday your badge did not open the door."
+   ]
+  },
+  {
+   "id": "c_home",
+   "bands": [
+    "college"
+   ],
+   "kind": "people",
+   "name": "Go Home",
+   "blurb": "Your old room, your mom's cooking and the same questions from every uncle.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 5,
+      "points": 4
+     },
+     "lines": [
+      "Your mom made your favorite dinner three nights in a row and nobody asked about basketball once. You slept like a kid.",
+      "Your old room still had the glow stars on the ceiling. You lay there every night feeling about ten years old in the best way.",
+      "Your grandpa beat you at cards all week and talked trash the whole time. You have not laughed that hard since you left.",
+      "You drove around {city} with the windows down and saw every old friend you hoped to see. Nobody wanted anything from you.",
+      "Your dad needed help with the fence. You two barely talked and it was the best conversation you have had in years.",
+      "Your little cousins tackled you in the yard the second you got out of the car. You let them win all week and it felt great."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3,
+      "points": 2
+     },
+     "lines": [
+      "Every uncle asked the same question about your major. You answered it nine times and the food made up for it.",
+      "Your mom did your laundry without asking and folded it the way only she does. A quiet week. You needed it.",
+      "Your room is a sewing room now but the bed is still in it. You slept fine next to a mannequin.",
+      "You ate too much, mowed the lawn once and watched game shows with your dad. Nothing happened and that was the point.",
+      "You ran into your old high school coach at the grocery store and talked for an hour in the cereal aisle. Good week home.",
+      "The dog remembered you and would not leave your side. Everyone else in {city} mostly wanted to know how tall you are now."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1
+     },
+     "lines": [
+      "Your parents had a list of chores waiting. You cleaned gutters for three days. The dinners were still good.",
+      "Your aunt brought up your grades at dinner in front of everyone. The pie afterward helped a little.",
+      "Your old friends were all working or out of town. You mostly hung out with your mom's book club. They were nice, at least.",
+      "Your little brother has taken over your room, your closet and your spot on the couch. You slept in the basement. It was still home.",
+      "It rained all week in {city} and the cable was out. You did a puzzle with your grandma and she did most of it.",
+      "A neighbor cornered you at the cookout to explain what is wrong with your jump shot. For two hours. The burgers were good though."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your dad wants help fixing the backyard fence on Saturday. Your high school friends are meeting at the diner at the same time and somebody is buying.",
+     "options": [
+      {
+       "label": "Hold the posts for your dad",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Meet everybody at the diner",
+       "effects": {
+        "morale": 1,
+        "fans": 5
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your uncle with opinions wants to show you a shooting drill he saw online. It uses a lawn chair, a garden hose and a lot of yelling.",
+     "options": [
+      {
+       "label": "Do the lawn chair drill",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Hide in the garage",
+       "energy": 1,
+       "edge": -0.1
+      }
+     ]
+    },
+    {
+     "text": "Your little cousin's birthday is at the trampoline park. Every kid there has been told you are famous. You are about medium famous.",
+     "options": [
+      {
+       "label": "Bounce with the birthday kids",
+       "energy": -1,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Drop off a gift and leave",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your old high school coach asks you to speak at his youth camp. He wants a speech about hard work. Your mom made lasagna and the whole family is coming over at noon.",
+     "options": [
+      {
+       "label": "Give the hard work speech",
+       "energy": -1,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Eat lasagna with everybody",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_lake",
+   "bands": [
+    "college"
+   ],
+   "kind": "people",
+   "name": "Lake House With The Guys",
+   "blurb": "Somebody's parents own a lake house. Nobody's parents are there.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 4,
+      "fans": 25
+     },
+     "lines": [
+      "You did a backflip off the dock on the first try and somebody got it on video. It went around campus before your hair was dry.",
+      "You grilled for twelve people without burning anything. The guys named the dock after you, and the photo of the sign got shared a lot.",
+      "Your cannonball soaked a whole pontoon of strangers and they cheered. By sunset half the lake knew your name.",
+      "You won the lake house ping pong tournament in a life jacket. The trophy was a traffic cone. Two other houses came over to watch.",
+      "You taught the neighbor kids to shoot on a hoop nailed to a boathouse. Their whole family came by with cookies and asked for a photo.",
+      "You got up on water skis on the first pull and waved at the whole shoreline. The shoreline waved back. Best week of the summer."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3
+     },
+     "lines": [
+      "You floated on a tube for most of five days. Somebody caught a fish and nobody knew what to do with it.",
+      "The guys argued about the thermostat all week and played cards every night. You lost at cards and slept great.",
+      "You got sunburned in the shape of a tank top. Worth it. The lake was warm and nobody set an alarm.",
+      "Somebody's playlist was the same nine songs all week. You know all the words now. Good times, mostly.",
+      "You fell off the paddleboard every time you stood up. The guys kept score. You were relaxed enough not to care.",
+      "You ate hot dogs for every meal, including breakfast. Nobody's parents called. A solid week on the water."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1,
+      "trust": -1
+     },
+     "lines": [
+      "Somebody drove the golf cart into the lake and your face was in the photo. {coach} saw the photo. You had fun until then.",
+      "The neighbors complained about the noise and one of them turned out to know {coach}. The lake was nice until the phone call.",
+      "You skipped the workout you promised {coach} you would do at the lake. He asked for video. You sent a picture of a duck.",
+      "One of the guys answered your phone as you when {coach} called. He did a voice. {coach} did not laugh, but the dock sure did.",
+      "You wore the team travel polo to the lake and it came back smelling like fish for good. The equipment manager told {coach}.",
+      "Somebody's parents showed up early and the house was a wreck. Word got from them to {coach} somehow. Good week up to that point."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "The guys want to film a trick shot off the boathouse roof into a hoop on the dock. Somebody has to climb up there, and they are looking at you.",
+     "options": [
+      {
+       "label": "Climb up and take the shot",
+       "edge": 0.1,
+       "effects": {
+        "fans": 10,
+        "trust": -1
+       }
+      },
+      {
+       "label": "Hold the camera",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "It is midnight and the guys are swimming out to the floating dock across the cove. You are already in pajamas with a bag of chips.",
+     "options": [
+      {
+       "label": "Swim out to the far dock",
+       "energy": -1,
+       "edge": 0.1
+      },
+      {
+       "label": "Stay in pajamas with the chips",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} calls to check in. The guys are shouting in the background and someone is playing an accordion. Nobody knows whose accordion it is.",
+     "options": [
+      {
+       "label": "Step outside and talk",
+       "effects": {
+        "trust": 1,
+        "morale": -1
+       }
+      },
+      {
+       "label": "Let it go to voicemail",
+       "edge": 0.1,
+       "effects": {
+        "morale": 1,
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The guys found an old tube and want somebody to ride it behind the neighbor's boat. The neighbor is eighty and drives like he is late for something. The hammock is free.",
+     "options": [
+      {
+       "label": "Ride the tube behind him",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Claim the hammock",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_nothing",
+   "bands": [
+    "college"
+   ],
+   "kind": "nothing",
+   "name": "Couch Summer",
+   "blurb": "No alarm, no plan, no pants before noon.",
+   "energy": 2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 4
+     },
+     "lines": [
+      "You did not put on real pants until Thursday. You watched a whole show about bridges and felt like a new man.",
+      "You found the exact groove in the couch and stayed in it. You napped twice a day and woke up happy both times.",
+      "You beat a video game you have owned since ninth grade. Nobody needed anything from you. Perfect week.",
+      "You slept until noon, ate cereal for dinner and answered zero texts. Your whole body said thank you.",
+      "You and your roommate invented a sport with a sock and a laundry basket. You played it for five days. You regret nothing.",
+      "You left the apartment once, for tacos. The rest was naps and the ceiling fan. It was exactly what you needed."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 2
+     },
+     "lines": [
+      "You watched an entire season of a cooking show and cooked nothing. Restful enough.",
+      "You meant to clean your room and moved one pile to a different spot. Otherwise a calm week.",
+      "You napped so long on Tuesday that you woke up confused about what day it was. The rest of the week was fine and slow.",
+      "You reorganized your sneakers by color and then by how much you like them. That was the big event.",
+      "The couch has a dent shaped like you now. You feel okay about it. A quiet, forgettable week.",
+      "You ordered the same noodles four nights running and the delivery guy started asking about your day. Low effort, decent rest."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1,
+      "trust": -1
+     },
+     "lines": [
+      "{coach} called to check in and you answered from the couch at two in the afternoon, clearly just waking up. He could tell.",
+      "You wore pajama pants to the athletic office to drop off a form and walked right into {coach}. He looked at the pants for a long time.",
+      "A teammate dropped by, saw the pizza boxes and told the whole locker room. It got to {coach} by dinner. You felt like a slug.",
+      "You did so little that you got bored, then sad about being bored. {coach} texted 'you alive?' and you answered a day late.",
+      "You told {coach} you were getting shots up. Then your roommate posted the couch. You were on it. It was not a good look.",
+      "The strength coach walked past your window and saw you horizontal at noon. He told {coach}. The nap was not even good."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your roommate wants to start a podcast from the couch. He has two microphones and no topics. He has decided that you are the topic.",
+     "options": [
+      {
+       "label": "Record an episode",
+       "edge": -0.1,
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "label": "Nap through the recording",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The delivery guy has been to your place so often he asks how your week is going. He plays in a men's league on Tuesdays and is short a guy.",
+     "options": [
+      {
+       "label": "Sub in the men's league",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Tip big and close the door",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} posts in the team chat about an optional lift on Saturday. He put optional in quotation marks. You are on a beanbag eating cereal from the box.",
+     "options": [
+      {
+       "label": "Peel off the beanbag and go",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Heart the message, stay put",
+       "edge": 0.1,
+       "effects": {
+        "morale": 1,
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your neighbor's kid set up a car wash and nobody is stopping. He asks if you will stand by the road and hold the sign. Your fantasy draft starts in ten minutes.",
+     "options": [
+      {
+       "label": "Hold the car wash sign",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Draft your fantasy team",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_trainer",
+   "bands": [
+    "pro"
+   ],
+   "kind": "work",
+   "name": "Private Skills Coach",
+   "blurb": "He has a clipboard, a waiver and a very specific plan for your footwork.",
+   "energy": -2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "focus": 3,
+      "trust": 1
+     },
+     "lines": [
+      "He made you do one move four hundred times. On Friday it was yours for good, and he called {coach} to brag about it.",
+      "You signed the waiver, then earned it. The thing you came to fix got fixed, and {coach} got the video with three thumbs up.",
+      "Your skills coach filmed every rep on a tripod he calls Gary. The before and after clips reached {coach}, who watched them twice.",
+      "It all clicked at 6am in an empty church gym. The skills coach typed up a glowing report and mailed it to {coach}. Mailed it.",
+      "He taped Xs on the floor and yelled colors at you all week. It sounds dumb. It worked. {coach} texted you one word: good.",
+      "You paid a man to say 'again' for five days and left a different player. He told {coach} you were his best student since a guy named Dale."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "focus": 1
+     },
+     "lines": [
+      "The skills coach had a laminated plan with your name spelled wrong. You followed it anyway and came out a little sharper.",
+      "You spent a week stepping over tiny cones in a rented gym. Small progress, real progress, very sore ankles.",
+      "He made you train in a weighted vest that smelled like his last client. You got a bit better at what you came for.",
+      "Half the week was drills and half was him talking about his career overseas. The drill half helped.",
+      "You got one useful fix out of five days and a clipboard. He says that is a normal week. The invoice says premium.",
+      "He kept saying 'trust the plan' and tapping the clipboard. By Friday you did, a little, and it showed in your work."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -2
+     },
+     "lines": [
+      "The skills coach changed everything about how you move. By Friday you could barely do the stuff you were already good at.",
+      "He spent the week comparing you to his other client, a teenager named Tobias. Tobias sounds great. You went home in a mood.",
+      "You tripped on the agility ladder on day one. He had it on video by day two and in his sales pitch by day three.",
+      "His gym had no air conditioning and one rim, and the rim was bent. You paid full price to sweat under a crooked hoop.",
+      "He read your flaws off the clipboard, out loud, in alphabetical order. It was a long list. You drove home with the radio off.",
+      "The very specific plan was built for a much shorter player. He would not admit it. You knew the week was wasted by Tuesday."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You showed up to the skills coach running on fumes. He drew up the plan, you nodded at it, and your legs quit in the first drill.",
+    "With nothing left in the tank, you could not get through his warmup. He spent the hour explaining the refund policy. There is none.",
+    "You had no gas for a private coach. He cut the workout to twenty minutes and wrote 'rest' on the clipboard, underlined twice.",
+    "You were so worn out you signed his waiver on the wrong line, then walked through every drill like a man underwater."
+   ],
+   "twists": [
+    {
+     "text": "Thursday, the skills coach wants to add a session at five in the morning. He says the sunrise is part of the drill. He has said this to other clients.",
+     "options": [
+      {
+       "label": "Be there at five",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Sleep through the sunrise",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A dad on the next court recognizes your skills coach and begs for an hour with his son. The coach offers you half the fee to help run it.",
+     "options": [
+      {
+       "label": "Coach the kid for half",
+       "energy": -1,
+       "effects": {
+        "points": 3
+       }
+      },
+      {
+       "label": "Go ice your ankles",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your skills coach wants to rebuild your jumper from the ground up. Last month {coach} texted you, in capital letters, not to let anyone touch your jumper.",
+     "options": [
+      {
+       "label": "Let him rebuild the jumper",
+       "edge": 0.15,
+       "effects": {
+        "trust": -1
+       }
+      },
+      {
+       "label": "Say the jumper is off limits",
+       "edge": -0.1,
+       "effects": {
+        "trust": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your skills coach found a sand pit by the beach and says sand makes your legs honest. A volleyball game nearby is short a tall guy and they keep waving at you.",
+     "options": [
+      {
+       "label": "Run sprints in the sand",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Play beach volleyball",
+       "effects": {
+        "fans": 10,
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_proam",
+   "bands": [
+    "pro"
+   ],
+   "kind": "work",
+   "name": "Pro-Am Runs",
+   "blurb": "A hot gym, a loud crowd and a guy on the mic giving everyone nicknames.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "InsideScoring": 1
+      },
+      "fans": 80
+     },
+     "lines": [
+      "You dunked on a guy so hard the man on the mic renamed you 'Bad News'. You finished everything at the rim and the gym kept filling up.",
+      "The gym was a sauna and you lived in the paint anyway. By the last night people lined up outside to watch you finish through contact.",
+      "A kid in the front row held up a sign with your face on it. You paid him back with a week of layups nobody could bother.",
+      "The mic guy called you 'Room Service' because everything got delivered at the basket. The clip is everywhere. So is the nickname.",
+      "A local big man bodied you every trip and you learned to score right through him. The bleachers picked your side by Tuesday.",
+      "You tried a lefty finish you never use and it dropped so pretty the gym went quiet. People had homemade shirts of you by Friday."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "fans": 40
+     },
+     "lines": [
+      "The man on the mic called you 'Tax Bracket' all week. You played fine, signed some shoes and posed with a baby.",
+      "You put on a decent show in a gym with one working fan. The crowd liked you. The fan liked nobody.",
+      "Nothing special on the court, but you stayed an hour after every run taking pictures. People remember that.",
+      "You had one loud block and coasted on it all week. The mic guy replayed it with his mouth, sound effects and all.",
+      "A grandmother in the second row heckled you for five straight days, then asked for a photo. You won her over the hard way.",
+      "You played solid, forgettable minutes. The crowd mostly came for the halftime dance crew, but a few left knowing your name."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "fans": 10,
+      "morale": -1
+     },
+     "lines": [
+      "A mailman named Curtis crossed you over and the mic guy talked about it for ten minutes. A few people cheered you up after.",
+      "The mic guy named you 'Decaf' and it fit how you played. A handful of kids still wanted autographs, which was kind of them.",
+      "You airballed a free throw in a gym small enough to hear every laugh. One guy clapped for you anyway. He follows you now.",
+      "Your shoe came off on a fast break and a child returned it to you at halfcourt. The crowd loved the child. You got the leftovers.",
+      "You got dunked on by a man who sells insurance. He gave you his card after. A few fans said you handled it well.",
+      "The lights went out during your one good stretch and nobody saw it. They saw the rest. You left with a few new fans and a bad mood."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You came to the pro-am on dead legs and the mic guy noticed first. He called you 'Low Battery' until you asked to sit.",
+    "No energy, hot gym, loud crowd. You were gassed by the second trip down the floor and spent the night guarding the water cooler.",
+    "You had nothing left this week and a part-time gym teacher ran circles around you. The crowd was polite about it, which was worse.",
+    "Running on empty, you jogged through the pro-am like a man looking for his car. The mic guy asked if you needed directions."
+   ],
+   "twists": [
+    {
+     "text": "The man on the mic announces a halftime dunk contest. First prize is a ham. Your legs already played a full game tonight and they vote no.",
+     "options": [
+      {
+       "label": "Go win the ham",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Sit with a towel on your head",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A bowling shoe company called Pin Pals offers you cash to wear its first basketball shoe at the run. It is bright red and it squeaks like a duck.",
+     "options": [
+      {
+       "label": "Wear the squeaky red pair",
+       "edge": -0.1,
+       "effects": {
+        "points": 4
+       }
+      },
+      {
+       "label": "Keep your own shoes on",
+       "energy": 0
+      }
+     ]
+    },
+    {
+     "text": "{coach} hears you are playing pro-am and calls to ask you to skip the last night. He says it in the voice that is not really a question.",
+     "options": [
+      {
+       "label": "Skip the last night",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Play the last night anyway",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1,
+        "fans": 10
+       }
+      }
+     ]
+    },
+    {
+     "text": "A guy in the stands has yelled your name all night. At halftime his whole section wants you to sign their arms so they can get them tattooed. Their friends are already filming.",
+     "options": [
+      {
+       "label": "Sign arms for the whole section",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Hide in the locker room",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_body",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "work",
+   "name": "Body Work",
+   "blurb": "Ice tubs, stretching and a man who calls your hamstring by name.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "Stamina": 1,
+       "Strength": 1
+      }
+     },
+     "lines": [
+      "The body guy rebuilt you from the ankles up. You left stronger, with a bigger gas tank, on a first name basis with your hamstring.",
+      "A week of ice tubs, sled pushes and breathing through a straw. All of it worked. You are stronger and you can run forever.",
+      "He named your left hamstring Linda and promised to fix her. He did. You lift more now and you do not get tired.",
+      "You learned to sit in the cold tub without making a sound. Your legs came back thicker and they last a lot longer.",
+      "The stretching man bent you into shapes you did not agree to. By Friday you were moving more weight and breathing easier doing it.",
+      "You carried a sandbag up a hill every morning while he timed you and ate a peach. The hill got shorter. The sandbag got lighter."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Stamina": 1
+      }
+     },
+     "lines": [
+      "Five days of stretching bands and slow breathing. Nothing dramatic, but you get winded later than you used to.",
+      "He put you on a stationary bike facing a blank wall for an hour a day. Boring. Your lungs are better for it.",
+      "The hamstring man says you are 'coming along'. You can run longer now. He says the hamstring still has trust issues.",
+      "You did pool workouts next to a water aerobics class that was in better shape than you. Your wind improved out of pure shame.",
+      "Lots of foam rolling, lots of grunting, a little more in the tank at the end of it. He gave you a sticker.",
+      "You did slow jogs wearing a heart monitor that beeped at you. The beeping got less judgmental. Your conditioning is up."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "The body guy found a knot in your back and went after it for five days. The knot won. You left sore and annoyed.",
+      "A man put suction cups on your back and now you look like you lost a fight with an octopus. That was the only result.",
+      "He spent the whole week on your hamstring and never looked at anything else. The hamstring feels exactly the same.",
+      "You pulled something during a stretch that was supposed to stop you from pulling things. He called it 'information'.",
+      "The recovery place smelled like eucalyptus and failure. You got taped, untaped and billed. Nothing changed.",
+      "He hooked your calves to a machine that buzzed them for an hour a day. Your calves are confused. So are you."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You came in so drained that you fell asleep in the ice tub. They had to fish you out. Nobody felt good about the week.",
+    "With no energy left, even the stretching wore you out. He said your hamstring looked tired, and then he said so did you.",
+    "You had nothing in the tank for body work. You yawned through the massage, skipped the sled and got nothing out of it.",
+    "Your body was too cooked to fix. The man poked your quad, sighed and told you to go home and lie on a floor."
+   ],
+   "twists": [
+    {
+     "text": "The body guy wants to try cupping, the cold tub and a machine that hums at your spine, all in one afternoon. He seems excited, which worries you.",
+     "options": [
+      {
+       "label": "Do the whole menu",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Just the stretching, please",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your friends are grilling at the lake on Saturday. Saturday is also the day the body guy circled for sled pushes, twice, in red pen.",
+     "options": [
+      {
+       "label": "Go to the lake",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "label": "Push the sled",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The clinic just got a hyperbaric chamber. An hour in it costs a fortune and the man who runs it will not stop talking about astronauts.",
+     "options": [
+      {
+       "label": "Book an hour in the tube",
+       "energy": 1,
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Take a normal nap at home",
+       "energy": 1
+      }
+     ]
+    },
+    {
+     "text": "The body guy wants to try a new stretch where he stands on your back. He has done it twice before. He says both times went fine, mostly.",
+     "options": [
+      {
+       "label": "Lie down and trust him",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Stick to the foam roller",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_film",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "work",
+   "name": "Film Room In July",
+   "blurb": "Nobody else is in the building. That is the point.",
+   "energy": -1,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "PerimeterDefense": 1,
+       "Passing": 1
+      },
+      "trust": 2
+     },
+     "lines": [
+      "You watched film alone until the janitor knew your name. You see passing lanes and bad closeouts in your sleep now. {coach} saw the sign-in sheet.",
+      "{coach} walked in on you in the film room on a Saturday and just nodded. You had already found the passes you miss and the ways you get beat.",
+      "You filled a notebook on how guards get past you and where the open man was. A video guy told {coach}, who asked to borrow the notebook.",
+      "The building was empty and the room was freezing. You fixed how you guard the ball and how you find cutters, then left notes on {coach}'s desk.",
+      "You studied your own feet on defense for five days and hated it. Then you fixed them, and your reads too. {coach} sent a single trophy emoji.",
+      "You broke down every pass you threw away and every guy who blew by you. Security reported you to {coach} for 'being here too much'. It went over well."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "trust": 1
+     },
+     "lines": [
+      "You put in your hours in the dark with a clicker. Nothing big jumped out, but {coach} saw your car in the lot every morning.",
+      "You watched a lot of film and learned mostly that you make a weird face when you run. {coach} liked that you showed up.",
+      "The film room in July is just you and a vending machine that hums. No breakthroughs. The staff told {coach} you were in there, though.",
+      "You rewound the same possession thirty times and still are not sure what you did wrong. An assistant mentioned the effort to {coach}.",
+      "You took a week of notes that you now cannot read. Still, {coach} got word that you were the only player in the building.",
+      "Honest work, no magic. You watched tape, ate crackers and locked up after yourself. {coach} appreciates a guy who locks up."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1
+     },
+     "lines": [
+      "You sat through five days of your own worst moments on a big screen. You learned nothing except that you look slow.",
+      "The projector died on Monday and you watched film on your phone in a dark room, which is just being on your phone.",
+      "You kept meaning to watch defense and kept watching your own highlights. Even those got old by Thursday.",
+      "The only tape loaded on the system was an old preseason scrimmage you were not even in. You watched it all week out of spite.",
+      "The door jammed and you were stuck in the film room for two hours. Nobody else was in the building. That was the point, apparently.",
+      "Watching yourself that much messed with your head. You started noticing your own elbows. You cannot stop noticing them."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You were out cold in the film room by the second clip. You woke up at the menu screen with the clicker stuck to your face.",
+    "No energy for film. You stared at the same frozen frame for forty minutes and could not say who was in it.",
+    "With the tank empty you could not follow a single play. You wrote 'ball' in your notebook on Monday and nothing after that.",
+    "Too tired to think, you watched a full hour of tape before realizing it was two other teams. You kept watching."
+   ],
+   "twists": [
+    {
+     "text": "{coach} pokes his head in and asks if you would cut up clips of the rookies while you are here. It is his job, technically. He brought you a sandwich.",
+     "options": [
+      {
+       "label": "Cut the rookie clips",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Take the sandwich, not the job",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The video guy hands you a login to the whole league archive. Every defender who ever ruined your night is in there. So is the exit sign.",
+     "options": [
+      {
+       "label": "Watch until they lock up",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Go home at a normal hour",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your phone keeps buzzing. Your friends found a rooftop place with a pool table and they are saving you a cue. The projector hums at you.",
+     "options": [
+      {
+       "label": "Go shoot pool",
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "label": "Stay in the dark",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A rookie wanders into the film room looking for the bathroom and never leaves. He has questions about every clip and a bag of very loud chips.",
+     "options": [
+      {
+       "label": "Teach him every clip",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Tell him to go ask {coach}",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v_tune",
+   "bands": [
+    "vet"
+   ],
+   "kind": "work",
+   "name": "Fight The Clock",
+   "blurb": "A new diet, an old trainer and exercises that look like nothing and hurt like everything.",
+   "energy": -2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "ratings": {
+       "Stamina": 1,
+       "Quickness": 1,
+       "Jumping": 1
+      }
+     },
+     "lines": [
+      "A week of one-leg balance drills that looked like nothing. Now you are quicker, you jump higher and you could run all night. The clock blinked first.",
+      "You ate fish and something green at every meal. Your first step came back, your legs have spring and you outran a kid half your age.",
+      "Your old trainer, who is somehow older than the building, had you hopping onto a box until dusk. You dunked on Friday. Clean. You told everyone.",
+      "You gave up bread and got a step back. Quicker feet, fresh lungs and enough lift to grab a rebound over your nephew, who was trying.",
+      "The exercises involved a rubber band and a doorknob. You felt silly. Then you felt young. Faster, springier and not even breathing hard.",
+      "Your knees stopped making that sound. You move quicker, jump higher and last longer than you have since your hair was all there."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "ratings": {
+       "Stamina": 1,
+       "Quickness": 1
+      }
+     },
+     "lines": [
+      "The new diet is mostly lentils. You hate lentils. But your feet are quicker and the stairs no longer wind you.",
+      "Your old trainer made you walk backwards up a hill every morning. The neighbors watched. Your wind and your first step are both better.",
+      "You did tiny ankle exercises with a towel that hurt like a root canal. A little quicker, a little more gas. The clock gave back a minute.",
+      "You went to bed at nine every night like a farmer. It worked. You are lighter on your feet and you keep going longer.",
+      "He had you chasing a tennis ball off a wall for an hour a day. You got faster at it. You also got better at being tired later.",
+      "No sugar for a week. You were mean about it, but your legs move quicker and they keep moving. The trainer says mean is part of the program."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "ratings": {
+       "Stamina": 1
+      },
+      "morale": -2
+     },
+     "lines": [
+      "You did everything right and the scale, the mirror and the stopwatch all shrugged. Your wind is a bit better. Your mood is not.",
+      "Your old trainer said this is 'about managing the decline'. You ran extra laps out of anger, which helped your lungs and nothing else.",
+      "A teenager at the track asked if you were somebody's dad waiting for practice to end. You are in slightly better shape and a much worse mood.",
+      "The diet lasted until Wednesday, when you ate a whole pizza in your truck. The guilt running you did after still counted for something.",
+      "Your back went out tying your shoes on day two. You did the rest on an exercise bike, grumbling. Better lungs, lower spirits.",
+      "You found out the exercises that look like nothing are the only ones you can still do. Your conditioning came up. Your pride did not."
+     ]
+    }
+   },
+   "tired_lines": [
+    "You started with nothing left and the old trainer could tell from the parking lot. You slogged through it anyway. It was barely worth it.",
+    "At your age you cannot fake an empty tank. Your legs were jelly by the warmup, and the warmup was walking. You got nothing out of it but a nap.",
+    "You were so worn out you lay down on the mat between sets and could not get up. He made you finish the breathing drills from the floor.",
+    "Out of gas before Monday. You kept the diet and crawled through the exercises. Nothing stuck except a very dark mood."
+   ],
+   "twists": [
+    {
+     "text": "The new diet allows one cheat meal a week. Your old teammates are at the rib place tonight. They saved you a seat and a bib with your name on it.",
+     "options": [
+      {
+       "label": "Go eat the ribs",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {
+        "morale": 1
+       }
+      },
+      {
+       "label": "Stay home with the lentils",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your old trainer wants to add hill sprints at dawn. He will follow you up the hill in a golf cart, reading the paper.",
+     "options": [
+      {
+       "label": "Run the hill at dawn",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Beg for a recovery day",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A sports science startup wants to test you for a week. They pay well, speak only in graphs and want you on a treadmill until you fall off it.",
+     "options": [
+      {
+       "label": "Run for science",
+       "energy": -1,
+       "effects": {
+        "points": 4,
+        "morale": -1
+       }
+      },
+      {
+       "label": "Pass on the treadmill",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your trainer wants you in an ice bath every night this week. Your kids want you at the backyard campout. The tent is already up and somebody packed marshmallows.",
+     "options": [
+      {
+       "label": "Sit in the ice bath",
+       "edge": 0.1,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Sleep in the tent",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v_mentor",
+   "bands": [
+    "vet"
+   ],
+   "kind": "people",
+   "name": "Mentor The Young Guys",
+   "blurb": "They call you sir. You tell them to stop. They do not stop.",
+   "energy": 0,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "trust": 2,
+      "morale": 3
+     },
+     "lines": [
+      "The rookies called you sir all week and by Friday you liked it. One of them told {coach} you should be on the staff someday.",
+      "You showed a rookie how to tape his own ankles and he looked at you like you invented fire. {coach} heard about it from four different people.",
+      "You took the young guys to dinner and taught them how to tip. They taught you a dance. {coach} saw the video and called to say thanks.",
+      "A second-year guy asked how you have lasted this long. You talked for two hours and he took notes. {coach} says the kid has been different since.",
+      "You showed the kids your old stretching routine and they all do it now. {coach} walked by, counted heads and gave you a look you will keep.",
+      "The young guys made you a shirt that says 'Sir'. You wore it. {coach} told you the locker room is better with you in it, and meant it."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "trust": 1,
+      "morale": 2
+     },
+     "lines": [
+      "You gave the young guys your best advice. They nodded and went back to their phones. Still, {coach} noticed you tried.",
+      "A rookie asked what the league was like 'back in the day'. You are not that old. You answered anyway, and {coach} liked seeing it.",
+      "You taught a kid your trick for sleeping on planes. He says it works. {coach} heard you have been looking out for the young guys.",
+      "The young guys let you pick the music for one workout. They survived it. An assistant told {coach} you have them listening.",
+      "You spent the week answering questions about money, knees and landlords. Mostly landlords. Word got to {coach} that you were helping.",
+      "They still call you sir. You have stopped fighting it. {coach} watched you work with the rookies and gave you a nod across the gym."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1
+     },
+     "lines": [
+      "You told the rookies your best story and one asked if that was before color TV. You laughed, eventually.",
+      "The young guys were nice about it, but nobody needed mentoring this week. You held a few rebounds and went home early.",
+      "You tried to teach a kid your old post move. He already had a better one. He showed you. It was a nice afternoon, at least.",
+      "The rookies spent your whole talk filming a dance in the back. You ended up in it. You are not sure how you feel.",
+      "One rookie kept calling you by the wrong name, a guy who retired when you were in college. You let it go. The lunch was good.",
+      "You gave a long speech about being a professional and then locked your keys in your car. The kids helped you break in. That was bonding."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "A rookie asks you to come to his first big photo shoot because he is nervous. It is at six in the morning, on a beach. He promises coffee.",
+     "options": [
+      {
+       "label": "Go to the beach at dawn",
+       "energy": -1,
+       "effects": {
+        "trust": 1,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Text him some advice",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The young guys challenge you to a game of horse for the group chat. If you lose, they pick your profile picture for a month. They already picked one.",
+     "options": [
+      {
+       "label": "Take the horse bet",
+       "edge": 0.15,
+       "effects": {
+        "morale": -1
+       }
+      },
+      {
+       "label": "Decline with dignity",
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "{coach} asks you to take the rookie who makes waffles in his hotel room to a three day showcase. Nobody else will room with him.",
+     "options": [
+      {
+       "label": "Room with the waffle kid",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Suggest somebody younger",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A rookie just signed a big deal and wants you to look at the car he is about to buy. It is orange and has no back seat. The dealer keeps calling you sir.",
+     "options": [
+      {
+       "label": "Talk him out of the car",
+       "energy": -1,
+       "effects": {
+        "trust": 1,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Tell him it looks fast",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_tour",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "life",
+   "name": "Sponsor Tour",
+   "blurb": "Handshakes, photos and a mascot you were not warned about.",
+   "energy": -1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "points": 15,
+      "fans": 60
+     },
+     "lines": [
+      "The sponsor paid in full and added a bonus after a ninety year old fan kissed you on the cheek on camera. The photo is everywhere.",
+      "You shook hands for six hours at a tire store grand opening and meant most of them. Big check, long line, good week.",
+      "You read a mattress ad on local radio and went off script. The mattress people loved it, paid extra and had a line out the door by noon.",
+      "A furniture store put your face on a billboard and you signed autographs under it. The line wrapped a couch display twice. They paid very well.",
+      "A toddler grabbed your leg at the store opening and would not let go. You went with it. The crowd ate it up and the sponsor fattened the check.",
+      "You judged a chili cook-off for a bank. You were fair, you were funny and you kept the apron. Great payday, and the whole town watched."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "points": 10,
+      "fans": 30
+     },
+     "lines": [
+      "Handshakes, photos, a ribbon cutting at a dentist office. You smiled through all of it and the check cleared.",
+      "You signed mini basketballs at a grocery store for four hours. Decent money, decent crowd, and you now know where the rice is.",
+      "The sponsor's boss made you play him one on one in dress shoes while his staff filmed. You let him score once. He paid on time.",
+      "You stood next to a truck at an auto show and nodded at it. People took pictures. That was the job and you got paid for it.",
+      "You gave a short speech about teamwork at a sales conference. You did not prepare. Nobody could tell, and a few of them follow you now.",
+      "Three cities, one polo shirt with a logo on it. You washed it in a hotel sink twice. The money was fine and the crowds were friendly."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "points": 5,
+      "morale": -1
+     },
+     "lines": [
+      "A pigeon landed on the sponsor's banner during your speech and got more applause than you. You got paid something. Not much.",
+      "Eleven people came to your signing at the mall. Four were waiting for the pretzel place to open. The sponsor paid the minimum.",
+      "They spelled your name wrong on the banner and you stood under it all day anyway. The check was small and had the same typo.",
+      "The sponsor made you wear a sash. The photos are out there now. They cut the tour short and paid for the part you did.",
+      "You were booked at a boat show next to a man selling hot tubs. He drew the bigger crowd. He was also funnier than you.",
+      "A kid at the meet and greet asked who you were. So did his dad. So did the store manager. You took the small check and left."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "The sponsor asks if you will add a second store opening on Friday, across town. Same smile, twice the handshakes, a little more money.",
+     "options": [
+      {
+       "label": "Add the second opening",
+       "energy": -1,
+       "effects": {
+        "points": 2,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Room service and bed",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "This week's mascot is a giant foam taco, and he wants to race you across the parking lot for the local news. He is stretching. It is unsettling.",
+     "options": [
+      {
+       "label": "Race the taco",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "fans": 10
+       }
+      },
+      {
+       "label": "Keep your dignity",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The sponsor's script says you love their spray cheese more than your own family. Reading it word for word comes with a bonus.",
+     "options": [
+      {
+       "label": "Read it word for word",
+       "effects": {
+        "points": 3,
+        "morale": -2
+       }
+      },
+      {
+       "label": "Say it your own way",
+       "edge": -0.1,
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "The sponsor booked you on a morning show to cook their frozen waffles live. You have never cooked anything. The producer says to just smile at the toaster.",
+     "options": [
+      {
+       "label": "Cook on live TV",
+       "energy": -1,
+       "effects": {
+        "points": 2,
+        "fans": 10
+       }
+      },
+      {
+       "label": "Skip the morning show",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ],
+   "tired_lines": [
+    "You were too worn out to make the stops. The sponsor sent someone else and kept the money.",
+    "You slept through the first appearance and the sponsor canceled the rest. No tour, no check.",
+    "You showed up so tired the sponsor sent you home after one handshake. They did not pay for one handshake.",
+    "Your legs gave out halfway through the first meet and greet. The sponsor called it off and kept the check."
+   ]
+  },
+  {
+   "id": "x_camp",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "life",
+   "name": "Host A Camp In {city}",
+   "blurb": "Your name on the T-shirts. Two hundred kids who think you are a giant.",
+   "energy": 0,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "fans": 70,
+      "morale": 3
+     },
+     "lines": [
+      "Two hundred kids in {city} wore your name on their shirts and one of them beat you at knockout. You have not stopped smiling about it.",
+      "A camper told you that you were her favorite player and also her second favorite, in case you got hurt. Best week of the summer.",
+      "You lost a dance contest to an eight year old in front of every parent in {city}. They loved you for it. So did the kids.",
+      "Your old gym teacher came to the camp and cried a little at the T-shirts. Then the kids dog piled you. {city} was proud of you all week.",
+      "You handed out the awards yourself and invented one called Best Socks. The winner's whole family follows you now. You drove home grinning.",
+      "The kids thought you were a giant and you played along, ducking under every doorway in the building. The autograph line took two hours. You loved it."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "fans": 40,
+      "morale": 2
+     },
+     "lines": [
+      "The camp ran a little long and a little loud. The kids had fun, the parents said thanks, and you ate nine orange slices.",
+      "You signed two hundred T-shirts in {city} and your hand cramped into a claw. Worth it. Mostly.",
+      "A camper asked if you knew anyone famous. You said yourself. He said no, famous. Good camp anyway.",
+      "The kids listened for about four minutes a day, which the other coaches called a miracle. A solid week back home.",
+      "You taught layup lines all week while a small boy held your leg and would not explain why. It was a nice time.",
+      "The snack table ran out by ten every morning and you got blamed, fairly. Still, the kids left happy and wearing your shirt."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "fans": 15
+     },
+     "lines": [
+      "It rained all week in {city} and the gym roof leaked on court two. You ran a camp around buckets. Some kids still had a good time.",
+      "The T-shirts arrived on the last day, in one size, which was toddler. A few families were good sports about it.",
+      "Half the campers signed up thinking it was a soccer camp. You did your best. A few of them switched sports, so that is something.",
+      "The whistle broke on Monday and you lost your voice by Tuesday. The camp ran itself, badly. A few kids waved on the way out.",
+      "A camper's dad challenged you to one on one and would not drop it all week. You spent more time on him than on the kids.",
+      "The gym double booked you with a craft fair. You ran drills between quilt tables in {city} and made a few fans among the quilters."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "A camper's mom asks you to her son's birthday at the bowling alley on Saturday. All twelve of his friends will be there, screaming.",
+     "options": [
+      {
+       "label": "Bowl with twelve screamers",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Send a signed ball and nap",
+       "energy": 1
+      }
+     ]
+    },
+    {
+     "text": "The local news wants a segment from your camp, but only if you run the drills with the kids yourself, in the sun, all afternoon.",
+     "options": [
+      {
+       "label": "Run every drill on camera",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "fans": 10
+       }
+      },
+      {
+       "label": "Let the counselors run it",
+       "energy": 1,
+       "edge": -0.1
+      }
+     ]
+    },
+    {
+     "text": "{coach} asks if you have room at camp for his nephew. The nephew is nine, bites, and has told everyone he hates basketball.",
+     "options": [
+      {
+       "label": "Take the nephew",
+       "effects": {
+        "trust": 1,
+        "morale": -1
+       }
+      },
+      {
+       "label": "Say camp is full",
+       "edge": 0.1,
+       "effects": {
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A camper asks you to sign his cast. Then every kid at camp wants something signed, including a sandwich, a sock and one very confused grandmother.",
+     "options": [
+      {
+       "label": "Sign every single thing",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Hide in the equipment shed",
+       "energy": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_family",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "people",
+   "name": "Family Time",
+   "blurb": "The season took you away for months. This is where you pay it back.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 5
+     },
+     "lines": [
+      "You were home for a whole week with your phone in a drawer. Your mom made the thing she always makes and you ate it standing at the counter.",
+      "You finally fixed the gate your dad has been asking about for two years. He inspected it for an hour and said 'fine'. High praise.",
+      "Your grandmother beat you at cards four nights in a row and talked trash each time. Nobody mentioned basketball once. It was perfect.",
+      "You drove the whole family to the lake in one car like the old days, elbows and all. You would not trade that week for anything.",
+      "Your little cousins buried you in sand up to your neck and left you there for a while. You did not mind. Best week of the year.",
+      "You sat on the porch with your dad every night and said maybe forty words total. It was exactly what you needed."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3
+     },
+     "lines": [
+      "You went to a cousin's wedding and three birthday parties in six days. You were tired in a different way, a better one.",
+      "Your mom put you to work cleaning the gutters, because nobody else in the family can reach. Good to be useful.",
+      "The family dinner turned into the family argument about the same parking spot as always. Felt like home.",
+      "You watched your nephew's entire recorder concert, which had many songs. You clapped the loudest. He saw.",
+      "Your aunt asked when you were getting a real job. Your uncle asked for tickets. A normal, pleasant week at home.",
+      "You helped your sister move a couch up three flights of stairs. She paid you in a sandwich. Fair trade, good week."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1
+     },
+     "lines": [
+      "Everyone in the family had plans the week you came home. You saw them in shifts and ate leftovers alone. Still nice to be there.",
+      "The whole house caught the same cold on day two. You spent family week passing a tissue box around. Together, technically.",
+      "You planned a big family cookout and it rained sideways. Hot dogs in the garage. It was fine. It was just fine.",
+      "Your family spent the week asking you to settle a feud about a borrowed ladder. You did not settle it. The ladder is still at large.",
+      "You took everyone to a fancy dinner and your dad sent his steak back twice. Nice to see them, long night.",
+      "The family board game ended with two people not speaking and the board in the yard. You got a few good hugs out of the week anyway."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "Your uncle with opinions wants one on one in the driveway. He has been stretching since breakfast and telling the neighbors how it will go.",
+     "options": [
+      {
+       "label": "Play him and let him win",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "fans": 10
+       }
+      },
+      {
+       "label": "Say your knee is acting up",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your aunt signed you up to work the church fish fry. The line is around the block and half of it wants a photo with you and the fryer.",
+     "options": [
+      {
+       "label": "Work the fryer",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Eat fish with your aunt",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your mom asks you to drive your grandmother to the doctor, the bank and two grocery stores. Your phone says the guys are at the gym.",
+     "options": [
+      {
+       "label": "Drive your grandmother",
+       "energy": -1,
+       "edge": 0.15
+      },
+      {
+       "label": "Meet the guys at the gym",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your mom found your old middle school highlight tape and is showing it to the neighbors. It is mostly air balls. She keeps pausing on the worst ones.",
+     "options": [
+      {
+       "label": "Narrate every air ball for them",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Hide in your old bedroom",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_trip",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "people",
+   "name": "Trip With The Boys",
+   "blurb": "A boat, a group chat and a rule about no phones that lasts one hour.",
+   "energy": 1,
+   "odds": [
+    0.35,
+    0.55,
+    0.1
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 5,
+      "fans": 30
+     },
+     "lines": [
+      "You caught a fish the size of a toddler and the photo got out past the group chat. Strangers made it their wallpaper. Great week.",
+      "The no phones rule lasted an hour, which is how the whole internet saw you lose a belly flop contest. People liked you more after.",
+      "Someone rented a boat that was far too big and you all took turns pretending to captain it. The video of you in the hat went around. Worth it.",
+      "You and the boys entered a small-town karaoke night as a group and won a ham. The crowd wanted pictures. Your face hurt from laughing.",
+      "The boys got you on a jet ski for the first time. You screamed the whole way and a kid on the dock filmed it. Best trip you have taken.",
+      "You played pickup on a beach court against some locals, then bought the whole beach tacos. The boys still talk about it. So does the beach."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 3
+     },
+     "lines": [
+      "The boat barely left the dock because nobody could agree where to go. You floated, argued and ate chips. Good trip.",
+      "You shared a cabin with a guy who snores like a leaf blower. The days made up for the nights.",
+      "The group chat planned the trip for six months and nobody booked a second night. You all slept in one room and it was pretty funny.",
+      "You played cards on a deck for four days and lost a little money to your oldest friend, who needed the win.",
+      "Somebody brought a grill and nobody brought a lighter. You ate a lot of cold sandwiches and laughed a lot anyway.",
+      "The fishing was bad and the sunburn was worse. But the boys were all there, and nobody talked about work."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": 1,
+      "trust": -1
+     },
+     "lines": [
+      "The boat ran aground on a sandbar and the rescue made the local news. You had some fun. {coach} saw the news.",
+      "One of the boys posted a video of you doing a backflip off a roof into a pool. {coach} called before you had dried off.",
+      "You came home with a bruise the size of a dinner plate from water skiing. The trainers told {coach}. The trip was only okay, too.",
+      "The trip ran three days long because nobody would be the first to leave. You missed a workout {coach} had set up. It was noticed.",
+      "Somebody tagged the team in a photo of you asleep on a pool float holding a corn dog. Fun enough week. {coach} was less amused.",
+      "You rode a rented scooter down a pier on a dare. It got back to {coach} with details added. Decent trip, bad review."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "The boys want to rent jet skis. You have a clause in your contract about jet skis. Probably. You have never actually read it.",
+     "options": [
+      {
+       "label": "Rent the jet skis",
+       "edge": 0.15,
+       "effects": {
+        "trust": -1
+       }
+      },
+      {
+       "label": "Hold everyone's phone on the dock",
+       "energy": 1
+      }
+     ]
+    },
+    {
+     "text": "A family on the next dock recognizes you and asks for a photo. Then another family. Then the marina manager. Your burger is getting cold.",
+     "options": [
+      {
+       "label": "Pose for the whole marina",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Eat your burger hot",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Midnight. Somebody found a karaoke bar with a two song minimum and a stage that wobbles. The hotel bed is right there and it is very soft.",
+     "options": [
+      {
+       "label": "Sing your two songs",
+       "energy": -1,
+       "effects": {
+        "fans": 20
+       }
+      },
+      {
+       "label": "Pick the soft bed",
+       "energy": 1,
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "The boys booked a fishing boat that leaves before sunrise. The captain says the fish only bite if you stay quiet. Nobody in this group has ever been quiet.",
+     "options": [
+      {
+       "label": "Get up for the boat",
+       "energy": -1,
+       "effects": {
+        "fans": 15,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Sleep in and order breakfast",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_nothing",
+   "bands": [
+    "pro",
+    "vet"
+   ],
+   "kind": "nothing",
+   "name": "Do Nothing, Expensively",
+   "blurb": "A very nice couch. A very large TV. No one can make you move.",
+   "energy": 2,
+   "odds": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "grades": {
+    "great": {
+     "effects": {
+      "morale": 4
+     },
+     "lines": [
+      "You did not leave the couch for a week except to answer the door for food. The couch cost more than your first car and earned it.",
+      "You watched an entire nature series about otters on a TV the size of a garage door. You feel reborn.",
+      "You floated in your pool on a raft shaped like a slice of pizza and thought about nothing. It was the best you have felt in months.",
+      "You napped in every room of the house to find the best one. It is the guest room. A week very well spent.",
+      "You paid a man to wash your cars while you watched from a window in a robe. You have never been more at peace.",
+      "You finally learned what all the buttons on the massage chair do. One of them is a mistake. The rest fixed your whole mood."
+     ]
+    },
+    "fine": {
+     "effects": {
+      "morale": 2
+     },
+     "lines": [
+      "You rested. The TV asked if you were still watching and you were. Nothing happened and that was the plan.",
+      "Your robot vacuum got stuck under the couch on day two. You left it there. It seemed happy and so were you.",
+      "You started a puzzle of a lighthouse on the kitchen island and got the edges done. Restful enough.",
+      "You spent a week on the couch losing at a video game to a child who goes by 'Grandpa Slayer'. You feel okay about it.",
+      "You sat by the pool and reorganized nothing. A quiet, forgettable week. Your knees said thank you.",
+      "{crew} came over to watch one movie and nobody left for four days. It was not restful, exactly, but it was a good kind of lazy."
+     ]
+    },
+    "bust": {
+     "effects": {
+      "morale": -1,
+      "trust": -1
+     },
+     "lines": [
+      "A team staffer dropped off some paperwork and found you in a robe at three, holding a ladle. {coach} got the full report.",
+      "You did so little that the smart fridge sent an alert. Then a team trainer stopped by, saw the dent in the couch and told {coach}.",
+      "A week of nothing turned into a week of feeling like a lump. You skipped a check-in with the staff and {coach} heard about it.",
+      "You posted a photo of your feet up with the caption 'offseason'. {coach} liked it. Just a like. You thought about that like all week.",
+      "You were too bored to rest and too lazy to fix it. The strength staff texted twice, got nothing back and went to {coach}.",
+      "You slept until noon every day and felt worse each time. A teammate joked about it in a group text that {coach} is somehow in."
+     ]
+    }
+   },
+   "twists": [
+    {
+     "text": "A team trainer texts to ask how your summer conditioning is going. You read it in a hammock with a bag of chips resting on your chest.",
+     "options": [
+      {
+       "label": "Go for an honest jog",
+       "energy": -1,
+       "effects": {
+        "trust": 1
+       }
+      },
+      {
+       "label": "Send a thumbs up",
+       "effects": {
+        "morale": 1
+       }
+      }
+     ]
+    },
+    {
+     "text": "A delivery app glitch leaves forty pizzas on your porch. The driver shrugs and drives off. Down the street, the block party just ran out of food.",
+     "options": [
+      {
+       "label": "Feed the block party",
+       "energy": -1,
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Freeze thirty nine pizzas",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your agent asks you to stop by a charity golf day for an hour. It will be four hours. The team would love to see you there. Your TV asks if you are still watching.",
+     "options": [
+      {
+       "label": "Go golf for charity",
+       "energy": -1,
+       "effects": {
+        "fans": 10,
+        "trust": 1
+       }
+      },
+      {
+       "label": "Tell the TV yes",
+       "energy": 1,
+       "effects": {
+        "morale": 1,
+        "trust": -1
+       }
+      }
+     ]
+    },
+    {
+     "text": "Your neighbor built a backyard court and wants you to take the first shot on it. The concrete is still a little wet. Your pool float is drifting in a perfect circle.",
+     "options": [
+      {
+       "label": "Christen the new court",
+       "energy": -1,
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       }
+      },
+      {
+       "label": "Stay on the pool float",
+       "effects": {
+        "morale": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "finales": {
+  "prep": [
+   {
+    "text": "Last Saturday of summer. The team car wash runs all day in the school lot, the pool closes for the year tonight, and your dad just hung a new net on the driveway hoop.",
+    "options": [
+     {
+      "id": "wash",
+      "label": "Work the team car wash",
+      "energy": -1,
+      "effects": {
+       "trust": 1,
+       "fans": 20
+      },
+      "lines": [
+       "You held the sign at the corner and scrubbed every car that turned in. {coach} drove by twice and honked both times.",
+       "Half of {city} came through the lot. You were soaked, sunburned and the most famous kid on the block by lunch.",
+       "You washed a minivan, a pickup and somebody's boat. {coach} counted the money and said you never once sat down."
+      ]
+     },
+     {
+      "id": "pool",
+      "label": "Close down the pool",
+      "energy": 1,
+      "effects": {
+       "morale": 1,
+       "fans": 10
+      },
+      "lines": [
+       "The lifeguards played music at closing and everybody did one last cannonball. You slept like a rock after.",
+       "You floated until the final whistle. Kids from school watched you go off the high dive and cheered like it was a game.",
+       "{crew} stayed in the water until the lifeguard gave up. Somebody's phone caught your goodbye flip and it was a very good flip."
+      ]
+     },
+     {
+      "id": "net",
+      "label": "Christen the new net with Dad",
+      "energy": 0,
+      "effects": {
+       "ratings": {
+        "FtShot": 1
+       }
+      },
+      "lines": [
+       "The new net made that good sound every time. You and Dad shot free throws until it was too dark to see the rim.",
+       "Dad rebounded and kept his notes to himself for once. Your free throw finally felt the same every single time.",
+       "You shot under the new net until your mom flicked the porch light twice. The ball was going in like it lived there."
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Sunday before the first day of school. {crew} set up one last game at the park, your mom booked you a haircut, and {coach} left you the weight room key for the afternoon.",
+    "options": [
+     {
+      "id": "park",
+      "label": "One last run with your crew",
+      "energy": 0,
+      "effects": {
+       "fans": 20,
+       "morale": 1
+      },
+      "lines": [
+       "Half the neighborhood came out to watch the last run of summer. You played like it was on TV and loved every minute.",
+       "{crew} played until the streetlights came on. People on the benches took video and the clips beat you to school.",
+       "The last game of summer went to next basket wins about six times. People stopped walking their dogs to watch."
+      ]
+     },
+     {
+      "id": "cut",
+      "label": "Get the haircut and sleep early",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "The barber took his time and you came out looking new. You were asleep by nine with your clothes laid out on the chair.",
+       "Fresh cut, early night. Kids at school said you looked different on Monday and meant it the good way.",
+       "Your mom sent a picture of the haircut to the whole family. You went to bed early and woke up before the alarm."
+      ]
+     },
+     {
+      "id": "key",
+      "label": "Use the weight room key",
+      "energy": -1,
+      "effects": {
+       "ratings": {
+        "Strength": 1
+       },
+       "trust": 1
+      },
+      "lines": [
+       "You had the weight room to yourself and used every minute of it. You locked up, returned the key and {coach} noticed.",
+       "Empty weight room, loud music, no line for the bench. You walked out sore and a little bigger than you walked in.",
+       "You lifted alone all afternoon and put every plate back. {coach} found the room cleaner than he left it."
+      ]
+     }
+    ]
+   }
+  ],
+  "college": [
+   {
+    "text": "Last weekend before move-in. {coach} left the gym unlocked, your dorm floor is grilling on the quad and your bed has never looked better.",
+    "options": [
+     {
+      "id": "gym",
+      "label": "Get extra work in the empty gym",
+      "energy": -1,
+      "effects": {
+       "focus": 1,
+       "trust": 1
+      },
+      "lines": [
+       "You worked until the motion lights gave up on you. {coach} came by for his keys, saw you and pretended he did not.",
+       "Just you, a rack of balls and a fan that only blows on one side of the court. One thing finally clicked for good.",
+       "You stayed so late that security asked for your ID. {coach} vouched for you in a text that just said yes."
+      ]
+     },
+     {
+      "id": "quad",
+      "label": "Work the grill on the quad",
+      "effects": {
+       "fans": 20,
+       "morale": 1
+      },
+      "lines": [
+       "You manned the grill in borrowed tongs and fed half the floor. Freshmen kept asking for photos with the burgers.",
+       "You burned exactly one hot dog and ate it as a lesson. The whole quad was talking about you by sundown.",
+       "Somebody brought a speaker and you ended up judging a dance contest. Half the campus has a video of it."
+      ]
+     },
+     {
+      "id": "bed",
+      "label": "Sleep like a hibernating bear",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "You slept twelve hours and woke up with a pillow crease that lasted till lunch. You feel brand new.",
+       "Blackout curtains, a fan on high and no alarm. You came out of that room a calmer person.",
+       "You napped, ate, napped again and called it a plan. Your legs thanked you all weekend."
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Sunday before preseason. The campus radio station wants you on its morning show, a grad assistant offers one last ballhandling session and your mom wants a long video call.",
+    "options": [
+     {
+      "id": "drill",
+      "label": "Dribble drills at dawn",
+      "energy": -1,
+      "effects": {
+       "ratings": {
+        "Handling": 1
+       },
+       "morale": 1
+      },
+      "lines": [
+       "Two balls, a row of cones and a grad assistant with a whistle on a shoelace. Your handle got tighter and your forearms got sore.",
+       "The grad assistant made you dribble through a hallway of folding chairs. You knocked over fewer by the end.",
+       "You did crossovers until the sun came up through the gym windows. The ball felt glued to your hand by breakfast."
+      ]
+     },
+     {
+      "id": "radio",
+      "label": "Go on campus radio",
+      "effects": {
+       "fans": 20,
+       "morale": 1
+      },
+      "lines": [
+       "The host asked about your summer and you told it like a ghost story. Students kept calling in to ask what happened next.",
+       "You picked the songs for a whole hour and nobody complained, which is a first for that station.",
+       "You said hi to {city} on air and somebody back home actually heard it. The clip got passed around campus."
+      ]
+     },
+     {
+      "id": "mom",
+      "label": "Long video call with mom",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "Your mom held the phone too close the whole time and you loved every second. She made you show her your room.",
+       "The call lasted two hours and covered the dog, the neighbors and your laundry. You hung up feeling very rested.",
+       "Your whole family crowded into the frame to wave. You went to bed early and happy."
+      ]
+     }
+    ]
+   }
+  ],
+  "pro": [
+   {
+    "text": "Last weekend before camp. {coach} has an optional workout, your agent booked a commercial shoot and your couch has not seen you since June.",
+    "options": [
+     {
+      "id": "gym",
+      "label": "Go to the optional workout",
+      "energy": -1,
+      "effects": {
+       "focus": 1,
+       "trust": 1
+      },
+      "lines": [
+       "Optional, it turned out, meant you, {coach} and one ball boy. You worked on your thing until it finally clicked.",
+       "You showed up early to a workout nobody had to attend. {coach} wrote something on his clipboard and kept looking over.",
+       "Two hours of reps in an empty practice gym. Your thing got sharper and {coach} saw every rep of it."
+      ]
+     },
+     {
+      "id": "shoot",
+      "label": "Film the commercial",
+      "energy": 0,
+      "effects": {
+       "points": 2,
+       "fans": 10
+      },
+      "lines": [
+       "The ad was for a gum called Zappo. You said one line over and over until it sounded like a real word. The check was real.",
+       "You sat in a trailer for six hours and acted for four minutes. The ad ran during a ball game and people texted you about it.",
+       "You played a man amazed by how soft a towel is. Strangers now say your line to you at gas stations. The money cleared."
+      ]
+     },
+     {
+      "id": "couch",
+      "label": "Reunite with the couch",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "You and the couch picked up right where you left off. Three movies, one long nap and no alarms.",
+       "You lay down Friday afternoon and got up Sunday night. You feel like a phone that finally hit full charge.",
+       "Your phone spent the weekend in another room. You heard it buzz and felt nothing at all. Great weekend."
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The night before camp. A sponsor is throwing you a rooftop party, last season's tape is still in your bag and your mom left a voicemail that just says call me.",
+    "options": [
+     {
+      "id": "party",
+      "label": "Go up to the rooftop",
+      "energy": -1,
+      "effects": {
+       "fans": 20,
+       "points": 3
+      },
+      "lines": [
+       "The sponsor had a cake made in the shape of your jersey. You stayed late, posed with everybody and got paid for it.",
+       "You worked the party until the ice sculpture was a puddle. A lot of photos, a nice envelope and a long morning coming.",
+       "You gave a toast nobody asked for and it went over great. The sponsor bumped your fee and you got home at two."
+      ]
+     },
+     {
+      "id": "tape",
+      "label": "Watch last season's tape",
+      "energy": 0,
+      "effects": {
+       "ratings": {
+        "Passing": 1
+       }
+      },
+      "lines": [
+       "You watched every play where you missed the open man. By midnight you saw the passes before they happened.",
+       "Just you, a laptop and a bag of pretzels. You found the passes you always miss and you will not miss them again.",
+       "You paused on every bad read and said 'there' out loud to an empty room. It stuck. You see the floor better now."
+      ]
+     },
+     {
+      "id": "mom",
+      "label": "Call your mom back",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "Your mom talked for two hours, mostly about a neighbor's fence. You fell asleep early and happy.",
+       "She wanted to know if you were eating vegetables. You lied. She knew. You both laughed and you slept great.",
+       "The quick call turned into a family meeting with your aunt on speaker. Good night, good sleep."
+      ]
+     }
+    ]
+   }
+  ],
+  "vet": [
+   {
+    "text": "Last weekend before camp. The team doctor offers a full checkup, the rookies invited you to their pickup game and your recliner has a groove shaped like you.",
+    "options": [
+     {
+      "id": "pickup",
+      "label": "Play pickup with the rookies",
+      "energy": -1,
+      "effects": {
+       "trust": 1,
+       "fans": 10,
+       "morale": 1
+      },
+      "lines": [
+       "The rookies called you sir between every bucket. You hit a hook shot older than some of them and somebody filmed it.",
+       "You played three games with the young guys and won two. Your knees filed a complaint. {coach} liked hearing you were there.",
+       "You took the rookies to school for one game and then sat down for good. The clip got around and {coach} sent a thumbs up."
+      ]
+     },
+     {
+      "id": "doc",
+      "label": "Get the full checkup",
+      "energy": 0,
+      "effects": {
+       "ratings": {
+        "Stamina": 1
+       }
+      },
+      "lines": [
+       "The doctor found out you have been breathing wrong since college. He fixed it with a rubber tube and some yelling.",
+       "Two hours of tests, one treadmill and a paper gown that did not close. You came out with a plan and better lungs.",
+       "The doctor said your heart is younger than your knees. He taught you a breathing trick that actually works."
+      ]
+     },
+     {
+      "id": "recliner",
+      "label": "Sink into the recliner",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "You put the recliner all the way back and did not bring it up until Monday. Your lower back sends its thanks.",
+       "Two days of ball games on TV and naps during the ball games. Your body felt something close to forgiveness.",
+       "You fell asleep with the remote in one hand and a sandwich in the other. A perfect weekend for a man your age."
+      ]
+     }
+    ]
+   },
+   {
+    "text": "Last weekend of summer. Your old high school in {city} wants you to say a few words, your trainer has one last workout planned and your bed is very, very comfortable.",
+    "options": [
+     {
+      "id": "work",
+      "label": "Do the last workout",
+      "energy": -1,
+      "effects": {
+       "focus": 1,
+       "trust": 1
+      },
+      "lines": [
+       "Your trainer ran you through it one last time and your thing held up. {coach} said he never doubted it, which is a lie.",
+       "One last session. It hurt in ways that are new to you. Your thing got a little sharper and {coach} got the report.",
+       "You finished the workout and lay on the turf for twenty minutes. Worth it. You are sharper, and {coach} heard."
+      ]
+     },
+     {
+      "id": "speech",
+      "label": "Give the speech in {city}",
+      "energy": 0,
+      "effects": {
+       "fans": 20,
+       "morale": 1
+      },
+      "lines": [
+       "You told the kids at your old school to drink water and listen to their mothers. They stood and clapped anyway.",
+       "Your old gym teacher introduced you and got your name wrong. The crowd in {city} cheered loud enough to fix it.",
+       "You forgot the ending of your speech and just said thank you. The kids in {city} went wild. Somebody posted it."
+      ]
+     },
+     {
+      "id": "bed",
+      "label": "Sleep in for once",
+      "energy": 1,
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "You slept until the sun was all the way up for the first time since you were a rookie. You woke up feeling like a person.",
+       "You stayed in bed with the curtains shut and a book you never opened. Your body appreciated every minute.",
+       "You took a nap, woke up, and took another nap. Your knees sent a thank you note."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "away_lines": [
+  "You were not really there this week. It went on without you and left nothing behind.",
+  "Your family signed you up and you never followed through. Nothing came of it.",
+  "You skipped most of it. Nobody paid you and nobody missed you much.",
+  "You were somewhere else all week. The week noticed. It gave you nothing.",
+  "On the calendar it says you did this. You did not. It shows."
+ ]
+}

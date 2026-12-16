@@ -1,16 +1,39 @@
-import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=852d1f1cae';
-import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=1c847fcb15';
-import { createTable } from './lib/table.js?v=982039669b';
-import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=33de6c4aba';
-import { mountSprite } from './lib/avatar-slot.js?v=8857675254';
-import { lineChart } from './charts/line.js?v=889e4fb822';
-import { delta, meter, sparkline } from './charts/mini.js?v=cc09425040';
-import { deepShell, wireDeep } from './stats/player-deep.js?v=3a4149a216';
-import { asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } from './player-stats.js?v=cefd8bcfd5';
+import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=4887853df1';
+import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=f1078e2427';
+import { initShell } from './lib/shell.js?v=3201227ae6';
+import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=017155518b';
+import { cachedFace, kitFor, mountSprite, takePeek, warmAvatars } from './lib/avatar-slot.js?v=ab74a8b180';
 
 const app = document.getElementById('app');
 initShell('players.html');
+warmAvatars();
+
+// Only light modules load before the hand-off preview paints. Tables, charts and stat helpers arrive in parallel.
+let createTable, lineChart, delta, meter, sparkline, deepShell, wireDeep, dayFallback, hasGames, homeEntry, recentPanel;
+let asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase;
+const heavy = Promise.all([import('./lib/table.js?v=eebb46bc80'), import('./charts/line.js?v=889e4fb822'), import('./charts/mini.js?v=8693187410'), import('./stats/player-deep.js?v=6306f87e29'),
+  import('./stats/recent.js?v=877fb9db92'), import('./player-stats.js?v=edaf27ab64')]).then(([table, line, mini, deep, recent, stats]) => {
+  ({ createTable } = table);
+  ({ lineChart } = line);
+  ({ delta, meter, sparkline } = mini);
+  ({ deepShell, wireDeep } = deep);
+  ({ dayFallback, hasGames, homeEntry, recentPanel } = recent);
+  ({ asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase } = stats);
+});
+
+// Same shape and height as the finished last-game strip, so nothing below it moves when the full card lands.
+function lineOnlyPanel(line, day, g = null, oppName = '') {
+  const known = Object.fromEntries([...String(line).matchAll(/(\d+)\s*(pts|reb|ast)/gi)].map((m) => [m[2].toLowerCase(), m[1]]));
+  const cell = (v, label) => html`<span class="gl-n"><b>${v ?? '-'}</b><small>${label}</small></span>`;
+  const won = g && g.tm > g.op;
+  return html`<section class="panel recent" aria-labelledby="h-recent" aria-busy="true">
+    <div class="panel-title"><h2 id="h-recent">Last game</h2>${day ? html`<span class="muted">Day ${day}</span>` : ''}</div>
+    ${/did not play/i.test(line) || (!g && !known.pts) ? html`<div class="lg-strip lg-known"><span class="lg-text">${line}</span></div>`
+      : html`<div class="lg-strip ${g ? (won ? 'w' : 'l') : 'lg-known'}">
+      <span class="lg-top"><span class="lg-res">${g ? html`${won ? 'W' : 'L'} <b>${g.tm}-${g.op}</b>` : html`<b>&nbsp;</b>`}</span><span class="lg-opp">${g ? (g.home ? 'vs ' : 'at ') + (oppName || g.opp) : ''}</span></span>
+      <span class="lg-line">${cell(g?.min, 'MIN')}${cell(g?.pts ?? known.pts, 'PTS')}${cell(g?.reb ?? known.reb, 'REB')}${cell(g?.ast ?? known.ast, 'AST')}</span>
+      <span class="lg-go">Box score</span></div>`}</section>`;
+}
 
 const METRICS = [
   { key: 'pts', short: 'PTS', long: 'Points per game', unit: 'PPG', total: 'Total points' },
@@ -78,34 +101,62 @@ function ratingSnapshots(player, seasons) {
   return list;
 }
 
-function hero(player, team, teams, latest, career) {
+const GENERIC_BIO = /^Plays [A-Z]{1,2} for the [^.]+\.\s*/;
+
+function stageHtml(name, number) {
+  return html`<div class="pcard-stage" id="stage">
+      ${number != null ? html`<span class="pcard-corner"><b>#${number}</b></span>` : ''}
+      <div class="court" aria-hidden="true"></div>
+      <button type="button" class="sprite" id="sprite" aria-label="Make ${name} dribble">
+        <span class="sprite-body" id="avatar"></span>
+        <span class="ball">${raw(BALL)}</span><span class="ball-shadow"></span>
+      </button>
+    </div>`;
+}
+
+function peekHtml(peek) {
+  return html`<a class="back-link" href="players.html">All players</a>
+  <section class="pcard lv-${peek.level} is-peek${peek.last ? ' has-result' : ''}" style="--team:${peek.kit?.jersey_color || 'var(--sky-4)'}" aria-label="${peek.name} player card" aria-busy="true">
+    ${stageHtml(peek.name, peek.kit?.number)}
+    <div class="pcard-body"><div class="ph-top"><div>
+      <div class="ph-badges">${pixelLevel(peek.level)} ${peek.friend ? html`<span class="badge friend">Friend</span>` : ''}</div>
+      <h1>${peek.name}</h1></div></div>
+      <p class="ph-team">${peek.teamName || 'No team yet'}</p>
+      <ul class="ph-facts is-wait">${[[peek.pos, 'Pos'], ['', 'Height'], ['', 'Weight'], ['', 'Age']].map(([v, l]) => html`<li><b>${v || raw('&nbsp;')}</b><span>${l}</span></li>`)}</ul>
+      ${peek.last ? html`<p class="ph-bio is-wait">&nbsp;</p><div class="ph-last" id="ph-last"></div>` : ''}</div>
+  </section>
+  ${peek.last ? lineOnlyPanel(peek.last, peek.day, peek.game, peek.oppName) : ''}
+  <p class="pp-wait" role="status">Pulling up the full card...</p>`;
+}
+
+function hero(player, team, teams, latest, career, trim = false) {
   const ovr = player.ratings && Object.keys(player.ratings).length ? overall(player.ratings) : null;
+  const bio = trim && player.bio ? player.bio.replace(GENERIC_BIO, '') : player.bio;
+  const path = trim ? [] : player.path || [];
   const facts = [
     [player.pos, 'Pos'], [height(player.height), 'Height'], [player.weight ? player.weight + ' lb' : '-', 'Weight'], [player.age ?? '-', 'Age'],
   ];
   return html`
-  <section class="pcard lv-${player.level}" style="--team:${team?.color || 'var(--sky-4)'}" aria-label="${player.name} player card">
-    <div class="pcard-stage" id="stage">
-      ${player.number != null ? html`<span class="pcard-corner"><b>#${player.number}</b></span>` : ''}
-      <div class="court" aria-hidden="true"></div>
-      <button type="button" class="sprite" id="sprite" aria-label="Make ${player.name} dribble">
-        <span class="sprite-body" id="avatar"></span>
-        <span class="ball">${raw(BALL)}</span><span class="ball-shadow"></span>
-      </button>
-    </div>
+  <section class="pcard lv-${player.level}${trim ? ' has-result' : ''}" style="--team:${team?.color || 'var(--sky-4)'}" aria-label="${player.name} player card">
+    ${stageHtml(player.name, kitFor(player, teams).number)}
     <div class="pcard-body">
       <div class="ph-top"><div>
-      <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span> <a class="badge friend" href="fans.html?player=${encodeURIComponent(player.id)}">Fans</a>` : ''}</div>
+      <div class="ph-badges">${pixelLevel(player.level)} ${player.friend ? html`<span class="badge friend">Friend</span> <a class="chev-link" href="fans.html?player=${encodeURIComponent(player.id)}">Fan page</a>` : ''}${(player.traits?.list || []).filter((t) => t.worn).map((t) => html` <span class="badge trait tr-${t.label.toLowerCase()}" title="${t.does}">${t.label} ${t.name}</span>`)}</div>
       <h1>${player.name}</h1></div>
       ${ovr != null ? html`<span class="orb ${ovrTier(ovr)}" role="img" aria-label="Overall ${ovr}"><b>${ovr}</b><small>OVR</small></span>` : ''}</div>
-      <p class="ph-team">${player.team ? teamLink(teams, player.team) : 'No team yet'}</p>
+      <p class="ph-team">${player.team ? teamLink(teams, player.team) : 'No team yet'}${trim && player.hometown ? html`<span class="ph-from">From ${player.hometown}</span>` : ''}</p>
       <ul class="ph-facts">${facts.map(([v, l]) => html`<li><b>${v}</b><span>${l}</span></li>`)}</ul>
-      ${player.bio || player.hometown ? html`<p class="ph-bio">${player.bio || ''} ${player.hometown ? html`<span class="muted">From ${player.hometown}.</span>` : ''}</p>` : ''}
-      ${player.path?.length ? html`<ol class="journey" aria-label="Career path">${player.path.map((step) => html`
-        <li class="lv-${step.level}"><b>${LEVELS[step.level]}</b><span>${teamLink(teams, step.team, teams[step.team]?.nickname || step.team)}</span><i class="num">${step.from}${step.to !== step.from ? '-' + String(step.to).slice(-2) : ''}</i></li>`)}</ol>` : ''}
+      ${trim ? (bio ? html`<p class="ph-bio">${bio}</p>` : '') : bio || player.hometown ? html`<p class="ph-bio">${bio || ''} ${player.hometown ? html`<span class="muted">From ${player.hometown}.</span>` : ''}</p>` : ''}
+      ${path.length ? journeyHtml(path, teams) : ''}
+      ${trim ? html`<div class="ph-last" id="ph-last"></div>` : ''}
     </div>
-    ${career ? html`<dl class="pcard-back" aria-label="Career averages"><dt class="pb-title">Career</dt>${[['GP', career.gp], ['PTS', oneDecimal(career.pts)], ['REB', oneDecimal(career.reb)], ['AST', oneDecimal(career.ast)]].map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
+    ${career ? html`<div class="pcard-back" role="group" aria-labelledby="pb-title"><p class="pb-title" id="pb-title">Career average</p><dl class="pb-list">${[['GP', career.gp], ['PTS', oneDecimal(career.pts)], ['REB', oneDecimal(career.reb)], ['AST', oneDecimal(career.ast)]].map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div>` : ''}
   </section>`;
+}
+
+function journeyHtml(path, teams) {
+  return html`<ol class="journey" aria-label="Career path">${path.map((step) => html`
+    <li class="lv-${step.level}"><b>${LEVELS[step.level]}</b><span>${teamLink(teams, step.team, teams[step.team]?.nickname || step.team)}</span><i class="num">${step.from}${step.to !== step.from ? '-' + String(step.to).slice(-2) : ''}</i></li>`)}</ol>`;
 }
 
 function headline(shown, before, mode) {
@@ -119,8 +170,9 @@ function statHead(seasons, teams, sel, mode, career, careerTot) {
   const row = sel === 'career' ? career : seasons[sel];
   const prev = sel === 'career' ? null : asMode(seasons[sel - 1], mode);
   const shown = sel === 'career' && mode === 'tot' ? careerTot : asMode(row, mode);
-  const cap = sel === 'career' ? html`Career <span class="dotsep"></span> ${seasons.length} seasons <span class="dotsep"></span> ${row.gp} games`
-    : html`${row.season} season <span class="dotsep"></span> ${LEVELS[row.level]} <span class="dotsep"></span> ${row.gp} games`;
+  const what = mode === 'tot' ? 'totals' : 'average';
+  const cap = sel === 'career' ? html`Career ${what} <span class="dotsep"></span> ${seasons.length} seasons <span class="dotsep"></span> ${row.gp} games`
+    : html`Season ${what} <span class="dotsep"></span> ${row.season} ${LEVELS[row.level]} <span class="dotsep"></span> ${row.gp} games`;
   return html`${statControls(seasons, teams, sel, mode)}<p class="kicker" id="headline-cap">${cap}</p>${headline(shown, prev, mode)}`;
 }
 
@@ -172,6 +224,27 @@ function ratingsHtml(player, snaps) {
     </details>`;
 }
 
+// Wide screens show the last game in the empty right side of the player card. The panel below keeps the games before it.
+function liftLast(root) {
+  const slot = root.querySelector('#ph-last');
+  const panel = root.querySelector('.recent');
+  const strip = panel?.querySelector(':scope > .lg-strip');
+  if (!slot || !strip) return;
+  const when = panel.querySelector(':scope > .panel-title .muted')?.textContent || '';
+  mount(slot, html`<p class="ph-last-cap">Last game${when ? html` <span>${when}</span>` : ''}</p>`);
+  slot.append(strip.cloneNode(true));
+  panel.classList.add('is-lifted');
+}
+
+// The peek's face stays on screen until the drawn sprite has faded in underneath it.
+function reveal(stage) {
+  const face = stage.querySelector('.peek-face:not(.out)');
+  if (!face) return stage.classList.add('ready');
+  const was = stage.classList.contains('ready');
+  stage.classList.add('ready');
+  setTimeout(() => { face.classList.add('out'); setTimeout(() => face.remove(), 320); }, was ? 0 : 420);
+}
+
 function wireSprite(stage, sprite) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer = 0;
@@ -193,13 +266,31 @@ function wireSprite(stage, sprite) {
 
 runPage(app, async () => {
   const id = param('id');
-  await hasUniverse().then((ok) => { if (!ok) throw new NoDataError(); });
-  const player = id ? await getJson('players/' + id + '.json').catch(() => null) : null;
+  const peek = id ? takePeek(id) : null;
+  if (peek) {
+    const painted = app.dataset.pre ? app.querySelector('.peek-face') : null;
+    mount(app, peekHtml(peek));
+    const peekStage = document.getElementById('stage');
+    const face = peek.face || cachedFace(id);
+    if (painted) peekStage.append(painted);
+    else if (face) peekStage.insertAdjacentHTML('beforeend', '<img class="peek-face" alt="" width="34" height="34">');
+    if (!painted) peekStage.querySelector('.peek-face')?.setAttribute('src', face);
+    if (peek.avatar) mountSprite(document.getElementById('avatar'), peek.avatar, { size: 0, crop: 'full', name: peek.name, seed: id, extra: peek.kit || {} })
+      .then((drawn) => { if (drawn && peekStage.isConnected) reveal(peekStage); });
+    liftLast(app);
+  }
+  const homeFile = getJson('home.json').catch(() => null);
+  await Promise.all([heavy, hasUniverse().then((ok) => { if (!ok) throw new NoDataError(); })]);
+  const player = id ? await getJson('players/' + id + '.json').catch((error) => { if (error?.status === 404) return null; throw error; }) : null;
   if (!player) {
-    mount(app, html`<div class="panel empty">No player found. <a href="players.html">Browse players</a></div>`);
+    mount(app, html`<div class="panel empty">No player card here yet. Your player is safe: new players show up after the next sim. <a href="players.html">Browse players</a></div>`);
     return;
   }
-  const { teams } = await loadUniverse();
+  const [{ universe, teams }, homeData] = await Promise.all([loadUniverse(), homeFile]);
+  const home = homeData?.season === universe.season ? homeData : null;
+  const ownGames = hasGames(player);
+  const dayEntry = ownGames ? null : homeEntry(player, home);
+  const trim = ownGames || Boolean(dayEntry);
   const team = teams[player.team];
   document.title = player.name + ' - Cheezeyverse';
   const seasons = [...(player.seasons || [])].sort((a, b) => a.season - b.season || (a.level > b.level ? 1 : -1));
@@ -213,10 +304,14 @@ runPage(app, async () => {
   const state = { sel: seasons.length - 1, mode: 'pg' };
   const rowAt = (sel) => (sel === 'career' ? career : seasons[sel]);
 
+  const carried = app.querySelector('.is-peek #stage');
   mount(app, html`
     <a class="back-link" href="players.html">All players</a>
-    ${hero(player, team, teams, latest, career)}
+    ${hero(player, team, teams, latest, seasons.length > 1 ? career : null, trim)}
+    <div id="recent">${dayEntry ? lineOnlyPanel(dayEntry.line, home.day) : ''}</div>
+    ${trim && (player.path || []).length > 1 ? html`<section class="panel path-panel" aria-labelledby="h-path"><div class="panel-title"><h2 id="h-path">Career path</h2></div>${journeyHtml(player.path, teams)}</section>` : ''}
     ${latest ? html`<section class="stat-head" id="stat-head" aria-label="Season stats"></section>` : html`<div class="panel empty">No games yet. Stats show up after the first sim.</div>`}
+    ${latest ? deepShell(player) : ''}
     ${seasons.length > 1 ? html`<section class="panel arc" aria-labelledby="h-arc">
       <div class="panel-title"><h2 id="h-arc">Career arc</h2><div class="seg" role="radiogroup" aria-label="Stat to chart" id="metric">${METRICS.map((m, i) => html`
         <button type="button" role="radio" aria-checked="${i === 0}" data-m="${m.key}" title="${m.long}">${m.short}</button>`)}</div></div>
@@ -225,7 +320,6 @@ runPage(app, async () => {
       <p class="chart-hint">Tap a season to pick it. Stars mark seasons with awards.</p>
     </section>` : ''}
     ${latest ? html`<section class="panel bests-panel" aria-labelledby="h-best" id="bests"></section>` : ''}
-    ${latest ? deepShell(player) : ''}
     <div class="grid two pair">
       <div class="stack">
         ${latest ? html`<section class="panel" aria-labelledby="h-shoot" id="shooting"></section>` : ''}
@@ -236,10 +330,30 @@ runPage(app, async () => {
     </div>
     ${seasons.length ? html`<details class="panel flush disclose" id="all-seasons"><summary><span><b>All seasons</b><span class="muted" id="all-note"></span></span></summary><div id="stats"></div></details>` : ''}`);
 
-  const stage = document.getElementById('stage');
-  mountSprite(document.getElementById('avatar'), player.avatar, { size: 0, crop: 'full', name: player.name, seed: player.id, extra: { height_in: player.height, ...(player.number != null ? { number: player.number } : {}) }, blink: true });
+  const recentHost = document.getElementById('recent');
+  if (ownGames) {
+    recentPanel(recentHost, player, teams, player.game_log?.season === universe.season ? universe.day : null);
+    liftLast(app);
+  } else if (dayEntry) {
+    liftLast(app);
+    dayFallback(player, home, getJson).then((log) => {
+      if (log && recentHost.isConnected) { recentPanel(recentHost, { ...player, game_log: log }, teams, null); liftLast(app); }
+    });
+  }
+  let stage = document.getElementById('stage');
+  if (carried) {
+    // Keep the peek's court and face mounted so the same portrait is not animated in twice.
+    const corner = stage.querySelector('.pcard-corner');
+    carried.querySelector('.pcard-corner')?.remove();
+    if (corner) carried.prepend(corner);
+    stage.replaceWith(carried);
+    stage = carried;
+  }
+  const drawn = Boolean(carried?.querySelector('#avatar canvas'));
+  mountSprite(document.getElementById('avatar'), player.avatar, { size: 0, crop: 'full', name: player.name, seed: player.id, extra: { height_in: player.height, ...kitFor(player, teams) }, blink: true, fade: !drawn })
+    .then((canvas) => { if (canvas && stage.isConnected) reveal(stage); });
   wireSprite(stage, document.getElementById('sprite'));
-  requestAnimationFrame(() => stage.classList.add('ready'));
+  if (!carried) requestAnimationFrame(() => stage.classList.add('ready'));
 
   const head = document.getElementById('stat-head');
   const shooting = document.getElementById('shooting');
@@ -340,4 +454,4 @@ runPage(app, async () => {
   details?.addEventListener('toggle', () => {
     if (details.open && !tableBuilt) buildTable();
   });
-}, { empty: "Nobody has played a game yet, so there's no player card to show." });
+}, { empty: 'Player cards fill in after the first sim.' });

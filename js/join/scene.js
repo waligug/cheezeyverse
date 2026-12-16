@@ -1,7 +1,7 @@
-import { Pix, shade, toCanvas } from './pixel.js?v=676662ff72';
-import { avatarPix } from './avatar.js?v=761ba1e1e9';
-import { OUTLINE } from './avatar-parts.js?v=568dd07d2b';
-import { colbyPix, FRAMES } from './colby.js?v=a7a9e50ed3';
+import { Pix, shade, toCanvas } from './pixel.js?v=0d6f0f46e0';
+import { avatarPix } from './avatar.js?v=7c815eeba1';
+import { OUTLINE } from './avatar-parts.js?v=ee26a4f724';
+import { colbyPix, FRAMES } from './colby.js?v=4f8b1ee6ad';
 
 export const SW = 128;
 export const SH = 84;
@@ -127,7 +127,7 @@ export function createScene(canvas, spec) {
   let chair;
   let mood = 'idle';
   let talking = false;
-  let tick = 0;
+  let tick = 2; // the first frame has open eyes: blinks fall on tick % 47 < 2 and tick % 34 < 2
   let marks = 2;
 
   function setPlayer(next) {

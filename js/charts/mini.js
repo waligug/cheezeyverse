@@ -1,4 +1,4 @@
-import { html, raw } from '../lib/dom.js?v=fe694eb2db';
+import { html, raw } from '../lib/dom.js?v=f1078e2427';
 
 export function sparkline(values, { w = 64, h = 18, cls = '' } = {}) {
   if (values.length < 2) return '';

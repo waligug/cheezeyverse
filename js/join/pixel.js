@@ -24,9 +24,13 @@ export class Pix {
   }
 
   art(x, y, rows, pal) {
-    rows.forEach((row, j) => [...row].forEach((ch, i) => {
-      if (pal[ch]) this.set(x + i, y + j, pal[ch]);
-    }));
+    for (let j = 0; j < rows.length; j++) {
+      const row = rows[j];
+      for (let i = 0; i < row.length; i++) {
+        const color = pal[row[i]];
+        if (color) this.set(x + i, y + j, color);
+      }
+    }
   }
 
   recolor(x, y, w, h, fn) {
@@ -39,14 +43,18 @@ export class Pix {
   }
 
   outline(col) {
-    const add = [];
-    for (let y = 0; y < this.h; y++) {
-      for (let x = 0; x < this.w; x++) {
-        if (this.get(x, y)) continue;
-        if (this.get(x - 1, y) || this.get(x + 1, y) || this.get(x, y - 1) || this.get(x, y + 1)) add.push([x, y]);
+    const { c, w } = this;
+    // Keep the original neighbors so the outline only grows by one pixel.
+    const above = new Array(w).fill(null);
+    for (let i = 0; i < c.length; i += w) {
+      let left = null;
+      for (let x = 0; x < w; x++) {
+        const k = i + x;
+        const cur = c[k];
+        if (!cur && (left || above[x] || c[k + w] || (x + 1 < w && c[k + 1]))) c[k] = col;
+        above[x] = left = cur;
       }
     }
-    add.forEach(([x, y]) => this.set(x, y, col));
     return this;
   }
 
@@ -75,11 +83,16 @@ export function toCanvas(pix, canvas = document.createElement('canvas')) {
   canvas.height = pix.h;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(pix.w, pix.h);
-  pix.c.forEach((col, i) => {
-    if (!col) return;
+  const data = img.data;
+  for (let i = 0; i < pix.c.length; i++) {
+    const col = pix.c[i];
+    if (!col) continue;
     const n = parseInt(col.slice(1), 16);
-    img.data.set([(n >> 16) & 255, (n >> 8) & 255, n & 255, 255], i * 4);
-  });
+    data[i * 4] = n >> 16;
+    data[i * 4 + 1] = (n >> 8) & 255;
+    data[i * 4 + 2] = n & 255;
+    data[i * 4 + 3] = 255;
+  }
   ctx.putImageData(img, 0, 0);
   canvas.style.imageRendering = 'pixelated';
   return canvas;

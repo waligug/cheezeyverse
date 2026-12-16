@@ -1,6 +1,6 @@
-import { esc } from '../lib/dom.js?v=fe694eb2db';
-import { initAuth } from '../lib/auth.js?v=2bb8ba327c';
-import { loadMyPlayers } from '../lib/players.js?v=29006ffbd2';
+import { esc } from '../lib/dom.js?v=f1078e2427';
+import { initAuth } from '../lib/auth.js?v=829a35a507';
+import { loadMyPlayers } from '../lib/players.js?v=02201e2d97';
 
 const STYLE = `
 .join-cap { margin: 0 0 14px; padding: 12px 14px; border-radius: var(--r-md, 10px); border: 1px solid var(--pane-edge); background: var(--pane); box-shadow: var(--pane-shadow); color: var(--ink); }

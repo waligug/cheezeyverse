@@ -1,4 +1,4 @@
-import { shade } from './pixel.js?v=676662ff72';
+import { complexion, ramp } from './avatar-palette.js?v=0b2b25e484';
 
 export const POSE_LIST = ['stand', 'dribble', 'shoot', 'crossed', 'celebrate', 'defense', 'point', 'hips', 'flex', 'hold', 'sit'];
 export const POSE_FRAMES = { dribble: 4, celebrate: 2, defense: 2, flex: 2, point: 1, shoot: 1 };
@@ -11,7 +11,10 @@ export const LEGS = {
   jump: { gap: 1, len: 3, shorts: 8, splay: 0, lift: 3 },
 };
 
-const down = (sx, sy, A) => [[sx, sy], [sx, sy + A]];
+const down = (sx, sy, A) => {
+  const dir = sx < 18 ? -1 : 1;
+  return [[sx, sy], [sx + dir, sy + 5], [sx, sy + A]];
+};
 
 export const POSES = {
   stand: (c) => ({ legs: 'stand', arms: [{ side: 'L', pts: down(c.sxL, c.sy, c.A) }, { side: 'R', pts: down(c.sxR, c.sy, c.A) }] }),
@@ -26,8 +29,8 @@ export const POSES = {
   crossed: (c) => ({
     legs: 'stand',
     arms: [
-      { side: 'L', pts: [[c.sxL, c.sy], [c.sxL, c.sy + 6], [c.x1 - c.aw, c.sy + 6]], front: 1 },
-      { side: 'R', pts: [[c.sxR, c.sy], [c.sxR, c.sy + 8], [c.x0, c.sy + 8]], front: 1 },
+      { side: 'L', pts: [[c.sxL, c.sy], [c.sxL, c.sy + 11], [c.x1, c.sy + 9]], front: 1 },
+      { side: 'R', pts: [[c.sxR, c.sy], [c.sxR, c.sy + 12], [c.x0 - 1, c.sy + 9]], front: 1 },
     ],
   }),
   celebrate: (c) => {
@@ -59,7 +62,7 @@ export const POSES = {
   },
   shoot: (c) => {
     const bx = c.hx + 7;
-    const by = c.hy - 7;
+    const by = Math.max(5, c.hy - 5);
     return {
       legs: 'jump',
       ball: { x: bx, y: by },
@@ -70,13 +73,14 @@ export const POSES = {
     };
   },
   dribble: (c) => {
-    const hand = [c.sxR + 3, c.sy + c.A - 3];
-    const floor = c.floor - 4;
-    const top = hand[1] + c.aw + 3;
-    const t = [0, 0.45, 1, 0.45][c.frame % 4];
+    const f = c.frame % 4;
+    const hand = [c.sxR + 2, c.sy + c.A - 4 + [0, 2, 1, -1][f]];
+    const floor = c.floor - 2;
+    const top = c.sy + c.A + c.aw;
+    const t = [0, 0.43, 1, 0.43][f];
     return {
       legs: 'stride',
-      ball: { x: hand[0] + Math.floor(c.aw / 2), y: Math.round(top + (floor - top) * t), front: true },
+      ball: { x: Math.min(30, hand[0] + Math.floor(c.aw / 2)), y: Math.round(top + (floor - top) * t), front: true },
       arms: [
         { side: 'L', pts: [[c.sxL, c.sy], [c.sxL - 2, c.sy + 5], [c.sxL - 4, c.sy + 7]] },
         { side: 'R', pts: [[c.sxR, c.sy], [c.sxR + 2, c.sy + 6], hand] },
@@ -88,34 +92,29 @@ export const POSES = {
     return {
       legs: 'wide',
       arms: [
-        { side: 'L', pts: [[c.sxL, c.sy], [c.sxL - 3, c.sy + 3], [c.sxL - 5, c.sy + 7 - f * 2]] },
-        { side: 'R', pts: [[c.sxR, c.sy], [c.sxR + 3, c.sy + 3], [c.sxR + 5, c.sy + 5 + f * 2]] },
+        { side: 'L', pts: [[c.sxL, c.sy], [c.sxL - 3, c.sy + 3], [c.sxL - 4, c.sy + 7 - f * 2]] },
+        { side: 'R', pts: [[c.sxR, c.sy], [c.sxR + 3, c.sy + 3], [c.sxR + 4, c.sy + 5 + f * 2]] },
       ],
     };
   },
   hold: (c) => ({
     legs: 'stand',
-    ball: { x: c.sxR + 2, y: c.waist + 2, under: true },
+    ball: { x: c.sxR + 3, y: c.waist + 1, under: true },
     arms: [
       { side: 'L', pts: down(c.sxL, c.sy, c.A) },
-      { side: 'R', pts: [[c.sxR, c.sy], [c.sxR + 1, c.sy + 5], [c.sxR - 1, c.waist + 2]], front: 1 },
+      { side: 'R', pts: [[c.sxR, c.sy], [c.sxR - 1, c.waist + 3], [c.sxR + 3, c.waist + 4]], front: 1 },
     ],
   }),
 };
 
+const BALL = [
+  '..hhkoo..', '.hwhkook.', 'hhhkookoo', 'khokokooo',
+  'okkkkkkoo', 'ookkoookd', 'kkookddkk', '.oddkddd.', '..ddkdd..',
+];
+const LEATHER = { h: '#ffab47', w: '#ffe499', k: '#522035', o: '#f46c1b', d: '#b83316' };
+
 export function drawBall(p, cx, cy) {
-  const ball = '#e8742a';
-  const dark = '#a84a14';
-  for (let y = -3; y <= 3; y++) {
-    for (let x = -3; x <= 3; x++) {
-      const d = x * x + y * y;
-      if (d > 11) continue;
-      let col = ball;
-      if (x === 0 || y === 0) col = dark;
-      else if (x < 0 && y < 0 && d < 6) col = shade(ball, 0.3);
-      p.set(cx + x, cy + y, col);
-    }
-  }
+  p.art(cx - 4, cy - 4, BALL, LEATHER);
 }
 
 export function armLength(pts) {
@@ -144,20 +143,43 @@ export function drawArm(p, arm, layer, look) {
   const L = armLength(arm.pts);
   const front = arm.front ?? Infinity;
   const inLayer = (seg) => (layer === 'front' ? seg >= front : seg < front);
-  const outer = arm.side === 'L' ? 0 : aw - 1;
-  for (const pass of [0, 1]) {
-    walkArm(arm.pts, (x, y, t, seg, vertical) => {
-      if (!inLayer(seg)) return;
-      const col = colorAt(t, L, arm.side);
-      if (!pass) { p.rect(x, y, aw, aw, shade(col, -0.18)); return; }
-      if (vertical) p.rect(x + (outer ? 0 : 1), y, aw - 1, aw, col);
-      else p.rect(x, y, aw, aw - 1, col);
-    });
-  }
+  const skin = complexion(look.skin);
+  walkArm(arm.pts, (x, y, t, seg, vertical) => {
+    if (!inLayer(seg)) return;
+    const col = colorAt(t, L, arm.side);
+    const r = col === look.skin ? skin : ramp(col);
+    p.rect(x, y, aw, aw, r.base);
+    if (vertical) {
+      p.rect(x, y, 1, aw, arm.side === 'L' ? r.light : r.dark);
+      p.rect(x + aw - 1, y, 1, aw, r.deep);
+    } else {
+      p.rect(x, y, aw, 1, r.light);
+      p.rect(x, y + aw - 1, aw, 1, r.deep);
+    }
+    if (t === 0 && arm.pts[1][1] > y) {
+      p.rect(x + 1, y, aw - 2, 1, r.shine);
+      p.clear(x + (arm.side === 'L' ? 0 : aw - 1), y);
+    }
+    if (t === 3 && vertical && arm.pts[1][1] > y) {
+      p.set(x + 1, y, r.light);
+      p.set(x + aw - 2, y + 2, r.dark);
+    }
+  });
   if (layer === (Number.isFinite(front) ? 'front' : 'back')) {
     const [hx, hy] = arm.pts[arm.pts.length - 1];
-    if (look.tape?.(arm.side)) { p.set(hx + 1, hy + aw - 1, '#f4f7fa'); p.set(hx + aw - 2, hy + aw - 1, '#dfe5ea'); }
-    if (arm.finger) { p.rect(hx + 1, hy - 3, 1, 3, look.skin); p.set(hx + 2, hy - 3, shade(look.skin, -0.16)); }
+    const left = arm.side === 'L';
+    const thumb = left ? hx + aw : hx - 1;
+    p.rect(hx, hy + aw - 1, aw, 1, skin.deep);
+    p.rect(hx + 1, hy, aw - 1, 1, skin.base);
+    p.set(hx, hy + 1, skin.shine);
+    p.set(thumb, hy + 1, skin.deep);
+    p.set(thumb, hy, skin.light);
+    p.set(hx + aw - 1, hy + 1, skin.dark);
+    if (look.tape?.(arm.side)) p.rect(hx + 1, hy + 1, aw - 1, 1, '#f4f7fa');
+    if (arm.finger) {
+      p.rect(hx + 1, hy - 3, 1, 3, skin.base);
+      p.set(hx + 1, hy - 3, skin.shine);
+    }
     if (arm.bicep) {
       const [ex, ey] = arm.pts[1];
       const bump = arm.side === 'L' ? ex + aw : ex - 1;

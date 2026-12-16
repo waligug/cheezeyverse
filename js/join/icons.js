@@ -1,5 +1,5 @@
-import { Pix, shade, toCanvas } from './pixel.js?v=676662ff72';
-import { OUTLINE } from './avatar-parts.js?v=568dd07d2b';
+import { Pix, shade, toCanvas } from './pixel.js?v=0d6f0f46e0';
+import { OUTLINE } from './avatar-parts.js?v=ee26a4f724';
 
 const K = {
   o: '#e8742a', O: '#a84a14', w: '#ffffff', y: '#ffcf5a', Y: '#f5a623', n: '#c27a0e',

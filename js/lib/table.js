@@ -1,4 +1,4 @@
-import { html, mount, raw } from './dom.js?v=fe694eb2db';
+import { html, mount, raw } from './dom.js?v=f1078e2427';
 
 let tableCount = 0;
 
@@ -18,15 +18,16 @@ function compare(column, dir) {
   };
 }
 
-export function createTable(container, { columns, rows, sortKey = null, sortDir = 'desc', footRow = null, rowClass = null, caption = '' }) {
+export function createTable(container, { columns, rows, sortKey = null, sortDir = 'desc', footRow = null, rowClass = null, caption = '', pin = null, tools = true, all = null }) {
   const id = 'table-' + ++tableCount;
-  const state = { all: matchMedia('(min-width: 900px)').matches, sortKey, sortDir };
+  const state = { all: all ?? matchMedia('(min-width: 900px)').matches, sortKey, sortDir };
   const hasExtra = columns.some((c) => c.extra);
 
   let draw = () => {
     const shown = columns.filter((c) => state.all || !c.extra);
     const column = columns.find((c) => c.key === state.sortKey);
-    const sorted = column ? [...rows].sort(compare(column, state.sortDir)) : rows;
+    const ordered = column ? [...rows].sort(compare(column, state.sortDir)) : rows;
+    const sorted = pin ? [...ordered.filter(pin), ...ordered.filter((r) => !pin(r))] : ordered;
     const cell = (c, row, tag = 'td') => {
       const side = c.left || c === shown[0] ? 'left' : '';
       return html`<${raw(tag)} class="${side} ${c.strong ? 'strong' : ''}">${cellValue(c, row, state)}</${raw(tag)}>`;
@@ -38,7 +39,7 @@ export function createTable(container, { columns, rows, sortKey = null, sortDir 
       return html`<th scope="col" class="${side}" aria-sort="${sort}" ${c.title ? html`title="${c.title}"` : ''}>${label}</th>`;
     });
     mount(container, html`
-      ${hasExtra ? html`<div class="table-tools"><label class="check"><input type="checkbox" data-all ${state.all ? raw('checked') : ''}> Show all columns</label><span class="muted" style="font-size:.8rem">Tap a heading to sort</span></div>` : ''}
+      ${hasExtra && tools ? html`<div class="table-tools"><label class="check"><input type="checkbox" data-all ${state.all ? raw('checked') : ''}> Show all columns</label>${columns.some((c) => c.sortable !== false) ? html`<span class="muted">Tap a heading to sort</span>` : ''}</div>` : ''}
       <div class="table-wrap" tabindex="0" role="region" aria-label="${caption || 'Table'}">
         <table class="data" id="${id}">
           ${caption ? html`<caption class="sr-only">${caption}</caption>` : ''}
@@ -76,4 +77,5 @@ export function createTable(container, { columns, rows, sortKey = null, sortDir 
     container.querySelector('[data-all]').focus();
   };
   draw();
+  return { setAll(on) { state.all = Boolean(on); draw(); } };
 }

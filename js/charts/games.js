@@ -1,4 +1,4 @@
-import { esc } from '../lib/dom.js?v=fe694eb2db';
+import { esc } from '../lib/dom.js?v=f1078e2427';
 
 const NS = 'http://www.w3.org/2000/svg';
 

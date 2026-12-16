@@ -41,7 +41,7 @@
   --pane-edge: #9cc6e6;
   --pane-shadow: 0 6px 18px -8px rgba(0,40,80,.35);
   --chrome: linear-gradient(180deg, rgba(255,255,255,.82), rgba(222,240,255,.66));
-  --chrome-solid: linear-gradient(180deg, rgba(255,255,255,.96), rgba(228,243,255,.92));
+  --chrome-solid: linear-gradient(180deg, #ffffff, #e4f3ff);
   --chrome-ink: #0f3557;
   --chrome-edge: rgba(255,255,255,.95);
   --hshadow: 0 1px 0 rgba(255,255,255,.85), 0 0 12px rgba(255,255,255,.75);
@@ -76,6 +76,15 @@
   --ring: 0 0 0 3px rgba(80,170,240,.4);
 
   --page-bg: var(--wall);
+
+  /* One quiet secondary button, one selected state for filters. */
+  --q-edge: #8fc2e8;
+  --q-bg: linear-gradient(180deg, #ffffff, #eaf5fd);
+  --q-hover: linear-gradient(180deg, #ffffff, #dcefff);
+  --q-down: linear-gradient(180deg, #d4eafb, #e6f3fd);
+  --on-bg: var(--vista-on);
+  --on-edge: #2c76b0;
+  --on-ink: #06365c;
 
   --btn-blue: linear-gradient(180deg, #8fd0f6 0%, #3c9fe0 49%, #1d80cc 50%, #3696d8 100%);
   --btn-cheddar: linear-gradient(180deg, #9ee06a 0%, #5cbf35 49%, #3ea620 50%, #2e8f17 100%);

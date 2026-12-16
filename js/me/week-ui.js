@@ -1,14 +1,14 @@
-import { html, raw } from '../lib/dom.js?v=fe694eb2db';
+import { html, raw } from '../lib/dom.js?v=f1078e2427';
 import { CHALLENGE_PAY, sliderRange } from './rules.js?v=a92b5e133b';
-import { FOCUS_ICON, iconUrl, toast } from './ui.js?v=95d373b988';
-import { lockTime } from './clock.js?v=2d46c64bf4';
+import { FOCUS_ICON, iconUrl, toast } from './ui.js?v=08f9c71f49';
+import { closedText, simAt, simState, whenText } from './due.js?v=6b138427d7';
+import { coachView } from './coach-ui.js?v=21e9e1c95d';
+import { goalWords } from './todo.js?v=14437b111f';
 
 const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
 export function weekLocked(me) {
-  const sim = me.next_sim;
-  if (!sim || sim.status !== 'scheduled') return true;
-  return Boolean(sim.scheduled_at && new Date(sim.scheduled_at) <= new Date());
+  return simState(me) !== 'open';
 }
 
 export function carryFocus(me) {
@@ -19,9 +19,16 @@ export function freshDraft(me) {
   return {
     focus: me.week?.training_focus || carryFocus(me),
     challenge: me.week?.challenge_id || null,
-    sliders: { ...me.player.sliders, ...(me.week?.sliders || {}) },
+    sliders: inRange(me.player, { ...me.player.sliders, ...(me.week?.sliders || {}) }),
     dirty: false,
   };
+}
+
+function inRange(player, sliders) {
+  return Object.fromEntries(Object.entries(sliders).map(([id, v]) => {
+    const { lo, hi } = sliderRange(player, id);
+    return [id, Math.max(lo, Math.min(hi, Math.round(Number(v)) || 0))];
+  }));
 }
 
 function focusCards(ctx, locked) {
@@ -48,8 +55,43 @@ function myNumbers(offers) {
     seen.set(c.stat, `${c.avg} ${STAT_WORDS[c.stat] || c.stat}`);
   }
   if (!seen.size) return '';
-  const g = offers.find((o) => o.stat_check?.games_next)?.stat_check.games_next;
-  return html`<p class="my-numbers"><span>Your recent games</span>${[...seen.values()].map((v) => html`<b>${v}</b>`)}${g ? html`<span class="next-games">At least ${g} games this sim</span>` : ''}</p>`;
+  const c = offers.find((o) => o.stat_check?.games_next)?.stat_check;
+  const g = c && gamesAhead(c);
+  return html`<p class="my-numbers"><span>Your recent games</span>${[...seen.values()].map((v) => html`<b>${v}</b>`)}${g ? html`<span class="next-games">${g[0].toUpperCase() + g.slice(1)}</span>` : ''}</p>`;
+}
+
+/** The games he has next sim, said only as surely as the engine knows it: fixtures, a playoff minimum or a guess. */
+export function gamesAhead(check = {}) {
+  const n = Number(check.games_next);
+  if (!n) return null;
+  const games = n + ' game' + (n === 1 ? '' : 's');
+  if (check.games_basis === 'scheduled') return games + ' scheduled this sim';
+  if (check.games_basis === 'minimum') return 'at least ' + games + ' this sim';
+  return 'about ' + games + ' this sim';
+}
+
+/** How the engine scores it: separate games that each pass, or a total added up across the sim. And the room. */
+export function gamesNote(check = {}) {
+  const ahead = gamesAhead(check);
+  if (check.games === 'total') return { text: 'Added up across the sim' + (ahead ? ' · ' + ahead : ''), short: false };
+  const need = Number(check.games);
+  if (!Number.isInteger(need) || need < 2) return null;
+  const text = `Needs ${need} games that each hit it`;
+  return { text: ahead ? text + ' · ' + ahead : text, short: need > Number(check.games_next || need) };
+}
+
+/** The goal he saved, named where it says Saved, so he knows what he is playing for. */
+export function savedGoal(me) {
+  const id = me.week?.challenge_id;
+  const o = id && (me.challenge_offers || []).find((x) => x.challenge_id === id);
+  if (!o) return null;
+  return { tier: o.tier[0].toUpperCase() + o.tier.slice(1), text: o.text.replace(/\.?$/, '.'), pay: CHALLENGE_PAY[o.tier] || 0 };
+}
+
+function askLine(ctx) {
+  const v = coachView(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth);
+  if (!v?.ask) return '';
+  return html`<a class="ask-line" href="#coach"><span class="ask-k">${v.name} asks</span><span class="ask-t"><b>${v.ask.text}.</b> <small>${v.ask.stakes}</small></span></a>`;
 }
 
 function challengeCards(ctx, locked) {
@@ -57,8 +99,19 @@ function challengeCards(ctx, locked) {
   if (!offers.length) return html`<p class="muted">No challenges yet. They show up after the next sim is scheduled.</p>`;
   return html`${myNumbers(offers)}<div class="challenge-list">${offers.map((o) => html`
     <button type="button" class="challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
-      <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}</span><span class="pay num">+${CHALLENGE_PAY[o.tier] || 0}</span>
+      <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}${gameTag(o)}</span><span class="pay num">+${CHALLENGE_PAY[o.tier] || 0}</span>
     </button>`)}</div>`;
+}
+
+function gameTag(o) {
+  const g = gamesNote(o.stat_check);
+  // The games this sim are said once above the list; a card repeats them only when it needs more than that.
+  return g ? html`<small class="ch-games ${g.short ? 'short' : ''}">${g.short ? g.text : g.text.split(' · ')[0]}</small>` : '';
+}
+
+function playSummary(ctx) {
+  const on = ctx.data.sliders.sliders.map((s) => [s.name, Number(ctx.draft.sliders[s.id] || 0)]).filter(([, v]) => v);
+  return on.length ? on.map(([n, v]) => n + ' ' + signed(v)).join(', ') : 'Everything even';
 }
 
 const POS = (n) => (n + 2) * 25;
@@ -156,21 +209,41 @@ function wireSliders(panel, ctx, commit) {
   });
 }
 
+function leadLine(ctx) {
+  const goal = !ctx.draft.dirty && savedGoal(ctx.me);
+  if (!goal) return html`<p class="ch-lead">Choose one, then save your week.</p>`;
+  return html`<p class="ch-lead saved-goal"><span class="sg-k">Saved</span><span><b>${goal.tier}, +${goal.pay}.</b> ${goal.text} You can still switch before the lock.</span></p>`;
+}
+
+function savedMsg(ctx, at) {
+  const goal = savedGoal(ctx.me);
+  const focus = ctx.data.training.focuses.find((f) => f.id === ctx.me.week?.training_focus)?.name;
+  const parts = [goal && goalWords(ctx.me), focus && focus + ' focus'].filter(Boolean);
+  const noGoal = ctx.me.next_sim?.kind !== 'offseason' && (ctx.me.challenge_offers || []).length && !goal;
+  return (parts.length ? 'Saved. ' + parts.join('. ') + '.' : 'Saved.') + (noGoal ? ' No challenge picked.' : '') + ' Locks in ' + at + '.';
+}
+
 export function weekSection(ctx) {
   const locked = weekLocked(ctx.me);
-  const at = lockTime(ctx.me.next_sim?.scheduled_at);
+  const at = whenText(simAt(ctx.me));
+  // The offseason sim has no games, so it has no challenge to play for.
+  const noGames = ctx.me.next_sim?.kind === 'offseason';
   return html`<section class="panel week" aria-labelledby="h-week" id="week">
-    <div class="panel-title"><h2 id="h-week">This week</h2><span class="muted">${locked ? 'Locked for this sim' : 'Locks in at ' + at}</span></div>
+    <div class="panel-title"><h2 id="h-week">This week</h2><span class="muted">${locked ? 'Locked' : 'Locks ' + at}</span></div>
+    ${noGames ? '' : html`<h3 class="sub-h" id="week-challenge">Weekly challenge</h3>
+    ${locked ? '' : leadLine(ctx)}`}
+    ${askLine(ctx)}
+    ${noGames ? '' : challengeCards(ctx, locked)}
     <h3 class="sub-h">Training focus</h3>
     <div class="focus-grid">${focusCards(ctx, locked)}</div>
     ${focusNote(ctx)}
-    <h3 class="sub-h">Weekly challenge</h3>
-    ${challengeCards(ctx, locked)}
-    <h3 class="sub-h">How you play</h3>
-    <div class="slider-list">${sliderRows(ctx, locked)}</div>
+    <details class="fold play-fold" ${ctx.playOpen ? raw('open') : ''}>
+      <summary><span>How you play</span><small>${playSummary(ctx)}</small></summary>
+      <div class="slider-list">${sliderRows(ctx, locked)}</div>
+    </details>
     <div class="save-row">
-      <button type="button" class="btn go" id="save-week" ${locked ? raw('disabled') : ''}>${locked ? 'Sim is running' : 'Save my week'}</button>
-      <p class="save-msg" id="week-msg" role="status">${locked ? 'You can change things again after the sim.' : ctx.weekSaved ? 'Saved. Locks in at ' + at + '.' : ctx.draft.dirty ? 'Not saved yet.' : ''}</p>
+      <button type="button" class="btn go" id="save-week" ${locked ? raw('disabled') : ''}>Save my week</button>
+      ${locked ? html`<p class="muted" id="week-msg" role="status">${closedText(ctx.me, 'paused')}</p>` : html`<p class="save-msg" id="week-msg" role="status">${ctx.weekSaved ? savedMsg(ctx, at) : ctx.draft.dirty ? 'Not saved yet.' : ''}</p>`}
     </div>
   </section>`;
 }
@@ -183,6 +256,8 @@ export function wireWeek(root, ctx, { redraw, save }) {
     redraw(from);
   };
   wireSliders(panel, ctx, touched);
+  const fold = panel.querySelector('.play-fold');
+  fold?.addEventListener('toggle', () => { ctx.playOpen = fold.open; });
   panel.addEventListener('click', async (e) => {
     const btn = e.target.closest('button');
     if (!btn || btn.disabled) return;

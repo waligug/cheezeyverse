@@ -1,10 +1,12 @@
-import { getJson, loadUniverse, param } from './lib/data.js?v=852d1f1cae';
-import { html, mount, runPage, whenNear } from './lib/dom.js?v=fe694eb2db';
-import { initShell } from './lib/shell.js?v=1c847fcb15';
-import { createTable } from './lib/table.js?v=982039669b';
-import { LEVELS, oneDecimal, pct, pixelLevel, playerLink, plural, teamLink } from './lib/format.js?v=33de6c4aba';
-import { mountAvatar } from './lib/avatar-slot.js?v=8857675254';
-import { historyHtml, loadHistory } from './team/history.js?v=3ac4aab936';
+import { getJson, loadUniverse, param } from './lib/data.js?v=4887853df1';
+import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=f1078e2427';
+import { initShell } from './lib/shell.js?v=3201227ae6';
+import { createTable } from './lib/table.js?v=eebb46bc80';
+import { LEVELS, oneDecimal, pct, pixelLevel, playerLink, plural, teamLink } from './lib/format.js?v=017155518b';
+import { kitFor, mountAvatar } from './lib/avatar-slot.js?v=ab74a8b180';
+import { historyHtml, loadHistory } from './team/history.js?v=2ea3c19c5c';
+import { decode } from './stats/calc.js?v=0a6a3202cb';
+import { dayFallback } from './stats/recent.js?v=877fb9db92';
 
 const app = document.getElementById('app');
 initShell('leagues.html');
@@ -89,13 +91,34 @@ function hero(team, league, standing, place, divPlace, roster) {
   </section>`;
 }
 
-function crewStrip(crew) {
+function elsewhere(index, teamId, league, teams) {
+  const mates = index.players.filter((p) => p.friend && p.team !== teamId);
+  const here = mates.filter((p) => p.level === league.key);
+  const list = (here.length ? here : mates).slice(0, 6);
+  return html`<section class="panel crew none" aria-labelledby="h-crew">
+    <div class="panel-title"><h2 id="h-crew">None of your friends play here</h2></div>
+    ${list.length ? html`<p class="crew-where">${here.length ? 'In ' + LEVELS[league.key] + ', your friends play for:' : 'Your friends play in other leagues:'}</p>
+      <ul class="crew-go">${list.map((p) => html`<li><a href="player.html?id=${encodeURIComponent(p.id)}"><b>${p.name}</b><small>${teams[p.team] ? teams[p.team].city + ' ' + teams[p.team].nickname : p.team}${here.length ? '' : ', ' + LEVELS[p.level]}</small></a></li>`)}</ul>` : ''}
+    <a class="btn ghost small" href="players.html">Find my player</a>
+  </section>`;
+}
+
+const CHEV = '<svg class="ico plr-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+// Same friend row as the Players page: who, last night, then the season.
+function crewStrip(crew, team, teams) {
   if (!crew.length) return '';
+  const avg = (p) => html`Season <b class="num">${oneDecimal(p.ppg)}</b> pts <b class="num">${oneDecimal(p.rpg)}</b> reb <b class="num">${oneDecimal(p.apg)}</b> ast`;
   return html`<section class="panel crew" aria-labelledby="h-crew">
-    <div class="panel-title"><h2 id="h-crew">Your crew on this team</h2><span class="muted">${plural(crew.length, 'friend')}</span></div>
-    <ul class="crew-list">${crew.map((p) => html`<li><a class="crew-card" href="player.html?id=${encodeURIComponent(p.id)}">
-      <span class="crew-av" data-crew="${p.id}"></span>
-      <span class="crew-txt"><b>${p.name}</b><small>${[p.pos, p.role && p.role !== 'Not yet' ? p.role : '', p.ppg != null ? oneDecimal(p.ppg) + ' ppg' : ''].filter(Boolean).join(' · ')}</small>${p.line ? html`<small class="crew-last">Last game: ${p.line}</small>` : ''}</span></a></li>`)}</ul>
+    <div class="panel-title"><h2 id="h-crew">Your friends on this team</h2><span class="muted">${plural(crew.length, 'friend')}</span></div>
+    <ul class="crew-list">${crew.map(({ last: { g, text } = {}, ...p }) => html`<li><a class="plr is-friend" href="player.html?id=${encodeURIComponent(p.id)}" style="--team:${team.color}">
+      <span class="plr-av" data-crew="${p.id}"></span>
+      <span class="plr-main"><span class="plr-top"><b class="plr-name">${p.name}</b></span>
+        <span class="plr-sub">${[p.pos, p.role && p.role !== 'Not yet' ? p.role : '', p.mpg != null ? oneDecimal(p.mpg) + ' min a game' : ''].filter(Boolean).join(' · ')}</span>
+        ${g ? html`<span class="plr-game"><i class="plr-res ${g.tm > g.op ? 'w' : 'l'}">${g.tm > g.op ? 'W' : 'L'} ${g.tm}-${g.op}</i><span class="plr-rest">${g.home ? 'vs' : 'at'} ${teams[g.opp]?.abbrev || g.opp} · ${g.min} min</span></span>
+          <span class="plr-line"><b class="num">${g.pts}</b> pts <b class="num">${g.reb}</b> reb <b class="num">${g.ast}</b> ast</span>`
+        : text ? html`<span class="plr-game"><i class="plr-res">Last game</i><span class="plr-rest">${text}</span></span>` : ''}
+        ${p.ppg != null ? html`<span class="plr-avg">${avg(p)}</span>` : ''}</span>${raw(CHEV)}</a></li>`)}</ul>
   </section>`;
 }
 
@@ -110,9 +133,9 @@ function rosterTable(host, roster) {
     caption: 'Roster', rows: roster, sortKey: 'mpg',
     rowClass: (r) => (r.friend ? 'mine' : ''),
     columns: [
-      { key: 'name', label: 'Player', render: (r) => playerLink(r.id, r.name, r.friend), sortValue: (r) => r.name },
+      { key: 'name', label: 'Player', render: (r) => (r.friend ? html`<span class="sr-only">Friend: </span>${playerLink(r.id, r.name)}` : playerLink(r.id, r.name)), sortValue: (r) => r.name },
       { key: 'pos', label: 'Pos', left: true },
-      { key: 'role', label: 'Role', left: true, sortValue: (r) => -(r.depth || 99), render: (r) => html`<span class="role ${r.role === 'Starter' ? 'is-start' : ''}" title="${r.depth ? 'No. ' + r.depth + ' in minutes' : ''}">${r.role}</span>` },
+      { key: 'role', label: 'Role', left: true, extra: true, sortValue: (r) => -(r.depth || 99), render: (r) => html`<span class="role ${r.role === 'Starter' ? 'is-start' : ''}" title="${r.depth ? 'No. ' + r.depth + ' in minutes' : ''}">${r.role}</span>` },
       { key: 'mpg', label: 'MIN', render: n('mpg') },
       { key: 'ppg', label: 'PTS', render: n('ppg'), strong: true }, { key: 'rpg', label: 'REB', render: n('rpg') }, { key: 'apg', label: 'AST', render: n('apg') },
       { key: 'gp', label: 'GP', extra: true }, { key: 'gs', label: 'GS', extra: true },
@@ -183,14 +206,13 @@ function notFound(key) {
 
 runPage(app, async () => {
   const key = param('team');
-  const [{ universe, teams }, index] = await Promise.all([loadUniverse(), getJson('players/index.json').catch(() => ({ players: [] }))]);
+  const [{ universe, teams }, index] = await Promise.all([loadUniverse(), getJson('players/index.json').catch(() => ({ players: [], failed: true }))]);
   const found = findTeam(universe, key, param('league'));
   if (!found) return notFound(key);
   const { team, league } = found;
   const lk = league.key;
   document.title = team.city + ' ' + team.nickname + ' - Cheezeyverse';
-  const [standings, stats, schedule, leaders, home] = await Promise.all(['standings', 'stats', 'schedule', 'leaders'].map((f) => getJson('leagues/' + lk + '/' + f + '.json').catch(() => null))
-    .concat(getJson('home.json').catch(() => null)));
+  const [standings, stats, schedule, leaders] = await Promise.all(['standings', 'stats', 'schedule', 'leaders'].map((f) => getJson('leagues/' + lk + '/' + f + '.json').catch(() => null)));
   const friendIds = new Set(index.players.filter((p) => p.friend).map((p) => p.id));
   const roster = rosterRows(stats, index, team.id, lk, friendIds);
   const list = standings?.teams || [];
@@ -198,9 +220,19 @@ runPage(app, async () => {
   const standing = list[at];
   const divList = list.filter((r) => (r.division ?? teams[r.team]?.division) === team.division);
   const divPlace = team.division && divList.length > 1 ? divList.findIndex((r) => r.team === team.id) + 1 : 0;
-  const lines = Object.fromEntries((home?.friends || []).map((f) => [f.player_id, f.line]));
   const byIndex = Object.fromEntries(index.players.map((p) => [p.id, p]));
-  const crew = roster.filter((r) => r.friend && r.id).map((r) => ({ ...r, line: lines[r.id], avatar: byIndex[r.id]?.avatar }));
+  const mine = roster.filter((r) => r.friend && r.id);
+  const [files, homeFile] = await Promise.all([Promise.all(mine.map((r) => getJson('players/' + r.id + '.json').catch(() => null))),
+    mine.length ? getJson('home.json').catch(() => null) : null]);
+  const home = homeFile?.season === universe.season ? homeFile : null;
+  const lastOf = async (f) => {
+    const g = decode(f?.game_log).at(-1) || (f && home && !f.recent_games?.length ? decode(await dayFallback(f, home, getJson)).at(-1) : null);
+    if (g) return { g };
+    const r = f?.recent_games?.[0];
+    return r ? { text: r.result + (r.opp ? ' vs ' + r.opp : '') + ', ' + r.line } : {};
+  };
+  const lasts = await Promise.all(files.map(lastOf));
+  const crew = mine.map((r, i) => ({ ...r, last: lasts[i], avatar: byIndex[r.id]?.avatar }));
   const teamGames = stats?.team_games || (standing ? standing.w + standing.l : 0);
   const games = (schedule?.games || []).filter((g) => g.home === team.id || g.away === team.id);
   const finals = games.filter((g) => g.status === 'final').length;
@@ -208,9 +240,9 @@ runPage(app, async () => {
   mount(app, html`
     <a class="back-link" href="leagues.html?league=${lk}">${LEVELS[lk]} standings</a>
     ${hero(team, league, standing, at + 1, divPlace, roster)}
-    ${crewStrip(crew)}
+    ${crew.length ? crewStrip(crew, team, teams) : index.failed ? '' : elsewhere(index, team.id, league, teams)}
     <div class="deep-stack">
-      ${section('roster', 'Roster', roster.length ? plural(roster.length, 'player') + ', sorted by minutes' : 'Nobody has played yet', true)}
+      ${section('roster', 'Roster', roster.length ? plural(roster.length, 'player') + ', sorted by minutes' : stats ? 'No games played yet' : 'Roster did not load', true)}
       ${section('sched', 'Schedule and results', games.length ? plural(finals, 'result') + ', ' + (games.length - finals) + ' coming up' : 'Nothing scheduled yet', true)}
       ${section('leaders', 'Team leaders', 'Points, boards, dimes and more', true)}
       ${section('history', 'History', 'Past seasons, draft day and legends who played here')}
@@ -218,7 +250,7 @@ runPage(app, async () => {
 
   for (const slot of app.querySelectorAll('[data-crew]')) {
     const p = crew.find((c) => c.id === slot.dataset.crew);
-    whenNear(slot, () => mountAvatar(slot, p?.avatar, { size: 52, color: team.color, name: p?.name || '', seed: p?.id || '' }));
+    whenNear(slot, () => mountAvatar(slot, p?.avatar, { size: 56, name: p?.name || '', seed: p?.id || '', extra: kitFor({ team: team.id, ...p }, teams) }));
   }
   const body = (id) => app.querySelector('#' + id + '-body');
   const builders = {

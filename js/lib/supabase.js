@@ -23,8 +23,10 @@ function readStored() {
 }
 
 function store(session) {
-  if (session) localStorage.setItem(KEY, JSON.stringify(session));
-  else localStorage.removeItem(KEY);
+  try {
+    if (session) localStorage.setItem(KEY, JSON.stringify(session));
+    else localStorage.removeItem(KEY);
+  } catch { /* storage blocked */ }
   window.dispatchEvent(new CustomEvent('cv-auth', { detail: session }));
 }
 

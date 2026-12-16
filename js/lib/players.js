@@ -1,4 +1,4 @@
-import { rpc } from './supabase.js?v=ecf5a7fe9a';
+import { rpc } from './supabase.js?v=996be4daca';
 
 const KEY = 'cv_player_id';
 let mine = null;

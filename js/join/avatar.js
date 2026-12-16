@@ -1,11 +1,13 @@
-import { Pix, shade, toCanvas, rng, hash, drawNumber } from './pixel.js?v=676662ff72';
+import { Pix, toCanvas, rng, hash } from './pixel.js?v=0d6f0f46e0';
+import { complexion, ramp } from './avatar-palette.js?v=0b2b25e484';
+import { kicks, shorts, vest } from './avatar-uniform.js?v=1e921c4912';
 import {
   SKIN, HAIR_COLOR, GEAR_COLOR, EYE_COLOR, OUTLINE, FACE_SHAPES, EARS, EYES, BROWS, NOSES, MOUTHS, MARKS, FACE_PRESETS,
   drawHead, faceKit, setHeadShape,
-} from './avatar-parts.js?v=568dd07d2b';
-import { HAIR, BEARD } from './avatar-hair.js?v=b02b5a8750';
-import { HEADWEAR, EYEWEAR, COVERS_HAIR, drawEarrings, drawChain } from './avatar-gear.js?v=143b3c5bb7';
-import { POSES, POSE_LIST, POSE_FRAMES, LEGS, drawArm, drawBall } from './avatar-poses.js?v=042abfbe82';
+} from './avatar-parts.js?v=ee26a4f724';
+import { HAIR, BEARD } from './avatar-hair.js?v=c6a87c7df6';
+import { HEADWEAR, EYEWEAR, COVERS_HAIR, drawEarrings, drawChain } from './avatar-gear.js?v=b5292311e7';
+import { POSES, POSE_LIST, POSE_FRAMES, LEGS, drawArm, drawBall } from './avatar-poses.js?v=530401e435';
 
 export const W = 36;
 export const H = 62;
@@ -121,39 +123,38 @@ function stretch(heightIn) {
 }
 
 function trimFor(jersey) {
-  if (HEX.test(jersey)) {
-    const n = parseInt(jersey.slice(1), 16);
-    const lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
-    return lum > 170 ? GEAR_COLOR.navy : GEAR_COLOR.white;
-  }
-  if (jersey === 'white' || jersey === 'silver' || jersey === 'yellow' || jersey === 'mint') return GEAR_COLOR.navy;
-  if (jersey === 'cheddar' || jersey === 'gold' || jersey === 'lime') return GEAR_COLOR.white;
-  if (jersey === 'black' || jersey === 'navy' || jersey === 'forest') return GEAR_COLOR.cheddar;
-  return GEAR_COLOR.white;
+  const color = GEAR_COLOR[jersey] || jersey;
+  const n = parseInt(color.slice(1), 16);
+  const lum = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+  if (lum >= 143) return '#122143';
+  return lum < 63 ? '#ffca47' : '#ffffff';
 }
 
 const onSide = (val, side) => val === 'both' || (side === 'L' ? val === 'left' : val === 'right');
-const SOCK_H = { none: 0, ankle: 1, crew: 3, 'crew-stripe': 3, tall: 5, 'tall-stripe': 5 };
+const SOCK_H = { none: 0, ankle: 2, crew: 4, 'crew-stripe': 4, tall: 6, 'tall-stripe': 6 };
 
 function drawLeg(p, s, o) {
   const { x, legTop, shoeTop, lw, skin, n } = o;
   const side = n ? 'R' : 'L';
-  const skinDark = shade(skin, -0.16);
+  const t = complexion(skin);
   const len = shoeTop - legTop;
-  p.rect(x, legTop, lw, len, skin);
-  p.rect(x + lw - 1, legTop, 1, len, skinDark);
+  p.rect(x, legTop, lw, len, t.base);
+  p.rect(x, legTop + 3, 1, len - 4, t.light);
+  p.rect(x + lw - 1, legTop, 1, len, t.deep);
+  p.rect(x, legTop, lw, 3, t.dark);
   if (onSide(s.leg_sleeve, side)) {
     const c = GEAR_COLOR[s.leg_sleeve_color];
     p.rect(x, legTop, lw, len, c);
-    p.rect(n ? x + lw - 1 : x, legTop, 1, len, shade(c, c === GEAR_COLOR.white ? -0.12 : 0.18));
+    p.rect(x, legTop + 2, 1, len - 2, ramp(c).light);
+    p.rect(x + lw - 1, legTop, 1, len, ramp(c).dark);
   }
   const sh = Math.min(SOCK_H[s.socks] ?? 3, len);
   if (sh) {
     const sc = GEAR_COLOR[s.sock_color];
     p.rect(x, shoeTop - sh, lw, sh, sc);
-    p.rect(n ? x + lw - 1 : x, shoeTop - sh, 1, sh, shade(sc, sc === GEAR_COLOR.white ? -0.1 : 0.15));
+    p.rect(x + lw - 1, shoeTop - sh, 1, sh, ramp(sc).dark);
     if (s.socks.endsWith('stripe')) {
-      const st = sc === o.jersey ? GEAR_COLOR.white : o.jersey;
+      const st = sc === o.jersey ? trimFor(sc) : o.jersey;
       p.rect(x, shoeTop - sh, lw, 1, st);
       if (sh >= 5) p.rect(x, shoeTop - sh + 2, lw, 1, st);
     }
@@ -162,44 +163,20 @@ function drawLeg(p, s, o) {
     const kc = GEAR_COLOR[s.knee_pad_color];
     const ky = legTop + Math.max(2, Math.floor((len - sh) / 2) - 1);
     p.rect(x, ky, lw, 3, kc);
-    p.rect(x, ky, lw, 1, shade(kc, 0.25));
-    p.rect(n ? x + lw - 1 : x, ky, 1, 3, shade(kc, -0.2));
+    p.rect(x, ky, lw, 1, ramp(kc).light);
+    p.rect(x + lw - 1, ky, 1, 3, ramp(kc).dark);
   }
-  drawShoe(p, s, { x, shoeTop, lw, n, splay: o.splay });
-}
-
-function drawShoe(p, s, { x, shoeTop, lw, n, splay }) {
-  const shoe = GEAR_COLOR[s.shoes] || GEAR_COLOR.white;
-  const accent = GEAR_COLOR[s.shoe_accent] || GEAR_COLOR.white;
-  const sole = s.shoe_style === 'runner' ? accent : '#f4f7fa';
-  const out = n ? splay : -splay;
-  const sx = (n ? x : x - 1) + out;
-  const wide = n ? sx : sx - 1;
-  if (s.shoe_style === 'mid' || s.shoe_style === 'high' || s.shoe_style === 'laced') {
-    const tall = s.shoe_style === 'mid' ? 1 : 2;
-    p.rect(x + out, shoeTop - tall, lw, tall, shoe);
-    p.rect(x + out, shoeTop - tall, lw, 1, shade(shoe, s.shoes === 'white' ? -0.12 : 0.2));
-    if (s.shoe_style === 'high') p.rect(x + out, shoeTop - 1, lw, 1, accent);
-    if (s.shoe_style === 'laced') for (let j = 0; j < tall; j++) p.set(x + out + Math.floor(lw / 2), shoeTop - tall + j, '#f4f7fa');
-  }
-  p.rect(sx, shoeTop, lw + 1, 1, shoe);
-  p.rect(wide, shoeTop + 1, lw + 2, 2, shoe);
-  p.rect(wide, shoeTop + 2, lw + 2, 1, sole);
-  p.set(n ? sx + lw : sx, shoeTop + 1, shade(shoe, s.shoes === 'white' ? -0.35 : 0.45));
-  if (s.shoe_style === 'retro') { p.rect(wide + 1, shoeTop + 1, lw, 1, accent); p.set(n ? wide + lw : wide + 1, shoeTop, accent); }
-  if (s.shoe_style === 'runner') p.set(n ? wide + lw + 1 : wide, shoeTop + 1, accent);
-  if (s.shoe_style === 'low' && s.shoe_accent !== 'white') p.set(n ? sx + 1 : sx + lw - 1, shoeTop + 1, accent);
+  kicks(p, s, x, shoeTop, lw, n, o.splay);
 }
 
 export function avatarPix(raw, { pose = 'stand', blink = false, frame = 0 } = {}) {
   const s = normalizeAvatar(raw);
   const b = BUILDS[s.build] || BUILDS.athletic;
   const skin = SKIN[s.skin] || SKIN.s4;
-  const skinDark = shade(skin, -0.16);
+  const skinDark = complexion(skin).deep;
   const hairCol = HAIR_COLOR[s.hair_color] || HAIR_COLOR.black;
   const beardCol = HAIR_COLOR[s.facial_hair_color] || hairCol;
   const jersey = GEAR_COLOR[s.jersey_color] || (HEX.test(s.jersey_color) ? s.jersey_color : GEAR_COLOR.sky);
-  const jerseyDark = shade(jersey, -0.2);
   const trim = trimFor(s.jersey_color);
   const { torso: tx, leg: lx } = stretch(s.height_in);
   const poseFn = POSES[pose] || POSES.stand;
@@ -235,22 +212,14 @@ export function avatarPix(raw, { pose = 'stand', blink = false, frame = 0 } = {}
 
   const sw = b.jw + 2;
   const sx0 = 18 - sw / 2;
-  p.rect(sx0, shortsTop, sw, shortsH, jersey);
-  p.rect(sx0, shortsTop, sw, 1, jerseyDark);
-  p.rect(sx0, shortsTop + 1, 1, shortsH - 1, trim);
-  p.rect(sx0 + sw - 1, shortsTop + 1, 1, shortsH - 1, trim);
-  p.rect(18 + Math.floor(sw / 2) - 3, shortsTop + 1, 2, shortsH - 1, jerseyDark);
-  if (!sit) {
-    const cut = legs.gap >= 3 ? 3 : 2;
-    for (let y = shortsTop + shortsH - cut; y < shortsTop + shortsH; y++) for (let x = 18 - legs.gap; x < 18 + legs.gap; x++) p.clear(x, y);
-  }
+  shorts(p, sx0, shortsTop, sw, shortsH, sit ? 0 : legs.gap, jersey, trim);
 
   const tee = GEAR_COLOR[s.undershirt_color] || GEAR_COLOR.white;
   const look = {
     aw: b.aw, skin,
     tape: (side) => onSide(s.tape, side),
     colorAt(t, L, side) {
-      if (t >= L - 2) return skinDark;
+      if (t >= L - 2) return skin;
       if (onSide(s.wristband, side) && t >= L - 4) return GEAR_COLOR[s.wristband_color];
       if (s.undershirt === 'long') return tee;
       if (s.undershirt === 'tee' && t < 4) return tee;
@@ -261,42 +230,29 @@ export function avatarPix(raw, { pose = 'stand', blink = false, frame = 0 } = {}
   const shoulder = s.undershirt === 'none' ? skin : tee;
   p.rect(x0 - 1, torsoTop, 1, 3, shoulder);
   p.rect(x1 + 1, torsoTop, 1, 3, shoulder);
-  if (spec.ball?.under) drawBall(p, spec.ball.x, spec.ball.y);
   spec.arms.forEach((arm) => drawArm(p, arm, 'back', look));
 
-  p.rect(x0, torsoTop, b.jw, torsoH, jersey);
-  p.rect(x1 - 1, torsoTop + 2, 2, torsoH - 2, jerseyDark);
-  p.rect(x0, torsoTop + 2, 1, torsoH - 2, shade(jersey, 0.2));
-  p.rect(x0 + 4, torsoTop, b.jw - 8, 2, shoulder);
-  p.rect(x0 + 5, torsoTop + 2, b.jw - 10, 1, shoulder);
-  if (s.undershirt !== 'none') { p.rect(x0 + 6, torsoTop, b.jw - 12, 1, skin); }
-  p.rect(x0 + 3, torsoTop, 1, 2, trim); p.rect(x1 - 3, torsoTop, 1, 2, trim);
-  p.rect(x0 + 4, torsoTop + 2, 1, 1, trim); p.rect(x1 - 4, torsoTop + 2, 1, 1, trim);
-  p.rect(x0 + 5, torsoTop + 3, b.jw - 10, 1, trim);
-  [x0, x1].forEach((x) => { p.clear(x, torsoTop); p.clear(x, torsoTop + 1); });
-  p.rect(x0 + 1, torsoTop, 2, 1, jersey); p.rect(x1 - 2, torsoTop, 2, 1, jersey);
-  p.rect(x0, torsoTop + 2, 1, 1, trim); p.rect(x1, torsoTop + 2, 1, 1, trim);
-  p.rect(x0, torsoH + torsoTop - 1, b.jw, 1, jerseyDark);
-  drawNumber(p, Math.max(0, Math.min(99, s.number | 0)), 18, torsoTop + 5 + Math.floor(tx / 2), trim);
+  vest(p, x0, torsoTop, b.jw, torsoH, jersey, trim, shoulder, s.number);
   drawChain(p, 18, torsoTop, s.chain);
 
+  if (spec.ball?.under) drawBall(p, spec.ball.x, spec.ball.y);
   spec.arms.forEach((arm) => drawArm(p, arm, 'front', look));
 
   setHeadShape(s.face_shape);
-  p.rect(15, hy + 13, 6, 2, skinDark);
+  p.rect(15, hy + 13, 6, 1, skinDark);
+  p.rect(15, hy + 14, 6, 1, complexion(skin).dark);
   (EARS[s.ears] || EARS.normal)(p, hx, hy, skin);
   drawHead(p, hx, hy, skin, s.face_shape);
   const kit = faceKit(skin, hairCol, s.hair === 'bald' || s.hair === 'shaved' ? beardCol : hairCol, EYE_COLOR[s.eye_color]);
   (MARKS[s.marks] || MARKS.none)(p, hx, hy, kit);
-  if (blink) { p.rect(hx + 2, hy + 6, 4, 1, skin); p.rect(hx + 8, hy + 6, 4, 1, skin); p.rect(hx + 3, hy + 7, 2, 1, kit.eye); p.rect(hx + 9, hy + 7, 2, 1, kit.eye); }
+  if (blink) { p.rect(hx + 3, hy + 7, 2, 1, kit.eye); p.rect(hx + 9, hy + 7, 2, 1, kit.eye); }
   else (EYES[s.eyes] || EYES.classic)(p, hx, hy, kit);
   (BROWS[s.brows] || BROWS.straight)(p, hx, hy, kit);
   (NOSES[s.nose] || NOSES.button)(p, hx, hy, kit);
   (BEARD[s.facial_hair] || BEARD.none)(p, hx, hy, beardCol, skin);
   (MOUTHS[s.mouth] || MOUTHS.smile)(p, hx, hy, kit);
   if (s.facial_hair === 'mustache' || s.facial_hair === 'biker' || s.facial_hair === 'muttonchops' || s.facial_hair === 'strapstache' || s.facial_hair === 'anchor') p.rect(hx + 4, hy + 9, 6, 1, beardCol);
-  if (COVERS_HAIR.has(s.headwear)) HAIR[s.hair]?.front?.(p, hx, hy, hairCol, skin);
-  else hairDef?.front?.(p, hx, hy, hairCol, skin);
+  hairDef?.front?.(p, hx, hy, hairCol, skin);
   drawEarrings(p, hx, hy, s.earrings);
   (HEADWEAR[s.headwear] || HEADWEAR.none)(p, hx, hy, GEAR_COLOR[s.headwear_color] || GEAR_COLOR.white);
   (EYEWEAR[s.eyewear] || EYEWEAR.none)(p, hx, hy);

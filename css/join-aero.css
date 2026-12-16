@@ -30,16 +30,14 @@
 .aero .steps li.done span { background: radial-gradient(circle at 50% 30%, #d4ffb0, #5fcf2e 45%, #2f9a10); color: #fff; text-shadow: 0 1px 2px #1c5a06; }
 .aero .home-link { color: #fff; text-shadow: 0 1px 2px rgba(0,40,80,.5); }
 
-.aero .btn { font-family: var(--a-font); font-weight: 600; border-radius: 4px; color: #1b2a36; text-shadow: none; border: 1px solid #707070;
-  background: linear-gradient(180deg, #f6f6f6, #ebebeb 49%, #dcdcdc 50%, #cfcfcf); box-shadow: inset 0 0 0 1px rgba(255,255,255,.85); transform: none; }
-.aero .btn::before, .aero .btn::after { display: none; }
-.aero .btn:hover:not(:disabled) { color: #1b2a36; border-color: #3c7fb1; background: linear-gradient(180deg, #eaf6fd, #d9f0fc 49%, #bee6fd 50%, #a7d9f5); transform: none; filter: none; }
-.aero .btn:active:not(:disabled) { background: linear-gradient(180deg, #c4e5f6, #98d1ef 49%, #6cbbe4 50%, #93cdea); box-shadow: inset 0 2px 4px rgba(0,40,80,.35); }
-.aero .btn.cheddar, .aero .btn.go { position: relative; overflow: hidden; border-radius: 999px; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.45);
-  border-color: var(--a-go2); background: linear-gradient(180deg, var(--a-go1), var(--a-go2)); box-shadow: 0 4px 14px rgba(46,154,28,.35); }
-.aero .btn.cheddar::before { display: block; content: ""; position: absolute; z-index: 0; left: 6%; right: 6%; top: 2px; height: 48%; inset: 2px 6% auto; border-radius: 999px;
+.aero .btn { font-family: var(--a-font); text-shadow: none; transform: none; }
+.aero .btn:not(.go):not(.cheddar)::before, .aero .btn:not(.go):not(.cheddar)::after { display: none; }
+.aero .btn.cheddar, .aero .btn.go { position: relative; overflow: hidden; border-radius: 999px; color: #123a06; font-weight: 800; text-shadow: 0 1px 0 rgba(255,255,255,.45);
+  border-color: #2a7f15; background: var(--btn-go); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 4px 14px rgba(46,154,28,.35); }
+.aero .btn.cheddar::before { display: block; content: ""; position: absolute; z-index: -1; pointer-events: none; left: 6%; right: 6%; top: 2px; height: 48%; inset: 2px 6% auto; border-radius: 999px;
   background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.15)); }
-.aero .btn.cheddar:hover:not(:disabled) { color: #fff; border-color: var(--a-go2); background: linear-gradient(180deg, var(--a-go1), var(--a-go2)); filter: brightness(1.08); box-shadow: 0 0 16px 3px rgba(166,227,107,.8); }
+.aero .btn.cheddar:hover:not(:disabled) { color: #123a06; border-color: #2a7f15; background: var(--btn-go); filter: brightness(1.08); box-shadow: 0 0 16px 3px rgba(166,227,107,.8); }
+.aero .btn.cheddar:active:not(:disabled) { background: linear-gradient(180deg, #a6dc80, #84cc55 49%, #6cbd3c 50%, #78c64a); box-shadow: inset 0 2px 5px rgba(0,50,0,.4); }
 .aero .btn:focus-visible, .aero .answer:focus-visible { outline: 2px solid #ffb400; outline-offset: 2px; }
 
 .aero .interview { display: block; max-width: 640px; margin: 0 auto; }
@@ -88,7 +86,7 @@
 .aero .answer[aria-pressed="true"] .orb { background: linear-gradient(180deg, #d4ffb0, #7fdc4e 50%, #49b81c 51%, #8be05a); }
 .aero .qa-foot { margin-top: 12px; display: flex; justify-content: flex-end; }
 .aero .qa-foot .btn { width: 100%; }
-.aero .report { margin-top: 18px; scroll-margin-top: 70px; }
+.aero .report { margin-top: 18px; scroll-margin-top: 4px; }
 .aero .report:empty { display: none; }
 .aero .orb { border: 0; background: var(--a-blue); box-shadow: inset 0 -6px 12px rgba(0,30,80,.45), 0 4px 12px rgba(0,60,140,.4); }
 .aero .orb::after { inset: 4% 20% auto; height: 30%; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.1)); z-index: 2; }
@@ -153,3 +151,55 @@
   .aero .go-row .btn { width: auto; min-width: 280px; }
 }
 .aero .interview:has(.report:not(:empty)) .hud .back { visibility: hidden; }
+.aero .join-lede { margin: -6px 0 14px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.9); border: 1px solid #b9d4ea; color: var(--a-ink); font-weight: 600; font-size: .95rem; line-height: 1.4; }
+.aero .typer-rest { visibility: hidden; }
+.aero .instant { position: absolute; top: -17px; right: 12px; min-height: 32px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid #9cc8ea; background: linear-gradient(180deg, #fff, #e6f3fd); color: #0a5fb0; font: 700 .82rem var(--a-font); box-shadow: 0 2px 6px rgba(0,40,90,.15); }
+.aero .instant::after { content: ""; position: absolute; inset: -6px -2px; }
+.aero .instant[aria-pressed="true"] { border-color: #46a81e; background: linear-gradient(180deg, #f6ffef, #dcf7c8); color: #1f5c08; }
+.aero .instant[aria-pressed="true"]::before { content: "\2713  "; }
+.aero .instant:focus-visible { outline: 2px solid #ffb400; outline-offset: 2px; }
+.aero .bubble { font-size: 1rem; font-weight: 600; color: var(--a-muted); }
+.aero .bubble p { min-height: 4.35em; }
+.aero .prompt { margin: 10px 0 0; font-size: 1.2rem; font-weight: 800; line-height: 1.3; color: #0b2e52; }
+.aero .answer { animation: none; }
+.aero .qa-foot .next.wait { visibility: hidden; }
+.aero .hud .back { min-height: 44px; }
+.aero .round { width: 44px; height: 44px; }
+.aero .pose-btn::after { content: ""; position: absolute; inset: -5px; }
+@media (min-width: 560px) { .aero .bubble { font-size: 1.08rem; } .aero .prompt { font-size: 1.35rem; } }
+.aero .game .scene { max-height: 420px; object-fit: cover; object-position: 50% 78%; transition: max-height .45s ease; }
+.aero .game.compact .scene { max-height: min(270px, calc((100vw - 24px) * .43)); }
+/* Short phones trade office height for the fourth answer. */
+.aero .game.compact .scene { max-height: min(270px, calc((100vw - 24px) * .43), max(100px, calc(100svh - 586px))); }
+/* Colby says hello in the full office. The question arrives with the compact framing. */
+.aero .game.intro .qa { display: none; }
+.aero .game.compact .qa { animation: rise .35s ease both; }
+.aero .prompt:focus { outline: none; }
+.aero .qa-foot .next { position: relative; }
+.aero .qa-foot .next.counting::after { display: block; content: ""; position: absolute; z-index: -1; inset: 0; opacity: 1; border-radius: 0; background: rgba(40,120,12,.32); transform-origin: left; animation: beat var(--beat, 1s) linear both; pointer-events: none; }
+@keyframes beat { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.aero .clipboard, .aero .clipboard.flipped { transform: none; transition: none; }
+.aero .clipboard:not(.flipped) .arch .orb.big { opacity: 0; }
+.aero .clipboard.flipped .arch .orb.big { animation: badge-flip .9s cubic-bezier(.2,.9,.3,1.15) both; }
+@keyframes badge-flip { from { opacity: 0; transform: perspective(300px) rotateY(-540deg) scale(.5); } 30% { opacity: 1; } to { transform: perspective(300px) rotateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .aero .game .scene { transition: none; }
+  .aero .clipboard.flipped .arch .orb.big { animation: none; }
+  .aero .qa-foot .next.counting::after { animation: none; transform: none; opacity: .5; }
+}
+.aero .actions { margin-top: 14px; }
+@media (max-width: 559px) {
+  .aero .arch { padding: 14px 12px 12px; }
+  .aero .arch .orb.big { width: 64px; height: 64px; margin-bottom: 4px; }
+  .aero .seal { width: 54px; height: 54px; font-size: .56rem; }
+  .aero .who { margin-bottom: 10px; }
+}
+/* Steps read as a quiet trail. Only the current step gets a pill. */
+.aero .steps li { background: none; box-shadow: none; padding: 3px 10px 3px 3px; border-radius: 999px; }
+.aero .steps li span { width: 22px; height: 22px; font-size: .74rem; box-shadow: none; text-shadow: none; background: rgba(255,255,255,.55); color: #33506b; }
+.aero .steps li:not([aria-current]) { color: #fff; text-shadow: 0 1px 2px rgba(0,40,80,.45); }
+.aero .steps li[aria-current="step"] { background: rgba(255,255,255,.92); box-shadow: inset 0 0 0 1px var(--a-sel-edge); }
+.aero .steps li[aria-current="step"] span { text-shadow: none; }
+.aero .steps li.done span { text-shadow: none; }
+@media (max-width: 899px) { .aero .join-lede { margin: -4px 2px 12px; padding: 0; border: 0; background: none; color: var(--head, #0b2e52); text-shadow: 0 0 10px rgba(255,255,255,.9), 0 1px 0 rgba(255,255,255,.7); } }

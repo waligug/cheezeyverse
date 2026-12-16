@@ -1,6 +1,6 @@
-import { rememberPlayer } from '../lib/players.js?v=29006ffbd2';
-import { getConfig, rpc, signIn } from '../lib/supabase.js?v=ecf5a7fe9a';
-import { initAuth } from '../lib/auth.js?v=2bb8ba327c';
+import { rememberPlayer } from '../lib/players.js?v=02201e2d97';
+import { getConfig, rpc, signIn } from '../lib/supabase.js?v=996be4daca';
+import { initAuth } from '../lib/auth.js?v=829a35a507';
 
 function askToSignIn() {
   return new Promise((resolve) => {
@@ -21,6 +21,28 @@ function askToSignIn() {
     box.querySelector('[data-go]').addEventListener('click', () => { resolve(true); signIn(); });
     box.querySelector('[data-no]').addEventListener('click', () => { box.remove(); resolve(false); });
   });
+}
+
+const RESUME = 'cv_join_resume';
+
+export async function saveMode() {
+  const cfg = await getConfig();
+  if (!cfg) return 'demo';
+  const { session } = await initAuth();
+  return session ? 'ready' : 'signin';
+}
+
+export function startSignIn() {
+  try { sessionStorage.setItem(RESUME, '1'); } catch { /* storage blocked */ }
+  return signIn();
+}
+
+export function takeResume() {
+  try {
+    const on = sessionStorage.getItem(RESUME) === '1';
+    sessionStorage.removeItem(RESUME);
+    return on;
+  } catch { return false; }
 }
 
 export async function submitPlayer(draft) {
