@@ -133,7 +133,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_c1e491a8",
     "name": "Maurice Murphy",
     "friend": false,
     "pos": "PG",
@@ -496,7 +496,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_f7a00bb0",
     "name": "Felipe Guzman",
     "friend": false,
     "pos": "PG",

@@ -1,86 +1,93 @@
 {
  "season": 2026,
- "day": 84,
- "ran_at": "2026-12-15T00:00:59Z",
+ "day": 96,
+ "ran_at": "2026-12-16T00:01:31Z",
  "headlines": [
   {
-   "text": "Jackson Generals beat Little Rock Boulders 67-58 in the biggest win of the last day.",
+   "text": "Albany Tulips beat Dallas Derricks 76-54 in the biggest win of the last day.",
    "league": "prep"
   },
   {
-   "text": "Quahog Clams lead the prep league at 11-2.",
+   "text": "Quahog Clams lead the prep league at 13-2.",
    "league": "prep"
   },
   {
-   "text": "Fleming Spies have lost 8 in a row.",
+   "text": "Quahog Clams have won 6 straight.",
    "league": "prep"
   },
   {
-   "text": "Brandon Rhodes leads the prep league in scoring at 14.8 a game.",
+   "text": "Montreal Royals have lost 6 in a row.",
    "league": "prep"
   },
   {
-   "text": "Cando Cannons beat Yazoo City Catfish 88-67 in the biggest win of the last day.",
+   "text": "Brandon Rhodes leads the prep league in scoring at 14.1 a game.",
+   "league": "prep"
+  },
+  {
+   "text": "Hell Hounds beat Cando Cannons 91-68 in the biggest win of the last day.",
    "league": "college"
   },
   {
-   "text": "Okeechobee Gators lead the college league at 11-2.",
+   "text": "Wahoo Wahoos lead the college league at 13-2.",
    "league": "college"
   },
   {
-   "text": "Wahoo Wahoos have won 8 straight.",
-   "league": "college"
-  },
-  {
-   "text": "Sheboygan Brats have lost 7 in a row.",
+   "text": "Wahoo Wahoos have won 10 straight.",
    "league": "college"
   }
  ],
  "top_performers": [
   {
-   "player_id": "p_ed54b189",
-   "name": "Derrick Banks",
-   "team": "JAC",
+   "player_id": "p_bfe46492",
+   "name": "Dalton Parker",
+   "team": "MTL",
    "league": "prep",
-   "line": "26 pts, 2 reb, 0 ast"
+   "line": "26 pts, 3 reb, 3 ast"
   },
   {
-   "player_id": "p_4b6fd1d8",
-   "name": "Cory Paquette",
-   "team": "PIE",
-   "league": "prep",
-   "line": "24 pts, 6 reb, 2 ast"
-  },
-  {
-   "player_id": "p_db4b0aff",
-   "name": "Dante Banks",
+   "player_id": "p_9119e4b7",
+   "name": "Jackson Patterson",
    "team": "LIN",
    "league": "prep",
-   "line": "22 pts, 6 reb, 1 ast"
+   "line": "24 pts, 2 reb, 7 ast"
   },
   {
-   "player_id": "p_a25ba820",
-   "name": "Javon Pierce",
-   "team": "MJW",
-   "league": "college",
-   "line": "21 pts, 3 reb, 4 ast"
+   "player_id": "p_9c85fa12",
+   "name": "Antoine Knight",
+   "team": "REN",
+   "league": "prep",
+   "line": "24 pts, 2 reb, 2 ast"
   },
   {
-   "player_id": "p_15e97f42",
-   "name": "Santi Alvarez",
-   "team": "HEL",
+   "player_id": "p_cc37b9b4",
+   "name": "Logan Reed",
+   "team": "SHB",
    "league": "college",
-   "line": "21 pts, 11 reb, 0 ast"
+   "line": "32 pts, 4 reb, 6 ast"
   },
   {
-   "player_id": "p_e1dc0410",
-   "name": "Nathan Adams",
-   "team": "POC",
+   "player_id": "p_38d7645c",
+   "name": "Jamal Graham",
+   "team": "OPK",
    "league": "college",
-   "line": "21 pts, 5 reb, 6 ast"
+   "line": "27 pts, 1 reb, 9 ast"
+  },
+  {
+   "player_id": "p_f564c476",
+   "name": "Isaac Davis",
+   "team": "MUN",
+   "league": "college",
+   "line": "24 pts, 2 reb, 10 ast"
   }
  ],
  "friends": [
+  {
+   "player_id": "p_f78022e9",
+   "name": "Fulcrum Furguson",
+   "team": "WET",
+   "league": "prep",
+   "line": "3 pts, 0 reb, 0 ast"
+  },
   {
    "player_id": "p_15e0ec14",
    "name": "Dodger Manson",
@@ -93,7 +100,7 @@
    "name": "Nikola Funko",
    "team": "DAL",
    "league": "prep",
-   "line": "4 pts, 3 reb, 0 ast"
+   "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "player_id": "p_62a87fe6",
@@ -107,7 +114,7 @@
    "name": "Tom Goldman",
    "team": "FLE",
    "league": "prep",
-   "line": "10 pts, 1 reb, 2 ast"
+   "line": "13 pts, 2 reb, 2 ast"
   }
  ]
 }

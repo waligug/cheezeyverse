@@ -134,7 +134,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d8bc48bf",
     "name": "Jonathan Mukendi",
     "friend": false,
     "pos": "SG",
@@ -424,7 +424,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_5dce1835",
     "name": "Spencer Collins",
     "friend": false,
     "pos": "SG",
@@ -448,7 +448,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_8f304d7a",
     "name": "Zach Ouellet",
     "friend": false,
     "pos": "PG",

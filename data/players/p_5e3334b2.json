@@ -1,0 +1,250 @@
+{
+ "id": "p_5e3334b2",
+ "name": "Corey Henderson",
+ "friend": false,
+ "level": "prep",
+ "team": "ALB",
+ "pos": "PF",
+ "number": 34,
+ "height": 79,
+ "weight": 187,
+ "age": 14,
+ "exp": 0,
+ "college": "",
+ "hometown": "Philadelphia, PA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 41,
+  "JumpShot": 33,
+  "FtShot": 38,
+  "3pShot": 30,
+  "Handling": 24,
+  "Passing": 36,
+  "Quickness": 29,
+  "PostDefense": 52,
+  "PerimeterDefense": 34,
+  "Stealing": 36,
+  "Blocking": 53,
+  "OReb": 52,
+  "DReb": 53,
+  "Jumping": 43,
+  "Strength": 52,
+  "Stamina": 44
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 12,
+  "Fouling": 37
+ },
+ "potentials": {
+  "PotInside": 59,
+  "PotJumpShot": 50,
+  "PotFtShot": 60,
+  "Pot3pShot": 50,
+  "PotHandling": 39,
+  "PotPassing": 57,
+  "PotOReb": 76,
+  "PotDReb": 78,
+  "PotPostDefense": 74,
+  "PotPerimeterDefense": 57,
+  "PotStealing": 53,
+  "PotBlocking": 68
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "ALB",
+  "gp": 15,
+  "gs": 0,
+  "mpg": 13.2,
+  "pts": 4.4,
+  "reb": 4.7,
+  "oreb": 1.1,
+  "dreb": 3.6,
+  "ast": 0.2,
+  "stl": 0.2,
+  "blk": 0.3,
+  "tov": 1.1,
+  "pf": 1.3,
+  "fgm": 2.0,
+  "fga": 3.4,
+  "fg_pct": 0.588,
+  "tpm": 0.2,
+  "tpa": 0.3,
+  "tp_pct": 0.75,
+  "ftm": 0.2,
+  "fta": 0.5,
+  "ft_pct": 0.429,
+  "ts": 0.61
+ },
+ "career": {
+  "gp": 15,
+  "gs": 0,
+  "pts_total": 66,
+  "reb_total": 70,
+  "ast_total": 3,
+  "stl_total": 3,
+  "blk_total": 4,
+  "pts": 4.4,
+  "reb": 4.7,
+  "ast": 0.2,
+  "fg_pct": 0.588,
+  "tp_pct": 0.75,
+  "ft_pct": 0.429,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 15,
+   "gs": 0,
+   "mpg": 13.2,
+   "pts": 4.4,
+   "reb": 4.7,
+   "oreb": 1.1,
+   "dreb": 3.6,
+   "ast": 0.2,
+   "stl": 0.2,
+   "blk": 0.3,
+   "tov": 1.1,
+   "pf": 1.3,
+   "fgm": 2.0,
+   "fga": 3.4,
+   "fg_pct": 0.588,
+   "tpm": 0.2,
+   "tpa": 0.3,
+   "tp_pct": 0.75,
+   "ftm": 0.2,
+   "fta": 0.5,
+   "ft_pct": 0.429,
+   "ts": 0.61
+  }
+ ],
+ "awards": [],
+ "reasons": ["record"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100002"
+ },
+ "dob": "7/26/2012",
+ "rating_history": [
+  {
+   "season": 2026,
+   "day": 95,
+   "level": "prep",
+   "height": 79,
+   "weight": 187,
+   "ratings": {
+    "InsideScoring": 41,
+    "JumpShot": 33,
+    "FtShot": 38,
+    "3pShot": 30,
+    "Handling": 24,
+    "Passing": 36,
+    "Quickness": 29,
+    "PostDefense": 52,
+    "PerimeterDefense": 34,
+    "Stealing": 36,
+    "Blocking": 53,
+    "OReb": 52,
+    "DReb": 53,
+    "Jumping": 43,
+    "Strength": 52,
+    "Stamina": 44
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "ALB",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_5", 15, "2026-10-29", "r", "LIT", 1, 57, 65, 17, 9, 3, 1, 1, 0, 1, 0, 1, 4, 5, 0, 0, 1, 2, 160, 57, 13, 9],
+   ["g_prep_20_6", 20, "2026-11-03", "r", "LOU", 1, 43, 55, 18, 2, 13, 4, 1, 0, 0, 1, 0, 1, 5, 0, 0, 0, 0, 159, 56, 10, 13],
+   ["g_prep_26_7", 26, "2026-11-09", "r", "QUA", 1, 58, 67, 12, 4, 3, 0, 0, 0, 0, 3, 3, 2, 5, 0, 0, 0, 0, 161, 57, 15, 7],
+   ["g_prep_32_7", 32, "2026-11-15", "r", "MTL", 1, 60, 40, 11, 3, 4, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 2, 161, 58, 11, 6],
+   ["g_prep_37_6", 37, "2026-11-20", "r", "PIE", 1, 48, 44, 12, 0, 6, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 161, 47, 10, 14],
+   ["g_prep_43_5", 43, "2026-11-26", "r", "FLE", 1, 63, 45, 13, 4, 7, 1, 0, 0, 1, 2, 1, 2, 5, 0, 0, 0, 0, 160, 53, 8, 12],
+   ["g_prep_49_4", 49, "2026-12-02", "r", "JER", 1, 62, 47, 10, 2, 3, 0, 0, 0, 1, 2, 1, 1, 2, 0, 0, 0, 0, 161, 43, 14, 17],
+   ["g_prep_55_3", 55, "2026-12-08", "r", "JAC", 1, 55, 62, 9, 2, 2, 1, 0, 0, 0, 0, 4, 1, 1, 0, 0, 0, 0, 161, 59, 6, 12],
+   ["g_prep_60_2", 60, "2026-12-13", "r", "MEM", 1, 59, 45, 12, 2, 8, 2, 0, 0, 1, 3, 1, 1, 3, 0, 0, 0, 0, 160, 58, 7, 7],
+   ["g_prep_66_1", 66, "2026-12-19", "r", "REN", 1, 69, 71, 12, 4, 3, 2, 0, 0, 0, 1, 0, 2, 2, 0, 0, 0, 0, 161, 48, 19, 10],
+   ["g_prep_72_0", 72, "2026-12-25", "r", "SAS", 1, 58, 60, 15, 5, 3, 0, 0, 1, 0, 2, 2, 2, 3, 1, 1, 0, 0, 161, 59, 5, 6],
+   ["g_prep_78_1", 78, "2026-12-31", "r", "LIN", 0, 52, 59, 14, 6, 3, 0, 0, 1, 1, 1, 0, 3, 4, 0, 1, 0, 1, 161, 50, 11, 8],
+   ["g_prep_83_2", 83, "2027-01-05", "r", "WET", 0, 57, 49, 16, 5, 7, 1, 0, 1, 0, 0, 1, 2, 5, 1, 1, 0, 0, 160, 53, 8, 7],
+   ["g_prep_89_3", 89, "2027-01-11", "r", "ARI", 0, 56, 57, 13, 8, 2, 1, 1, 0, 0, 0, 3, 4, 5, 0, 0, 0, 0, 160, 57, 7, 10],
+   ["g_prep_95_4", 95, "2027-01-17", "r", "DAL", 0, 76, 54, 14, 10, 3, 1, 0, 0, 0, 1, 1, 4, 4, 1, 1, 1, 2, 160, 54, 12, 9]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_95_4",
+   "opp": "DAL"
+  },
+  "reb": {
+   "v": 13,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "LOU"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_72_0",
+   "opp": "SAS"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_72_0",
+   "opp": "SAS"
+  }
+ },
+ "depth": {
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "bench",
+  "tier_name": "Bench",
+  "spot": "No. 7 in minutes",
+  "gs": 0,
+  "gp": 15,
+  "team_games": 15,
+  "mpg": 13.2,
+  "minutes_rank": 7
+ },
+ "recent_games": []
+}

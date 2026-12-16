@@ -1,408 +1,8619 @@
 {
- "all_time": [
+ "version": 2,
+ "season": 2026,
+ "leagues": [
   {
-   "key": "pts",
-   "label": "Career points",
-   "rows": [
+   "key": "prep",
+   "name": "Prep League",
+   "season": 2026,
+   "rules": {
+    "season_games": 11,
+    "length": 30,
+    "played": 15,
+    "final": false
+   },
+   "career": [
     {
-     "name": "Chuma Okonkwo",
-     "player_id": "p_b8ceb68e",
-     "value": 690,
-     "span": "2022-2026"
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 1,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 212,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 2,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 206,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 3,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 204,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4e19f5ef",
+       "rank": 4,
+       "name": "Darius Webb",
+       "friend": false,
+       "value": 195,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0edd20d0",
+       "rank": 5,
+       "name": "Trey Wilson",
+       "friend": false,
+       "value": 193,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e49b360f",
+       "rank": 6,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 192,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e65d538c",
+       "rank": 7,
+       "name": "Gavin Anderson",
+       "friend": false,
+       "value": 191,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 8,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 188,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 8,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 188,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 10,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 186,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 47,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 120,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 105,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 54,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 120,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 32,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 135,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 14,
+       "gp": 2,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_15e0ec14",
+       "rank": 150,
+       "name": "Dodger Manson",
+       "friend": true,
+       "value": 4,
+       "gp": 5,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Parker Cooper",
-     "player_id": "p_bcb59a4d",
-     "value": 687,
-     "span": "2022-2026"
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_f33fe820",
+       "rank": 1,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 129,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 2,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 125,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_00d210ca",
+       "rank": 3,
+       "name": "Christian Kennedy",
+       "friend": false,
+       "value": 118,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f4900b7d",
+       "rank": 4,
+       "name": "Jalen Butler",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 4,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 4,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c0377933",
+       "rank": 7,
+       "name": "Eric Caldwell",
+       "friend": false,
+       "value": 112,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 8,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 110,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 8,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 110,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c275a920",
+       "rank": 8,
+       "name": "Luol Wright",
+       "friend": false,
+       "value": 110,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 67,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 42,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 79,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 34,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 101,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 21,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_15e0ec14",
+       "rank": 139,
+       "name": "Dodger Manson",
+       "friend": true,
+       "value": 4,
+       "gp": 5,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 148,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "gp": 2,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Zachary Martin",
-     "player_id": "p_b7c72442",
-     "value": 637,
-     "span": "2022-2026"
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_34f38cb0",
+       "rank": 1,
+       "name": "Deandre Allen",
+       "friend": false,
+       "value": 130,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0b86c659",
+       "rank": 2,
+       "name": "Lamar Sullivan",
+       "friend": false,
+       "value": 106,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 3,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 100,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ea77ba60",
+       "rank": 4,
+       "name": "Riley Caldwell",
+       "friend": false,
+       "value": 98,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_36b2915e",
+       "rank": 5,
+       "name": "Carter Allen",
+       "friend": false,
+       "value": 94,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 6,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 86,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 7,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 80,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c3ee06e3",
+       "rank": 8,
+       "name": "Dennis Muller",
+       "friend": false,
+       "value": 78,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c1e491a8",
+       "rank": 8,
+       "name": "Maurice Murphy",
+       "friend": false,
+       "value": 78,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 10,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 76,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 57,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 116,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 4,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 126,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 3,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 135,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "gp": 2,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Arvydas Jankauskas",
-     "player_id": "p_9d49ce1f",
-     "value": 553,
-     "span": "2013-2026"
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_0baedef0",
+       "rank": 1,
+       "name": "Dalton Marshall",
+       "friend": false,
+       "value": 20,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 1,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 20,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_6601d60f",
+       "rank": 1,
+       "name": "Isaac Dawson",
+       "friend": false,
+       "value": 20,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_7a3b5a93",
+       "rank": 4,
+       "name": "Aaron Payne",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e49b360f",
+       "rank": 4,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_21ac313a",
+       "rank": 4,
+       "name": "Darnell Rogers",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_672c276d",
+       "rank": 4,
+       "name": "Garrett Wright",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 4,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 4,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 4,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f33fe820",
+       "rank": 4,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 4,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 42,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 10,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 111,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 3,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 123,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "gp": 2,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 123,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 2,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Nolan Jenkins",
-     "player_id": "p_45c0b1fe",
-     "value": 544,
-     "span": "2021-2026"
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_c275a920",
+       "rank": 1,
+       "name": "Luol Wright",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4e19f5ef",
+       "rank": 2,
+       "name": "Darius Webb",
+       "friend": false,
+       "value": 12,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_07a319d1",
+       "rank": 2,
+       "name": "Jayden Reed",
+       "friend": false,
+       "value": 12,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 2,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 12,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_cc8871cb",
+       "rank": 5,
+       "name": "Elijah Perkins",
+       "friend": false,
+       "value": 10,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 5,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 10,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 5,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 10,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 5,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 10,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f4900b7d",
+       "rank": 9,
+       "name": "Jalen Butler",
+       "friend": false,
+       "value": 9,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4c75b3a3",
+       "rank": 10,
+       "name": "Alonzo Butler",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_29277a84",
+       "rank": 10,
+       "name": "Amari Ward",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1471648e",
+       "rank": 10,
+       "name": "Emmanuel Leblanc",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_750d8bf2",
+       "rank": 10,
+       "name": "Jordan Walker",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c8172587",
+       "rank": 10,
+       "name": "Jordan Wright",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_893a29ee",
+       "rank": 10,
+       "name": "Zachary Morris",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 10,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 8,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 41,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 3,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 57,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 2,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 57,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 2,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Cody Hudson",
-     "player_id": "p_0172d501",
-     "value": 537,
-     "span": "2019-2026"
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_e49b360f",
+       "rank": 1,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 42,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 1,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 42,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9c85fa12",
+       "rank": 3,
+       "name": "Antoine Knight",
+       "friend": false,
+       "value": 32,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 4,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 29,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 4,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 29,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 6,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 25,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_580d2df0",
+       "rank": 6,
+       "name": "Deandre Cook",
+       "friend": false,
+       "value": 25,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_58fcc0a9",
+       "rank": 6,
+       "name": "Matisse Anderson",
+       "friend": false,
+       "value": 25,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 9,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 24,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 10,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 23,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 24,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 13,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 71,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "gp": 2,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 92,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 1,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 1,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 14.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "LOU",
+       "live": true
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 2,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 13.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 3,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 13.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_4e19f5ef",
+       "rank": 4,
+       "name": "Darius Webb",
+       "friend": false,
+       "value": 13.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_0edd20d0",
+       "rank": 5,
+       "name": "Trey Wilson",
+       "friend": false,
+       "value": 12.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "WET",
+       "live": true
+      },
+      {
+       "player_id": "p_e49b360f",
+       "rank": 6,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 12.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_e65d538c",
+       "rank": 7,
+       "name": "Gavin Anderson",
+       "friend": false,
+       "value": 12.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 8,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 12.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "JER",
+       "live": true
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 8,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 12.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 10,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 12.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 47,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 8.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 107,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 3.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 121,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 2.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Francisco Lopez",
-     "player_id": "p_373e4857",
-     "value": 534,
-     "span": "2021-2026"
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_f33fe820",
+       "rank": 1,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 8.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 2,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 8.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_00d210ca",
+       "rank": 3,
+       "name": "Christian Kennedy",
+       "friend": false,
+       "value": 7.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "JER",
+       "live": true
+      },
+      {
+       "player_id": "p_f4900b7d",
+       "rank": 4,
+       "name": "Jalen Butler",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "MTL",
+       "live": true
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 4,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 4,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_c0377933",
+       "rank": 7,
+       "name": "Eric Caldwell",
+       "friend": false,
+       "value": 7.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 8,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 7.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 8,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 7.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "ALB",
+       "live": true
+      },
+      {
+       "player_id": "p_c275a920",
+       "rank": 8,
+       "name": "Luol Wright",
+       "friend": false,
+       "value": 7.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "PIE",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 67,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 2.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 79,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 2.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 103,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 1.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Matisse Brown",
-     "player_id": "p_ac41797d",
-     "value": 529,
-     "span": "2023-2026"
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_34f38cb0",
+       "rank": 1,
+       "name": "Deandre Allen",
+       "friend": false,
+       "value": 8.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "PIE",
+       "live": true
+      },
+      {
+       "player_id": "p_0b86c659",
+       "rank": 2,
+       "name": "Lamar Sullivan",
+       "friend": false,
+       "value": 7.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 3,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 6.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "JER",
+       "live": true
+      },
+      {
+       "player_id": "p_ea77ba60",
+       "rank": 4,
+       "name": "Riley Caldwell",
+       "friend": false,
+       "value": 6.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "REN",
+       "live": true
+      },
+      {
+       "player_id": "p_36b2915e",
+       "rank": 5,
+       "name": "Carter Allen",
+       "friend": false,
+       "value": 6.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 6,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 5.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 7,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 5.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_c3ee06e3",
+       "rank": 8,
+       "name": "Dennis Muller",
+       "friend": false,
+       "value": 5.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "MTL",
+       "live": true
+      },
+      {
+       "player_id": "p_c1e491a8",
+       "rank": 8,
+       "name": "Maurice Murphy",
+       "friend": false,
+       "value": 5.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "WET",
+       "live": true
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 10,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 5.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 57,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 115,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 0.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 125,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 0.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Desmond Allen",
-     "player_id": "p_4327bdc8",
-     "value": 527,
-     "span": "2021-2026"
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_0baedef0",
+       "rank": 1,
+       "name": "Dalton Marshall",
+       "friend": false,
+       "value": 1.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 1,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 1.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_6601d60f",
+       "rank": 1,
+       "name": "Isaac Dawson",
+       "friend": false,
+       "value": 1.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_7a3b5a93",
+       "rank": 4,
+       "name": "Aaron Payne",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_e49b360f",
+       "rank": 4,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_21ac313a",
+       "rank": 4,
+       "name": "Darnell Rogers",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "PIE",
+       "live": true
+      },
+      {
+       "player_id": "p_672c276d",
+       "rank": 4,
+       "name": "Garrett Wright",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 4,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIN",
+       "live": true
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 4,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 4,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      },
+      {
+       "player_id": "p_f33fe820",
+       "rank": 4,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 4,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 42,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 0.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 113,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 0.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 122,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 0.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Shai Leblanc",
-     "player_id": "p_491ec6a1",
-     "value": 527,
-     "span": "2019-2026"
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_c275a920",
+       "rank": 1,
+       "name": "Luol Wright",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "PIE",
+       "live": true
+      },
+      {
+       "player_id": "p_4e19f5ef",
+       "rank": 2,
+       "name": "Darius Webb",
+       "friend": false,
+       "value": 0.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_07a319d1",
+       "rank": 2,
+       "name": "Jayden Reed",
+       "friend": false,
+       "value": 0.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "REN",
+       "live": true
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 2,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 0.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_cc8871cb",
+       "rank": 5,
+       "name": "Elijah Perkins",
+       "friend": false,
+       "value": 0.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "MEM",
+       "live": true
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 5,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 0.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIN",
+       "live": true
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 5,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 0.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "ALB",
+       "live": true
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 5,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 0.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_f4900b7d",
+       "rank": 9,
+       "name": "Jalen Butler",
+       "friend": false,
+       "value": 0.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "MTL",
+       "live": true
+      },
+      {
+       "player_id": "p_4c75b3a3",
+       "rank": 10,
+       "name": "Alonzo Butler",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "WET",
+       "live": true
+      },
+      {
+       "player_id": "p_29277a84",
+       "rank": 10,
+       "name": "Amari Ward",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_1471648e",
+       "rank": 10,
+       "name": "Emmanuel Leblanc",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "LOU",
+       "live": true
+      },
+      {
+       "player_id": "p_750d8bf2",
+       "rank": 10,
+       "name": "Jordan Walker",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_c8172587",
+       "rank": 10,
+       "name": "Jordan Wright",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIN",
+       "live": true
+      },
+      {
+       "player_id": "p_893a29ee",
+       "rank": 10,
+       "name": "Zachary Morris",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "JER",
+       "live": true
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 10,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 0.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 40,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 0.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "ARI",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 56,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 0.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 56,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 0.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_e49b360f",
+       "rank": 1,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 2.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 1,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 2.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "LIT",
+       "live": true
+      },
+      {
+       "player_id": "p_9c85fa12",
+       "rank": 3,
+       "name": "Antoine Knight",
+       "friend": false,
+       "value": 2.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "REN",
+       "live": true
+      },
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 4,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 1.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "LOU",
+       "live": true
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 4,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 1.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "JER",
+       "live": true
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 6,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 1.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "SAS",
+       "live": true
+      },
+      {
+       "player_id": "p_580d2df0",
+       "rank": 6,
+       "name": "Deandre Cook",
+       "friend": false,
+       "value": 1.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "WET",
+       "live": true
+      },
+      {
+       "player_id": "p_58fcc0a9",
+       "rank": 6,
+       "name": "Matisse Anderson",
+       "friend": false,
+       "value": 1.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "LOU",
+       "live": true
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 9,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 1.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "JAC",
+       "live": true
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 10,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 1.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "QUA",
+       "live": true
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 24,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 0.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLE",
+       "live": true
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 90,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 0.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "DAL",
+       "live": true
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_bfe46492",
+       "rank": 1,
+       "name": "Dalton Parker",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_3",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 1,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_7",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 1,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_5",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_c3ee06e3",
+       "rank": 4,
+       "name": "Dennis Muller",
+       "friend": false,
+       "value": 25,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_6",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 4,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 25,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_0",
+       "opp": "MEM"
+      },
+      {
+       "player_id": "p_9c85fa12",
+       "rank": 6,
+       "name": "Antoine Knight",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_6",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_4b6fd1d8",
+       "rank": 6,
+       "name": "Cory Paquette",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_1",
+       "opp": "MTL"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 6,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_1",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 6,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_2",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 6,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_1",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_436daeb6",
+       "rank": 6,
+       "name": "Ricky Tucker",
+       "friend": false,
+       "value": 24,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_5",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 50,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 15,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_6",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 70,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 12,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_6",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 81,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 11,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_1",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 111,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 7,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_15e0ec14",
+       "rank": 152,
+       "name": "Dodger Manson",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_4",
+       "opp": "JER"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_00d210ca",
+       "rank": 1,
+       "name": "Christian Kennedy",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_7",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 1,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_0",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_fadfcd6e",
+       "rank": 3,
+       "name": "Emmett Ellis",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_0",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_37918914",
+       "rank": 3,
+       "name": "Kai Moss",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_7",
+       "opp": "LOU"
+      },
+      {
+       "player_id": "p_068a5236",
+       "rank": 5,
+       "name": "Calvin Price",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_4",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_5e3334b2",
+       "rank": 5,
+       "name": "Corey Henderson",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_6",
+       "opp": "LOU"
+      },
+      {
+       "player_id": "p_a56e8891",
+       "rank": 5,
+       "name": "Jackson Griffin",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_2",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 5,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_3",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_f33fe820",
+       "rank": 5,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_1",
+       "opp": "MEM"
+      },
+      {
+       "player_id": "p_c0377933",
+       "rank": 10,
+       "name": "Eric Caldwell",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_1",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 44,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 7,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_6",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 62,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 6,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_6",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 90,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 4,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_5",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_15e0ec14",
+       "rank": 128,
+       "name": "Dodger Manson",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_5",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 128,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_1",
+       "opp": "LIN"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_ea77ba60",
+       "rank": 1,
+       "name": "Riley Caldwell",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_6",
+       "opp": "MTL"
+      },
+      {
+       "player_id": "p_36b2915e",
+       "rank": 2,
+       "name": "Carter Allen",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_7",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_34f38cb0",
+       "rank": 2,
+       "name": "Deandre Allen",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 55,
+       "game": "g_prep_55_6",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 4,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_6",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_4997f1fb",
+       "rank": 4,
+       "name": "Mouhamed Ba",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_6",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 6,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_6",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_c3ee06e3",
+       "rank": 6,
+       "name": "Dennis Muller",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_2",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_f7a00bb0",
+       "rank": 6,
+       "name": "Felipe Guzman",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_6",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 9,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_0",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 9,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_5",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_580d2df0",
+       "rank": 9,
+       "name": "Deandre Cook",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_6",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_0b86c659",
+       "rank": 9,
+       "name": "Lamar Sullivan",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_2",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 9,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_3",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_c1e491a8",
+       "rank": 9,
+       "name": "Maurice Murphy",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 78,
+       "game": "g_prep_78_3",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 57,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 3,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_1",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 87,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_1",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 87,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_5",
+       "opp": "MTL"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 87,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_0",
+       "opp": "SAS"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_2c4f49aa",
+       "rank": 1,
+       "name": "Ovie Harris",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 55,
+       "game": "g_prep_55_5",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_07a319d1",
+       "rank": 2,
+       "name": "Jayden Reed",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_4",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 2,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_3",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_0f437902",
+       "rank": 4,
+       "name": "Blake Grant",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 78,
+       "game": "g_prep_78_3",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 4,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_0",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_0baedef0",
+       "rank": 4,
+       "name": "Dalton Marshall",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_2",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_21ac313a",
+       "rank": 4,
+       "name": "Darnell Rogers",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_6",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 4,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_5",
+       "opp": "QUA"
+      },
+      {
+       "player_id": "p_cc8871cb",
+       "rank": 4,
+       "name": "Elijah Perkins",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_3",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_672c276d",
+       "rank": 4,
+       "name": "Garrett Wright",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_1",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 4,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 55,
+       "game": "g_prep_55_5",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_58fcc0a9",
+       "rank": 4,
+       "name": "Matisse Anderson",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 78,
+       "game": "g_prep_78_4",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_f33fe820",
+       "rank": 4,
+       "name": "Terrance Grant",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_2",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 45,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 45,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 2,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 103,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_5",
+       "opp": "MTL"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 103,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_7",
+       "opp": "JER"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_c275a920",
+       "rank": 1,
+       "name": "Luol Wright",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_5",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_4e19f5ef",
+       "rank": 2,
+       "name": "Darius Webb",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_4",
+       "opp": "MTL"
+      },
+      {
+       "player_id": "p_f4900b7d",
+       "rank": 2,
+       "name": "Jalen Butler",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_6",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_07a319d1",
+       "rank": 2,
+       "name": "Jayden Reed",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_1",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_7a3b5a93",
+       "rank": 5,
+       "name": "Aaron Payne",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 55,
+       "game": "g_prep_55_6",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_29277a84",
+       "rank": 5,
+       "name": "Amari Ward",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_6",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_7672df48",
+       "rank": 5,
+       "name": "Bennett Graves",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_7",
+       "opp": "LOU"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 5,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_0",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_23ed66dc",
+       "rank": 5,
+       "name": "Brayden Porter",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_7",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_068a5236",
+       "rank": 5,
+       "name": "Calvin Price",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_1",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_0baedef0",
+       "rank": 5,
+       "name": "Dalton Marshall",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_5",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_db4b0aff",
+       "rank": 5,
+       "name": "Dante Banks",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 60,
+       "game": "g_prep_60_4",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_ec105b60",
+       "rank": 5,
+       "name": "Darius Hall",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_4",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_0c92a2d6",
+       "rank": 5,
+       "name": "Darnell Johnson",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_2",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_06e0ca42",
+       "rank": 5,
+       "name": "Desmond Barnes",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_4",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_cc8871cb",
+       "rank": 5,
+       "name": "Elijah Perkins",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 26,
+       "game": "g_prep_26_4",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_6f6e15b9",
+       "rank": 5,
+       "name": "Ethan Gibson",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_2",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_b63a312b",
+       "rank": 5,
+       "name": "Guerschon Petit",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_1",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_a56e8891",
+       "rank": 5,
+       "name": "Jackson Griffin",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_1",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_9119e4b7",
+       "rank": 5,
+       "name": "Jackson Patterson",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_6",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_c8e7ebfb",
+       "rank": 5,
+       "name": "Jermaine Dixon",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_0",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_750d8bf2",
+       "rank": 5,
+       "name": "Jordan Walker",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_3",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_c8172587",
+       "rank": 5,
+       "name": "Jordan Wright",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_2",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_4ddcbd1a",
+       "rank": 5,
+       "name": "Julian Hall",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 49,
+       "game": "g_prep_49_4",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_37918914",
+       "rank": 5,
+       "name": "Kai Moss",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_3",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_fe565054",
+       "rank": 5,
+       "name": "Kai Tanaka",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_d147ffa8",
+       "rank": 5,
+       "name": "Mitchell Leblanc",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_6",
+       "opp": "JAC"
+      },
+      {
+       "player_id": "p_436daeb6",
+       "rank": 5,
+       "name": "Ricky Tucker",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_2",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_0edd20d0",
+       "rank": 5,
+       "name": "Trey Wilson",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_2",
+       "opp": "DAL"
+      },
+      {
+       "player_id": "p_22365cb6",
+       "rank": 5,
+       "name": "Zion Bailey",
+       "friend": false,
+       "value": 2,
+       "season": 2026,
+       "day": 66,
+       "game": "g_prep_66_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_62a87fe6",
+       "rank": 31,
+       "name": "Gravy Jones",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_4",
+       "opp": "QUA"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 31,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 32,
+       "game": "g_prep_32_0",
+       "opp": "SAS"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 31,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 78,
+       "game": "g_prep_78_4",
+       "opp": "LOU"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_9ed3e47a",
+       "rank": 1,
+       "name": "Brandon Rhodes",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_3",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_9c85fa12",
+       "rank": 2,
+       "name": "Antoine Knight",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 78,
+       "game": "g_prep_78_3",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_e49b360f",
+       "rank": 2,
+       "name": "Calvin Young",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_0",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_580d2df0",
+       "rank": 2,
+       "name": "Deandre Cook",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 55,
+       "game": "g_prep_55_7",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_ed54b189",
+       "rank": 2,
+       "name": "Derrick Banks",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 83,
+       "game": "g_prep_83_7",
+       "opp": "LIT"
+      },
+      {
+       "player_id": "p_e831c775",
+       "rank": 2,
+       "name": "Jarrett Roberts",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_5",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_58fcc0a9",
+       "rank": 2,
+       "name": "Matisse Anderson",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 72,
+       "game": "g_prep_72_3",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_7a3b5a93",
+       "rank": 8,
+       "name": "Aaron Payne",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 15,
+       "game": "g_prep_15_1",
+       "opp": "WET"
+      },
+      {
+       "player_id": "p_6d67b8f4",
+       "rank": 8,
+       "name": "Blake Hughes",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_0",
+       "opp": "PIE"
+      },
+      {
+       "player_id": "p_fb78b8ac",
+       "rank": 8,
+       "name": "Damian Foster",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 20,
+       "game": "g_prep_20_1",
+       "opp": "FLE"
+      },
+      {
+       "player_id": "p_e3b25868",
+       "rank": 8,
+       "name": "Luol Ajak",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 95,
+       "game": "g_prep_95_4",
+       "opp": "ALB"
+      },
+      {
+       "player_id": "p_ceb4367f",
+       "rank": 8,
+       "name": "Malik Cook",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_4",
+       "opp": "ARI"
+      },
+      {
+       "player_id": "p_ea77ba60",
+       "rank": 8,
+       "name": "Riley Caldwell",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 43,
+       "game": "g_prep_43_3",
+       "opp": "JER"
+      },
+      {
+       "player_id": "p_8f472e49",
+       "rank": 14,
+       "name": "Tom Goldman",
+       "friend": true,
+       "value": 3,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_4",
+       "opp": "REN"
+      },
+      {
+       "player_id": "p_f78022e9",
+       "rank": 65,
+       "name": "Fulcrum Furguson",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 89,
+       "game": "g_prep_89_1",
+       "opp": "LIN"
+      },
+      {
+       "player_id": "p_8c3cbdb0",
+       "rank": 65,
+       "name": "Nikola Funko",
+       "friend": true,
+       "value": 1,
+       "season": 2026,
+       "day": 37,
+       "game": "g_prep_37_1",
+       "opp": "LIT"
+      }
+     ]
     }
    ]
   },
   {
-   "key": "reb",
-   "label": "Career rebounds",
-   "rows": [
+   "key": "college",
+   "name": "College League",
+   "season": 2026,
+   "rules": {
+    "season_games": 11,
+    "length": 30,
+    "played": 15,
+    "final": false
+   },
+   "career": [
     {
-     "name": "Antoine Mack",
-     "player_id": "p_1cc51c45",
-     "value": 341,
-     "span": "2022-2026"
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 1,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 264,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 2,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 256,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 252,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 4,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 245,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 5,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 243,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a826548b",
+       "rank": 6,
+       "name": "Carter Walker",
+       "friend": false,
+       "value": 234,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 7,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 218,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 8,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 216,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 9,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 215,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_77620cc0",
+       "rank": 10,
+       "name": "Daniel Okoye",
+       "friend": false,
+       "value": 214,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_62c75944",
+       "rank": 10,
+       "name": "Lamar Walker",
+       "friend": false,
+       "value": 214,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Kosuke Watanabe",
-     "player_id": "p_ffeb32dd",
-     "value": 288,
-     "span": "2022-2026"
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_6b1d13fc",
+       "rank": 1,
+       "name": "Jean Tchoupo",
+       "friend": false,
+       "value": 140,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 2,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 130,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_00113fad",
+       "rank": 3,
+       "name": "Nikola Savic",
+       "friend": false,
+       "value": 129,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 4,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 126,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 5,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 120,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 6,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 117,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 7,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 7,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 9,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 114,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_176bae74",
+       "rank": 10,
+       "name": "Anthony Pierce",
+       "friend": false,
+       "value": 112,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_71947850",
+       "rank": 10,
+       "name": "Austin Wheeler",
+       "friend": false,
+       "value": 112,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Ethan Wilson",
-     "player_id": "p_83e147e9",
-     "value": 286,
-     "span": "2020-2026"
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_f564c476",
+       "rank": 1,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 122,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 2,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 118,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 116,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 4,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 98,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 5,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 94,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 6,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 92,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f39d8ad8",
+       "rank": 7,
+       "name": "Sean Graham",
+       "friend": false,
+       "value": 86,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3b1d4f98",
+       "rank": 8,
+       "name": "Cody Hamilton",
+       "friend": false,
+       "value": 80,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1e91bc15",
+       "rank": 9,
+       "name": "Dillon Belanger",
+       "friend": false,
+       "value": 76,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 10,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 70,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Drew Ford",
-     "player_id": "p_ceac9371",
-     "value": 269,
-     "span": "2021-2026"
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_50a674f7",
+       "rank": 1,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 26,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 1,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 26,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 3,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 24,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_2cab36e6",
+       "rank": 4,
+       "name": "Alberto Diaz",
+       "friend": false,
+       "value": 22,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 4,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 22,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 4,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 22,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 4,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 22,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 8,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 21,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3a4a769c",
+       "rank": 8,
+       "name": "Damon Edwards",
+       "friend": false,
+       "value": 21,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 8,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 21,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_6dbc713b",
+       "rank": 8,
+       "name": "Jae Park",
+       "friend": false,
+       "value": 21,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Ryan Graves",
-     "player_id": "p_7425f827",
-     "value": 266,
-     "span": "2026-2026"
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 1,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 28,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_71947850",
+       "rank": 2,
+       "name": "Austin Wheeler",
+       "friend": false,
+       "value": 24,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_6b1d13fc",
+       "rank": 3,
+       "name": "Jean Tchoupo",
+       "friend": false,
+       "value": 18,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_00113fad",
+       "rank": 3,
+       "name": "Nikola Savic",
+       "friend": false,
+       "value": 18,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 3,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 18,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_5d87f2e7",
+       "rank": 3,
+       "name": "Sergio Sanchez",
+       "friend": false,
+       "value": 18,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 7,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 7,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a1ba1fab",
+       "rank": 7,
+       "name": "Raymond Fisher",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 7,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 16,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Matisse Brown",
-     "player_id": "p_ac41797d",
-     "value": 257,
-     "span": "2023-2026"
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_623c13eb",
+       "rank": 1,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 70,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 2,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 51,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 2,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 51,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 4,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 47,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 5,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 43,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_d2f52d16",
+       "rank": 6,
+       "name": "Cory Tremblay",
+       "friend": false,
+       "value": 35,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 6,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 35,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 8,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 34,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a826548b",
+       "rank": 9,
+       "name": "Carter Walker",
+       "friend": false,
+       "value": 33,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_354c8aa1",
+       "rank": 9,
+       "name": "Shane Aydin",
+       "friend": false,
+       "value": 33,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_b62ae117",
+       "rank": 9,
+       "name": "Wei Wang",
+       "friend": false,
+       "value": 33,
+       "gp": 15,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 1,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 17.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "POC",
+       "live": true
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 2,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 17.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "OPK",
+       "live": true
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 16.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "YAZ",
+       "live": true
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 4,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 16.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "OSH",
+       "live": true
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 5,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 16.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "MUN",
+       "live": true
+      },
+      {
+       "player_id": "p_a826548b",
+       "rank": 6,
+       "name": "Carter Walker",
+       "friend": false,
+       "value": 15.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "CAN",
+       "live": true
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 7,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 14.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "YPS",
+       "live": true
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 8,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 14.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "OKE",
+       "live": true
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 9,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 14.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_77620cc0",
+       "rank": 10,
+       "name": "Daniel Okoye",
+       "friend": false,
+       "value": 14.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "KZO",
+       "live": true
+      },
+      {
+       "player_id": "p_62c75944",
+       "rank": 10,
+       "name": "Lamar Walker",
+       "friend": false,
+       "value": 14.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Ben Turner",
-     "player_id": "p_3f252550",
-     "value": 252,
-     "span": "2020-2026"
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_6b1d13fc",
+       "rank": 1,
+       "name": "Jean Tchoupo",
+       "friend": false,
+       "value": 9.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "MUN",
+       "live": true
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 2,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 8.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "OSH",
+       "live": true
+      },
+      {
+       "player_id": "p_00113fad",
+       "rank": 3,
+       "name": "Nikola Savic",
+       "friend": false,
+       "value": 8.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "KZO",
+       "live": true
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 4,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 8.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "HEL",
+       "live": true
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 5,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 8.0,
+       "gp": 15,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 6,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 7.8,
+       "gp": 15,
+       "season": 2026,
+       "team": "MJW",
+       "live": true
+      },
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 7,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 7,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 9,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 7.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "SHB",
+       "live": true
+      },
+      {
+       "player_id": "p_7c21c56a",
+       "rank": 10,
+       "name": "Omari Wright",
+       "friend": false,
+       "value": 7.5,
+       "gp": 12,
+       "season": 2026,
+       "team": "WAH",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Kameron Reynolds",
-     "player_id": "p_c0f5776f",
-     "value": 247,
-     "span": "2021-2026"
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_f564c476",
+       "rank": 1,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 8.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "MUN",
+       "live": true
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 2,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 7.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "OPK",
+       "live": true
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 7.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "YAZ",
+       "live": true
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 4,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 6.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "SHB",
+       "live": true
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 5,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 6.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 6,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 6.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "WAH",
+       "live": true
+      },
+      {
+       "player_id": "p_f39d8ad8",
+       "rank": 7,
+       "name": "Sean Graham",
+       "friend": false,
+       "value": 5.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLN",
+       "live": true
+      },
+      {
+       "player_id": "p_3b1d4f98",
+       "rank": 8,
+       "name": "Cody Hamilton",
+       "friend": false,
+       "value": 5.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "KZO",
+       "live": true
+      },
+      {
+       "player_id": "p_1e91bc15",
+       "rank": 9,
+       "name": "Dillon Belanger",
+       "friend": false,
+       "value": 5.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "SHB",
+       "live": true
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 10,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 4.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "OKE",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Trey Jordan",
-     "player_id": "p_08768d4d",
-     "value": 247,
-     "span": "2015-2026"
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_50a674f7",
+       "rank": 1,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 1.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "WAH",
+       "live": true
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 1,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 1.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 3,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 1.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "POC",
+       "live": true
+      },
+      {
+       "player_id": "p_2cab36e6",
+       "rank": 4,
+       "name": "Alberto Diaz",
+       "friend": false,
+       "value": 1.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "MJW",
+       "live": true
+      },
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 4,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 1.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 4,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 1.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "YAZ",
+       "live": true
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 4,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 1.5,
+       "gp": 15,
+       "season": 2026,
+       "team": "OKE",
+       "live": true
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 8,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 1.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      },
+      {
+       "player_id": "p_3a4a769c",
+       "rank": 8,
+       "name": "Damon Edwards",
+       "friend": false,
+       "value": 1.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "FLN",
+       "live": true
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 8,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 1.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      },
+      {
+       "player_id": "p_6dbc713b",
+       "rank": 8,
+       "name": "Jae Park",
+       "friend": false,
+       "value": 1.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "OPK",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Tyrese Reynolds",
-     "player_id": "p_e18b15c7",
-     "value": 245,
-     "span": "2024-2026"
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 1,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 1.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_71947850",
+       "rank": 2,
+       "name": "Austin Wheeler",
+       "friend": false,
+       "value": 1.6,
+       "gp": 15,
+       "season": 2026,
+       "team": "YPS",
+       "live": true
+      },
+      {
+       "player_id": "p_6b1d13fc",
+       "rank": 3,
+       "name": "Jean Tchoupo",
+       "friend": false,
+       "value": 1.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "MUN",
+       "live": true
+      },
+      {
+       "player_id": "p_00113fad",
+       "rank": 3,
+       "name": "Nikola Savic",
+       "friend": false,
+       "value": 1.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "KZO",
+       "live": true
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 3,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 1.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "HEL",
+       "live": true
+      },
+      {
+       "player_id": "p_5d87f2e7",
+       "rank": 3,
+       "name": "Sergio Sanchez",
+       "friend": false,
+       "value": 1.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "CAN",
+       "live": true
+      },
+      {
+       "player_id": "p_8cf05547",
+       "rank": 7,
+       "name": "Gabe Wood",
+       "friend": false,
+       "value": 1.2,
+       "gp": 11,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 8,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "SHB",
+       "live": true
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 8,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "YPS",
+       "live": true
+      },
+      {
+       "player_id": "p_a1ba1fab",
+       "rank": 8,
+       "name": "Raymond Fisher",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "OPK",
+       "live": true
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 8,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 1.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "MJW",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_623c13eb",
+       "rank": 1,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 4.7,
+       "gp": 15,
+       "season": 2026,
+       "team": "YAZ",
+       "live": true
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 2,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 3.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "WAH",
+       "live": true
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 2,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 3.4,
+       "gp": 15,
+       "season": 2026,
+       "team": "MUN",
+       "live": true
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 4,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 3.1,
+       "gp": 15,
+       "season": 2026,
+       "team": "OPK",
+       "live": true
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 5,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 2.9,
+       "gp": 15,
+       "season": 2026,
+       "team": "POC",
+       "live": true
+      },
+      {
+       "player_id": "p_d2f52d16",
+       "rank": 6,
+       "name": "Cory Tremblay",
+       "friend": false,
+       "value": 2.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "YAZ",
+       "live": true
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 6,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 2.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "WWA",
+       "live": true
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 8,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 2.3,
+       "gp": 15,
+       "season": 2026,
+       "team": "WKW",
+       "live": true
+      },
+      {
+       "player_id": "p_a826548b",
+       "rank": 9,
+       "name": "Carter Walker",
+       "friend": false,
+       "value": 2.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "CAN",
+       "live": true
+      },
+      {
+       "player_id": "p_354c8aa1",
+       "rank": 9,
+       "name": "Shane Aydin",
+       "friend": false,
+       "value": 2.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "HEL",
+       "live": true
+      },
+      {
+       "player_id": "p_b62ae117",
+       "rank": 9,
+       "name": "Wei Wang",
+       "friend": false,
+       "value": 2.2,
+       "gp": 15,
+       "season": 2026,
+       "team": "POC",
+       "live": true
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_38d7645c",
+       "rank": 1,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 34,
+       "season": 2026,
+       "day": 78,
+       "game": "g_college_78_5",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 2,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 32,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_2",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 3,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 29,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_6",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_b62ae117",
+       "rank": 3,
+       "name": "Wei Wang",
+       "friend": false,
+       "value": 29,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_6",
+       "opp": "OSH"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 5,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 28,
+       "season": 2026,
+       "day": 72,
+       "game": "g_college_72_1",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 6,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 66,
+       "game": "g_college_66_6",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 6,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 20,
+       "game": "g_college_20_3",
+       "opp": "OSH"
+      },
+      {
+       "player_id": "p_62c75944",
+       "rank": 6,
+       "name": "Lamar Walker",
+       "friend": false,
+       "value": 26,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_5",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 9,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 25,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 9,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 25,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_4",
+       "opp": "KZO"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_e453364e",
+       "rank": 1,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 20,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_71947850",
+       "rank": 2,
+       "name": "Austin Wheeler",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_5",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_f7da91af",
+       "rank": 3,
+       "name": "Justin Hamilton",
+       "friend": false,
+       "value": 15,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_5",
+       "opp": "MUN"
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 4,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_5",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_6848f23a",
+       "rank": 4,
+       "name": "Reggie Ross",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_1",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_176bae74",
+       "rank": 6,
+       "name": "Anthony Pierce",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_5",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_00113fad",
+       "rank": 6,
+       "name": "Nikola Savic",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 83,
+       "game": "g_college_83_3",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_642ae92b",
+       "rank": 6,
+       "name": "Terrance Graves",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_0",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_3ca80b9f",
+       "rank": 9,
+       "name": "Avery Hamilton",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_6",
+       "opp": "MUN"
+      },
+      {
+       "player_id": "p_d5d6fa83",
+       "rank": 9,
+       "name": "Chase Cunningham",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_2",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_1f33a356",
+       "rank": 9,
+       "name": "Dominic Coleman",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_1",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_6dbc713b",
+       "rank": 9,
+       "name": "Jae Park",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_2",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_6b1d13fc",
+       "rank": 9,
+       "name": "Jean Tchoupo",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_6",
+       "opp": "HEL"
+      },
+      {
+       "player_id": "p_dc433add",
+       "rank": 9,
+       "name": "Kameron Bradley",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 89,
+       "game": "g_college_89_5",
+       "opp": "WAH"
+      },
+      {
+       "player_id": "p_7c21c56a",
+       "rank": 9,
+       "name": "Omari Wright",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 83,
+       "game": "g_college_83_6",
+       "opp": "OPK"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 9,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_4",
+       "opp": "WAH"
+      },
+      {
+       "player_id": "p_5d87f2e7",
+       "rank": 9,
+       "name": "Sergio Sanchez",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 49,
+       "game": "g_college_49_4",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 9,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_0",
+       "opp": "OKE"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_38d7645c",
+       "rank": 1,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_3",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 1,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_4",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 3,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_7",
+       "opp": "YAZ"
+      },
+      {
+       "player_id": "p_48b004ce",
+       "rank": 5,
+       "name": "Brennan Rogers",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_5",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 5,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_4",
+       "opp": "SHB"
+      },
+      {
+       "player_id": "p_f39d8ad8",
+       "rank": 5,
+       "name": "Sean Graham",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 20,
+       "game": "g_college_20_2",
+       "opp": "WAH"
+      },
+      {
+       "player_id": "p_e3111e27",
+       "rank": 8,
+       "name": "Evan Payne",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 66,
+       "game": "g_college_66_6",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 8,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_3",
+       "opp": "OPK"
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 10,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_4",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_3b1d4f98",
+       "rank": 10,
+       "name": "Cody Hamilton",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 20,
+       "game": "g_college_20_7",
+       "opp": "MUN"
+      },
+      {
+       "player_id": "p_e382316a",
+       "rank": 10,
+       "name": "Davion Ellis",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_5",
+       "opp": "MUN"
+      },
+      {
+       "player_id": "p_1e91bc15",
+       "rank": 10,
+       "name": "Dillon Belanger",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_2",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_a45a5234",
+       "rank": 10,
+       "name": "Eric Rolle",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 89,
+       "game": "g_college_89_1",
+       "opp": "SHB"
+      },
+      {
+       "player_id": "p_f6a43746",
+       "rank": 10,
+       "name": "Grant Walker",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_2",
+       "opp": "OSH"
+      },
+      {
+       "player_id": "p_496b3b7a",
+       "rank": 10,
+       "name": "Maodo Neumann",
+       "friend": false,
+       "value": 9,
+       "season": 2026,
+       "day": 83,
+       "game": "g_college_83_1",
+       "opp": "HEL"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_1f60e834",
+       "rank": 1,
+       "name": "Colin Roberts",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_3",
+       "opp": "OKE"
+      },
+      {
+       "player_id": "p_ae52d31f",
+       "rank": 1,
+       "name": "Lamar Butler",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 49,
+       "game": "g_college_49_1",
+       "opp": "YAZ"
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 3,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_7",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_2cab36e6",
+       "rank": 3,
+       "name": "Alberto Diaz",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_0",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 3,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_50a674f7",
+       "rank": 3,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 49,
+       "game": "g_college_49_3",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_77620cc0",
+       "rank": 3,
+       "name": "Daniel Okoye",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_5",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_5bc7d8e0",
+       "rank": 3,
+       "name": "Darnell Ford",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_2",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_1e91bc15",
+       "rank": 3,
+       "name": "Dillon Belanger",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_6",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 66,
+       "game": "g_college_66_2",
+       "opp": "HEL"
+      },
+      {
+       "player_id": "p_8cf05547",
+       "rank": 3,
+       "name": "Gabe Wood",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 83,
+       "game": "g_college_83_3",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 3,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_2",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 3,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_5",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_a25ba820",
+       "rank": 3,
+       "name": "Javon Pierce",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 49,
+       "game": "g_college_49_0",
+       "opp": "OPK"
+      },
+      {
+       "player_id": "p_9c9bba58",
+       "rank": 3,
+       "name": "Lawrence Spencer",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_6",
+       "opp": "MUN"
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 3,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_4",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 3,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_7",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_e1dc0410",
+       "rank": 3,
+       "name": "Nathan Adams",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_1",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_cc10833d",
+       "rank": 3,
+       "name": "Ognjen Savic",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 83,
+       "game": "g_college_83_7",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_13041585",
+       "rank": 3,
+       "name": "Rashawn Campbell",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_6",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 3,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_6",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 3,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 72,
+       "game": "g_college_72_0",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_b62ae117",
+       "rank": 3,
+       "name": "Wei Wang",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 72,
+       "game": "g_college_72_6",
+       "opp": "WKW"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_3fb71f65",
+       "rank": 1,
+       "name": "Brice Armstrong",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_4",
+       "opp": "HEL"
+      },
+      {
+       "player_id": "p_5d87f2e7",
+       "rank": 1,
+       "name": "Sergio Sanchez",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_1",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_71947850",
+       "rank": 3,
+       "name": "Austin Wheeler",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 78,
+       "game": "g_college_78_1",
+       "opp": "SHB"
+      },
+      {
+       "player_id": "p_2ca622eb",
+       "rank": 3,
+       "name": "Drew Ferguson",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_2",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_8cf05547",
+       "rank": 3,
+       "name": "Gabe Wood",
+       "friend": false,
+       "value": 4,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_7",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_e453364e",
+       "rank": 6,
+       "name": "AJ Santos",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_7",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_2cab36e6",
+       "rank": 6,
+       "name": "Alberto Diaz",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 78,
+       "game": "g_college_78_0",
+       "opp": "HEL"
+      },
+      {
+       "player_id": "p_d2f52d16",
+       "rank": 6,
+       "name": "Cory Tremblay",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 72,
+       "game": "g_college_72_3",
+       "opp": "OSH"
+      },
+      {
+       "player_id": "p_8046b058",
+       "rank": 6,
+       "name": "Davion Webb",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 32,
+       "game": "g_college_32_0",
+       "opp": "WAH"
+      },
+      {
+       "player_id": "p_e86983a6",
+       "rank": 6,
+       "name": "Derrick Knight",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_5",
+       "opp": "OSH"
+      },
+      {
+       "player_id": "p_258308c7",
+       "rank": 6,
+       "name": "Dwayne Dixon",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_3",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_243ff2f0",
+       "rank": 6,
+       "name": "Dwayne Fleming",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 60,
+       "game": "g_college_60_4",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_eb773812",
+       "rank": 6,
+       "name": "Kyle Cook",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 89,
+       "game": "g_college_89_4",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_62c75944",
+       "rank": 6,
+       "name": "Lamar Walker",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_2",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_3f507331",
+       "rank": 6,
+       "name": "Luis Gonzalez",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_4",
+       "opp": "WAH"
+      },
+      {
+       "player_id": "p_7badb84c",
+       "rank": 6,
+       "name": "Mathis Laurent",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 26,
+       "game": "g_college_26_7",
+       "opp": "KZO"
+      },
+      {
+       "player_id": "p_d8c4ba8c",
+       "rank": 6,
+       "name": "Miles Bell",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_2",
+       "opp": "OPK"
+      },
+      {
+       "player_id": "p_cc10833d",
+       "rank": 6,
+       "name": "Ognjen Savic",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_7c21c56a",
+       "rank": 6,
+       "name": "Omari Wright",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 43,
+       "game": "g_college_43_2",
+       "opp": "YAZ"
+      },
+      {
+       "player_id": "p_a1ba1fab",
+       "rank": 6,
+       "name": "Raymond Fisher",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_2",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_6848f23a",
+       "rank": 6,
+       "name": "Reggie Ross",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_0",
+       "opp": "MJW"
+      },
+      {
+       "player_id": "p_15e97f42",
+       "rank": 6,
+       "name": "Santi Alvarez",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 95,
+       "game": "g_college_95_3",
+       "opp": "CAN"
+      },
+      {
+       "player_id": "p_03157a00",
+       "rank": 6,
+       "name": "Shane Nelson",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 89,
+       "game": "g_college_89_6",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_a11fd048",
+       "rank": 6,
+       "name": "Trent Rhodes",
+       "friend": false,
+       "value": 3,
+       "season": 2026,
+       "day": 20,
+       "game": "g_college_20_0",
+       "opp": "POC"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_50a674f7",
+       "rank": 1,
+       "name": "Caleb Perkins",
+       "friend": false,
+       "value": 8,
+       "season": 2026,
+       "day": 66,
+       "game": "g_college_66_6",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_38d7645c",
+       "rank": 1,
+       "name": "Jamal Graham",
+       "friend": false,
+       "value": 8,
+       "season": 2026,
+       "day": 78,
+       "game": "g_college_78_5",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_623c13eb",
+       "rank": 3,
+       "name": "Evan Palmer",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_3",
+       "opp": "POC"
+      },
+      {
+       "player_id": "p_1072997a",
+       "rank": 3,
+       "name": "Gabriel Flores",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 15,
+       "game": "g_college_15_4",
+       "opp": "HEL"
+      },
+      {
+       "player_id": "p_cc37b9b4",
+       "rank": 3,
+       "name": "Logan Reed",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 78,
+       "game": "g_college_78_1",
+       "opp": "YPS"
+      },
+      {
+       "player_id": "p_d2f52d16",
+       "rank": 6,
+       "name": "Cory Tremblay",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 89,
+       "game": "g_college_89_6",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_2e508fe8",
+       "rank": 6,
+       "name": "Goran Novak",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_7",
+       "opp": "FLN"
+      },
+      {
+       "player_id": "p_f564c476",
+       "rank": 6,
+       "name": "Isaac Davis",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_4",
+       "opp": "WWA"
+      },
+      {
+       "player_id": "p_a25ba820",
+       "rank": 6,
+       "name": "Javon Pierce",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 37,
+       "game": "g_college_37_0",
+       "opp": "WKW"
+      },
+      {
+       "player_id": "p_b62ae117",
+       "rank": 6,
+       "name": "Wei Wang",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 55,
+       "game": "g_college_55_6",
+       "opp": "OSH"
+      }
+     ]
     }
    ]
   },
   {
-   "key": "ast",
-   "label": "Career assists",
-   "rows": [
+   "key": "pro",
+   "name": "Pro League",
+   "season": 2026,
+   "rules": {
+    "season_games": 20,
+    "length": 57,
+    "played": 28,
+    "final": false
+   },
+   "career": [
     {
-     "name": "Jerome Gibson",
-     "player_id": "p_f2f5b6d4",
-     "value": 274,
-     "span": "2019-2026"
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 1,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 824,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_b8ceb68e",
+       "rank": 2,
+       "name": "Chuma Okonkwo",
+       "friend": false,
+       "value": 786,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_b7c72442",
+       "rank": 3,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 780,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 4,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 655,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 5,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 646,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_45c0b1fe",
+       "rank": 6,
+       "name": "Nolan Jenkins",
+       "friend": false,
+       "value": 632,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 7,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 625,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 8,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 618,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 9,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 616,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_a0e5bf8c",
+       "rank": 10,
+       "name": "Thon Akol",
+       "friend": false,
+       "value": 611,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Cody Hudson",
-     "player_id": "p_0172d501",
-     "value": 269,
-     "span": "2019-2026"
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 1,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 381,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ffeb32dd",
+       "rank": 2,
+       "name": "Kosuke Watanabe",
+       "friend": false,
+       "value": 336,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_83e147e9",
+       "rank": 3,
+       "name": "Ethan Wilson",
+       "friend": false,
+       "value": 333,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ceac9371",
+       "rank": 4,
+       "name": "Drew Ford",
+       "friend": false,
+       "value": 314,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_7425f827",
+       "rank": 5,
+       "name": "Ryan Graves",
+       "friend": false,
+       "value": 311,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 6,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 308,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3f252550",
+       "rank": 7,
+       "name": "Ben Turner",
+       "friend": false,
+       "value": 302,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_08768d4d",
+       "rank": 8,
+       "name": "Trey Jordan",
+       "friend": false,
+       "value": 291,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c0f5776f",
+       "rank": 9,
+       "name": "Kameron Reynolds",
+       "friend": false,
+       "value": 288,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 10,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 280,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Ryan Payne",
-     "player_id": "p_3313bfc7",
-     "value": 266,
-     "span": "2018-2026"
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 1,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 319,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 2,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 316,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3313bfc7",
+       "rank": 3,
+       "name": "Ryan Payne",
+       "friend": false,
+       "value": 308,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_585d6a09",
+       "rank": 4,
+       "name": "Jayden Kennedy",
+       "friend": false,
+       "value": 305,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4327bdc8",
+       "rank": 5,
+       "name": "Desmond Allen",
+       "friend": false,
+       "value": 283,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_8b449823",
+       "rank": 6,
+       "name": "Cedric Jackson",
+       "friend": false,
+       "value": 277,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_65715a1f",
+       "rank": 7,
+       "name": "Donatas Butkus",
+       "friend": false,
+       "value": 269,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_23f7c475",
+       "rank": 8,
+       "name": "Anderson Nascimento",
+       "friend": false,
+       "value": 266,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_436de7ed",
+       "rank": 9,
+       "name": "Landon Nelson",
+       "friend": false,
+       "value": 255,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 10,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 252,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Jayden Kennedy",
-     "player_id": "p_585d6a09",
-     "value": 262,
-     "span": "2022-2026"
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 1,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 53,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_b8ceb68e",
+       "rank": 2,
+       "name": "Chuma Okonkwo",
+       "friend": false,
+       "value": 45,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 2,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 45,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c9438792",
+       "rank": 2,
+       "name": "Omari Graham",
+       "friend": false,
+       "value": 45,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 5,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 42,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 5,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 42,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_415ff627",
+       "rank": 5,
+       "name": "Trey Barnes",
+       "friend": false,
+       "value": 42,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_b7c72442",
+       "rank": 5,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 42,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3f252550",
+       "rank": 9,
+       "name": "Ben Turner",
+       "friend": false,
+       "value": 39,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_83e147e9",
+       "rank": 9,
+       "name": "Ethan Wilson",
+       "friend": false,
+       "value": 39,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 9,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 39,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_c0f5776f",
+       "rank": 9,
+       "name": "Kameron Reynolds",
+       "friend": false,
+       "value": 39,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3313bfc7",
+       "rank": 9,
+       "name": "Ryan Payne",
+       "friend": false,
+       "value": 39,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Desmond Allen",
-     "player_id": "p_4327bdc8",
-     "value": 242,
-     "span": "2021-2026"
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 1,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 101,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ffeb32dd",
+       "rank": 2,
+       "name": "Kosuke Watanabe",
+       "friend": false,
+       "value": 90,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 3,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 67,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_03b516d5",
+       "rank": 4,
+       "name": "Jeremy Kowalczyk",
+       "friend": false,
+       "value": 62,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 5,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 59,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_267db6fa",
+       "rank": 5,
+       "name": "Jonas Paulauskas",
+       "friend": false,
+       "value": 59,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_9c7e8a78",
+       "rank": 7,
+       "name": "Cedi Celik",
+       "friend": false,
+       "value": 56,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 7,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 56,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_3f2f3bdd",
+       "rank": 9,
+       "name": "Donovan Henderson",
+       "friend": false,
+       "value": 53,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_415ff627",
+       "rank": 9,
+       "name": "Trey Barnes",
+       "friend": false,
+       "value": 53,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
     },
     {
-     "name": "Cedric Jackson",
-     "player_id": "p_8b449823",
-     "value": 238,
-     "span": "2019-2026"
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 1,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 193,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 2,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 172,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_12e3ddef",
+       "rank": 3,
+       "name": "Bojan Radovic",
+       "friend": false,
+       "value": 168,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 4,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 164,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_491ec6a1",
+       "rank": 5,
+       "name": "Shai Leblanc",
+       "friend": false,
+       "value": 155,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_5dce1835",
+       "rank": 5,
+       "name": "Spencer Collins",
+       "friend": false,
+       "value": 155,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_32255240",
+       "rank": 7,
+       "name": "Theo Diallo",
+       "friend": false,
+       "value": 153,
+       "gp": 26,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 8,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 152,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_4327bdc8",
+       "rank": 9,
+       "name": "Desmond Allen",
+       "friend": false,
+       "value": 137,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      },
+      {
+       "player_id": "p_1e936faa",
+       "rank": 10,
+       "name": "Bryce Jenkins",
+       "friend": false,
+       "value": 133,
+       "gp": 28,
+       "seasons": 1,
+       "from": 2026,
+       "to": 2026,
+       "span": "2026"
+      }
+     ]
+    }
+   ],
+   "season_bests": [
+    {
+     "key": "pts",
+     "label": "Points per game",
+     "rows": [
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 1,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 29.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "SON",
+       "live": true
+      },
+      {
+       "player_id": "p_b8ceb68e",
+       "rank": 2,
+       "name": "Chuma Okonkwo",
+       "friend": false,
+       "value": 28.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "PLY",
+       "live": true
+      },
+      {
+       "player_id": "p_b7c72442",
+       "rank": 3,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 27.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "ASI",
+       "live": true
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 4,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 23.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHD",
+       "live": true
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 5,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 23.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "PET",
+       "live": true
+      },
+      {
+       "player_id": "p_45c0b1fe",
+       "rank": 6,
+       "name": "Nolan Jenkins",
+       "friend": false,
+       "value": 22.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "THP",
+       "live": true
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 7,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 22.3,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 8,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 22.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "PAR",
+       "live": true
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 9,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 22.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHE",
+       "live": true
+      },
+      {
+       "player_id": "p_a0e5bf8c",
+       "rank": 10,
+       "name": "Thon Akol",
+       "friend": false,
+       "value": 21.8,
+       "gp": 28,
+       "season": 2026,
+       "team": "STL",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Anderson Nascimento",
-     "player_id": "p_23f7c475",
-     "value": 233,
-     "span": "2020-2026"
+     "key": "reb",
+     "label": "Rebounds per game",
+     "rows": [
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 1,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 13.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "MNR",
+       "live": true
+      },
+      {
+       "player_id": "p_ffeb32dd",
+       "rank": 2,
+       "name": "Kosuke Watanabe",
+       "friend": false,
+       "value": 12.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "COL",
+       "live": true
+      },
+      {
+       "player_id": "p_83e147e9",
+       "rank": 3,
+       "name": "Ethan Wilson",
+       "friend": false,
+       "value": 11.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "MNS",
+       "live": true
+      },
+      {
+       "player_id": "p_ceac9371",
+       "rank": 4,
+       "name": "Drew Ford",
+       "friend": false,
+       "value": 11.2,
+       "gp": 28,
+       "season": 2026,
+       "team": "TIL",
+       "live": true
+      },
+      {
+       "player_id": "p_7425f827",
+       "rank": 5,
+       "name": "Ryan Graves",
+       "friend": false,
+       "value": 11.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 6,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 11.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "LCH",
+       "live": true
+      },
+      {
+       "player_id": "p_3f252550",
+       "rank": 7,
+       "name": "Ben Turner",
+       "friend": false,
+       "value": 10.8,
+       "gp": 28,
+       "season": 2026,
+       "team": "PAR",
+       "live": true
+      },
+      {
+       "player_id": "p_08768d4d",
+       "rank": 8,
+       "name": "Trey Jordan",
+       "friend": false,
+       "value": 10.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "THP",
+       "live": true
+      },
+      {
+       "player_id": "p_c0f5776f",
+       "rank": 9,
+       "name": "Kameron Reynolds",
+       "friend": false,
+       "value": 10.3,
+       "gp": 28,
+       "season": 2026,
+       "team": "FER",
+       "live": true
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 10,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 10.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "SON",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Donatas Butkus",
-     "player_id": "p_65715a1f",
-     "value": 233,
-     "span": "2016-2026"
+     "key": "ast",
+     "label": "Assists per game",
+     "rows": [
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 1,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 11.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "PAR",
+       "live": true
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 2,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 11.3,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_3313bfc7",
+       "rank": 3,
+       "name": "Ryan Payne",
+       "friend": false,
+       "value": 11.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "COL",
+       "live": true
+      },
+      {
+       "player_id": "p_585d6a09",
+       "rank": 4,
+       "name": "Jayden Kennedy",
+       "friend": false,
+       "value": 10.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "MNR",
+       "live": true
+      },
+      {
+       "player_id": "p_4327bdc8",
+       "rank": 5,
+       "name": "Desmond Allen",
+       "friend": false,
+       "value": 10.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "ROQ",
+       "live": true
+      },
+      {
+       "player_id": "p_8b449823",
+       "rank": 6,
+       "name": "Cedric Jackson",
+       "friend": false,
+       "value": 9.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHD",
+       "live": true
+      },
+      {
+       "player_id": "p_65715a1f",
+       "rank": 7,
+       "name": "Donatas Butkus",
+       "friend": false,
+       "value": 9.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "FER",
+       "live": true
+      },
+      {
+       "player_id": "p_23f7c475",
+       "rank": 8,
+       "name": "Anderson Nascimento",
+       "friend": false,
+       "value": 9.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "PLY",
+       "live": true
+      },
+      {
+       "player_id": "p_436de7ed",
+       "rank": 9,
+       "name": "Landon Nelson",
+       "friend": false,
+       "value": 9.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "LCH",
+       "live": true
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 10,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 9.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "PET",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Francisco Lopez",
-     "player_id": "p_373e4857",
-     "value": 216,
-     "span": "2021-2026"
+     "key": "stl",
+     "label": "Steals per game",
+     "rows": [
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 1,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 1.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "SON",
+       "live": true
+      },
+      {
+       "player_id": "p_b8ceb68e",
+       "rank": 2,
+       "name": "Chuma Okonkwo",
+       "friend": false,
+       "value": 1.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "PLY",
+       "live": true
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 2,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 1.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_c9438792",
+       "rank": 2,
+       "name": "Omari Graham",
+       "friend": false,
+       "value": 1.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "MNS",
+       "live": true
+      },
+      {
+       "player_id": "p_fc47e67a",
+       "rank": 5,
+       "name": "Wenyen Ajak",
+       "friend": false,
+       "value": 1.5,
+       "gp": 25,
+       "season": 2026,
+       "team": "CHE",
+       "live": true
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 6,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 1.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHD",
+       "live": true
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 6,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 1.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "LCH",
+       "live": true
+      },
+      {
+       "player_id": "p_415ff627",
+       "rank": 6,
+       "name": "Trey Barnes",
+       "friend": false,
+       "value": 1.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "PET",
+       "live": true
+      },
+      {
+       "player_id": "p_b7c72442",
+       "rank": 6,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 1.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "ASI",
+       "live": true
+      },
+      {
+       "player_id": "p_580e5274",
+       "rank": 10,
+       "name": "Quentin Stewart",
+       "friend": false,
+       "value": 1.4,
+       "gp": 27,
+       "season": 2026,
+       "team": "ASI",
+       "live": true
+      }
+     ]
     },
     {
-     "name": "Zachary Bell",
-     "player_id": "p_26653f8c",
-     "value": 216,
-     "span": "2023-2026"
+     "key": "blk",
+     "label": "Blocks per game",
+     "rows": [
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 1,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 3.6,
+       "gp": 28,
+       "season": 2026,
+       "team": "MNR",
+       "live": true
+      },
+      {
+       "player_id": "p_ffeb32dd",
+       "rank": 2,
+       "name": "Kosuke Watanabe",
+       "friend": false,
+       "value": 3.2,
+       "gp": 28,
+       "season": 2026,
+       "team": "COL",
+       "live": true
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 3,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 2.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "LCH",
+       "live": true
+      },
+      {
+       "player_id": "p_03b516d5",
+       "rank": 4,
+       "name": "Jeremy Kowalczyk",
+       "friend": false,
+       "value": 2.2,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 5,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 2.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHE",
+       "live": true
+      },
+      {
+       "player_id": "p_267db6fa",
+       "rank": 5,
+       "name": "Jonas Paulauskas",
+       "friend": false,
+       "value": 2.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "ROQ",
+       "live": true
+      },
+      {
+       "player_id": "p_9c7e8a78",
+       "rank": 7,
+       "name": "Cedi Celik",
+       "friend": false,
+       "value": 2.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "PLY",
+       "live": true
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 7,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 2.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "SON",
+       "live": true
+      },
+      {
+       "player_id": "p_3f2f3bdd",
+       "rank": 9,
+       "name": "Donovan Henderson",
+       "friend": false,
+       "value": 1.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "GOU",
+       "live": true
+      },
+      {
+       "player_id": "p_415ff627",
+       "rank": 9,
+       "name": "Trey Barnes",
+       "friend": false,
+       "value": 1.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "PET",
+       "live": true
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes per game",
+     "rows": [
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 1,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 6.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHD",
+       "live": true
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 2,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 6.1,
+       "gp": 28,
+       "season": 2026,
+       "team": "PAR",
+       "live": true
+      },
+      {
+       "player_id": "p_12e3ddef",
+       "rank": 3,
+       "name": "Bojan Radovic",
+       "friend": false,
+       "value": 6.0,
+       "gp": 28,
+       "season": 2026,
+       "team": "GOR",
+       "live": true
+      },
+      {
+       "player_id": "p_32255240",
+       "rank": 4,
+       "name": "Theo Diallo",
+       "friend": false,
+       "value": 5.9,
+       "gp": 26,
+       "season": 2026,
+       "team": "CHE",
+       "live": true
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 5,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 5.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "EDM",
+       "live": true
+      },
+      {
+       "player_id": "p_491ec6a1",
+       "rank": 6,
+       "name": "Shai Leblanc",
+       "friend": false,
+       "value": 5.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "PAR",
+       "live": true
+      },
+      {
+       "player_id": "p_5dce1835",
+       "rank": 6,
+       "name": "Spencer Collins",
+       "friend": false,
+       "value": 5.5,
+       "gp": 28,
+       "season": 2026,
+       "team": "GOR",
+       "live": true
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 8,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 5.4,
+       "gp": 28,
+       "season": 2026,
+       "team": "CHE",
+       "live": true
+      },
+      {
+       "player_id": "p_4327bdc8",
+       "rank": 9,
+       "name": "Desmond Allen",
+       "friend": false,
+       "value": 4.9,
+       "gp": 28,
+       "season": 2026,
+       "team": "ROQ",
+       "live": true
+      },
+      {
+       "player_id": "p_1e936faa",
+       "rank": 10,
+       "name": "Bryce Jenkins",
+       "friend": false,
+       "value": 4.8,
+       "gp": 28,
+       "season": 2026,
+       "team": "THP",
+       "live": true
+      }
+     ]
+    }
+   ],
+   "game_highs": [
+    {
+     "key": "pts",
+     "label": "Points",
+     "rows": [
+      {
+       "player_id": "p_b7c72442",
+       "rank": 1,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 52,
+       "season": 2026,
+       "day": 93,
+       "game": "g_pro_93_6",
+       "opp": "FER"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 2,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 51,
+       "season": 2026,
+       "day": 21,
+       "game": "g_pro_21_4",
+       "opp": "CHD"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 3,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 49,
+       "season": 2026,
+       "day": 90,
+       "game": "g_pro_90_6",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_d04d310b",
+       "rank": 4,
+       "name": "Aiden Collins",
+       "friend": false,
+       "value": 47,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_6",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_83e147e9",
+       "rank": 4,
+       "name": "Ethan Wilson",
+       "friend": false,
+       "value": 47,
+       "season": 2026,
+       "day": 21,
+       "game": "g_pro_21_8",
+       "opp": "ASI"
+      },
+      {
+       "player_id": "p_a0e5bf8c",
+       "rank": 6,
+       "name": "Thon Akol",
+       "friend": false,
+       "value": 43,
+       "season": 2026,
+       "day": 24,
+       "game": "g_pro_24_6",
+       "opp": "COL"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 7,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 42,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_9",
+       "opp": "CHD"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 7,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 42,
+       "season": 2026,
+       "day": 15,
+       "game": "g_pro_15_2",
+       "opp": "CHD"
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 9,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 41,
+       "season": 2026,
+       "day": 75,
+       "game": "g_pro_75_3",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_12e3ddef",
+       "rank": 9,
+       "name": "Bojan Radovic",
+       "friend": false,
+       "value": 41,
+       "season": 2026,
+       "day": 78,
+       "game": "g_pro_78_9",
+       "opp": "ROQ"
+      }
+     ]
+    },
+    {
+     "key": "reb",
+     "label": "Rebounds",
+     "rows": [
+      {
+       "player_id": "p_83e147e9",
+       "rank": 1,
+       "name": "Ethan Wilson",
+       "friend": false,
+       "value": 22,
+       "season": 2026,
+       "day": 36,
+       "game": "g_pro_36_3",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 2,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 20,
+       "season": 2026,
+       "day": 90,
+       "game": "g_pro_90_0",
+       "opp": "GOU"
+      },
+      {
+       "player_id": "p_5825dad7",
+       "rank": 2,
+       "name": "Tiago Silva",
+       "friend": false,
+       "value": 20,
+       "season": 2026,
+       "day": 90,
+       "game": "g_pro_90_9",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 4,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 19,
+       "season": 2026,
+       "day": 48,
+       "game": "g_pro_48_4",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 4,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 19,
+       "season": 2026,
+       "day": 93,
+       "game": "g_pro_93_7",
+       "opp": "PAR"
+      },
+      {
+       "player_id": "p_08768d4d",
+       "rank": 4,
+       "name": "Trey Jordan",
+       "friend": false,
+       "value": 19,
+       "season": 2026,
+       "day": 51,
+       "game": "g_pro_51_7",
+       "opp": "SON"
+      },
+      {
+       "player_id": "p_3f252550",
+       "rank": 7,
+       "name": "Ben Turner",
+       "friend": false,
+       "value": 18,
+       "season": 2026,
+       "day": 21,
+       "game": "g_pro_21_7",
+       "opp": "COL"
+      },
+      {
+       "player_id": "p_ceac9371",
+       "rank": 7,
+       "name": "Drew Ford",
+       "friend": false,
+       "value": 18,
+       "season": 2026,
+       "day": 42,
+       "game": "g_pro_42_6",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 7,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 18,
+       "season": 2026,
+       "day": 36,
+       "game": "g_pro_36_8",
+       "opp": "EDM"
+      },
+      {
+       "player_id": "p_e2ed2dfe",
+       "rank": 7,
+       "name": "Ricky Allen",
+       "friend": false,
+       "value": 18,
+       "season": 2026,
+       "day": 36,
+       "game": "g_pro_36_8",
+       "opp": "EDM"
+      }
+     ]
+    },
+    {
+     "key": "ast",
+     "label": "Assists",
+     "rows": [
+      {
+       "player_id": "p_0172d501",
+       "rank": 1,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 20,
+       "season": 2026,
+       "day": 33,
+       "game": "g_pro_33_7",
+       "opp": "ASI"
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 2,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 19,
+       "season": 2026,
+       "day": 18,
+       "game": "g_pro_18_6",
+       "opp": "MNR"
+      },
+      {
+       "player_id": "p_8b449823",
+       "rank": 3,
+       "name": "Cedric Jackson",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 66,
+       "game": "g_pro_66_0",
+       "opp": "GOU"
+      },
+      {
+       "player_id": "p_585d6a09",
+       "rank": 3,
+       "name": "Jayden Kennedy",
+       "friend": false,
+       "value": 17,
+       "season": 2026,
+       "day": 81,
+       "game": "g_pro_81_4",
+       "opp": "EDM"
+      },
+      {
+       "player_id": "p_4327bdc8",
+       "rank": 5,
+       "name": "Desmond Allen",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 15,
+       "game": "g_pro_15_8",
+       "opp": "PLY"
+      },
+      {
+       "player_id": "p_3313bfc7",
+       "rank": 5,
+       "name": "Ryan Payne",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 15,
+       "game": "g_pro_15_9",
+       "opp": "MNS"
+      },
+      {
+       "player_id": "p_fc47e67a",
+       "rank": 5,
+       "name": "Wenyen Ajak",
+       "friend": false,
+       "value": 16,
+       "season": 2026,
+       "day": 72,
+       "game": "g_pro_72_4",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_23f7c475",
+       "rank": 8,
+       "name": "Anderson Nascimento",
+       "friend": false,
+       "value": 15,
+       "season": 2026,
+       "day": 18,
+       "game": "g_pro_18_7",
+       "opp": "ASI"
+      },
+      {
+       "player_id": "p_436de7ed",
+       "rank": 8,
+       "name": "Landon Nelson",
+       "friend": false,
+       "value": 15,
+       "season": 2026,
+       "day": 75,
+       "game": "g_pro_75_5",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_65715a1f",
+       "rank": 10,
+       "name": "Donatas Butkus",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 63,
+       "game": "g_pro_63_4",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 10,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 36,
+       "game": "g_pro_36_5",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_d70b2c2b",
+       "rank": 10,
+       "name": "Joel Walker",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 63,
+       "game": "g_pro_63_7",
+       "opp": "COL"
+      },
+      {
+       "player_id": "p_26653f8c",
+       "rank": 10,
+       "name": "Zachary Bell",
+       "friend": false,
+       "value": 14,
+       "season": 2026,
+       "day": 57,
+       "game": "g_pro_57_2",
+       "opp": "GOR"
+      }
+     ]
+    },
+    {
+     "key": "stl",
+     "label": "Steals",
+     "rows": [
+      {
+       "player_id": "p_c36fc17d",
+       "rank": 1,
+       "name": "Shane Mitchell",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_8",
+       "opp": "ASI"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 2,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_6",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_332e4c3a",
+       "rank": 2,
+       "name": "Keon Baker",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 33,
+       "game": "g_pro_33_6",
+       "opp": "SON"
+      },
+      {
+       "player_id": "p_23f7c475",
+       "rank": 4,
+       "name": "Anderson Nascimento",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 51,
+       "game": "g_pro_51_4",
+       "opp": "STL"
+      },
+      {
+       "player_id": "p_36781d6d",
+       "rank": 4,
+       "name": "Dejan Ilic",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 81,
+       "game": "g_pro_81_1",
+       "opp": "PET"
+      },
+      {
+       "player_id": "p_3f2f3bdd",
+       "rank": 4,
+       "name": "Donovan Henderson",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 36,
+       "game": "g_pro_36_0",
+       "opp": "MNR"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 4,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 96,
+       "game": "g_pro_96_7",
+       "opp": "FER"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 4,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 42,
+       "game": "g_pro_42_3",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 4,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 42,
+       "game": "g_pro_42_9",
+       "opp": "EDM"
+      },
+      {
+       "player_id": "p_a0e5bf8c",
+       "rank": 4,
+       "name": "Thon Akol",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 27,
+       "game": "g_pro_27_7",
+       "opp": "ROQ"
+      }
+     ]
+    },
+    {
+     "key": "blk",
+     "label": "Blocks",
+     "rows": [
+      {
+       "player_id": "p_ffeb32dd",
+       "rank": 1,
+       "name": "Kosuke Watanabe",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 18,
+       "game": "g_pro_18_8",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_ac41797d",
+       "rank": 2,
+       "name": "Matisse Brown",
+       "friend": false,
+       "value": 8,
+       "season": 2026,
+       "day": 24,
+       "game": "g_pro_24_3",
+       "opp": "SON"
+      },
+      {
+       "player_id": "p_1cc51c45",
+       "rank": 3,
+       "name": "Antoine Mack",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 21,
+       "game": "g_pro_21_5",
+       "opp": "STL"
+      },
+      {
+       "player_id": "p_267db6fa",
+       "rank": 3,
+       "name": "Jonas Paulauskas",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 69,
+       "game": "g_pro_69_7",
+       "opp": "LCH"
+      },
+      {
+       "player_id": "p_415ff627",
+       "rank": 3,
+       "name": "Trey Barnes",
+       "friend": false,
+       "value": 7,
+       "season": 2026,
+       "day": 33,
+       "game": "g_pro_33_4",
+       "opp": "MNS"
+      },
+      {
+       "player_id": "p_da78c1e5",
+       "rank": 6,
+       "name": "Bismack Mulamba",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 54,
+       "game": "g_pro_54_9",
+       "opp": "TIL"
+      },
+      {
+       "player_id": "p_350e8d9b",
+       "rank": 6,
+       "name": "Jarrett Woods",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 15,
+       "game": "g_pro_15_4",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_66755506",
+       "rank": 6,
+       "name": "Rui Kato",
+       "friend": false,
+       "value": 6,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_7",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_89e0c82e",
+       "rank": 9,
+       "name": "Arvydas Urbonas",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_3",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_4cf946fb",
+       "rank": 9,
+       "name": "Brennan Woods",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 18,
+       "game": "g_pro_18_6",
+       "opp": "PAR"
+      },
+      {
+       "player_id": "p_9c7e8a78",
+       "rank": 9,
+       "name": "Cedi Celik",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 90,
+       "game": "g_pro_90_2",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_e4ae9ca8",
+       "rank": 9,
+       "name": "Colby Hudson",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 78,
+       "game": "g_pro_78_4",
+       "opp": "LCH"
+      },
+      {
+       "player_id": "p_3f2f3bdd",
+       "rank": 9,
+       "name": "Donovan Henderson",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 60,
+       "game": "g_pro_60_0",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_ceac9371",
+       "rank": 9,
+       "name": "Drew Ford",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 27,
+       "game": "g_pro_27_1",
+       "opp": "THP"
+      },
+      {
+       "player_id": "p_adffba50",
+       "rank": 9,
+       "name": "Garrett Fisher",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 27,
+       "game": "g_pro_27_4",
+       "opp": "PLY"
+      },
+      {
+       "player_id": "p_03b516d5",
+       "rank": 9,
+       "name": "Jeremy Kowalczyk",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 30,
+       "game": "g_pro_30_6",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_4890c090",
+       "rank": 9,
+       "name": "Jermaine Graves",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 60,
+       "game": "g_pro_60_3",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_c0f5776f",
+       "rank": 9,
+       "name": "Kameron Reynolds",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_7",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_332e4c3a",
+       "rank": 9,
+       "name": "Keon Baker",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 27,
+       "game": "g_pro_27_8",
+       "opp": "CHE"
+      },
+      {
+       "player_id": "p_78ce24e6",
+       "rank": 9,
+       "name": "Lamar Fleming",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 45,
+       "game": "g_pro_45_9",
+       "opp": "FER"
+      },
+      {
+       "player_id": "p_9ef60232",
+       "rank": 9,
+       "name": "Luc Tchoupo",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_0",
+       "opp": "PLY"
+      },
+      {
+       "player_id": "p_45c0b1fe",
+       "rank": 9,
+       "name": "Nolan Jenkins",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 69,
+       "game": "g_pro_69_6",
+       "opp": "GOR"
+      },
+      {
+       "player_id": "p_c9438792",
+       "rank": 9,
+       "name": "Omari Graham",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 75,
+       "game": "g_pro_75_9",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_20860a10",
+       "rank": 9,
+       "name": "Pablo Martinez",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 30,
+       "game": "g_pro_30_1",
+       "opp": "LCH"
+      },
+      {
+       "player_id": "p_bcb59a4d",
+       "rank": 9,
+       "name": "Parker Cooper",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 81,
+       "game": "g_pro_81_3",
+       "opp": "LCH"
+      },
+      {
+       "player_id": "p_8e0e7bcb",
+       "rank": 9,
+       "name": "Reggie Jordan",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 78,
+       "game": "g_pro_78_5",
+       "opp": "MNR"
+      },
+      {
+       "player_id": "p_7425f827",
+       "rank": 9,
+       "name": "Ryan Graves",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 18,
+       "game": "g_pro_18_2",
+       "opp": "TIL"
+      },
+      {
+       "player_id": "p_e18b15c7",
+       "rank": 9,
+       "name": "Tyrese Reynolds",
+       "friend": false,
+       "value": 5,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_8",
+       "opp": "STL"
+      }
+     ]
+    },
+    {
+     "key": "tpm",
+     "label": "Threes made",
+     "rows": [
+      {
+       "player_id": "p_12e3ddef",
+       "rank": 1,
+       "name": "Bojan Radovic",
+       "friend": false,
+       "value": 13,
+       "season": 2026,
+       "day": 78,
+       "game": "g_pro_78_9",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_d04d310b",
+       "rank": 2,
+       "name": "Aiden Collins",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_6",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_9d49ce1f",
+       "rank": 2,
+       "name": "Arvydas Jankauskas",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 75,
+       "game": "g_pro_75_3",
+       "opp": "MTY"
+      },
+      {
+       "player_id": "p_b7c72442",
+       "rank": 2,
+       "name": "Zachary Martin",
+       "friend": false,
+       "value": 12,
+       "season": 2026,
+       "day": 93,
+       "game": "g_pro_93_6",
+       "opp": "FER"
+      },
+      {
+       "player_id": "p_0172d501",
+       "rank": 5,
+       "name": "Cody Hudson",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 39,
+       "game": "g_pro_39_9",
+       "opp": "CHD"
+      },
+      {
+       "player_id": "p_32255240",
+       "rank": 5,
+       "name": "Theo Diallo",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 69,
+       "game": "g_pro_69_3",
+       "opp": "PET"
+      },
+      {
+       "player_id": "p_a0e5bf8c",
+       "rank": 5,
+       "name": "Thon Akol",
+       "friend": false,
+       "value": 11,
+       "season": 2026,
+       "day": 24,
+       "game": "g_pro_24_6",
+       "opp": "COL"
+      },
+      {
+       "player_id": "p_1e936faa",
+       "rank": 8,
+       "name": "Bryce Jenkins",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 54,
+       "game": "g_pro_54_8",
+       "opp": "PET"
+      },
+      {
+       "player_id": "p_65715a1f",
+       "rank": 8,
+       "name": "Donatas Butkus",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 81,
+       "game": "g_pro_81_2",
+       "opp": "THP"
+      },
+      {
+       "player_id": "p_373e4857",
+       "rank": 8,
+       "name": "Francisco Lopez",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 87,
+       "game": "g_pro_87_3",
+       "opp": "PLY"
+      },
+      {
+       "player_id": "p_f2f5b6d4",
+       "rank": 8,
+       "name": "Jerome Gibson",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 24,
+       "game": "g_pro_24_8",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_5dce1835",
+       "rank": 8,
+       "name": "Spencer Collins",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 54,
+       "game": "g_pro_54_1",
+       "opp": "PAR"
+      },
+      {
+       "player_id": "p_fc47e67a",
+       "rank": 8,
+       "name": "Wenyen Ajak",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 54,
+       "game": "g_pro_54_2",
+       "opp": "ROQ"
+      },
+      {
+       "player_id": "p_8f304d7a",
+       "rank": 8,
+       "name": "Zach Ouellet",
+       "friend": false,
+       "value": 10,
+       "season": 2026,
+       "day": 51,
+       "game": "g_pro_51_0",
+       "opp": "GOU"
+      }
+     ]
     }
    ]
-  },
-  {
-   "key": "stl",
-   "label": "Career steals",
-   "rows": [
-    {
-     "name": "Parker Cooper",
-     "player_id": "p_bcb59a4d",
-     "value": 48,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Chuma Okonkwo",
-     "player_id": "p_b8ceb68e",
-     "value": 41,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Omari Graham",
-     "player_id": "p_c9438792",
-     "value": 38,
-     "span": "2020-2026"
-    },
-    {
-     "name": "Arvydas Jankauskas",
-     "player_id": "p_9d49ce1f",
-     "value": 36,
-     "span": "2013-2026"
-    },
-    {
-     "name": "Cody Hudson",
-     "player_id": "p_0172d501",
-     "value": 36,
-     "span": "2019-2026"
-    },
-    {
-     "name": "Ethan Wilson",
-     "player_id": "p_83e147e9",
-     "value": 36,
-     "span": "2020-2026"
-    },
-    {
-     "name": "Francisco Lopez",
-     "player_id": "p_373e4857",
-     "value": 36,
-     "span": "2021-2026"
-    },
-    {
-     "name": "Kameron Reynolds",
-     "player_id": "p_c0f5776f",
-     "value": 36,
-     "span": "2021-2026"
-    },
-    {
-     "name": "Matisse Brown",
-     "player_id": "p_ac41797d",
-     "value": 36,
-     "span": "2023-2026"
-    },
-    {
-     "name": "Trey Barnes",
-     "player_id": "p_415ff627",
-     "value": 36,
-     "span": "2022-2026"
-    }
-   ]
-  },
-  {
-   "key": "blk",
-   "label": "Career blocks",
-   "rows": [
-    {
-     "name": "Antoine Mack",
-     "player_id": "p_1cc51c45",
-     "value": 91,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Kosuke Watanabe",
-     "player_id": "p_ffeb32dd",
-     "value": 74,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Jeremy Kowalczyk",
-     "player_id": "p_03b516d5",
-     "value": 55,
-     "span": "2018-2026"
-    },
-    {
-     "name": "Matisse Brown",
-     "player_id": "p_ac41797d",
-     "value": 53,
-     "span": "2023-2026"
-    },
-    {
-     "name": "Trey Barnes",
-     "player_id": "p_415ff627",
-     "value": 53,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Donovan Henderson",
-     "player_id": "p_3f2f3bdd",
-     "value": 48,
-     "span": "2025-2026"
-    },
-    {
-     "name": "Jarrett Woods",
-     "player_id": "p_350e8d9b",
-     "value": 48,
-     "span": "2021-2026"
-    },
-    {
-     "name": "Jonas Paulauskas",
-     "player_id": "p_267db6fa",
-     "value": 48,
-     "span": "2018-2026"
-    },
-    {
-     "name": "Parker Cooper",
-     "player_id": "p_bcb59a4d",
-     "value": 48,
-     "span": "2022-2026"
-    },
-    {
-     "name": "Colby Hudson",
-     "player_id": null,
-     "value": 46,
-     "span": "2019-2026"
-    }
-   ]
-  }
- ],
- "season_records": [
-  {
-   "label": "Points in a game",
-   "value": 51,
-   "name": "Matisse Brown",
-   "player_id": "p_ac41797d",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Rebounds in a game",
-   "value": 22,
-   "name": "Ethan Wilson",
-   "player_id": "p_83e147e9",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Steals in a game",
-   "value": 6,
-   "name": "Matisse Brown",
-   "player_id": null,
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Threes in a game",
-   "value": 13,
-   "name": "Bojan Radovic",
-   "player_id": "p_12e3ddef",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Assists in a game",
-   "value": 20,
-   "name": "Jerome Gibson",
-   "player_id": null,
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Blocks in a game",
-   "value": 11,
-   "name": "Kosuke Watanabe",
-   "player_id": "p_ffeb32dd",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Points per game in a season",
-   "value": 36.6,
-   "name": "Chuma Okonkwo",
-   "player_id": "p_b8ceb68e",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Rebounds per game in a season",
-   "value": 14.2,
-   "name": "Antoine Mack",
-   "player_id": "p_1cc51c45",
-   "season": 2026,
-   "league": "pro"
-  },
-  {
-   "label": "Assists per game in a season",
-   "value": 11.8,
-   "name": "Jerome Gibson",
-   "player_id": "p_f2f5b6d4",
-   "season": 2026,
-   "league": "pro"
   }
  ],
  "hall_of_fame": []

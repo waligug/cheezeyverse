@@ -133,7 +133,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_5dce1835",
     "name": "Spencer Collins",
     "friend": false,
     "pos": "SG",
@@ -157,7 +157,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_8f304d7a",
     "name": "Zach Ouellet",
     "friend": false,
     "pos": "PG",

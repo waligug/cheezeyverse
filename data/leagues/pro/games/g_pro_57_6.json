@@ -133,7 +133,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_e00ec679",
     "name": "Hunter Reynolds",
     "friend": false,
     "pos": "SG",
@@ -229,7 +229,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_66755506",
     "name": "Rui Kato",
     "friend": false,
     "pos": "C",
@@ -424,7 +424,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9c7e8a78",
     "name": "Cedi Celik",
     "friend": false,
     "pos": "C",

@@ -134,7 +134,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_a45a5234",
     "name": "Eric Rolle",
     "friend": false,
     "pos": "PG",
@@ -424,7 +424,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ed414723",
     "name": "Dawson Burke",
     "friend": false,
     "pos": "PG",

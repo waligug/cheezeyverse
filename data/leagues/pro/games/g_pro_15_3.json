@@ -206,7 +206,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_8e0e7bcb",
     "name": "Reggie Jordan",
     "friend": false,
     "pos": "SF",
@@ -424,7 +424,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_d8bc48bf",
     "name": "Jonathan Mukendi",
     "friend": false,
     "pos": "SG",

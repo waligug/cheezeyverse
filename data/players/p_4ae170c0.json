@@ -1,0 +1,237 @@
+{
+ "id": "p_4ae170c0",
+ "name": "Javon Sanders",
+ "friend": false,
+ "level": "prep",
+ "team": "QUA",
+ "pos": "C",
+ "number": 1,
+ "height": 82,
+ "weight": 238,
+ "age": 15,
+ "exp": 1,
+ "college": "",
+ "hometown": "Las Vegas, NV",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 40,
+  "JumpShot": 26,
+  "FtShot": 39,
+  "3pShot": 9,
+  "Handling": 17,
+  "Passing": 19,
+  "Quickness": 32,
+  "PostDefense": 53,
+  "PerimeterDefense": 38,
+  "Stealing": 40,
+  "Blocking": 58,
+  "OReb": 51,
+  "DReb": 45,
+  "Jumping": 43,
+  "Strength": 44,
+  "Stamina": 32
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 2,
+  "Fouling": 28
+ },
+ "potentials": {
+  "PotInside": 61,
+  "PotJumpShot": 47,
+  "PotFtShot": 55,
+  "Pot3pShot": 27,
+  "PotHandling": 37,
+  "PotPassing": 34,
+  "PotOReb": 69,
+  "PotDReb": 64,
+  "PotPostDefense": 72,
+  "PotPerimeterDefense": 58,
+  "PotStealing": 63,
+  "PotBlocking": 73
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "prep",
+  "team": "QUA",
+  "gp": 9,
+  "gs": 0,
+  "mpg": 3.6,
+  "pts": 0.2,
+  "reb": 0.7,
+  "oreb": 0.4,
+  "dreb": 0.3,
+  "ast": 0.1,
+  "stl": 0.2,
+  "blk": 0.6,
+  "tov": 0.1,
+  "pf": 0.1,
+  "fgm": 0.1,
+  "fga": 0.4,
+  "fg_pct": 0.25,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.25
+ },
+ "career": {
+  "gp": 9,
+  "gs": 0,
+  "pts_total": 2,
+  "reb_total": 6,
+  "ast_total": 1,
+  "stl_total": 2,
+  "blk_total": 5,
+  "pts": 0.2,
+  "reb": 0.7,
+  "ast": 0.1,
+  "fg_pct": 0.25,
+  "tp_pct": 0.0,
+  "ft_pct": 0.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "prep",
+   "team": "QUA",
+   "gp": 9,
+   "gs": 0,
+   "mpg": 3.6,
+   "pts": 0.2,
+   "reb": 0.7,
+   "oreb": 0.4,
+   "dreb": 0.3,
+   "ast": 0.1,
+   "stl": 0.2,
+   "blk": 0.6,
+   "tov": 0.1,
+   "pf": 0.1,
+   "fgm": 0.1,
+   "fga": 0.4,
+   "fg_pct": 0.25,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.25
+  }
+ ],
+ "awards": [],
+ "reasons": ["leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100149"
+ },
+ "dob": "6/19/2011",
+ "rating_history": [
+  {
+   "season": 2026,
+   "day": 95,
+   "level": "prep",
+   "height": 82,
+   "weight": 238,
+   "ratings": {
+    "InsideScoring": 40,
+    "JumpShot": 26,
+    "FtShot": 39,
+    "3pShot": 9,
+    "Handling": 17,
+    "Passing": 19,
+    "Quickness": 32,
+    "PostDefense": 53,
+    "PerimeterDefense": 38,
+    "Stealing": 40,
+    "Blocking": 58,
+    "OReb": 51,
+    "DReb": 45,
+    "Jumping": 43,
+    "Strength": 44,
+    "Stamina": 32
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "QUA",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_6", 15, "2026-10-29", "r", "MEM", 0, 65, 45, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 160, 58, 8, 9],
+   ["g_prep_20_7", 20, "2026-11-03", "r", "REN", 0, 65, 53, 3, 2, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 160, 51, 12, 9],
+   ["g_prep_26_7", 26, "2026-11-09", "r", "ALB", 0, 67, 58, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 162, 53, 14, 7],
+   ["g_prep_37_5", 37, "2026-11-20", "r", "WET", 0, 73, 47, 5, 0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 159, 53, 7, 10],
+   ["g_prep_49_3", 49, "2026-12-02", "r", "DAL", 0, 62, 41, 5, 0, 2, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 161, 46, 6, 9],
+   ["g_prep_60_1", 60, "2026-12-13", "r", "LOU", 0, 55, 73, 5, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 159, 52, 10, 8],
+   ["g_prep_66_0", 66, "2026-12-19", "r", "SAS", 0, 64, 56, 3, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 159, 48, 16, 8],
+   ["g_prep_72_1", 72, "2026-12-25", "r", "MTL", 1, 65, 41, 3, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 159, 58, 7, 8],
+   ["g_prep_95_5", 95, "2027-01-17", "r", "JAC", 1, 56, 53, 4, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 159, 52, 9, 10]
+  ]
+ },
+ "game_highs": {
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "MEM"
+  },
+  "pts": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_20_7",
+   "opp": "REN"
+  },
+  "reb": {
+   "v": 2,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_37_5",
+   "opp": "WET"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_49_3",
+   "opp": "DAL"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2026,
+   "level": "prep",
+   "g": "g_prep_95_5",
+   "opp": "JAC"
+  }
+ },
+ "depth": {
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": "No. 9 in minutes",
+  "gs": 0,
+  "gp": 9,
+  "team_games": 15,
+  "mpg": 3.6,
+  "minutes_rank": 9
+ },
+ "recent_games": []
+}

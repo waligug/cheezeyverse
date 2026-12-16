@@ -134,7 +134,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_3d8d4c91",
     "name": "Dante Evans",
     "friend": false,
     "pos": "PG",
@@ -182,7 +182,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f507331",
     "name": "Luis Gonzalez",
     "friend": false,
     "pos": "SF",
@@ -424,7 +424,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_176bae74",
     "name": "Anthony Pierce",
     "friend": false,
     "pos": "C",
@@ -496,7 +496,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_2ca622eb",
     "name": "Drew Ferguson",
     "friend": false,
     "pos": "PF",

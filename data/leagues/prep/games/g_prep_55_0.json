@@ -134,7 +134,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_895c915b",
     "name": "Kyle Russell",
     "friend": false,
     "pos": "PG",
@@ -496,7 +496,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_f7a00bb0",
     "name": "Felipe Guzman",
     "friend": false,
     "pos": "PG",

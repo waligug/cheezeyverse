@@ -157,7 +157,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_5e3334b2",
     "name": "Corey Henderson",
     "friend": false,
     "pos": "PF",
@@ -447,7 +447,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_9817d7ba",
     "name": "Marcus Wells",
     "friend": false,
     "pos": "PG",
@@ -471,7 +471,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_0f99216e",
     "name": "Maurice Bradley",
     "friend": false,
     "pos": "PF",

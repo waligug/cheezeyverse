@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-01-20",
+     "pos": "SF",
+     "name": "Jackson Patterson",
+     "ppg": 24.0,
+     "rpg": 2.0,
+     "apg": 7.0,
+     "spg": 1.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_9119e4b7",
+     "team": "LIN"
+    },
+    {
+     "date": "2027-01-13",
+     "pos": "PG",
+     "name": "Blake Hughes",
+     "ppg": 22.0,
+     "rpg": 2.0,
+     "apg": 7.0,
+     "spg": 1.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_6d67b8f4",
+     "team": "SAS"
+    },
+    {
      "date": "2027-01-06",
      "pos": "PG",
      "name": "Damian Foster",

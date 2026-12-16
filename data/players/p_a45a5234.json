@@ -1,0 +1,250 @@
+{
+ "id": "p_a45a5234",
+ "name": "Eric Rolle",
+ "friend": false,
+ "level": "college",
+ "team": "FLN",
+ "pos": "PG",
+ "number": 40,
+ "height": 76,
+ "weight": 198,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Nassau, Bahamas",
+ "nationality": "BS",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 27,
+  "JumpShot": 58,
+  "FtShot": 45,
+  "3pShot": 49,
+  "Handling": 66,
+  "Passing": 57,
+  "Quickness": 57,
+  "PostDefense": 28,
+  "PerimeterDefense": 50,
+  "Stealing": 50,
+  "Blocking": 38,
+  "OReb": 32,
+  "DReb": 40,
+  "Jumping": 38,
+  "Strength": 36,
+  "Stamina": 55
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 32,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 42,
+  "PotJumpShot": 66,
+  "PotFtShot": 55,
+  "Pot3pShot": 62,
+  "PotHandling": 76,
+  "PotPassing": 68,
+  "PotOReb": 42,
+  "PotDReb": 49,
+  "PotPostDefense": 41,
+  "PotPerimeterDefense": 60,
+  "PotStealing": 62,
+  "PotBlocking": 52
+ },
+ "contract": [],
+ "current": {
+  "season": 2026,
+  "level": "college",
+  "team": "FLN",
+  "gp": 15,
+  "gs": 0,
+  "mpg": 19.9,
+  "pts": 5.5,
+  "reb": 1.3,
+  "oreb": 0.3,
+  "dreb": 1.0,
+  "ast": 4.0,
+  "stl": 0.8,
+  "blk": 0.1,
+  "tov": 0.4,
+  "pf": 1.3,
+  "fgm": 2.2,
+  "fga": 6.0,
+  "fg_pct": 0.367,
+  "tpm": 0.5,
+  "tpa": 1.8,
+  "tp_pct": 0.259,
+  "ftm": 0.6,
+  "fta": 1.3,
+  "ft_pct": 0.474,
+  "ts": 0.417
+ },
+ "career": {
+  "gp": 15,
+  "gs": 0,
+  "pts_total": 82,
+  "reb_total": 20,
+  "ast_total": 60,
+  "stl_total": 12,
+  "blk_total": 2,
+  "pts": 5.5,
+  "reb": 1.3,
+  "ast": 4.0,
+  "fg_pct": 0.367,
+  "tp_pct": 0.259,
+  "ft_pct": 0.474,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2026,
+   "level": "college",
+   "team": "FLN",
+   "gp": 15,
+   "gs": 0,
+   "mpg": 19.9,
+   "pts": 5.5,
+   "reb": 1.3,
+   "oreb": 0.3,
+   "dreb": 1.0,
+   "ast": 4.0,
+   "stl": 0.8,
+   "blk": 0.1,
+   "tov": 0.4,
+   "pf": 1.3,
+   "fgm": 2.2,
+   "fga": 6.0,
+   "fg_pct": 0.367,
+   "tpm": 0.5,
+   "tpa": 1.8,
+   "tp_pct": 0.259,
+   "ftm": 0.6,
+   "fta": 1.3,
+   "ft_pct": 0.474,
+   "ts": 0.417
+  }
+ ],
+ "awards": [],
+ "reasons": ["record"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100019"
+ },
+ "dob": "10/11/2006",
+ "rating_history": [
+  {
+   "season": 2026,
+   "day": 95,
+   "level": "college",
+   "height": 76,
+   "weight": 198,
+   "ratings": {
+    "InsideScoring": 27,
+    "JumpShot": 58,
+    "FtShot": 45,
+    "3pShot": 49,
+    "Handling": 66,
+    "Passing": 57,
+    "Quickness": 57,
+    "PostDefense": 28,
+    "PerimeterDefense": 50,
+    "Stealing": 50,
+    "Blocking": 38,
+    "OReb": 32,
+    "DReb": 40,
+    "Jumping": 38,
+    "Strength": 36,
+    "Stamina": 55
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "FLN",
+   "from": 2026,
+   "to": 2026
+  }
+ ],
+ "game_log": {
+  "season": 2026,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_1", 15, "2026-10-29", "r", "POC", 1, 70, 67, 22, 7, 1, 1, 4, 1, 0, 1, 1, 3, 5, 1, 1, 0, 0, 199, 64, 12, 14],
+   ["g_college_20_2", 20, "2026-11-03", "r", "WAH", 1, 78, 63, 21, 7, 2, 0, 2, 0, 0, 0, 1, 3, 9, 1, 4, 0, 0, 199, 69, 8, 5],
+   ["g_college_26_3", 26, "2026-11-09", "r", "OKE", 1, 66, 75, 18, 2, 3, 0, 0, 0, 1, 1, 3, 1, 6, 0, 2, 0, 0, 200, 66, 14, 8],
+   ["g_college_32_4", 32, "2026-11-15", "r", "YAZ", 1, 68, 60, 14, 2, 0, 0, 5, 2, 0, 0, 3, 1, 4, 0, 1, 0, 0, 200, 58, 20, 17],
+   ["g_college_37_5", 37, "2026-11-20", "r", "KZO", 1, 73, 64, 24, 7, 3, 1, 6, 0, 0, 1, 1, 2, 5, 1, 2, 2, 7, 201, 58, 26, 9],
+   ["g_college_43_6", 43, "2026-11-26", "r", "HEL", 1, 66, 68, 16, 2, 0, 0, 5, 2, 0, 0, 0, 1, 5, 0, 2, 0, 0, 201, 60, 10, 17],
+   ["g_college_49_7", 49, "2026-12-02", "r", "OSH", 1, 62, 58, 17, 5, 1, 0, 3, 0, 0, 0, 2, 2, 5, 0, 0, 1, 2, 201, 49, 24, 16],
+   ["g_college_55_7", 55, "2026-12-08", "r", "WWA", 1, 59, 79, 18, 6, 0, 0, 5, 1, 0, 1, 1, 2, 6, 1, 2, 1, 2, 199, 61, 14, 18],
+   ["g_college_60_6", 60, "2026-12-13", "r", "CAN", 1, 49, 82, 23, 5, 0, 0, 2, 2, 0, 0, 0, 2, 6, 0, 1, 1, 2, 200, 65, 16, 16],
+   ["g_college_66_5", 66, "2026-12-19", "r", "WKW", 1, 76, 70, 24, 10, 2, 0, 5, 0, 0, 0, 0, 4, 10, 1, 4, 1, 2, 201, 62, 25, 9],
+   ["g_college_72_4", 72, "2026-12-25", "r", "OPK", 1, 66, 73, 27, 3, 0, 0, 7, 0, 0, 0, 4, 1, 5, 0, 1, 1, 2, 200, 52, 23, 13],
+   ["g_college_78_3", 78, "2026-12-31", "r", "MUN", 1, 81, 72, 12, 2, 2, 1, 1, 2, 0, 0, 0, 1, 4, 0, 1, 0, 0, 200, 65, 13, 12],
+   ["g_college_83_2", 83, "2027-01-05", "r", "YPS", 1, 65, 62, 20, 5, 3, 1, 2, 1, 0, 0, 2, 2, 6, 1, 3, 0, 0, 199, 67, 5, 14],
+   ["g_college_89_1", 89, "2027-01-11", "r", "SHB", 1, 82, 67, 25, 6, 2, 1, 9, 1, 0, 0, 0, 2, 7, 0, 2, 2, 2, 200, 56, 27, 12],
+   ["g_college_95_0", 95, "2027-01-17", "r", "MJW", 1, 82, 63, 18, 13, 0, 0, 4, 0, 0, 2, 2, 6, 7, 1, 1, 0, 0, 199, 59, 16, 15]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_95_0",
+   "opp": "MJW"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_3",
+   "opp": "OKE"
+  },
+  "ast": {
+   "v": 9,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_89_1",
+   "opp": "SHB"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_32_4",
+   "opp": "YAZ"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "POC"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2026,
+   "level": "college",
+   "g": "g_college_26_3",
+   "opp": "OKE"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 15,
+  "team_games": 15,
+  "mpg": 19.9,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

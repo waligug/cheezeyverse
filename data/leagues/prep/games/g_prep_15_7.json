@@ -133,7 +133,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_0f437902",
     "name": "Blake Grant",
     "friend": false,
     "pos": "PG",
@@ -157,7 +157,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_ec105b60",
     "name": "Darius Hall",
     "friend": false,
     "pos": "SF",
@@ -496,7 +496,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_f7a00bb0",
     "name": "Felipe Guzman",
     "friend": false,
     "pos": "PG",
