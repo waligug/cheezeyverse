@@ -127,7 +127,7 @@ export function createScene(canvas, spec) {
   let chair;
   let mood = 'idle';
   let talking = false;
-  let tick = 0;
+  let tick = 2; // the first frame has open eyes: blinks fall on tick % 47 < 2 and tick % 34 < 2
   let marks = 2;
 
   function setPlayer(next) {

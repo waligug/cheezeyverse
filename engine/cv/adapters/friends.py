@@ -63,17 +63,21 @@ def seats_on(uni, league, tid):
     return sum(1 for s in uni["slots"].get(league, {}).get(tid, []) if not s["claimed_by"])
 
 
-def pull_friends(hub):
+def pull_friends(hub, sim_db_id=None, weeks=None):
+    """Reads every live friend, with the week saved for sim_db_id (the claimed sim; the current one if not given).
+    weeks, when given, is the copy read at the claim and the database is not asked again."""
     uni, gateway = hub.uni, hub.gateway
-    current = uni["db"].get("current")
-    weeks = gateway.week(current["id"]) if current else {}
+    if sim_db_id is None:
+        sim_db_id = (uni["db"].get("current") or {}).get("id")
+    if weeks is None:
+        weeks = gateway.week(sim_db_id) if sim_db_id is not None else {}
     deals = {d["db_id"]: d for d in uni["deals"].values() if d.get("db_id")}
     for row in gateway.live_players():
         pid = friend_id(row["id"])
         friend = uni["players"].get(pid)
         if friend is None:
             friend = uni["players"][pid] = friend_from_row(row, hub.seed)
-        sync_from_row(friend, row, weeks.get(row["id"]))
+        sync_from_row(friend, row, weeks.get(row["id"]), claimed_sim=sim_db_id)
         if "hometown" in row:
             friend["hometown"] = row["hometown"]
         for d in row["deals"]:
@@ -240,7 +244,7 @@ def seed_workload(hub):
             world = worlds[key]
             if world and world.get("season") == season:
                 played = [l for l in season_lines(world, str(save["fid"]), f.get("team"), last_day(uni, key))
-                          if l.get("min", 0) > 0]
+                          if l.get("played", l.get("min", 0) > 0)]
                 work = {"gp": len(played), "gs": sum(1 for l in played if l.get("gs"))}
         f.setdefault("workload", {})[str(season)] = seeded[f["id"]] = work
     return seeded

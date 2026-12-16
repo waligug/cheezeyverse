@@ -148,6 +148,15 @@ class Announcer(FanEvents):
                      description="Pick before the next sim.")
         return [Post("daily", content, body, ids)]
 
+    def on_trait_earned(self, p, ev):
+        title = f"{p.get('tier', '')} {p.get('trait', 'Trait')}".strip()
+        content, ids = self.ping("trait_earned", dict(p, award=title, value=p.get("count", 0), stat=p.get("what", "")))
+        if not ids:
+            return []
+        body = embed(title=title, url=self.links.page("me.html"),
+                     description=f"Earned with {p.get('count', 0)} {p.get('what', '')}.".replace(" .", "."))
+        return [Post("daily", content, body, ids)]
+
     def on_challenge_result(self, p, ev):
         if not p.get("passed", True):
             return []

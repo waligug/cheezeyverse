@@ -135,7 +135,7 @@ sleeve, shoes), positions with height ranges in inches, builds with rating nudge
 
 ## Database (Supabase, `db/`)
 
-Apply order: `schema.sql`, `functions.sql`, `policies.sql`, the seed from `seed_tree.py`, then
+Apply order: `schema.sql`, `functions.sql`, `functions_windows.sql`, `policies.sql`, the seed from `seed_tree.py`, then
 `engine.sql` (all re-runnable). Tables are `cv2_*`: `profiles`, `players` (one live per profile),
 `player_nodes`, `player_week`, `choice_card_deals`, `challenge_offers`, `challenge_results`,
 `point_ledger`, `sims`, `settings`, `college_offers`, `draft_board`, `draft_picks`, `news`, `respecs`.

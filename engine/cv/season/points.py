@@ -69,5 +69,15 @@ def post(holder, entries):
     return fresh
 
 
+PAYOUT_ONLY = ("card", "summer", "coach_ask")
+
+
+def refused(entry):
+    """Cards, summers and coach asks only ever pay. A negative one would make the live ledger stop the whole sync."""
+    amount = entry.get("amount")
+    return str(entry.get("reason", "")).split(":")[0] in PAYOUT_ONLY and \
+        (not isinstance(amount, (int, float)) or amount < 0)
+
+
 def balance(holder, player_id):
     return sum(e["amount"] for e in holder.get("ledger", {}).values() if e["player_id"] == player_id)

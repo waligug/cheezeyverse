@@ -5,182 +5,44 @@
  "level": "prep",
  "team": "SAS",
  "pos": "SG",
+ "number": 3,
  "height": 74,
  "weight": 201,
  "age": 17,
  "hometown": "Lethbridge, AB",
  "bio": "Plays SG for the Saskatoon Berries. Known for stubborn defense.",
- "avatar": {
-  "skin": "s5",
-  "face": 1,
-  "hair": 8,
-  "hair_color": "black",
-  "facial_hair": "none",
-  "headwear": "none",
-  "sleeve": "none",
-  "shoes": 2
- },
- "ratings": {
-  "InsideScoring": 55,
-  "JumpShot": 51,
-  "FtShot": 37,
-  "3pShot": 46,
-  "Handling": 55,
-  "Passing": 44,
-  "Quickness": 45,
-  "PostDefense": 60,
-  "PerimeterDefense": 52,
-  "Stealing": 48,
-  "Blocking": 57,
-  "OReb": 55,
-  "DReb": 50,
-  "Jumping": 48,
-  "Strength": 51,
-  "Stamina": 44
- },
- "tendencies": {
-  "3pUsage": 56,
-  "Fouling": 63
- },
+ "avatar": {"skin": "s5", "face": 1, "hair": 8, "hair_color": "black", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 2},
+ "ratings": {"InsideScoring": 55, "JumpShot": 51, "FtShot": 37, "3pShot": 46, "Handling": 55, "Passing": 44, "Quickness": 45, "PostDefense": 60, "PerimeterDefense": 52, "Stealing": 48, "Blocking": 57, "OReb": 55, "DReb": 50, "Jumping": 48, "Strength": 51, "Stamina": 44},
+ "tendencies": {"3pUsage": 56, "Fouling": 63},
  "seasons": [
-  {
-   "season": 2028,
-   "level": "prep",
-   "team": "SAS",
-   "gp": 24,
-   "mpg": 33.3,
-   "pts": 17.5,
-   "reb": 6.1,
-   "oreb": 1.8,
-   "dreb": 4.3,
-   "ast": 2.2,
-   "stl": 0.9,
-   "blk": 1.9,
-   "tov": 2.1,
-   "fgm": 7.2,
-   "fga": 16.3,
-   "fg_pct": 0.441,
-   "tpm": 1.0,
-   "tpa": 2.9,
-   "tp_pct": 0.353,
-   "ftm": 2.1,
-   "fta": 3.2,
-   "ft_pct": 0.665
-  }
+  {"season": 2028, "level": "prep", "team": "SAS", "gp": 24, "mpg": 33.0, "pts": 17.0, "reb": 6.3, "oreb": 1.7, "dreb": 4.5, "ast": 2.2, "stl": 1.0, "blk": 1.8, "tov": 2.2, "fgm": 6.5, "fga": 14.0, "fg_pct": 0.46, "tpm": 1.0, "tpa": 3.1, "tp_pct": 0.311, "ftm": 3.1, "fta": 4.8, "ft_pct": 0.658}
  ],
  "awards": [
-  {
-   "season": 2027,
-   "name": "Player of the Week"
-  }
+  {"season": 2027, "name": "Player of the Week"}
  ],
  "path": [
-  {
-   "level": "prep",
-   "team": "SAS",
-   "from": 2028,
-   "to": 2028
-  }
+  {"level": "prep", "team": "SAS", "from": 2028, "to": 2028}
  ],
  "rating_history": [
   {
    "season": 2028,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 55,
-    "JumpShot": 51,
-    "FtShot": 37,
-    "3pShot": 46,
-    "Handling": 55,
-    "Passing": 44,
-    "Quickness": 45,
-    "PostDefense": 60,
-    "PerimeterDefense": 52,
-    "Stealing": 48,
-    "Blocking": 57,
-    "OReb": 55,
-    "DReb": 50,
-    "Jumping": 48,
-    "Strength": 51,
-    "Stamina": 44
-   }
+   "ratings": {"InsideScoring": 55, "JumpShot": 51, "FtShot": 37, "3pShot": 46, "Handling": 55, "Passing": 44, "Quickness": 45, "PostDefense": 60, "PerimeterDefense": 52, "Stealing": 48, "Blocking": 57, "OReb": 55, "DReb": 50, "Jumping": 48, "Strength": 51, "Stamina": 44}
   }
  ],
- "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 22,
-  "gp": 24,
-  "team_games": 24,
-  "mpg": 33.3,
-  "minutes_rank": 1
- },
+ "depth": {"role": "starter", "role_name": "Starter", "tier": "starter", "tier_name": "Starter", "spot": "No. 1 in minutes", "gs": 22, "gp": 24, "team_games": 24, "mpg": 33.0, "minutes_rank": 1},
  "recent_games": [
-  {
-   "result": "W",
-   "opp": "WET",
-   "day": 38,
-   "line": "28 pts, 5 reb, 3 ast"
-  },
-  {
-   "result": "W",
-   "opp": "LOU",
-   "day": 37,
-   "line": "19 pts, 7 reb, 2 ast"
-  },
-  {
-   "result": "L",
-   "opp": "REN",
-   "day": 36,
-   "line": "11 pts, 4 reb, 1 ast"
-  }
+  {"result": "W", "opp": "WET", "day": 38, "line": "28 pts, 5 reb, 3 ast"},
+  {"result": "W", "opp": "LOU", "day": 37, "line": "19 pts, 7 reb, 2 ast"},
+  {"result": "L", "opp": "REN", "day": 36, "line": "11 pts, 4 reb, 1 ast"}
  ],
  "game_highs": {
-  "pts": {
-   "v": 29,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_29_9",
-   "opp": "JAC"
-  },
-  "reb": {
-   "v": 11,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_18_12",
-   "opp": "DAL"
-  },
-  "ast": {
-   "v": 3,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_16_10",
-   "opp": "MTL"
-  },
-  "blk": {
-   "v": 3,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_15_9",
-   "opp": "MEM"
-  },
-  "tpm": {
-   "v": 2,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_17_11",
-   "opp": "WET"
-  },
-  "stl": {
-   "v": 3,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_38_0",
-   "opp": "WET"
-  }
+  "pts": {"v": 29, "season": 2028, "level": "prep", "g": "g_prep_29_9", "opp": "JAC"},
+  "reb": {"v": 11, "season": 2028, "level": "prep", "g": "g_prep_18_12", "opp": "DAL"},
+  "ast": {"v": 3, "season": 2028, "level": "prep", "g": "g_prep_16_10", "opp": "MTL"},
+  "blk": {"v": 3, "season": 2028, "level": "prep", "g": "g_prep_15_9", "opp": "MEM"},
+  "tpm": {"v": 2, "season": 2028, "level": "prep", "g": "g_prep_17_11", "opp": "WET"},
+  "stl": {"v": 3, "season": 2028, "level": "prep", "g": "g_prep_38_0", "opp": "WET"}
  },
  "game_log": {
   "season": 2028,

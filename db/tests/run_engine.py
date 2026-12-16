@@ -151,7 +151,7 @@ def main():
         subprocess.run([sys.executable, str(DB / "seed_tree.py"), str(tree), str(data / "seed.sql")], check=True)
         conn.execute((HERE / "auth_stub.sql").read_text())
         for _ in range(2):
-            run.apply(conn, "schema.sql", "functions.sql", "policies.sql")
+            run.apply(conn, "schema.sql", "functions.sql", "functions_windows.sql", "policies.sql")
             conn.execute((data / "seed.sql").read_text())
             run.apply(conn, "engine.sql")
         check("engine.sql applies twice on top of the base files", True)

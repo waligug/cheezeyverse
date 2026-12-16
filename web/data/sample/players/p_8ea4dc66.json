@@ -10,297 +10,53 @@
  "age": 20,
  "hometown": "Gary, IN",
  "bio": "Plays PG for the Hell Hounds. Known for a quick first step.",
- "avatar": {
-  "skin": "s4",
-  "face": 2,
-  "hair": 2,
-  "hair_color": "brown",
-  "facial_hair": "none",
-  "headwear": "none",
-  "sleeve": "none",
-  "shoes": 1
- },
- "ratings": {
-  "InsideScoring": 62,
-  "JumpShot": 52,
-  "FtShot": 56,
-  "3pShot": 66,
-  "Handling": 49,
-  "Passing": 53,
-  "Quickness": 60,
-  "PostDefense": 57,
-  "PerimeterDefense": 56,
-  "Stealing": 41,
-  "Blocking": 57,
-  "OReb": 59,
-  "DReb": 59,
-  "Jumping": 60,
-  "Strength": 67,
-  "Stamina": 78
- },
- "tendencies": {
-  "3pUsage": 58,
-  "Fouling": 69
- },
+ "avatar": {"skin": "s4", "face": 2, "hair": 2, "hair_color": "brown", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 1},
+ "ratings": {"InsideScoring": 62, "JumpShot": 52, "FtShot": 56, "3pShot": 66, "Handling": 49, "Passing": 53, "Quickness": 60, "PostDefense": 57, "PerimeterDefense": 56, "Stealing": 41, "Blocking": 57, "OReb": 59, "DReb": 59, "Jumping": 60, "Strength": 67, "Stamina": 78},
+ "tendencies": {"3pUsage": 58, "Fouling": 69},
  "seasons": [
-  {
-   "season": 2025,
-   "level": "prep",
-   "team": "FLE",
-   "gp": 21,
-   "mpg": 29.1,
-   "pts": 14.7,
-   "reb": 5.1,
-   "oreb": 1.4,
-   "dreb": 3.7,
-   "ast": 2.4,
-   "stl": 1.0,
-   "blk": 1.6,
-   "tov": 2.2,
-   "fgm": 5.9,
-   "fga": 12.0,
-   "fg_pct": 0.492,
-   "tpm": 0.8,
-   "tpa": 2.2,
-   "tp_pct": 0.348,
-   "ftm": 2.0,
-   "fta": 2.8,
-   "ft_pct": 0.702
-  },
-  {
-   "season": 2026,
-   "level": "prep",
-   "team": "FLE",
-   "gp": 20,
-   "mpg": 31.9,
-   "pts": 16.6,
-   "reb": 5.9,
-   "oreb": 1.7,
-   "dreb": 4.2,
-   "ast": 2.7,
-   "stl": 1.2,
-   "blk": 1.8,
-   "tov": 2.5,
-   "fgm": 6.7,
-   "fga": 14.1,
-   "fg_pct": 0.475,
-   "tpm": 1.0,
-   "tpa": 2.6,
-   "tp_pct": 0.373,
-   "ftm": 2.3,
-   "fta": 3.2,
-   "ft_pct": 0.727
-  },
-  {
-   "season": 2027,
-   "level": "prep",
-   "team": "FLE",
-   "gp": 21,
-   "mpg": 34.3,
-   "pts": 19.0,
-   "reb": 6.6,
-   "oreb": 1.9,
-   "dreb": 4.7,
-   "ast": 3.0,
-   "stl": 1.2,
-   "blk": 2.0,
-   "tov": 2.8,
-   "fgm": 7.6,
-   "fga": 14.9,
-   "fg_pct": 0.511,
-   "tpm": 1.1,
-   "tpa": 2.8,
-   "tp_pct": 0.398,
-   "ftm": 2.6,
-   "fta": 3.6,
-   "ft_pct": 0.734
-  },
-  {
-   "season": 2028,
-   "level": "college",
-   "team": "HEL",
-   "gp": 22,
-   "mpg": 34.4,
-   "pts": 18.6,
-   "reb": 6.0,
-   "oreb": 1.8,
-   "dreb": 4.2,
-   "ast": 2.9,
-   "stl": 1.2,
-   "blk": 2.0,
-   "tov": 2.6,
-   "fgm": 7.6,
-   "fga": 15.2,
-   "fg_pct": 0.499,
-   "tpm": 1.0,
-   "tpa": 2.7,
-   "tp_pct": 0.379,
-   "ftm": 2.5,
-   "fta": 3.4,
-   "ft_pct": 0.731
-  }
+  {"season": 2025, "level": "prep", "team": "FLE", "gp": 21, "mpg": 29.1, "pts": 14.7, "reb": 5.1, "oreb": 1.4, "dreb": 3.7, "ast": 2.4, "stl": 1.0, "blk": 1.6, "tov": 2.2, "fgm": 5.9, "fga": 12.0, "fg_pct": 0.492, "tpm": 0.8, "tpa": 2.2, "tp_pct": 0.348, "ftm": 2.0, "fta": 2.8, "ft_pct": 0.702},
+  {"season": 2026, "level": "prep", "team": "FLE", "gp": 20, "mpg": 31.9, "pts": 16.6, "reb": 5.9, "oreb": 1.7, "dreb": 4.2, "ast": 2.7, "stl": 1.2, "blk": 1.8, "tov": 2.5, "fgm": 6.7, "fga": 14.1, "fg_pct": 0.475, "tpm": 1.0, "tpa": 2.6, "tp_pct": 0.373, "ftm": 2.3, "fta": 3.2, "ft_pct": 0.727},
+  {"season": 2027, "level": "prep", "team": "FLE", "gp": 21, "mpg": 34.3, "pts": 19.0, "reb": 6.6, "oreb": 1.9, "dreb": 4.7, "ast": 3.0, "stl": 1.2, "blk": 2.0, "tov": 2.8, "fgm": 7.6, "fga": 14.9, "fg_pct": 0.511, "tpm": 1.1, "tpa": 2.8, "tp_pct": 0.398, "ftm": 2.6, "fta": 3.6, "ft_pct": 0.734},
+  {"season": 2028, "level": "college", "team": "HEL", "gp": 22, "mpg": 34.6, "pts": 18.6, "reb": 6.0, "oreb": 1.8, "dreb": 4.2, "ast": 2.9, "stl": 1.2, "blk": 2.0, "tov": 2.6, "fgm": 7.0, "fga": 14.1, "fg_pct": 0.497, "tpm": 1.0, "tpa": 2.7, "tp_pct": 0.367, "ftm": 3.6, "fta": 5.1, "ft_pct": 0.705}
  ],
  "awards": [
-  {
-   "season": 2025,
-   "name": "Prep All-Star"
-  },
-  {
-   "season": 2026,
-   "name": "All-Prep First Team"
-  },
-  {
-   "season": 2027,
-   "name": "Prep All-Star"
-  }
+  {"season": 2025, "name": "Prep All-Star"},
+  {"season": 2026, "name": "All-Prep First Team"},
+  {"season": 2027, "name": "Prep All-Star"}
  ],
  "path": [
-  {
-   "level": "prep",
-   "team": "FLE",
-   "from": 2025,
-   "to": 2027
-  },
-  {
-   "level": "college",
-   "team": "HEL",
-   "from": 2028,
-   "to": 2028
-  }
+  {"level": "prep", "team": "FLE", "from": 2025, "to": 2027},
+  {"level": "college", "team": "HEL", "from": 2028, "to": 2028}
  ],
  "rating_history": [
   {
    "season": 2025,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 53,
-    "JumpShot": 45,
-    "FtShot": 45,
-    "3pShot": 60,
-    "Handling": 33,
-    "Passing": 48,
-    "Quickness": 45,
-    "PostDefense": 48,
-    "PerimeterDefense": 45,
-    "Stealing": 33,
-    "Blocking": 50,
-    "OReb": 47,
-    "DReb": 47,
-    "Jumping": 49,
-    "Strength": 51,
-    "Stamina": 69
-   }
+   "ratings": {"InsideScoring": 53, "JumpShot": 45, "FtShot": 45, "3pShot": 60, "Handling": 33, "Passing": 48, "Quickness": 45, "PostDefense": 48, "PerimeterDefense": 45, "Stealing": 33, "Blocking": 50, "OReb": 47, "DReb": 47, "Jumping": 49, "Strength": 51, "Stamina": 69}
   },
   {
    "season": 2026,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 55,
-    "JumpShot": 46,
-    "FtShot": 47,
-    "3pShot": 57,
-    "Handling": 44,
-    "Passing": 44,
-    "Quickness": 55,
-    "PostDefense": 51,
-    "PerimeterDefense": 45,
-    "Stealing": 35,
-    "Blocking": 50,
-    "OReb": 50,
-    "DReb": 49,
-    "Jumping": 55,
-    "Strength": 56,
-    "Stamina": 74
-   }
+   "ratings": {"InsideScoring": 55, "JumpShot": 46, "FtShot": 47, "3pShot": 57, "Handling": 44, "Passing": 44, "Quickness": 55, "PostDefense": 51, "PerimeterDefense": 45, "Stealing": 35, "Blocking": 50, "OReb": 50, "DReb": 49, "Jumping": 55, "Strength": 56, "Stamina": 74}
   },
   {
    "season": 2027,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 60,
-    "JumpShot": 50,
-    "FtShot": 52,
-    "3pShot": 65,
-    "Handling": 45,
-    "Passing": 48,
-    "Quickness": 57,
-    "PostDefense": 56,
-    "PerimeterDefense": 52,
-    "Stealing": 35,
-    "Blocking": 53,
-    "OReb": 55,
-    "DReb": 58,
-    "Jumping": 57,
-    "Strength": 63,
-    "Stamina": 74
-   }
+   "ratings": {"InsideScoring": 60, "JumpShot": 50, "FtShot": 52, "3pShot": 65, "Handling": 45, "Passing": 48, "Quickness": 57, "PostDefense": 56, "PerimeterDefense": 52, "Stealing": 35, "Blocking": 53, "OReb": 55, "DReb": 58, "Jumping": 57, "Strength": 63, "Stamina": 74}
   },
   {
    "season": 2028,
    "level": "college",
-   "ratings": {
-    "InsideScoring": 62,
-    "JumpShot": 52,
-    "FtShot": 56,
-    "3pShot": 66,
-    "Handling": 49,
-    "Passing": 53,
-    "Quickness": 60,
-    "PostDefense": 57,
-    "PerimeterDefense": 56,
-    "Stealing": 41,
-    "Blocking": 57,
-    "OReb": 59,
-    "DReb": 59,
-    "Jumping": 60,
-    "Strength": 67,
-    "Stamina": 78
-   }
+   "ratings": {"InsideScoring": 62, "JumpShot": 52, "FtShot": 56, "3pShot": 66, "Handling": 49, "Passing": 53, "Quickness": 60, "PostDefense": 57, "PerimeterDefense": 56, "Stealing": 41, "Blocking": 57, "OReb": 59, "DReb": 59, "Jumping": 60, "Strength": 67, "Stamina": 78}
   }
  ],
  "game_highs": {
-  "pts": {
-   "v": 35,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_45_5",
-   "opp": null
-  },
-  "reb": {
-   "v": 15,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_101_1",
-   "opp": null
-  },
-  "ast": {
-   "v": 7,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_71_6",
-   "opp": null
-  },
-  "stl": {
-   "v": 3,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_122_7",
-   "opp": null
-  },
-  "blk": {
-   "v": 5,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_100_3",
-   "opp": null
-  },
-  "tpm": {
-   "v": 3,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_173_8",
-   "opp": null
-  }
+  "pts": {"v": 35, "season": 2027, "level": "prep", "g": "g_prep_45_5", "opp": null},
+  "reb": {"v": 15, "season": 2027, "level": "prep", "g": "g_prep_101_1", "opp": null},
+  "ast": {"v": 7, "season": 2027, "level": "prep", "g": "g_prep_71_6", "opp": null},
+  "stl": {"v": 3, "season": 2025, "level": "prep", "g": "g_prep_122_7", "opp": null},
+  "blk": {"v": 5, "season": 2027, "level": "prep", "g": "g_prep_100_3", "opp": null},
+  "tpm": {"v": 3, "season": 2025, "level": "prep", "g": "g_prep_173_8", "opp": null}
  },
  "game_log": {
   "season": 2028,

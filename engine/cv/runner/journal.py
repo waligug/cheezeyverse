@@ -43,8 +43,9 @@ class Journal:
         self.path, self.data = Path(path), data
 
     @classmethod
-    def create(cls, path: Path, step: Step, run_id: str) -> "Journal":
-        data = {"run_id": run_id, "started_at": _now(), "step": step.to_json(),
+    def create(cls, path: Path, step: Step, run_id: str, run_date: str | None = None) -> "Journal":
+        """run_date is the local night this run is for; journals written before it existed have none."""
+        data = {"run_id": run_id, "build": 2, "started_at": _now(), "run_date": run_date, "step": step.to_json(),
                 "attempts": 0, "leagues": {k: {} for k in step.leagues}, "run": {}, "failures": []}
         journal = cls(path, data)
         journal.save()

@@ -1,6 +1,7 @@
 """Weekly challenges built for one player: targets come from his own recent games, so each tier
 has about the same odds for everybody (easy usually yours, hard needs a big night)."""
-from .challenges import _value
+from . import challenges
+from .traits import played
 from .util import rng_for
 
 TARGET_ODDS = {"easy": 0.85, "medium": 0.55, "hard": 0.25}
@@ -26,11 +27,9 @@ def word(n):
 
 
 def stat_of(line, stat):
-    if stat == "dreb" and "dreb" not in line:
-        return max(0, line.get("reb", 0) - line.get("oreb", 0))
     if stat == "min":
         return int(line.get("min", 0))
-    return _value(stat, line)
+    return challenges.stat_of(line, stat)
 
 
 def remember_games(player, lines):
@@ -57,7 +56,7 @@ def _dist(values):
 
 def game_dist(lines, stat, played_only=False):
     """Chance of each value in one team game. A DNP is a game with nothing in it."""
-    base = [(stat_of(l, stat) if l.get("min", 0) > 0 else None) for l in lines]
+    base = [(stat_of(l, stat) if played(l) else None) for l in lines]
     real = _dist([v for v in base])
     upside = _dist([(round(v * UPSIDE_SCALE) if v is not None else None) for v in base])
     keys = set(real) | set(upside)
@@ -150,12 +149,13 @@ def offer_id(tpl, n, g):
     return f"{tpl['id']}:{n}:{g}"
 
 
-def deal(templates, player, sim_id, history, prior=None, seed="cv"):
-    """Three offers (easy, medium, hard), each a different stat, as {id: spec}."""
+def deal(templates, player, sim_id, history, prior=None, seed="cv", games=None, basis="estimate"):
+    """Three offers (easy, medium, hard), each a different stat, as {id: spec}. `games` is what the caller knows of
+    his team's games next sim (fixtures, a playoff minimum); without it the recent sims stand in."""
     lines = lines_for(player, prior)
     if not lines:
         return {}
-    games = games_next(player)
+    games = games if games is not None else games_next(player)
     rng = rng_for(seed, "quest", sim_id, player["id"])
     recent = {cid.split(":")[0] for offered in history[-3:] for cid in offered}
     used, specs = set(), {}
@@ -167,7 +167,8 @@ def deal(templates, player, sim_id, history, prior=None, seed="cv"):
             if tpl["stat"] in used or not eligible(tpl, player):
                 continue
             dist = dists.setdefault(tpl["stat"], game_dist(lines, tpl["stat"]))
-            fits = [(abs(p - TIER_ODDS[tier]), n, g, p) for n, g, p in targets(tpl, dist, games) if low <= p <= high]
+            fits = [(abs(p - TIER_ODDS[tier]), n, g, p) for n, g, p in targets(tpl, dist, games)
+                    if low <= p <= high and reachable(tpl, n, g, player, games)]
             if not fits:
                 continue
             gap, n, g, p = min(fits)
@@ -184,10 +185,20 @@ def deal(templates, player, sim_id, history, prior=None, seed="cv"):
         specs[offer_id(tpl, n, g)] = {
             "tier": tier, "text": fill_text(tpl, n, g),
             "stat_check": {"stat": tpl["stat"], "op": tpl["op"], "value": n,
-                           "games": "total" if tpl["mode"] == "total" else (g if tpl["mode"] == "games" else 1),
-                           "window": "sim", "avg": avg, "games_next": games, "odds": round(p, 2)}}
+                           "games": games_of(tpl, g), "window": "sim", "avg": avg, "games_next": games, "games_basis": basis,
+                           "odds": round(p, 2)}}
     order = {"easy": 0, "medium": 1, "hard": 2}
     return dict(sorted(specs.items(), key=lambda kv: order[kv[1]["tier"]]))
+
+
+def games_of(tpl, g):
+    return "total" if tpl["mode"] == "total" else (g if tpl["mode"] == "games" else 1)
+
+
+def reachable(tpl, n, g, player, games):
+    """The fallback pool's rule, so neither generator deals a line one player cannot put up."""
+    check = {"stat": tpl["stat"], "op": tpl["op"], "value": n, "games": games_of(tpl, g)}
+    return challenges.playable({"stat_check": check}, player, games)
 
 
 def _closest(templates, player, lines, games, used, dists, want):
@@ -198,7 +209,7 @@ def _closest(templates, player, lines, games, used, dists, want):
             continue
         dist = dists.setdefault(tpl["stat"], game_dist(lines, tpl["stat"]))
         for n, g, p in targets(tpl, dist, games):
-            if p >= 0.05:
+            if p >= 0.05 and reachable(tpl, n, g, player, games):
                 best.append((abs(p - want), tpl, n, g, p))
     best.sort(key=lambda o: (o[0], o[1]["id"]))
     return [(1.0, tpl, n, g, p) for _, tpl, n, g, p in best[:3]]
@@ -215,5 +226,5 @@ def _weighted(rng, options):
 
 
 def _avg(lines, stat):
-    played = [l for l in lines if l.get("min", 0) > 0]
-    return round(sum(stat_of(l, stat) for l in played) / len(played), 1) if played else 0.0
+    games = [l for l in lines if played(l)]
+    return round(sum(stat_of(l, stat) for l in games) / len(games), 1) if games else 0.0

@@ -11,7 +11,7 @@ QUIET = dict(sleep=lambda s: None, log=lambda *_: None)
 
 
 def kinds(svc):
-    return [e["type"] for e in svc.events.read()]
+    return [e["type"] for e in svc.events.read() if e["type"] != "publish_done"]  # the fake publisher's word
 
 
 def happy_path():
@@ -27,7 +27,7 @@ def happy_path():
     assert svc.season.recorded == [("s1-regular-01", {"prep": 14, "college": 14, "pro": 14})]
     assert svc.exporter.calls == ["s1-regular-01"] and len(svc.published) == 1
     assert kinds(svc) == ["sim_started", "sim_finished"], kinds(svc)
-    sim_event = svc.events.read()[-1]
+    sim_event = next(e for e in svc.events.read() if e["type"] == "sim_finished")
     assert sim_event["payload"]["sim_id"] == "s1-regular-01" and sim_event["payload"]["leagues"]["prep"]["days"] == 14
     assert sim_event["payload"]["duration_s"] >= 0 and sim_event["at"] and sim_event["id"]
     assert not cfg.journal_path.exists()
@@ -228,7 +228,10 @@ def finished_journal_is_cleared_not_rerun():
     for stage in ("exported", "season_recorded", "notified", "published"):
         journal.done(stage)
     assert daily.run_daily(svc, **QUIET) == 0
-    assert svc.game.count("phase") == 3, "a fresh step runs after clearing the finished journal"
+    assert svc.game.count("phase") == 0 and not cfg.journal_path.exists(), \
+        "a finished but unacknowledged run is acknowledged, never followed by the next sim (review 3, finding 4)"
+    assert daily.run_daily(svc, force=True, **QUIET) == 0
+    assert svc.game.count("phase") == 3, "a later deliberate run runs the next step"
 
 
 def main():

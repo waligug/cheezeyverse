@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..adapters.hub import get_hub
 from ..adapters.teams import team_rows
+from ..season import training, traits, trust
 from . import awards, extras, playoffs, world as wd
 from .mapping import sim_player, sim_ratings
 from .sim import NodeRunner, line_of, sim_dir
@@ -121,11 +122,15 @@ class ZenGMGame:
         uni, key = self.hub.uni, world["league"]
         out = {t["id"]: [] for t in world["teams"]}
         last = {int(s): e for s, e in (world.get("history") or [{}])[-1].get("stats", {}).items()} if world.get("history") else {}
+        sliders = (getattr(self.hub, "content", None) or {}).get("sliders")
         for p in uni["players"].values():
             if p.get("status") != "active" or p.get("level") != key or p.get("team") not in out:
                 continue
             if p.get("friend") and (p.get("save") or {}).get("league") != key:
                 continue
+            trust.sync_team(p)
+            if p.get("friend") and sliders:  # this sim's sliders on the base, not the ones settled last sim
+                training.apply_tendencies(p, sliders)
             sid = self.sid(world, p)
             out[p["team"]].append((p, sid))
             prior = last.get(sid)
@@ -138,7 +143,7 @@ class ZenGMGame:
                 "nationality": p.get("nationality") or "", "contract": list(p.get("contract") or []),
                 "last_eff": awards.eff(prior) / max(1, prior["gp"]) if prior and prior.get("gp") else None}
         for tid in out:
-            out[tid].sort(key=lambda ps: (-overall(ps[0]), ps[1]))
+            out[tid].sort(key=lambda ps: (-overall(ps[0]) * trust.pt_factor(ps[0]), ps[1]))
             out[tid] = out[tid][:DRESSED]
         return out
 
@@ -146,10 +151,10 @@ class ZenGMGame:
         style = next(t for t in world["teams"] if t["id"] == tid).get("style") or {}
         players = []
         for n, (p, sid) in enumerate(roster):
-            sp = extras.apply_nodes(sim_player(p, sid), p.get("nodes"))
+            sp = traits.apply(extras.apply_nodes(sim_player(p, sid), p.get("nodes")), p, extras.node_push(p.get("nodes")))
             sp["tend"]["three"] = round(sp["tend"]["three"] * style.get("three", 1.0), 3)
             sp["injured"] = str(sid) in world["injuries"]
-            sp["pt"] = 0.75 if n >= style.get("depth", 10) else 1.25 if rivalry and n < 5 else 1
+            sp["pt"] = round((0.75 if n >= style.get("depth", 10) else 1.25 if rivalry and n < 5 else 1) * trust.pt_factor(p), 3)
             players.append(sp)
         return {"id": tid, "pace": style.get("pace", 1.0), "players": players}
 
@@ -219,7 +224,7 @@ class ZenGMGame:
                 "neutral": bool(g.get("neutral")),
                 "home": self.team_input(world, g["home"], rosters[g["home"]], rivalry),
                 "away": self.team_input(world, g["away"], rosters[g["away"]], rivalry)})
-        nodes = {sid: p.get("nodes") for roster in rosters.values() for p, sid in roster}
+        nodes = {sid: (p.get("nodes"), traits.injury_scale(p)) for roster in rosters.values() for p, sid in roster}
         for g, res in zip(games, self.runner(payload)):
             self.file_game(world, g, res, nodes)
 
@@ -236,11 +241,13 @@ class ZenGMGame:
                 lines.append({"sid": p["id"], "name": p["name"], "pos": world["players"].get(str(p["id"]), {}).get("pos", ""),
                               "line": line})
                 line["grade"] = extras.grade(line)
-                if line["min"] > 0 and g["phase"] != "preseason":
+                if g["phase"] != "preseason":
                     self.add_totals(world, p["id"], tid, line, g["phase"])
                 if p.get("injured") and str(p["id"]) not in world["injuries"]:
                     world["injuries"][str(p["id"])] = extras.new_injury(
-                        world, p["id"], g["gid"], world["league"], extras.injury_scale((nodes or {}).get(p["id"])))
+                        world, p["id"], g["gid"], world["league"], extras.injury_scale(*(nodes or {}).get(p["id"], (None,))))
+                if str(p["id"]) in world["injuries"]:  # hurt in this game or out with it, so a DNP is not the coach
+                    line["injury"] = world["injuries"][str(p["id"])].get("type") or "Injury"
             box["teams"].append({"tid": tid, "qtrs": side["qtrs"], "players": lines})
         everyone = [p for s in box["teams"] for p in s["players"] if p["line"]["min"] > 0]
         winner = g["home"] if result["home"] > result["away"] else g["away"]
@@ -266,6 +273,8 @@ class ZenGMGame:
                                               "opponent_wins": wins[po["runner_up"]], "mvp": awards.finals_mvp(world)})
 
     def add_totals(self, world, sid, tid, line, phase):
+        if not line.get("played", line.get("min", 0) > 0):  # the same rule as traits: 0.4 minutes is a game played
+            return
         book = world["stats"] if phase == "regular" else world.setdefault("playoff_stats", {})
         t = book.setdefault(str(sid), {k: 0 for k in wd.TOTALS})
         t["team"] = tid

@@ -29,6 +29,7 @@ Append only, never rewrite a line. Write the whole line in one write and end it 
 | `highlight` | milestones, pings a friend for clutch, triple_double, big_night | `kind` (clutch, triple_double, big_night, all_star, marathon), `player_id` (friend or null), `name`, `team`, `opp`, `score` (winner first, "88-86"), `pts`, `reb`, `ast`, `overtimes`, `play` (clutch only, "a game-winning three pointer at the buzzer"), `contest` (all_star only, "three-point contest"), `rivalry`, `text` (plain engine line), `league`, `season`, `day`, `title` |
 | `audit` | ops | `sim_id`, `problems` (up to 20 plain lines: league averages or a stat line outside realistic bands, junk overall ratings, twin names). Sent at most once per sim and once per offseason |
 | `card_dealt` | daily, ping | `player_id`, `name`, `title` |
+| `trait_earned` | daily, ping | `player_id`, `name`, `trait`, `tier`, `count`, `what` |
 | `challenge_result` | daily, ping | `player_id`, `name`, `challenge`, `tier`, `passed`, `points` (only passed ones post) |
 | `signing_day_start` | draft | `season`, `count` |
 | `signing` | draft | `rank`, `hometown`, `situation`, `player_id`, `name`, `school`, `team` (the college, same as `school`), `from_team` (his prep team's full name, missing when unknown), `pos`, `team_color`, `avatar` |
@@ -64,7 +65,7 @@ plus `team` as the full team name ("City Nickname").
 - `highlight`: payload `kind`. Marathon lines have no player, so they use `{team}`, `{opp}`, `{score}`, `{overtimes}`.
   The engine sends at most 3 per sim (one sim a day), friends first, then clutch > triple-double > big night >
   All-Star contest > marathon, with a bump for rivalry and playoff games. Preseason and game-tying shots never post.
-- `ping`: highlight, card_waiting, challenge_done, drafted, signed, award.
+- `ping`: highlight, card_waiting, challenge_done, trait_earned, drafted, signed, award.
 - `news.json` is posted by the engine into the site news feed, not by the bot.
 
 ## State

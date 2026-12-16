@@ -1,6 +1,7 @@
 """Pure mapping between cv2_* rows and the engine's friend dicts."""
 from ..season.constants import POTENTIAL_OF, RATINGS
-from ..season.util import rng_for
+from ..season.training import slider_range
+from ..season.util import clamp, rng_for
 
 SKILLS = tuple(r for r in RATINGS if r not in ("3pUsage", "Fouling"))
 TENDENCY_KEYS = ("3pUsage", "Fouling")
@@ -63,7 +64,7 @@ def friend_from_row(row, seed="cv"):
     }, row)
 
 
-def sync_from_row(friend, row, week, season_sim_db_id=None):
+def sync_from_row(friend, row, week, season_sim_db_id=None, claimed_sim=None):
     friend["points"] = row.get("points", friend.get("points", 0))
     friend["fans"] = row.get("fans") if row.get("fans") is not None else friend.get("fans", 0)
     if row.get("mood") is not None and "morale" not in friend:
@@ -78,13 +79,24 @@ def sync_from_row(friend, row, week, season_sim_db_id=None):
         focus, challenge = week.get("training_focus"), week.get("challenge_id")
         sliders.update(week.get("sliders") or {})
     friend["sliders"] = {k: int(v) for k, v in sliders.items()}
+    if isinstance(row.get("slider_ranges"), dict):  # the row's ranges already count nodes bought since the last sim
+        spans = {k: slider_range({"slider_ranges": row["slider_ranges"]}, k) for k in friend["sliders"]}
+        friend["sliders"] = {k: int(clamp(v, spans[k].get("lo", -1), spans[k].get("hi", 1)))
+                             for k, v in friend["sliders"].items()}
+        friend["slider_ranges"] = {**(friend.get("slider_ranges") or {}), **{  # the games play these, not last sim's
+            k: {"lo": int(s.get("lo", -1)), "hi": int(s.get("hi", 1))} for k, s in row["slider_ranges"].items()
+            if isinstance(s, dict)}}
     friend["week"] = {"focus": focus, "challenge_pick": challenge}
     friend["college_pick"] = row.get("college_pick")
     friend["contract_pick"] = row.get("contract_pick")
     if not friend.get("last_focus"):
         friend["last_focus"] = row.get("last_focus") or focus_for(row)
     body_from_row(friend, row)
-    friend["declare_early"] = bool(row.get("declare_early"))
+    # a draft call counts only for the sim it was made for; one with no sim is from before 2026-12-18 and is old
+    friend["declare_early"] = bool(row.get("declare_early")) and row.get("declare_sim_id") is not None \
+        and row.get("declare_sim_id") == claimed_sim
+    friend["row_read"] = {"declare_early": bool(row.get("declare_early")), "sliders": dict(row.get("sliders") or {})}
+    friend["summer_run"] = row.get("summer_run")
     if row.get("status") == "retired" and friend["status"] != "retired":
         friend["status"] = "retired"
     return friend
@@ -98,7 +110,8 @@ def player_update(friend, respec_until=None):
     ratings = player_ratings(friend)
     update = {"ratings": ratings, "ratings_prev": friend.get("ratings_last") or ratings, "public_id": friend["id"],
               "last_focus": friend.get("last_focus"), "declare_early": bool(friend.get("declare_early")),
-              "level": friend["level"], "team": friend.get("team"), "sliders": dict(friend.get("sliders", {})),
+              "level": friend["level"], "class_year": friend.get("class_year"), "team": friend.get("team"),
+              "sliders": dict(friend.get("sliders", {})),
               "height_in": friend["height"], "fans": int(friend.get("fans", 0)), "mood": int(friend.get("morale", 50)),
               **({"start_boost": friend["start_boost"]} if friend.get("start_boost") else {})}
     if friend["status"] in ("active", "retired"):
@@ -136,14 +149,21 @@ def challenge_result_row(friend, result, tier, points):
             "detail": {"progress": result["progress"], "target": result["target"]}}
 
 
+def card_gains(option):
+    """Only the rating gains go out before a pick, so the page can say which ones would turn into mood."""
+    ratings = (option.get("effects") or {}).get("ratings") or {}
+    return {k: v for k, v in ratings.items() if isinstance(v, (int, float)) and v > 0}
+
+
 def deal_row(friend, deal, filled, dealt_sim_id):
     return {"player_id": friend["db_id"], "card_id": deal["card_id"], "title": filled["title"], "body": filled["body"],
-            "options": [{"id": o["id"], "label": o["label"]} for o in filled["options"]],
+            "options": [{"id": o["id"], "label": o["label"], "effects": {"ratings": card_gains(o)}} for o in filled["options"]],
             "dealt_sim_id": dealt_sim_id, "deadline_seq": deal["deadline_sim_no"]}
 
 
 def deal_result(deal, card, status):
-    option = next((o for o in card["options"] if o["id"] == deal["answer"]), {})
+    shown = (deal.get("filled") or {}).get("options") or (card or {}).get("options", [])
+    option = next((o for o in shown if o["id"] == deal["answer"]), {})
     return {"status": status, "answer": deal["answer"], "label": option.get("label", ""),
             "text": option.get("result", ""), "lesson": option.get("lesson", ""),
-            "effects": option.get("effects", {})}
+            "effects": deal["applied"] if isinstance(deal.get("applied"), dict) else option.get("effects", {})}

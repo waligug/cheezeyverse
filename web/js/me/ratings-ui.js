@@ -1,4 +1,5 @@
 import { html } from '../lib/dom.js';
+import { weakLinks } from './spend-ui.js';
 
 const GROUPS = [
   ['Scoring', ['InsideScoring', 'JumpShot', '3pShot', 'FtShot']],
@@ -16,7 +17,7 @@ export function previousRatings(me) {
   try { seen = JSON.parse(localStorage.getItem(key)); } catch {}
   if (seen && seen.sim === sim) return seen.prev;
   const prev = seen ? seen.ratings : null;
-  localStorage.setItem(key, JSON.stringify({ sim, ratings: me.player.ratings, prev }));
+  try { localStorage.setItem(key, JSON.stringify({ sim, ratings: me.player.ratings, prev })); } catch { /* storage blocked */ }
   return prev;
 }
 
@@ -25,7 +26,8 @@ export function ratingsSection(ctx) {
   if (!ratings || !Object.keys(ratings).length) return '';
   const prev = previousRatings(ctx.me) || {};
   const label = Object.fromEntries(ctx.data.creator.ratings.map((r) => [r.id, r.label]));
-  return html`<section class="panel" aria-labelledby="h-ratings">
+  const boost = ctx.index && ctx.me.player.ratings ? new Map(weakLinks(ctx.me, ctx.index).map((w) => [w.key, w.node])) : new Map();
+  return html`<section class="panel ratings-panel" aria-labelledby="h-ratings" id="ratings">
     <div class="panel-title"><h2 id="h-ratings">Ratings</h2><span class="muted">Change since last sim</span></div>
     <div class="rating-groups">${GROUPS.map(([name, keys]) => html`<div class="rgroup">
       <h3>${name}</h3>
@@ -34,7 +36,8 @@ export function ratingsSection(ctx) {
         const diff = prev[k] != null ? v - Number(prev[k]) : 0;
         const tier = v >= 70 ? 'hi' : v >= 45 ? 'mid' : 'lo';
         return html`<div class="rrow"><span>${label[k] || k}</span><span class="bar ${tier}"><i style="width:${Math.min(100, Math.max(4, v))}%"></i></span>
-          <b class="num">${v}</b><span class="delta ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff > 0 ? '+' + diff : diff < 0 ? diff : ''}</span></div>`;
+          <b class="num">${v}</b><span class="delta ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff > 0 ? '+' + diff : diff < 0 ? diff : ''}</span>
+          ${boost.has(k) ? html`<button type="button" class="r-boost" data-boost="${boost.get(k).id}" aria-label="Find a skill that raises ${label[k] || k}">Boost</button>` : ''}</div>`;
       })}
     </div>`)}</div>
   </section>`;

@@ -33,16 +33,19 @@ function chip(f, it) {
 function fieldHtml(creator, f) {
   const wrap = f.kind === 'swatch' ? 'chips' : f.kind === 'thumb' ? 'chips thumbs' : f.kind === 'seg' ? 'seg small-seg' : 'pills';
   const off = f.off ? ` data-off="${esc(JSON.stringify(f.off))}"` : '';
-  return `<div class="field"${off}><h3>${esc(f.label)}</h3><div class="${wrap}">${options(creator, f).map((it) => chip(f, it)).join('')}</div></div>`;
+  const needs = f.off ? Object.keys(f.off)[0] : '';
+  const what = needs ? creator.tabs.flatMap((t) => t.fields).find((x) => x.key === needs)?.label || needs : '';
+  const gate = needs ? `<p class="gate">Pick ${esc(what.toLowerCase())} first. Then you can color it. <button type="button" class="btn small ghost gate-go" data-needs="${needs}">Pick ${esc(what.toLowerCase())}</button></p>` : '';
+  return `<div class="field"${off}><h3>${esc(f.label)}</h3>${gate}<div class="${wrap}">${options(creator, f).map((it) => chip(f, it)).join('')}</div></div>`;
 }
 
 function basicsSections(creator) {
   const who = `
     <div class="name-row">
-      <label class="input"><span>First name</span><input id="first-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Chip"></label>
-      <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" autocomplete="off" spellcheck="false" placeholder="Wedgeworth"></label>
+      <label class="input"><span>First name</span><input id="first-name" maxlength="${creator.name_max}" aria-describedby="name-err" autocomplete="off" spellcheck="false" placeholder="First name"></label>
+      <label class="input"><span>Last name</span><input id="last-name" maxlength="${creator.name_max}" aria-describedby="name-err" autocomplete="off" spellcheck="false" placeholder="Last name"></label>
     </div>
-    <p class="err" id="name-err" hidden></p>
+    <p class="err" id="name-err" role="alert" hidden></p>
     <div class="from">
       <span class="lbl">From</span>
       <button type="button" class="from-btn" id="from-btn" aria-expanded="false" aria-controls="from-pop"><span id="from-flag" class="flag"></span><span id="from-name"></span><i aria-hidden="true">&#9662;</i></button>
@@ -109,6 +112,7 @@ export function creatorMarkup(creator) {
   }).join('');
 }
 
+const HEAD_TABS = new Set(['face', 'hair', 'gear']);
 const ICON_CROP = { basics: 'bust', face: 'face', hair: 'head', gear: 'head', pads: 'torso', kicks: 'feet' };
 function tabsMarkup(creator) {
   return creator.tabs.map((t, i) => `<button type="button" role="tab" class="tab cat" id="tabbtn-${t.id}" data-tab="${t.id}" aria-controls="tab-${t.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><span class="cat-ico"><canvas data-crop="${ICON_CROP[t.id] || 'head'}"></canvas></span><span class="cat-name">${esc(t.label)}</span></button>`).join('');
@@ -173,9 +177,61 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     $('#weight-max').textContent = `${hi} lb`;
   }
 
+  const mini = $('#mini-preview');
+  const docked = matchMedia('(max-width: 899px)');
   function drawPreview() {
     renderAvatar(preview, state.avatar, 0, { crop: 'full', label: 'Your player', pose: state.avatar.pose, frame, blink });
+    if (!mini?.offsetParent) return;
+    // Face, hair and headgear details are a few pixels wide, so the phone dock zooms to the head while you edit them.
+    const head = docked.matches && HEAD_TABS.has(activeTab);
+    mini.classList.toggle('is-head', head);
+    renderAvatar(mini, state.avatar, 0, head ? { crop: 'head', label: 'Your player', pose: 'stand', blink } : { crop: 'full', label: 'Your player', pose: state.avatar.pose, frame, blink });
   }
+  // Phones have no name card, so Undo (and Randomize on Basics) ride in the open panel's header.
+  const tagBtns = $('.tag-btns');
+  const randomBtn = $('#randomize');
+  function placeTools() {
+    if (!docked.matches || !lookOpen) return tagBtns.append(randomBtn, undoBtn);
+    const head = $(`#tab-${activeTab} .ctl-head`);
+    const shuf = head.querySelector('.shuffle');
+    if (activeTab === 'basics') head.insertBefore(randomBtn, shuf);
+    else tagBtns.append(randomBtn);
+    head.insertBefore(undoBtn, head.querySelector('#randomize') || shuf);
+  }
+  // On a phone the name fields sit beside the big player; the six tools wait behind "Change my look".
+  const nameRow = $('.name-row');
+  const nameHome = nameRow.parentNode;
+  let lookOpen = false;
+  function placeNames() {
+    if (docked.matches) $('#name-slot').append(nameRow, err);
+    else nameHome.prepend(nameRow, err);
+  }
+  function setLook(open) {
+    lookOpen = open;
+    $('.creator').classList.toggle('look-open', open);
+    $('#look-toggle').setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('look-editing', open && docked.matches);
+    dispatchEvent(new Event('resize'));
+    placeTools();
+    if (!open) return;
+    drawPreview();
+    paintThumbs();
+    queueIcons();
+    pickName();
+    requestAnimationFrame(() => keepInView($(`#tab-${activeTab}`)));
+  }
+  let picked = '';
+  function pickName() {
+    const sect = $(`#tab-${activeTab} .sect:not([hidden])`);
+    const on = sect?.querySelector('[data-group][aria-pressed="true"]');
+    const what = on?.closest('.field')?.querySelector('h3')?.textContent || sectNames(activeTab)[sectOf[activeTab] || 0] || '';
+    const label = !on ? '' : on.dataset.group === 'position' ? on.querySelector('small')?.textContent : (on.title || on.querySelector('b')?.textContent || on.textContent);
+    const text = label ? `${what}: ${label.trim()}` : '';
+    if (text === picked) return;
+    picked = text;
+    $('#pick-name').innerHTML = label ? `<span>${esc(what)}</span> <b>${esc(label.trim())}</b>` : '';
+  }
+  docked.addEventListener?.('change', () => { placeNames(); setLook(lookOpen); drawPreview(); });
 
   let thumbJob = 0;
   function paintThumbs() {
@@ -220,6 +276,47 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   let iconFrame = 0;
   const queueIcons = () => { cancelAnimationFrame(iconFrame); iconFrame = requestAnimationFrame(paintIcons); };
 
+  const liveSects = (id) => [...$(`#tab-${id}`).querySelectorAll('.sect')].filter((x) => !x.querySelector('.field.off')).map((x) => Number(x.dataset.sect));
+  function syncGates() {
+    root.querySelectorAll('.ctl-panel').forEach((panel) => {
+      panel.querySelectorAll('.sect').forEach((x) => {
+        const sub = panel.querySelector(`.sub[data-sect="${x.dataset.sect}"]`);
+        if (!sub) return;
+        const was = sub.hidden;
+        sub.hidden = x.hidden && !!x.querySelector('.field.off');
+        if (was && !sub.hidden && !panel.hidden) revealSub(sub);
+      });
+    });
+  }
+  // A section that just opened up (Facial hair color after Stubble) slides fully into view and glows once.
+  function revealSub(b) {
+    const nav = b.parentNode;
+    const over = b.getBoundingClientRect().right - nav.getBoundingClientRect().right + 14;
+    if (over > 0) nav.scrollBy({ left: over, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    b.classList.remove('is-new');
+    void b.offsetWidth;
+    b.classList.add('is-new');
+  }
+  function centerSub(b) {
+    const nav = b.parentNode;
+    const nr = nav.getBoundingClientRect();
+    const br = b.getBoundingClientRect();
+    nav.scrollTo({ left: nav.scrollLeft + br.left - nr.left - (nav.clientWidth - br.width) / 2, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
+  function keepInView(panel) {
+    const nav = panel.querySelector('.subnav');
+    if (!nav) return;
+    const pad = parseFloat(document.documentElement.style.scrollPaddingTop) || 0;
+    const docked = matchMedia('(max-width: 899px)').matches;
+    // On a phone the sub-tabs sit right under the sticky player bar, measured now: the bar only exists once the look is open.
+    const bar = $('.creator-bar');
+    const want = docked && bar.offsetHeight ? (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 6 : pad;
+    const top = nav.getBoundingClientRect().top;
+    if (top < want || (docked && top > want + 4)) {
+      window.scrollBy({ top: top - want, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }
+
   function stepLabel() {
     const names = sectNames(activeTab);
     const i = sectOf[activeTab] || 0;
@@ -229,36 +326,41 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     const next = panel.querySelector('.sect-step[data-step="1"]');
     const back = panel.querySelector('.sect-step[data-step="-1"]');
     back.hidden = i === 0 && ti === 0;
-    const last = i === names.length - 1 && ti === ids.length - 1;
-    if (i < names.length - 1) next.innerHTML = `Next: ${esc(names[i + 1])} &rsaquo;`;
-    else if (!last) next.innerHTML = `Next: ${esc(creator.tabs[ti + 1].label)} &rsaquo;`;
-    else next.innerHTML = 'Meet the scout &rsaquo;';
-    next.classList.toggle('cheddar', last);
+    const ahead = liveSects(activeTab).filter((j) => j > i);
+    const last = !ahead.length && ti === ids.length - 1;
+    const upcoming = ahead.length ? names[ahead[0]] : !last ? creator.tabs[ti + 1].label : '';
+    next.innerHTML = `Edit ${esc(upcoming.toLowerCase())} &rsaquo;`;
+    next.hidden = last;
   }
 
-  function showSect(id, i) {
+  function showSect(id, i, scroll = true) {
     sectOf[id] = i;
     const panel = $(`#tab-${id}`);
+    panel.querySelectorAll('.sect').forEach((x) => { x.hidden = Number(x.dataset.sect) !== i; });
+    syncGates();
     panel.querySelectorAll('.sub').forEach((b) => {
       const on = Number(b.dataset.sect) === i;
       b.setAttribute('aria-pressed', String(on));
-      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (on) centerSub(b);
     });
-    panel.querySelectorAll('.sect').forEach((x) => { x.hidden = Number(x.dataset.sect) !== i; });
     stepLabel();
     paintThumbs();
+    pickName();
+    if (scroll) keepInView(panel);
   }
 
   function moveSect(dir) {
     const ids = creator.tabs.map((t) => t.id);
-    const n = sectNames(activeTab).length;
-    const i = (sectOf[activeTab] || 0) + dir;
-    if (i >= 0 && i < n) return showSect(activeTab, i);
+    const i = sectOf[activeTab] || 0;
+    const live = liveSects(activeTab);
+    const j = dir > 0 ? live.find((k) => k > i) : [...live].reverse().find((k) => k < i);
+    if (j !== undefined) return showSect(activeTab, j);
     const ti = ids.indexOf(activeTab) + dir;
     if (ti >= ids.length) return $('#to-interview').click();
     if (ti < 0) return;
     showTab(ids[ti]);
-    showSect(ids[ti], dir > 0 ? 0 : sectNames(ids[ti]).length - 1);
+    const there = liveSects(ids[ti]);
+    showSect(ids[ti], dir > 0 ? there[0] : there[there.length - 1]);
   }
 
   function paint() {
@@ -279,8 +381,10 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
       const off = JSON.parse(el.dataset.off);
       el.classList.toggle('off', Object.entries(off).every(([k, v]) => a[k] === v));
     });
+    syncGates();
     paintThumbs();
     queueIcons();
+    pickName();
     const pos = positionOf(creator, state.profile.position);
     const name = `${state.profile.first_name} ${state.profile.last_name}`.trim();
     const buildName = creator.builds.find((b) => b.id === state.profile.build)?.name || '';
@@ -311,8 +415,14 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
       if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
     root.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== `tab-${id}`; });
+    const sub = $(`#tab-${id} .sub[aria-pressed="true"]`);
+    if (sub) centerSub(sub);
+    placeTools();
+    drawPreview();
     stepLabel();
     paintThumbs();
+    pickName();
+    keepInView($(`#tab-${id}`));
   }
 
   function shuffleSize() {
@@ -362,6 +472,12 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     }
     const sub = e.target.closest('.sub');
     if (sub) return showSect(activeTab, Number(sub.dataset.sect));
+    const gate = e.target.closest('.gate-go');
+    if (gate) {
+      const sect = $(`#tab-${activeTab} [data-group="${gate.dataset.needs}"]`)?.closest('.sect');
+      if (sect) showSect(activeTab, Number(sect.dataset.sect));
+      return $(`#tab-${activeTab} .sub[aria-pressed="true"]`)?.focus({ preventScroll: true });
+    }
     const st = e.target.closest('.sect-step');
     if (st) return moveSect(Number(st.dataset.step));
     const shuf = e.target.closest('[data-shuffle]');
@@ -420,6 +536,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     state.profile.first_name = first.value;
     state.profile.last_name = last.value;
     err.hidden = true;
+    first.removeAttribute('aria-invalid');
+    last.removeAttribute('aria-invalid');
     paint();
   }));
 
@@ -455,22 +573,49 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
     let msg = '';
     if (!f || !l) msg = 'He needs a first and last name. Colby will ask.';
     else if (!NAME_OK.test(f) || !NAME_OK.test(l)) msg = 'Letters only, please. Spaces, dashes and apostrophes are fine.';
+    first.setAttribute('aria-invalid', String(!f || !NAME_OK.test(f)));
+    last.setAttribute('aria-invalid', String(!!f && (!l || !NAME_OK.test(l))));
     if (msg) {
-      showTab('basics');
-      showSect('basics', 0);
+      if (nameRow.closest('.sect')) {
+        if (docked.matches) setLook(true);
+        showTab('basics');
+        showSect('basics', 0, false);
+      }
       err.textContent = msg;
       err.hidden = false;
-      (f ? last : first).focus();
+      const bad = f && NAME_OK.test(f) ? last : first;
+      bad.focus({ preventScroll: true });
+      requestAnimationFrame(() => $('.name-row').scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' }));
       return;
     }
     state.profile.first_name = f;
     state.profile.last_name = l;
+    setLook(false);
     onDone();
   });
 
+  const bar = $('.creator-bar');
+  const panelTop = $('.preview-panel');
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([e]) => {
+      const on = e.intersectionRatio < 0.4;
+      if (bar.classList.contains('mini-on') === on) return;
+      bar.classList.toggle('mini-on', on);
+      if (on) drawPreview();
+    }, { threshold: [0, 0.4, 1] }).observe(panelTop);
+  }
+  $('#look-toggle').addEventListener('click', () => setLook(!lookOpen));
+  $('#look-done').addEventListener('click', () => {
+    setLook(false);
+    $('#look-toggle').focus({ preventScroll: true });
+    panelTop.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  });
+  $('#mini').setAttribute('aria-label', 'Your player. Tap for the next pose');
+  $('#mini').addEventListener('click', () => setPose(1));
+
   let tick = 0;
   setInterval(() => {
-    if (reduceMotion() || document.hidden || !preview.offsetParent) return;
+    if (reduceMotion() || document.hidden || (!preview.offsetParent && !mini?.offsetParent)) return;
     tick++;
     const frames = POSE_FRAMES[state.avatar.pose] || 1;
     const wasBlink = blink;
@@ -480,6 +625,8 @@ export function mountCreator(root, data, state, { onChange, onDone }) {
   }, 140);
 
   syncHeightRange();
+  placeNames();
+  placeTools();
   paint();
   stepLabel();
   return { paint };

@@ -43,6 +43,8 @@ def _parser() -> argparse.ArgumentParser:
         q = sub.add_parser(name, help=text)
         if name == "publish":
             q.add_argument("--message")
+        if name == "now":
+            q.add_argument("--sim", help="run only if this is the next sim (for example s2030-regular-3)")
         if name == "watch":
             q.add_argument("--once", action="store_true")
             q.add_argument("--interval", type=float, default=60.0)
@@ -50,6 +52,8 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("pause", help="stop daily runs until resume").add_argument("reason", nargs="*")
     repair = sub.add_parser("repair", help="set aside an unreadable run journal")
     repair.add_argument("--discard-journal", action="store_true", required=True)
+    journal = sub.add_parser("journal", help="after checking an old build's interrupted run by hand, let it resume")
+    journal.add_argument("--reconciled", action="store_true", required=True)
     rehearse = sub.add_parser("rehearse", help="test daily runs on save COPIES, steps read from each save's day")
     rehearse.add_argument("--sims", type=int, default=1)
     probe = sub.add_parser("probe", help="EXPERIMENTAL: inspect FBPB3 multi-day buttons on a save COPY")
@@ -63,7 +67,7 @@ def main(argv=None, config=None) -> int:
     args = _parser().parse_args(argv)
     config = config or cfgmod.load()
     handler = {"status": _status, "pause": _pause, "resume": _resume, "publish": _publish,
-               "repair": _repair, "watch": _watch}.get(args.command)
+               "repair": _repair, "watch": _watch, "journal": _journal}.get(args.command)
     if handler:
         return handler(args, config)
     lock = SaveLock(config.lock_path)
@@ -80,16 +84,19 @@ def main(argv=None, config=None) -> int:
         if control.is_paused(config) and args.command == "daily":
             print("paused; `run.py resume` to lift")
             return EXIT_OK
-        if args.command in ("daily", "now") and remote.paused(config):
-            print("paused from the admin page (sims_paused); nothing was touched")
-            return EXIT_OK
         try:
             svc = build_services(config, lock)
         except adapters.NotConfigured as exc:
             print(str(exc), file=sys.stderr)
             return EXIT_FATAL
+        gateway = getattr(getattr(svc.season, "hub", None), "gateway", None)  # none: no admin settings exist here
+        if args.command in ("daily", "now") and gateway is not None and remote.paused(config, gateway):
+            print("paused from the admin page (sims_paused), or that setting could not be read; nothing was touched "
+                  "and tonight's attempt stays open")
+            return EXIT_BUSY  # not an attempt: the watcher tries again next minute
         return run_daily(svc, force=args.command in ("now", "preseason"),
-                         require_kind="preseason" if args.command == "preseason" else None)
+                         require_kind="preseason" if args.command == "preseason" else None,
+                         sim=getattr(args, "sim", None))
     finally:
         lock.release()
 
@@ -134,6 +141,48 @@ def _repair(args, config) -> int:
         aside = path.with_name(f"{path.name}.{time.strftime('%Y%m%d-%H%M%S')}.discarded")
         shutil.move(str(path), aside)
         print(f"moved the journal to {aside}")
+    return EXIT_OK
+
+
+def _journal(args, config, gateway=None) -> int:
+    """After the owner checked an old build's interrupted run: decides from the sim's database row, never blindly.
+    Done: closed as finished, nothing replayed. Running without an owner: refused. Not claimed: may resume."""
+    import re
+    from ..store.rows import DB_SIM_KIND
+    from .journal import RUN_STAGES, Journal
+    journal = Journal.load(config.journal_path)
+    if journal is None or journal.finished():
+        print("there is no interrupted run journal; nothing to do")
+        return EXIT_OK
+    step, run = journal.data["step"], journal.data["run_id"]
+    found = re.match(r"s(\d+)-[a-z]+-(\d+)$", step["key"])
+    if gateway is None:
+        from ..adapters.hub import get_hub
+        gateway = get_hub(config).gateway
+    rows = gateway.sim_rows(DB_SIM_KIND.get(step["kind"], step["kind"]), int(found[1]), int(found[2])) if found else []
+    status = {r["status"] for r in rows}
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+    if "done" in status:
+        for stage in RUN_STAGES:
+            if not journal.is_done(stage):
+                journal.done(stage, **({"pid": None, "skipped": True} if stage == "published" else {}))
+        journal.data["reconciled"] = stamp
+        journal.save()
+        print(f"case: done. Sim {step['key']} is already done in the database, so its journal {run} is closed as "
+              "finished and none of its player writes are replayed. Run `python engine/run.py status`, then "
+              "`python engine/run.py daily`; if it refuses the same sim as already done, the universe never recorded "
+              "it and needs the old build's save restored, not a rerun.")
+        return EXIT_OK
+    if "running" in status:
+        owners = [(r["id"], (r.get("summary") or {}).get("run")) for r in rows if r["status"] == "running"]
+        print(f"case: running. Sim {step['key']} is running in the database (row, owner: {owners}) and this journal "
+              f"({run}) cannot prove it owns it. Nothing was changed. Check that no other runner is alive, compare the "
+              "player rows and ledger with the saves, then mark the row failed or finish it by hand before running this again.")
+        return EXIT_FATAL
+    journal.data["reconciled"] = stamp
+    journal.save()
+    print(f"case: not claimed. Sim {step['key']} was never claimed ({sorted(status) or 'no row'}); the journal {run} "
+          "may resume, and the next daily claims it normally when it is due.")
     return EXIT_OK
 
 

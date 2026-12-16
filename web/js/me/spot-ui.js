@@ -87,7 +87,7 @@ function ladderRow(r, kind, me) {
     <span class="lad-name">${kind === 'me' ? me : r.name}${r.pos && kind !== 'me' ? html` <small>${r.pos}</small>` : ''}</span><span class="num">${oneDecimal(r.mpg)} <small>mpg</small></span></li>`;
 }
 
-export function spotSection(ctx) {
+export function spotFacts(ctx) {
   const pub = ctx.publicPlayer;
   const p = ctx.me.player;
   const depth = pub?.depth || null;
@@ -100,31 +100,36 @@ export function spotSection(ctx) {
   const rank = depth?.minutes_rank ?? (meRow ? list.indexOf(meRow) + 1 : null);
   const last = ctx.spot?.games?.[0]?.rows.find((r) => r.player_id === pub?.id || r.name === pub?.name);
   const lastMin = last?.min ?? pub?.recent_games?.[0]?.min ?? null;
-  const team = ctx.spot?.standings?.teams?.find((t) => t.team === p.team);
+  const team = ctx.spot?.standings?.teams?.find((t) => t.team === p.team) || null;
   const games = pub?.recent_games || [];
+  const tier = tierOf(depth, mpg, rank, gs, gp);
+  return { pub, depth, list, meRow, mpg, gp, gs, rank, lastMin, team, games, tier, pos: pub?.pos || p.position,
+    tname: ctx.teams?.[p.team]?.nickname || p.team, rankText: rank ? ORD(rank) : '' };
+}
+
+export function spotSection(ctx) {
+  const p = ctx.me.player;
+  const { pub, list, meRow, mpg, gp, gs, rank, lastMin, team, games, tier, pos, tname } = spotFacts(ctx);
   if (!pub && !team) return '';
   if (!gp && !mpg && !team && !games.length) return '';
-  const tier = tierOf(depth, mpg, rank, gs, gp);
-  const pos = pub?.pos || p.position;
-  const n = neighbours(list, pos, depth);
+  const n = neighbours(list, pos, pub?.depth || null);
   const label = Object.fromEntries(ctx.data.creator.ratings.map((r) => [r.id, r.label.toLowerCase()]));
   const diff = lastMin != null && mpg ? Math.round(lastMin - mpg) : null;
   const div = team ? ctx.spot.standings.teams.filter((t) => t.division === team.division).sort((a, b) => b.pct - a.pct).indexOf(team) + 1 : 0;
   const meName = p.first_name + ' ' + p.last_name;
-  const tname = ctx.teams[p.team]?.nickname || p.team;
   return html`<section class="panel spot" aria-labelledby="h-role" id="spot">
     <div class="panel-title"><h2 id="h-role">Your spot</h2>${ctx.mode === 'live' && pub ? html`<a href="player.html?id=${encodeURIComponent(pub.id)}">Public page</a>` : ''}</div>
     <div class="sp-hero"><span class="sp-role tier-${tier.toLowerCase().replace(/\W+/g, '-')}">${tier}</span>
       ${rank ? html`<span class="sp-rank"><b class="num">${ORD(rank)}</b> on the ${tname} in minutes</span>` : ''}</div>
     <div class="sp-stats">
-      ${stat('Minutes', mpg ? oneDecimal(mpg) : '-', lastMin != null ? html`${lastMin} last sim${diff ? html` <i class="${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' + diff : diff}</i>` : ''}` : 'a game')}
+      ${stat('Avg minutes', mpg ? oneDecimal(mpg) : '-', lastMin != null ? html`${lastMin} last game${diff ? html` <i class="${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' + diff : diff}</i>` : ''}` : 'a game')}
       ${stat('Starts', gs != null && gp ? gs + '/' + gp : '-', gp ? 'started of ' + gp : 'no games yet')}
       ${stat('Team', team ? team.w + '-' + team.l : '-', div ? ORD(div) + ' in div ' + team.division : '')}
     </div>
     <h3 class="sub-h">At ${n.pos}</h3>
     <ol class="ladder">${ladderRow(n.ahead, 'ahead')}${ladderRow({ ...(meRow || { pos }), mpg: mpg || meRow?.mpg || 0 }, 'me', meName)}${ladderRow(n.behind, 'behind')}</ol>
     <p class="sp-tip"><b>More minutes:</b> ${tip(p.ratings, pos, n.ahead, tier, label)}</p>
-    ${games.length ? html`<h3 class="sub-h">Recent games</h3><div class="game-list">${games.slice(0, 5).map((g) => html`
+    ${games.length ? html`<h3 class="sub-h" id="spot-games">Recent games</h3><div class="game-list">${games.slice(0, 5).map((g) => html`
       <div class="game-row"><span><b class="res ${g.result === 'W' ? 'w' : 'l'}">${g.result || ''}</b> ${g.opp ? 'vs ' + g.opp : g.date || ''}</span><span class="sc">${g.line || ''}</span></div>`)}</div>` : html`<p class="muted">Your games show up here after the sim.</p>`}
   </section>`;
 }

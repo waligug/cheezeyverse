@@ -1,6 +1,6 @@
 import { html, raw } from '../lib/dom.js';
 import { LEVELS, pixelLevel, teamLink } from '../lib/format.js';
-import { KINDS, SOURCES, bestMoments, careerSources, fanCount, leaderboard, nextMilestone, normalSplit, seasonGain, signedCount, stateOf } from './model.js';
+import { KINDS, SOURCES, bestMoments, careerSources, fanCount, leaderboard, momentGame, momentText, nextMilestone, normalSplit, seasonGain, signedCount, stateOf } from './model.js';
 import { mapSvg, placeName, shadeMap } from './usmap.js';
 import { STATES } from '../join/states.js';
 
@@ -26,7 +26,7 @@ export function heroHtml(page, teams, others) {
     <div class="fh-id">
       <div class="fh-avatar" id="fan-avatar" data-seed="${p.public_id}"></div>
       <div>
-        <div class="fh-badges">${pixelLevel(p.level)}${page.sponsors?.length ? html`<span class="fh-sponsor">Sponsored by ${page.sponsors.map((s) => s.name).join(' and ')}</span>` : ''}</div>
+        <div class="fh-badges">${pixelLevel(p.level)}</div>
         <h1 id="fan-name">${fullName(p)}</h1>
         <p class="fh-team">${p.team ? teamLink(teams, p.team) : 'No team yet'} <a class="fh-card" href="player.html?id=${encodeURIComponent(p.public_id)}">Player card</a></p>
         ${others.length > 1 ? html`<nav class="fh-switch" aria-label="Your players">${others.map((o) => html`<a href="fans.html?player=${encodeURIComponent(o.public_id)}" ${o.public_id === p.public_id ? raw('aria-current="page"') : ''}>${o.first_name}</a>`)}</nav>` : ''}
@@ -38,6 +38,7 @@ export function heroHtml(page, teams, others) {
       ${ms ? html`<div class="fh-next"><div class="meter" role="progressbar" aria-label="Progress to ${fanCount(ms.next)} fans" aria-valuenow="${ms.pct}" aria-valuemin="0" aria-valuemax="100"><span class="meter-fill" style="--w:${ms.pct}%"></span></div>
         <small>${fanCount(ms.next - p.fans)} more to ${fanCount(ms.next)}</small></div>` : html`<small>A million fans. Nothing left to prove.</small>`}
       <ul class="fh-split" aria-label="Fan types">${KINDS.map(([k, label]) => html`<li class="k-${k}"><i></i>${label} <b>${fanCount(split[k])}</b></li>`)}</ul>
+      ${page.sponsors?.length ? html`<p class="fh-sponsor">Sponsored by ${page.sponsors.map((s) => s.name).join(' and ')}</p>` : ''}
     </div>
   </section>`;
 }
@@ -86,18 +87,55 @@ export function simDetail(row) {
   const parts = SOURCES.filter(([k]) => r.sources?.[k]).map(([k, label]) => html`<li><i class="sw src-${k}"></i>${label} <b>${signedCount(r.sources[k])}</b></li>`);
   return html`<p class="fs-head"><b>${row.label}</b> ${LEVELS[r.level] || ''} <span class="dotsep"></span> ${fanCount(r.total)} fans after</p>
     <ul class="fs-parts">${parts.length ? parts : html`<li>A quiet sim. Nobody noticed.</li>`}</ul>
-    ${(r.moments || []).length ? html`<ul class="fs-moments">${r.moments.map((m) => html`<li>${m}</li>`)}</ul>` : ''}`;
+    ${(r.moments || []).length ? html`<ul class="fs-moments">${r.moments.map((m) => html`<li>${momentText(m)}</li>`)}</ul>` : ''}`;
 }
 
 export function legendHtml(keys) {
   return html`<ul class="fs-legend" aria-label="Legend">${keys.map((k) => html`<li><i class="sw src-${k}"></i>${SOURCE_LABEL[k]}</li>`)}</ul>`;
 }
 
-export function momentsHtml(log) {
+const made = (g, m, a, label) => (g[a] ? `${g[m] ?? 0}-${g[a]} ${label}` : '');
+
+function statLine(g) {
+  const bits = [g.min != null ? `${g.min} min` : '', `${g.pts} pts`, `${g.reb} reb`, `${g.ast} ast`,
+    g.stl ? `${g.stl} stl` : '', g.blk ? `${g.blk} blk` : '', made(g, 'fgm', 'fga', 'FG'), made(g, 'tpm', 'tpa', '3P'), made(g, 'ftm', 'fta', 'FT')];
+  return bits.filter(Boolean).join(' · ');
+}
+
+// A game moment opens its box score only when that box is published; otherwise it opens the line from the game log.
+export function momentLines(m, gameLog, teams, { boxes, pid } = {}) {
+  return html`<ul class="fm-lines">${m.moments.map((moment) => {
+    const hit = momentGame(moment, m, gameLog, teams);
+    const text = momentText(moment);
+    const g = hit?.game;
+    const pre = hit?.pre && m.kind !== 'preseason' ? 'Preseason' : '';
+    const boxed = g?.g && boxes?.has(g.g);
+    const logged = g?.pts != null;
+    if (!boxed && !logged) {
+      const why = hit?.pre ? 'Preseason. No box kept.' : pre;
+      return html`<li>${text}${why ? html` <small class="fm-pre">${why}</small>` : ''}</li>`;
+    }
+    const scored = g.tm != null && g.op != null;
+    const won = g.tm > g.op;
+    const bits = [pre, g.day != null ? 'Day ' + g.day : ''].filter(Boolean).join(' · ');
+    const said = [text, pre, g.day != null ? 'day ' + g.day : '', scored ? `${won ? 'won' : 'lost'} ${g.tm} to ${g.op}` : ''].filter(Boolean).join(', ');
+    const score = scored ? html`<span class="${won ? 'fm-w' : 'fm-l'}">${won ? 'W' : 'L'} ${g.tm}-${g.op}</span> · ` : '';
+    if (boxed) {
+      return html`<li><a class="fm-game" href="leagues.html?league=${g.league}&game=${encodeURIComponent(g.g)}" aria-label="${said}. Box score">${text}
+        <small aria-hidden="true">${bits}${bits ? ' · ' : ''}${score}Box ›</small></a></li>`;
+    }
+    const logHref = pid ? `player.html?id=${encodeURIComponent(pid)}${g.g ? '&game=' + encodeURIComponent(g.g) : ''}#gl-list` : '';
+    return html`<li><details class="fm-game fm-more"><summary aria-label="${said}. Show the game line">${text}
+        <small aria-hidden="true">${bits}${bits ? ' · ' : ''}${score}Line</small></summary>
+      <p class="fm-line">${statLine(g)}${logHref ? html` <a href="${logHref}">Game log ›</a>` : ''}</p></details></li>`;
+  })}</ul>`;
+}
+
+export function momentsHtml(log, gameLog, teams = {}, opts = {}) {
   const list = bestMoments(log, 6);
   if (!list.length) return '';
   return html`<section class="panel" aria-labelledby="h-moments"><div class="panel-title"><h2 id="h-moments">Big moments</h2><span class="muted">The biggest crowd builders</span></div>
-    <ul class="fm-list">${list.map((m) => html`<li class="lv-${m.level}"><span class="fm-when">${m.label}</span><span>${m.text}</span><b>${signedCount(m.gain)}</b></li>`)}</ul></section>`;
+    <ul class="fm-list">${list.map((m) => html`<li class="lv-${m.level}"><span class="fm-when">${m.when}</span>${momentLines(m, gameLog, teams, opts)}<b>${signedCount(m.gain)}</b></li>`)}</ul></section>`;
 }
 
 export function boardHtml(rows, level, current, teams) {

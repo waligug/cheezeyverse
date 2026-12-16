@@ -6,6 +6,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from ..codec.constants import POTENTIALS, RATINGS
+from ..export.qualify import shown
+from ..season import traits
 from .world import add_career, ranked, record
 
 SOURCE_FILE = "source.json"
@@ -21,6 +23,8 @@ LEADERS = (("min", "Minutes"), ("pts", "Points"), ("reb", "Rebounds"), ("ast", "
            ("blk", "Blocks"), ("tov", "Turnovers"))
 PCTS = (("fg_pct", "FG%", "fgm", "fga"), ("ft_pct", "FT%", "ftm", "fta"), ("tp_pct", "3P%", "tpm", "tpa"))
 POSITIONS = {1: "C", 2: "PF", 3: "SF", 4: "SG", 5: "PG"}
+SEASON_TOTALS = ("gp", "gs", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa",
+                 "ftm", "fta")
 
 
 def grade(value):
@@ -33,11 +37,37 @@ def game_date(season, day):
 
 def per_game(t):
     gp = max(1, t.get("gp", 0))
-    out = {k: round(t.get(k, 0) / gp, 1) for k in ("pts", "oreb", "reb", "ast", "stl", "blk", "tov", "pf")}
-    out.update(gp=t.get("gp", 0), gs=t.get("gs", 0), mpg=round(t.get("min", 0) / gp, 1),
-               plus_minus=round(t.get("pm", 0) / gp, 1), **{k: t.get(k, 0) for k in ("fgm", "fga", "ftm", "fta", "tpm", "tpa")})
+    out = {k: shown(t.get(k, 0) / gp, 1) for k in ("pts", "oreb", "reb", "ast", "stl", "blk", "tov", "pf")}
+    out.update(gp=t.get("gp", 0), gs=t.get("gs", 0), mpg=shown(t.get("min", 0) / gp, 1),
+               plus_minus=shown(t.get("pm", 0) / gp, 1), dreb=shown((t.get("reb", 0) - t.get("oreb", 0)) / gp, 1), **{k: t.get(k, 0) for k in ("fgm", "fga", "ftm", "fta", "tpm", "tpa")})
     shots = t.get("fga", 0) + 0.44 * t.get("fta", 0)
     out["ts"] = round(t.get("pts", 0) / (2 * shots), 3) if shots else 0.0
+    return out
+
+
+def box_book(world, players):
+    """Per universe id, from this season's box scores: regular season double-doubles, stop and money games (and how
+    many games they cover), and the playoff lines. A friend's first trait look starts from these."""
+    phase = {str(g["gid"]): g.get("phase") for g in world.get("schedule", [])}
+    out = {}
+    for gid, box in sorted((world.get("boxes") or {}).items()):
+        kind = phase.get(str(gid))
+        if kind not in ("regular", "playoffs"):
+            continue
+        for side in box.get("teams", []):
+            for p in side.get("players", []):
+                line = p.get("line") or {}
+                if not traits.played(line):
+                    continue
+                row = out.setdefault(str(players.get(str(p["sid"]), {}).get("uni", f"sid:{p['sid']}")), {"post": {}})
+                if kind == "playoffs":
+                    traits.add_line(row["post"], line)
+                    continue
+                seen = {}
+                traits.add_line(seen, line)
+                row["ev_gp"] = row.get("ev_gp", 0) + 1
+                for k in traits.EVENTS:
+                    row[k] = row.get(k, 0) + seen[k]
     return out
 
 
@@ -83,9 +113,9 @@ def build(world, uni=None):
                           "pct": round(r["w"] / gp, 3) if gp else 0.0,
                           "gb": ((lead["w"] - r["w"]) + (r["l"] - lead["l"])) / 2, "home": f"{r['hw']}-{r['hl']}",
                           "road": f"{r['w'] - r['hw']}-{r['l'] - r['hl']}", "div": f"{r['dw']}-{r['dl']}",
-                          "conf": f"{r['w']}-{r['l']}", "pf": round(r["pf"] / gp, 1) if gp else 0.0,
-                          "pa": round(r["pa"] / gp, 1) if gp else 0.0,
-                          "diff": round((r["pf"] - r["pa"]) / gp, 1) if gp else 0.0, "streak": streak,
+                          "conf": f"{r['w']}-{r['l']}", "pf": shown(r["pf"] / gp, 1) if gp else 0.0,
+                          "pa": shown(r["pa"] / gp, 1) if gp else 0.0,
+                          "diff": shown((r["pf"] - r["pa"]) / gp, 1) if gp else 0.0, "streak": streak,
                           "last10": f"{sum(ten)}-{len(ten) - sum(ten)}"})
     playoff_rows = record(world, "playoffs")
     playoff_standings = [{"division": "", **side(t), "w": playoff_rows[t]["w"], "l": playoff_rows[t]["l"], "pct": 0.0,
@@ -99,7 +129,7 @@ def build(world, uni=None):
     for key, label in LEADERS:
         top = sorted(qualified, key=lambda sid: (-stats[sid].get(key, 0) / stats[sid]["gp"], sid))[:10]
         leaders.append({"key": key, "label": label, "rows": [
-            {"rank": n, **who(sid), **side(stats[sid]["team"]), "value": round(stats[sid].get(key, 0) / stats[sid]["gp"], 1)}
+            {"rank": n, **who(sid), **side(stats[sid]["team"]), "value": shown(stats[sid].get(key, 0) / stats[sid]["gp"], 1)}
             for n, sid in enumerate(top, 1)]})
     for key, label, made, tried in PCTS:
         pool = [sid for sid in qualified if stats[sid].get(tried, 0) >= max(1, most)]
@@ -125,10 +155,11 @@ def build(world, uni=None):
                            ("3P%", lambda t: team_tot[t].get("tpm", 0) / max(1, team_tot[t].get("tpa", 0)), False),
                            ("FT%", lambda t: team_tot[t].get("ftm", 0) / max(1, team_tot[t].get("fta", 0)), False)):
         top = sorted(teams, key=lambda t: (fn(t) if low else -fn(t), t))
-        team_leaders.append({"label": label, "rows": [{"rank": n, **side(t), "value": round(fn(t), 3 if "%" in label else 1)}
+        team_leaders.append({"label": label, "rows": [{"rank": n, **side(t), "value": shown(fn(t), 3 if "%" in label else 1)}
                                                       for n, t in enumerate(top, 1)]})
 
     career = add_career(world.get("career"), stats, players)
+    seen = box_book(world, players)
     uid = lambda sid: str(players[sid].get("uni", f"sid:{sid}"))
     rosters = {}
     by_team = {}
@@ -147,11 +178,14 @@ def build(world, uni=None):
                            "grades": {c: grade(r.get(k)) for c, k in GRADE_OF.items()},
                            "pot_grades": {c: grade(pots.get(k)) for c, k in POT_OF.items()},
                            "season": per_game(stats[sid]) if sid in stats else {}, "career": per_game(career[uid(sid)]) if uid(sid) in career else {},
+                           "totals": dict(career.get(uid(sid), {}), **seen.get(uid(sid), {})),
+                           "season_totals": {k: v for k, v in stats.get(sid, {}).items() if k in SEASON_TOTALS},
                            "contract": p.get("contract") or []})
-        hurt = [[players[s]["name"], inj["type"], str(max(1, round(inj["games"] / 3))), f"{inj['games']} games"]
-                for s, inj in sorted(world.get("injuries", {}).items()) if players.get(s, {}).get("team") == tid]
+        out = sorted(s for s in world.get("injuries", {}) if players.get(s, {}).get("team") == tid)
+        hurt = [[players[s]["name"], world["injuries"][s]["type"], str(max(1, round(world["injuries"][s]["games"] / 3))),
+                 f"{world['injuries'][s]['games']} games"] for s in out]
         rosters[t["ref"]] = {"team_name": t["name"], "w": rows[tid]["w"], "l": rows[tid]["l"], "players": roster,
-                             "unavailable": hurt}
+                             "unavailable": hurt, "unavailable_ids": [str(s) for s in out]}
 
     award_rows = []
     for a in world.get("season_awards", []):

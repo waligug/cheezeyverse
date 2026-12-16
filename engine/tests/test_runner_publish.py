@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rfakes  # noqa: E402
 from cv.runner import publish  # noqa: E402
+from cv.runner.lock import SaveLock  # noqa: E402
 from cv.runner.notify import EventLog  # noqa: E402
 
 os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
@@ -84,7 +85,14 @@ def main():
 
     events = EventLog(cfg.events_path)
     assert publish.run_publisher(cfg, events, "third") == 0
-    assert events.read()[-1]["type"] == "publish_done"
+    assert events.read()[-1]["type"] == "publish_done" and events.read()[-1]["payload"]["message"] == "third"
+    held = SaveLock(cfg.data_dir / "publish.lock")
+    assert held.acquire()
+    try:
+        assert publish.run_publisher(cfg, events, "fourth") == 3, "busy has its own exit code"
+    finally:
+        held.release()
+    assert events.read()[-1]["type"] == "publish_busy" and events.read()[-1]["payload"]["message"] == "fourth"
 
     broken = dataclasses.replace(cfg, web_data_dir=root / "missing")
     assert publish.run_publisher(broken, events) == 1

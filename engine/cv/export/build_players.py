@@ -1,6 +1,9 @@
+from types import SimpleNamespace
+
 from .build_gamelog import game_highs, game_log_block, merge_game_log
 from .build_league import last_played_day
 from .notable import efficiency
+from .qualify import shown
 
 RATING_KEYS = ["InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness", "PostDefense",
                "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping", "Strength", "Stamina"]
@@ -15,14 +18,14 @@ def pct(made, tried):
 
 
 def per_game(total, games):
-    return round(total / games, 1) if games else 0.0
+    return shown(total / games, 1) if games else 0.0
 
 
 def season_row(ctx, team_id, stats):
     games = stats.get("gp", 0)
     row = {"season": ctx.season, "level": ctx.key, "team": team_id, "gp": games, "gs": stats.get("gs", 0),
            "mpg": stats.get("mpg", 0.0), "pts": stats.get("pts", 0.0), "reb": stats.get("reb", 0.0),
-           "oreb": stats.get("oreb", 0.0), "dreb": round(stats.get("reb", 0.0) - stats.get("oreb", 0.0), 1),
+           "oreb": stats.get("oreb", 0.0), "dreb": stats["dreb"] if "dreb" in stats else round(stats.get("reb", 0.0) - stats.get("oreb", 0.0), 1),
            "ast": stats.get("ast", 0.0), "stl": stats.get("stl", 0.0), "blk": stats.get("blk", 0.0),
            "tov": stats.get("tov", 0.0), "pf": stats.get("pf", 0.0)}
     for made, tried, prefix in (("fgm", "fga", "fg"), ("tpm", "tpa", "tp"), ("ftm", "fta", "ft")):
@@ -32,6 +35,33 @@ def season_row(ctx, team_id, stats):
         if key in stats:
             row[key] = stats[key]
     return row
+
+
+def blank_row(season, level, team):
+    """A season with no games yet, like the first export of that season writes it."""
+    return season_row(SimpleNamespace(season=season, key=level), team, {})
+
+
+def unset_depth(season, team):
+    """His spot on a team he has not played for yet: no role or minutes rank until games count."""
+    return {"role": None, "role_name": None, "tier": None, "tier_name": "Not set yet", "spot": None, "gs": 0, "gp": 0,
+            "team_games": 0, "mpg": 0.0, "minutes_rank": None, "season": season, "team": team}
+
+
+def seed_page(friend, season):
+    """A first page from the engine's own record, for a friend no league export has seen yet."""
+    ratings, tend = friend.get("ratings") or {}, friend.get("tendencies") or {}
+    level, team = friend.get("level"), friend.get("team")
+    return {"id": friend["id"], "name": friend.get("name", ""), "friend": True, "level": level, "team": team,
+            "pos": friend.get("pos", ""), "number": friend.get("jersey"), "height": friend.get("height"),
+            "weight": friend.get("weight"), "age": friend.get("age"), "exp": 0, "college": "",
+            "hometown": friend.get("hometown"), "nationality": friend.get("nationality", ""), "bio": None,
+            "avatar": friend.get("avatar") or None, "ratings": {k: ratings[k] for k in RATING_KEYS if k in ratings},
+            "ratings_kind": "numbers", "grades": {}, "tendencies": {k: tend[k] for k in ("3pUsage", "Fouling") if k in tend},
+            "potentials": dict(friend.get("potentials") or {}), "contract": [], "current": blank_row(season, level, team),
+            "career": career_totals({}), "seasons": [], "awards": [], "reasons": ["friend"], "path": [],
+            "ref": {"league": level, "fbpb_id": str((friend.get("save") or {}).get("fid") or "")},
+            "dob": friend.get("dob"), "depth": unset_depth(season, team)}
 
 
 def career_totals(stats):
@@ -55,8 +85,8 @@ def career_from_seasons(seasons, career):
     made = {k: round(total(k)) for k in ("fgm", "fga", "tpm", "tpa", "ftm", "fta")}
     return {"gp": games, "gs": sum(r.get("gs", 0) for r in seasons), "pts_total": round(total("pts")),
             "reb_total": round(total("reb")), "ast_total": round(total("ast")), "stl_total": round(total("stl")),
-            "blk_total": round(total("blk")), "pts": round(total("pts") / games, 1), "reb": round(total("reb") / games, 1),
-            "ast": round(total("ast") / games, 1), "fg_pct": pct(made["fgm"], made["fga"]),
+            "blk_total": round(total("blk")), "pts": shown(total("pts") / games, 1), "reb": shown(total("reb") / games, 1),
+            "ast": shown(total("ast") / games, 1), "fg_pct": pct(made["fgm"], made["fga"]),
             "tp_pct": pct(made["tpm"], made["tpa"]), "ft_pct": pct(made["ftm"], made["fta"]),
             "totals_are_estimates": True}
 
@@ -180,8 +210,12 @@ def build_player(ctx, fbpb_id, previous=None, log_rows=None):
 
 
 def index_entry(player):
+    """The avatar carries the jersey number so every portrait drawn from the index wears the same one."""
+    number, look = player.get("number"), player["avatar"]
+    if look and number is not None:
+        look = {**look, "number": number}
     return {"id": player["id"], "name": player["name"], "team": player["team"], "level": player["level"],
-            "pos": player["pos"], "friend": player["friend"], "avatar": player["avatar"],
+            "pos": player["pos"], "number": number, "friend": player["friend"], "avatar": look,
             "line": stat_line(player["current"])}
 
 

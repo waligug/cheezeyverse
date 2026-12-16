@@ -10,8 +10,9 @@ from ..export.writer import read_json, write_json
 from .draftdata import build_draft
 from .hub import get_hub
 from .teams import directory, team_rows
-from ..export.build_players import RATING_KEYS
+from ..export.build_players import RATING_KEYS, blank_row, index_entry, seed_page, unset_depth
 from ..export.context import LEAGUE_NAMES
+from ..season import summer, traits, trust
 from ..season.roles import depth_info
 from ..season.util import identity
 
@@ -31,6 +32,7 @@ class SiteExporter:
             self._site(sources, out, uni)
         else:
             write_json(out / "universe.json", self._universe(uni, out))
+            self._friend_pages(out, uni)
         draft = build_draft(uni, self.hub.seed)
         if draft:
             write_json(out / "draft.json", draft)
@@ -98,7 +100,49 @@ class SiteExporter:
                         data["depth"] = depth_info(s.get("gs", 0), s.get("gp", 0), games, s.get("mpg", 0.0), rank)
                         friend = self.hub.uni["players"].get(pid) or {}
                         data["recent_games"] = (friend.get("depth") or {}).get("recent_games", data.get("recent_games", []))
+                        if friend.get("friend"):
+                            self._settled(data, friend)
                         write_json(path, data)
+
+    def _settled(self, data, friend):
+        """What only the engine knows about a friend: settled ratings, coach, cards, Summer and traits."""
+        if isinstance(friend.get("ratings"), dict) and data.get("ratings_kind", "numbers") == "numbers":
+            data["ratings"] = {k: friend["ratings"][k] for k in RATING_KEYS if k in friend["ratings"]}
+        if "trust" in friend:
+            data["coach"] = dict(trust.public(friend), name=trust.coach_name(self.hub.seed, friend.get("team")))
+        if isinstance(friend.get("card_room"), dict):
+            data["card_room"] = friend["card_room"]
+        if friend.get("summer"):
+            data["summer"] = friend["summer"]
+        data["summer_band"], data["summer_age"] = summer.band_of(friend), friend.get("age")  # what the engine will use
+        if "tally" in friend:
+            data["traits"] = traits.public(friend)
+
+    def _friend_pages(self, out, uni):
+        """No box sources (the offseason): each friend's page still gets what the engine settled, keyed by his id.
+        The finished season's rows and games stay on the page as history. A friend seated since the last export gets
+        a first page from his record. A new season or team has no role or minutes rank yet."""
+        season, index_path = uni["calendar"]["season"], out / "players" / "index.json"
+        index = (read_json(index_path) or {}).get("players", [])
+        for friend in uni["players"].values():
+            if not friend.get("friend") or not friend.get("id"):
+                continue
+            path = out / "players" / f'{friend["id"]}.json'
+            data = read_json(path) or (seed_page(friend, season) if friend.get("status") == "active" else None)
+            if not data:
+                continue
+            fresh = (data.get("current") or {}).get("season") != season or data.get("team") != friend.get("team")
+            data["level"], data["team"] = friend.get("level") or data["level"], friend.get("team")
+            data["age"] = friend.get("age", data.get("age"))
+            if fresh:
+                data["current"] = blank_row(season, data["level"], data["team"])
+                data["depth"] = unset_depth(season, data["team"])
+            self._settled(data, friend)
+            write_json(path, data)
+            entry = index_entry(data)
+            at = next((n for n, e in enumerate(index) if e.get("id") == entry["id"]), len(index))
+            index[at:at + 1] = [entry]
+        write_json(index_path, {"players": index})
 
 
 def carry_by_universe(idmap, sources):

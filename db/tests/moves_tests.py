@@ -121,7 +121,7 @@ def run_moves_tests(conn, t):
     expect_error(conn, "no asks while the sim runs", "about to run", req, [first])
     as_admin(conn)
     conn.execute("update cv2_sims set scheduled_at = now() + interval '1 day' where id = %s", [sim])
-    conn.execute("update cv2_players set level = 'college', declare_early = true where id = %s", [first])
+    conn.execute("update cv2_players set level = 'college', declare_early = true, declare_sim_id = %s where id = %s", [sim, first])
     as_user(conn, DAVE)
     expect_error(conn, "early declarers cannot enter the portal", "declared for the draft", req, [first])
     as_admin(conn)

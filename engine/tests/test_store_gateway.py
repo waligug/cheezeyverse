@@ -36,9 +36,9 @@ def test_rows_mapping():
 
 def test_row_columns_the_site_reads():
     row = {"id": "12345678-aaaa", "first_name": "Ann", "last_name": "Lee", "position": "PG", "height_in": 70, "weight": 160,
-           "jersey": 3, "ratings": {"JumpShot": 60}, "declare_early": True}
+           "jersey": 3, "ratings": {"JumpShot": 60}, "declare_early": True, "declare_sim_id": 7}
     friend = rows.friend_from_row(row)
-    rows.sync_from_row(friend, row, None)
+    rows.sync_from_row(friend, row, None, claimed_sim=7)
     friend.update(level="college", last_focus="shooting")
     update = rows.player_update(friend)
     assert update["public_id"] == "p_12345678" and update["last_focus"] == "shooting"

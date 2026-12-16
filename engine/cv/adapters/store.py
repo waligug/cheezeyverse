@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from . import friends as fr
 from .hub import get_hub
-from .season_begin import ensure_sim_begun
+from .season_begin import claim_and_pull
 
 
 class EngineStore:
@@ -12,9 +12,7 @@ class EngineStore:
 
     def pending_changes(self, league):
         hub = self.hub
-        if not hub.pulled:
-            fr.pull_friends(hub)
-            ensure_sim_begun(hub)
+        claim_and_pull(hub)
         problems = []
         changes = fr.changes_for(hub.uni, league, problems)
         for friend, error in problems:

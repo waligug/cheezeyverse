@@ -6,18 +6,10 @@
    "team": "SAS",
    "level": "prep",
    "pos": "SG",
+   "number": 3,
    "friend": true,
-   "avatar": {
-    "skin": "s5",
-    "face": 1,
-    "hair": 8,
-    "hair_color": "black",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 2
-   },
-   "line": "32 pts, 8 reb, 4 ast"
+   "avatar": {"skin": "s5", "face": 1, "hair": 8, "hair_color": "black", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 2, "number": 3},
+   "line": "17.0 pts, 6.3 reb, 2.2 ast"
   },
   {
    "id": "p_65dc9f50",
@@ -25,18 +17,10 @@
    "team": "SAS",
    "level": "prep",
    "pos": "PF",
+   "number": 44,
    "friend": true,
-   "avatar": {
-    "skin": "s1",
-    "face": 2,
-    "hair": 2,
-    "hair_color": "brown",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "33 pts, 11 reb, 8 ast"
+   "avatar": {"skin": "s1", "face": 2, "hair": 2, "hair_color": "brown", "facial_hair": "beard", "headwear": "none", "sleeve": "none", "shoes": 3, "number": 44},
+   "line": "16.4 pts, 5.9 reb, 3.9 ast"
   },
   {
    "id": "p_99c94309",
@@ -45,17 +29,8 @@
    "level": "prep",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 2,
-    "hair": 4,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 3
-   },
-   "line": "28 pts, 5 reb, 8 ast"
+   "avatar": {"skin": "s5", "face": 2, "hair": 4, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 3},
+   "line": "12.0 pts, 9.6 reb, 5.2 ast"
   },
   {
    "id": "p_bb2313f5",
@@ -64,17 +39,8 @@
    "level": "prep",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s2",
-    "face": 1,
-    "hair": 5,
-    "hair_color": "brown",
-    "facial_hair": "stubble",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 5
-   },
-   "line": "17 pts, 3 reb, 8 ast"
+   "avatar": {"skin": "s2", "face": 1, "hair": 5, "hair_color": "brown", "facial_hair": "stubble", "headwear": "band", "sleeve": "none", "shoes": 5},
+   "line": "20.0 pts, 7.0 reb, 7.5 ast"
   },
   {
    "id": "p_53740902",
@@ -83,17 +49,8 @@
    "level": "prep",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 4,
-    "hair": 4,
-    "hair_color": "gray",
-    "facial_hair": "stubble",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 4
-   },
-   "line": "20 pts, 9 reb, 0 ast"
+   "avatar": {"skin": "s4", "face": 4, "hair": 4, "hair_color": "gray", "facial_hair": "stubble", "headwear": "band", "sleeve": "none", "shoes": 4},
+   "line": "17.1 pts, 9.0 reb, 1.9 ast"
   },
   {
    "id": "p_231b3e14",
@@ -102,17 +59,8 @@
    "level": "prep",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 4,
-    "hair": 6,
-    "hair_color": "black",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 4
-   },
-   "line": "14 pts, 13 reb, 2 ast"
+   "avatar": {"skin": "s5", "face": 4, "hair": 6, "hair_color": "black", "facial_hair": "stubble", "headwear": "none", "sleeve": "none", "shoes": 4},
+   "line": "12.9 pts, 3.3 reb, 4.0 ast"
   },
   {
    "id": "p_e5316960",
@@ -121,17 +69,8 @@
    "level": "prep",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 4,
-    "hair": 5,
-    "hair_color": "brown",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 2
-   },
-   "line": "23 pts, 4 reb, 8 ast"
+   "avatar": {"skin": "s5", "face": 4, "hair": 5, "hair_color": "brown", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 2},
+   "line": "12.2 pts, 4.7 reb, 4.9 ast"
   },
   {
    "id": "p_679a44dd",
@@ -140,17 +79,8 @@
    "level": "prep",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 2,
-    "hair": 7,
-    "hair_color": "blonde",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 5
-   },
-   "line": "8 pts, 5 reb, 1 ast"
+   "avatar": {"skin": "s1", "face": 2, "hair": 7, "hair_color": "blonde", "facial_hair": "beard", "headwear": "none", "sleeve": "short", "shoes": 5},
+   "line": "18.5 pts, 6.0 reb, 7.8 ast"
   },
   {
    "id": "p_a4aa07b4",
@@ -159,17 +89,8 @@
    "level": "prep",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s3",
-    "face": 3,
-    "hair": 8,
-    "hair_color": "red",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "10 pts, 1 reb, 7 ast"
+   "avatar": {"skin": "s3", "face": 3, "hair": 8, "hair_color": "red", "facial_hair": "beard", "headwear": "none", "sleeve": "none", "shoes": 3},
+   "line": "13.2 pts, 6.2 reb, 6.2 ast"
   },
   {
    "id": "p_fa6672cd",
@@ -178,17 +99,8 @@
    "level": "prep",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s3",
-    "face": 3,
-    "hair": 2,
-    "hair_color": "red",
-    "facial_hair": "beard",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "6 pts, 6 reb, 5 ast"
+   "avatar": {"skin": "s3", "face": 3, "hair": 2, "hair_color": "red", "facial_hair": "beard", "headwear": "band", "sleeve": "none", "shoes": 3},
+   "line": "19.3 pts, 9.4 reb, 1.5 ast"
   },
   {
    "id": "p_ece80799",
@@ -197,17 +109,8 @@
    "level": "prep",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 2,
-    "hair": 3,
-    "hair_color": "black",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "short",
-    "shoes": 5
-   },
-   "line": "14 pts, 12 reb, 11 ast"
+   "avatar": {"skin": "s1", "face": 2, "hair": 3, "hair_color": "black", "facial_hair": "none", "headwear": "band", "sleeve": "short", "shoes": 5},
+   "line": "16.6 pts, 4.5 reb, 6.4 ast"
   },
   {
    "id": "p_3853933d",
@@ -216,17 +119,8 @@
    "level": "prep",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 1,
-    "hair": 1,
-    "hair_color": "brown",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "33 pts, 8 reb, 7 ast"
+   "avatar": {"skin": "s1", "face": 1, "hair": 1, "hair_color": "brown", "facial_hair": "none", "headwear": "band", "sleeve": "none", "shoes": 3},
+   "line": "20.8 pts, 3.0 reb, 4.5 ast"
   },
   {
    "id": "p_f662222e",
@@ -234,18 +128,10 @@
    "team": "MJW",
    "level": "college",
    "pos": "SG",
+   "number": 11,
    "friend": true,
-   "avatar": {
-    "skin": "s2",
-    "face": 4,
-    "hair": 1,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 1
-   },
-   "line": "17 pts, 9 reb, 7 ast"
+   "avatar": {"skin": "s2", "face": 4, "hair": 1, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 1, "number": 11},
+   "line": "22.0 pts, 3.6 reb, 7.2 ast"
   },
   {
    "id": "p_41cbcc3a",
@@ -253,18 +139,10 @@
    "team": "MJW",
    "level": "college",
    "pos": "SG",
+   "number": 8,
    "friend": true,
-   "avatar": {
-    "skin": "s2",
-    "face": 2,
-    "hair": 2,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 4
-   },
-   "line": "11 pts, 4 reb, 3 ast"
+   "avatar": {"skin": "s2", "face": 2, "hair": 2, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 4, "number": 8},
+   "line": "13.8 pts, 2.4 reb, 3.4 ast"
   },
   {
    "id": "p_e200d218",
@@ -273,17 +151,8 @@
    "level": "college",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 1,
-    "hair": 3,
-    "hair_color": "brown",
-    "facial_hair": "beard",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 4
-   },
-   "line": "30 pts, 13 reb, 3 ast"
+   "avatar": {"skin": "s4", "face": 1, "hair": 3, "hair_color": "brown", "facial_hair": "beard", "headwear": "band", "sleeve": "none", "shoes": 4},
+   "line": "22.8 pts, 9.4 reb, 3.8 ast"
   },
   {
    "id": "p_2ed6d460",
@@ -292,17 +161,8 @@
    "level": "college",
    "pos": "C",
    "friend": false,
-   "avatar": {
-    "skin": "s3",
-    "face": 4,
-    "hair": 2,
-    "hair_color": "blonde",
-    "facial_hair": "beard",
-    "headwear": "band",
-    "sleeve": "short",
-    "shoes": 3
-   },
-   "line": "11 pts, 11 reb, 4 ast"
+   "avatar": {"skin": "s3", "face": 4, "hair": 2, "hair_color": "blonde", "facial_hair": "beard", "headwear": "band", "sleeve": "short", "shoes": 3},
+   "line": "16.1 pts, 5.9 reb, 7.7 ast"
   },
   {
    "id": "p_60307b75",
@@ -311,17 +171,8 @@
    "level": "college",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 4,
-    "hair": 1,
-    "hair_color": "red",
-    "facial_hair": "beard",
-    "headwear": "band",
-    "sleeve": "short",
-    "shoes": 1
-   },
-   "line": "25 pts, 11 reb, 8 ast"
+   "avatar": {"skin": "s1", "face": 4, "hair": 1, "hair_color": "red", "facial_hair": "beard", "headwear": "band", "sleeve": "short", "shoes": 1},
+   "line": "20.5 pts, 4.1 reb, 1.1 ast"
   },
   {
    "id": "p_bde3a6e4",
@@ -330,17 +181,8 @@
    "level": "college",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 1,
-    "hair": 3,
-    "hair_color": "black",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 3
-   },
-   "line": "18 pts, 2 reb, 3 ast"
+   "avatar": {"skin": "s4", "face": 1, "hair": 3, "hair_color": "black", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 3},
+   "line": "16.1 pts, 6.5 reb, 2.2 ast"
   },
   {
    "id": "p_6c7be37e",
@@ -349,17 +191,8 @@
    "level": "college",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 3,
-    "hair": 4,
-    "hair_color": "brown",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 5
-   },
-   "line": "17 pts, 10 reb, 5 ast"
+   "avatar": {"skin": "s4", "face": 3, "hair": 4, "hair_color": "brown", "facial_hair": "stubble", "headwear": "none", "sleeve": "none", "shoes": 5},
+   "line": "16.2 pts, 7.6 reb, 6.5 ast"
   },
   {
    "id": "p_310afae0",
@@ -368,17 +201,8 @@
    "level": "college",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 4,
-    "hair": 7,
-    "hair_color": "blonde",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "9 pts, 12 reb, 9 ast"
+   "avatar": {"skin": "s1", "face": 4, "hair": 7, "hair_color": "blonde", "facial_hair": "stubble", "headwear": "none", "sleeve": "none", "shoes": 3},
+   "line": "18.9 pts, 8.7 reb, 7.4 ast"
   },
   {
    "id": "p_bdd104d7",
@@ -387,17 +211,8 @@
    "level": "college",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 1,
-    "hair": 5,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 4
-   },
-   "line": "34 pts, 9 reb, 10 ast"
+   "avatar": {"skin": "s1", "face": 1, "hair": 5, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 4},
+   "line": "23.6 pts, 4.6 reb, 7.6 ast"
   },
   {
    "id": "p_8ea4dc66",
@@ -406,17 +221,8 @@
    "level": "college",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 2,
-    "hair": 2,
-    "hair_color": "brown",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 1
-   },
-   "line": "27 pts, 1 reb, 8 ast"
+   "avatar": {"skin": "s4", "face": 2, "hair": 2, "hair_color": "brown", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 1},
+   "line": "18.6 pts, 6.0 reb, 2.9 ast"
   },
   {
    "id": "p_5e6e383a",
@@ -425,17 +231,8 @@
    "level": "college",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s3",
-    "face": 3,
-    "hair": 5,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "24 pts, 7 reb, 3 ast"
+   "avatar": {"skin": "s3", "face": 3, "hair": 5, "hair_color": "red", "facial_hair": "none", "headwear": "band", "sleeve": "none", "shoes": 3},
+   "line": "25.0 pts, 7.4 reb, 2.0 ast"
   },
   {
    "id": "p_d54ea035",
@@ -444,17 +241,8 @@
    "level": "college",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 4,
-    "hair": 3,
-    "hair_color": "red",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 2
-   },
-   "line": "26 pts, 7 reb, 1 ast"
+   "avatar": {"skin": "s5", "face": 4, "hair": 3, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 2},
+   "line": "22.4 pts, 8.9 reb, 4.4 ast"
   },
   {
    "id": "p_2c10514f",
@@ -462,18 +250,10 @@
    "team": "GOU",
    "level": "pro",
    "pos": "PG",
+   "number": 1,
    "friend": true,
-   "avatar": {
-    "skin": "s2",
-    "face": 3,
-    "hair": 4,
-    "hair_color": "black",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "short",
-    "shoes": 1
-   },
-   "line": "8 pts, 2 reb, 9 ast"
+   "avatar": {"skin": "s2", "face": 3, "hair": 4, "hair_color": "black", "facial_hair": "none", "headwear": "band", "sleeve": "short", "shoes": 1, "number": 1},
+   "line": "24.6 pts, 8.4 reb, 2.9 ast"
   },
   {
    "id": "p_84b9bda5",
@@ -482,17 +262,8 @@
    "level": "pro",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s2",
-    "face": 1,
-    "hair": 1,
-    "hair_color": "gray",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 5
-   },
-   "line": "9 pts, 5 reb, 1 ast"
+   "avatar": {"skin": "s2", "face": 1, "hair": 1, "hair_color": "gray", "facial_hair": "stubble", "headwear": "none", "sleeve": "short", "shoes": 5},
+   "line": "21.0 pts, 2.1 reb, 1.8 ast"
   },
   {
    "id": "p_88a92e3c",
@@ -501,17 +272,8 @@
    "level": "pro",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 2,
-    "hair": 4,
-    "hair_color": "red",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 5
-   },
-   "line": "27 pts, 6 reb, 7 ast"
+   "avatar": {"skin": "s4", "face": 2, "hair": 4, "hair_color": "red", "facial_hair": "beard", "headwear": "none", "sleeve": "short", "shoes": 5},
+   "line": "23.1 pts, 8.6 reb, 3.3 ast"
   },
   {
    "id": "p_e62ee61c",
@@ -520,17 +282,8 @@
    "level": "pro",
    "pos": "C",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 3,
-    "hair": 6,
-    "hair_color": "brown",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 1
-   },
-   "line": "18 pts, 11 reb, 1 ast"
+   "avatar": {"skin": "s4", "face": 3, "hair": 6, "hair_color": "brown", "facial_hair": "beard", "headwear": "none", "sleeve": "short", "shoes": 1},
+   "line": "20.1 pts, 6.8 reb, 7.7 ast"
   },
   {
    "id": "p_57675f82",
@@ -539,17 +292,8 @@
    "level": "pro",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 4,
-    "hair": 4,
-    "hair_color": "blonde",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 4
-   },
-   "line": "28 pts, 1 reb, 3 ast"
+   "avatar": {"skin": "s4", "face": 4, "hair": 4, "hair_color": "blonde", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 4},
+   "line": "19.6 pts, 6.9 reb, 4.0 ast"
   },
   {
    "id": "p_ee2227bb",
@@ -558,17 +302,8 @@
    "level": "pro",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 4,
-    "hair": 4,
-    "hair_color": "brown",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 5
-   },
-   "line": "26 pts, 2 reb, 2 ast"
+   "avatar": {"skin": "s4", "face": 4, "hair": 4, "hair_color": "brown", "facial_hair": "stubble", "headwear": "none", "sleeve": "none", "shoes": 5},
+   "line": "25.1 pts, 4.5 reb, 5.3 ast"
   },
   {
    "id": "p_daf6c342",
@@ -577,17 +312,8 @@
    "level": "pro",
    "pos": "C",
    "friend": false,
-   "avatar": {
-    "skin": "s2",
-    "face": 4,
-    "hair": 1,
-    "hair_color": "gray",
-    "facial_hair": "beard",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 4
-   },
-   "line": "17 pts, 2 reb, 5 ast"
+   "avatar": {"skin": "s2", "face": 4, "hair": 1, "hair_color": "gray", "facial_hair": "beard", "headwear": "none", "sleeve": "none", "shoes": 4},
+   "line": "22.7 pts, 3.7 reb, 3.1 ast"
   },
   {
    "id": "p_1c444d36",
@@ -596,17 +322,8 @@
    "level": "pro",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s4",
-    "face": 1,
-    "hair": 8,
-    "hair_color": "blonde",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 5
-   },
-   "line": "8 pts, 4 reb, 9 ast"
+   "avatar": {"skin": "s4", "face": 1, "hair": 8, "hair_color": "blonde", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 5},
+   "line": "26.3 pts, 7.6 reb, 5.7 ast"
   },
   {
    "id": "p_05e80be4",
@@ -615,17 +332,8 @@
    "level": "pro",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s1",
-    "face": 2,
-    "hair": 7,
-    "hair_color": "red",
-    "facial_hair": "beard",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 1
-   },
-   "line": "20 pts, 4 reb, 5 ast"
+   "avatar": {"skin": "s1", "face": 2, "hair": 7, "hair_color": "red", "facial_hair": "beard", "headwear": "band", "sleeve": "none", "shoes": 1},
+   "line": "24.2 pts, 8.1 reb, 1.6 ast"
   },
   {
    "id": "p_407e6767",
@@ -634,17 +342,8 @@
    "level": "pro",
    "pos": "PG",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 3,
-    "hair": 7,
-    "hair_color": "brown",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "none",
-    "shoes": 1
-   },
-   "line": "19 pts, 7 reb, 2 ast"
+   "avatar": {"skin": "s5", "face": 3, "hair": 7, "hair_color": "brown", "facial_hair": "none", "headwear": "band", "sleeve": "none", "shoes": 1},
+   "line": "20.9 pts, 9.1 reb, 6.1 ast"
   },
   {
    "id": "p_d7d29ac4",
@@ -653,17 +352,8 @@
    "level": "pro",
    "pos": "C",
    "friend": false,
-   "avatar": {
-    "skin": "s2",
-    "face": 4,
-    "hair": 1,
-    "hair_color": "blonde",
-    "facial_hair": "stubble",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 1
-   },
-   "line": "19 pts, 8 reb, 2 ast"
+   "avatar": {"skin": "s2", "face": 4, "hair": 1, "hair_color": "blonde", "facial_hair": "stubble", "headwear": "none", "sleeve": "short", "shoes": 1},
+   "line": "27.1 pts, 4.1 reb, 2.7 ast"
   },
   {
    "id": "p_170da6a5",
@@ -672,17 +362,8 @@
    "level": "pro",
    "pos": "SG",
    "friend": false,
-   "avatar": {
-    "skin": "s3",
-    "face": 3,
-    "hair": 2,
-    "hair_color": "brown",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "short",
-    "shoes": 2
-   },
-   "line": "26 pts, 9 reb, 8 ast"
+   "avatar": {"skin": "s3", "face": 3, "hair": 2, "hair_color": "brown", "facial_hair": "none", "headwear": "none", "sleeve": "short", "shoes": 2},
+   "line": "26.5 pts, 7.8 reb, 3.2 ast"
   },
   {
    "id": "p_942b6eb2",
@@ -691,17 +372,8 @@
    "level": "pro",
    "pos": "SF",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 3,
-    "hair": 2,
-    "hair_color": "gray",
-    "facial_hair": "none",
-    "headwear": "none",
-    "sleeve": "none",
-    "shoes": 3
-   },
-   "line": "12 pts, 4 reb, 3 ast"
+   "avatar": {"skin": "s5", "face": 3, "hair": 2, "hair_color": "gray", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 3},
+   "line": "17.4 pts, 8.6 reb, 1.5 ast"
   },
   {
    "id": "p_c95fbbf0",
@@ -710,17 +382,8 @@
    "level": "pro",
    "pos": "PF",
    "friend": false,
-   "avatar": {
-    "skin": "s5",
-    "face": 4,
-    "hair": 8,
-    "hair_color": "blonde",
-    "facial_hair": "none",
-    "headwear": "band",
-    "sleeve": "short",
-    "shoes": 1
-   },
-   "line": "18 pts, 9 reb, 10 ast"
+   "avatar": {"skin": "s5", "face": 4, "hair": 8, "hair_color": "blonde", "facial_hair": "none", "headwear": "band", "sleeve": "short", "shoes": 1},
+   "line": "21.3 pts, 2.0 reb, 2.2 ast"
   }
  ]
 }

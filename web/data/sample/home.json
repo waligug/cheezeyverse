@@ -8,8 +8,8 @@
    "league": "college"
   },
   {
-   "text": "The Caves have won four straight.",
-   "league": "pro"
+   "text": "The Mandibles have won four straight.",
+   "league": "college"
   },
   {
    "text": "College league is tight at the top. Three teams sit within a game.",
@@ -30,42 +30,54 @@
    "name": "Theo Prater",
    "team": "HEL",
    "league": "college",
-   "line": "34 pts, 9 reb, 10 ast"
-  },
-  {
-   "player_id": "p_65dc9f50",
-   "name": "Big Dave Mercer",
-   "team": "SAS",
-   "league": "prep",
-   "line": "33 pts, 11 reb, 8 ast"
-  },
-  {
-   "player_id": "p_3853933d",
-   "name": "Isaiah Okafor",
-   "team": "ALB",
-   "league": "prep",
-   "line": "33 pts, 8 reb, 7 ast"
+   "line": "34 pts, 9 reb, 10 ast",
+   "day": 38,
+   "g": "g_college_38_3"
   },
   {
    "player_id": "p_3f98e277",
    "name": "Cheezey Jr",
    "team": "SAS",
    "league": "prep",
-   "line": "32 pts, 8 reb, 4 ast"
+   "line": "28 pts, 5 reb, 3 ast",
+   "day": 38,
+   "g": "g_prep_38_0"
   },
   {
-   "player_id": "p_e200d218",
-   "name": "Lamar Baptiste",
-   "team": "FLN",
-   "league": "college",
-   "line": "30 pts, 13 reb, 3 ast"
-  },
-  {
-   "player_id": "p_99c94309",
-   "name": "Dante Becker",
-   "team": "WET",
+   "player_id": "p_3853933d",
+   "name": "Isaiah Okafor",
+   "team": "ALB",
    "league": "prep",
-   "line": "28 pts, 5 reb, 8 ast"
+   "line": "22 pts, 2 reb, 4 ast",
+   "day": 38,
+   "g": "g_prep_38_2"
+  },
+  {
+   "player_id": "p_f662222e",
+   "name": "Nina Okonkwo",
+   "team": "MJW",
+   "league": "college",
+   "line": "22 pts, 6 reb, 1 ast",
+   "day": 38,
+   "g": "g_college_38_0"
+  },
+  {
+   "player_id": "p_2c10514f",
+   "name": "Marcy Delgado",
+   "team": "GOU",
+   "league": "pro",
+   "line": "19 pts, 5 reb, 7 ast",
+   "day": 38,
+   "g": "g_pro_38_0"
+  },
+  {
+   "player_id": "p_e62ee61c",
+   "name": "Reggie Duarte",
+   "team": "EDM",
+   "league": "pro",
+   "line": "18 pts, 6 reb, 3 ast",
+   "day": 38,
+   "g": "g_pro_38_0"
   }
  ],
  "friends": [
@@ -74,35 +86,50 @@
    "name": "Cheezey Jr",
    "team": "SAS",
    "league": "prep",
-   "line": "32 pts, 8 reb, 4 ast"
+   "line": "28 pts, 5 reb, 3 ast",
+   "day": 38,
+   "g": "g_prep_38_0",
+   "window": "last_game"
   },
   {
    "player_id": "p_65dc9f50",
    "name": "Big Dave Mercer",
    "team": "SAS",
    "league": "prep",
-   "line": "33 pts, 11 reb, 8 ast"
+   "line": "5 pts, 2 reb, 5 ast",
+   "day": 38,
+   "g": "g_prep_38_0",
+   "window": "last_game"
   },
   {
    "player_id": "p_f662222e",
    "name": "Nina Okonkwo",
    "team": "MJW",
    "league": "college",
-   "line": "17 pts, 9 reb, 7 ast"
+   "line": "22 pts, 6 reb, 1 ast",
+   "day": 38,
+   "g": "g_college_38_0",
+   "window": "last_game"
   },
   {
    "player_id": "p_41cbcc3a",
    "name": "Tobias Quill",
    "team": "MJW",
    "league": "college",
-   "line": "11 pts, 4 reb, 3 ast"
+   "line": "17 pts, 1 reb, 8 ast",
+   "day": 38,
+   "g": "g_college_38_0",
+   "window": "last_game"
   },
   {
    "player_id": "p_2c10514f",
    "name": "Marcy Delgado",
    "team": "GOU",
    "league": "pro",
-   "line": "8 pts, 2 reb, 9 ast"
+   "line": "19 pts, 5 reb, 7 ast",
+   "day": 38,
+   "g": "g_pro_38_0",
+   "window": "last_game"
   }
  ]
 }

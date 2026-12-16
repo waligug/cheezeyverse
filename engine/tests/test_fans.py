@@ -33,6 +33,10 @@ def sim(n, **kw):
     return dict({"sim_id": f"s{n}", "sim_no_global": n, "league_phases": {}, "highlights": []}, **kw)
 
 
+def texts(row):
+    return [m["text"] for m in row["moments"]]
+
+
 def run_fans(uni, s, lines, flags=None):
     pid = next(iter(uni["players"]))
     return fans.step_fans(uni, s, {pid: lines}, {pid: flags or {}}, {"cards": {}})
@@ -49,7 +53,7 @@ def test_big_night_beats_a_quiet_one_and_levels_scale():
     quiet, _ = gain("prep", [line(4, mins=12)])
     big, p = gain("prep", [line(41, reb=11)])
     assert big > 3 * quiet > 0
-    assert "Dropped 41 on Ridge Rams" in p["fan_state"]["pending"][0]["moments"]
+    assert "Dropped 41 on Ridge Rams" in texts(p["fan_state"]["pending"][0])
     by_level = [gain(level, [line(25)])[0] for level in ("prep", "college", "pro")]
     assert by_level[0] < by_level[1] < by_level[2]
     assert by_level[2] >= 10 * by_level[0]
@@ -153,7 +157,7 @@ def test_step_fans_is_idempotent_and_deterministic():
     a, b = once(), once()
     assert a == b
     pend = a["players"]["p_1"]["fan_state"]["pending"]
-    assert len(pend) == 1 and pend[0]["sources"]["playoffs"] > 0 and "Won a playoff series" in pend[0]["moments"]
+    assert len(pend) == 1 and pend[0]["sources"]["playoffs"] > 0 and "Won a playoff series" in texts(pend[0])
 
 
 def test_playoff_series_and_title_count_once():
@@ -165,7 +169,7 @@ def test_playoff_series_and_title_count_once():
     first = p["fan_state"]["pending"][-1]["sources"]["playoffs"]
     run_fans(u, sim(2, league_phases=phases, playoff_wins={"T1": 6}, champion={"prep": "T1"}), [line(10)])
     second = p["fan_state"]["pending"][-1]
-    assert second["sources"]["playoffs"] > first > 0 and "Won the prep title" in second["moments"]
+    assert second["sources"]["playoffs"] > first > 0 and "Won the prep title" in texts(second)
     run_fans(u, sim(3, league_phases={"prep": "offseason"}, playoff_wins={"T1": 6}, champion={"prep": "T1"}), [])
     assert p["fan_state"]["pending"][-1]["sources"]["playoffs"] == 0
 

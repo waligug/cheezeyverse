@@ -112,7 +112,7 @@ def test_eligibility_counts_healthy_regular_sims_only():
     uni = world()
     p = befriend(uni, league_teams(uni, "prep")[0], 30)
     p["depth"] = {"minutes_rank": 11, "mpg": 5.0}
-    hurt = [{"kind": "injury", "values": {"name": p["name"]}}]
+    hurt = [{"kind": "injury", "values": {"name": p["name"], "team": moves.full_name(uni["teams"][p["team"]])}}]
     steps = [(sim(), lines(5, 6), 1), (sim(news=hurt), lines(0, 0), 1), (sim("playoffs"), lines(1), 1),
              (sim(), [], 1), (sim(), lines(12, 13), 2)]
     for s, ls, want in steps:
@@ -139,6 +139,30 @@ def test_eligibility_counts_healthy_regular_sims_only():
     p["team"] = league_teams(uni, "prep")[1]
     moves.step_watch(uni, sim(), {p["id"]: lines(4)})
     assert p["move_watch"]["buried"] == 1, "a new team starts the count over"
+
+
+def test_watch_pauses_only_for_his_own_injury():
+    uni = world()
+    prep, college = league_teams(uni, "prep"), league_teams(uni, "college")
+    p = befriend(uni, prep[0], 30)
+    p["depth"] = {"minutes_rank": 11, "mpg": 5.0}
+    p["save"] = {"league": "prep", "fid": 777, "name": p["name"]}
+    mine = moves.full_name(uni["teams"][prep[0]])
+
+    def hurt(**values):
+        return [{"kind": "injury", "values": dict(name=p["name"], injury="Sprained Ankle", weeks=2, **values)}]
+    cases = [
+        (hurt(fid="901", league="college", team=moves.full_name(uni["teams"][college[0]])), 1, "same name, other league"),
+        (hurt(fid="778", league="prep", team=mine), 1, "same name, same team, another seat"),
+        (hurt(fid="?", league="prep", team=mine), 1, "an unknown seat is nobody"),
+        (hurt(team=moves.full_name(uni["teams"][prep[1]])), 1, "old news, other team"),
+        (hurt(fid="777", league="prep", team=mine), 0, "his own seat"),
+        (hurt(team=mine), 0, "old news, his name on his team"),
+    ]
+    for news, want, why in cases:
+        p["move_watch"] = moves.fresh_watch(moves.season_of(uni), p["team"])
+        moves.step_watch(uni, sim(news=news), {p["id"]: lines(4)})
+        assert p["move_watch"]["buried"] == want, (why, p["move_watch"])
 
 
 def test_sync_charges_mood_once_and_sees_withdrawals():

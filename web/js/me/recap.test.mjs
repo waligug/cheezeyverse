@@ -77,3 +77,24 @@ assert.equal(shouldShow(seenValue(6, true), 7, true), true);
 assert.equal(shouldShow(null, null, true), false);
 
 console.log('recap ok');
+
+// Review 2, finding 14: blocked storage must not throw a rendered page into its error state.
+{
+  const { readSeen, writeSeen } = await import('./recap.js');
+  const blocked = {};
+  Object.defineProperty(blocked, 'localStorage', { get() { throw Object.assign(new Error('denied'), { name: 'SecurityError' }); } });
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { return blocked.localStorage; } });
+  try {
+    assert.equal(readSeen('p1'), null, 'a blocked read is just "not seen"');
+    assert.doesNotThrow(() => writeSeen('p1', seenValue(7, true)));
+  } finally {
+    if (old) Object.defineProperty(globalThis, 'localStorage', old); else delete globalThis.localStorage;
+  }
+  const m = new Map();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) } });
+  writeSeen('p1', seenValue(7, true));
+  assert.equal(readSeen('p1'), '7:full');
+  delete globalThis.localStorage;
+  console.log('recap ok storage');
+}

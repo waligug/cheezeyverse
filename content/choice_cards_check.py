@@ -9,7 +9,6 @@ CARDS_PATH = Path(__file__).with_name("choice_cards.json")
 EXPECTED_COUNT = 200
 LEVELS = {"prep", "college", "pro"}
 PATHS = {"shooter", "slasher", "playmaker", "big", "stopper"}
-ROLES = {"starter", "bench", "any"}
 RATINGS = {"InsideScoring", "JumpShot", "FtShot", "3pShot", "Handling", "Passing", "Quickness",
            "PostDefense", "PerimeterDefense", "Stealing", "Blocking", "OReb", "DReb", "Jumping",
            "Strength", "Stamina"}
@@ -17,15 +16,17 @@ TENDENCIES = {"3pUsage", "Fouling"}
 SLIDERS = {"threes", "attack_rim", "post_up", "pass_first", "crash_boards", "gamble_defense", "physical"}
 CARD_KEYS = {"id", "level", "path", "when", "title", "body", "options", "safe_option"}
 OPTIONAL_CARD_KEYS = {"tone"}
-WHEN_KEYS = {"min_sims_in_season", "role", "context"}
+WHEN_KEYS = {"moment"}
 OPTION_KEYS = {"id", "label", "result", "lesson", "effects"}
-EFFECT_KEYS = {"points", "ratings", "tendencies", "sliders", "morale", "team_move", "fans"}
+EFFECT_KEYS = {"points", "ratings", "tendencies", "sliders", "morale", "team_move", "fans", "trust"}
 BANNED = [r"\bjourney", r"\bdiv(e|es|ed|ing)\b", r"\btestament", r"\belevat", r"\bunleash",
           r"\bembrac", r"\bnavigat", r"\brealm", r"\btapestr", r"it'?s not just",
           r"little did you know", "—", "–", "!"]
-POINTS_RANGE = (-5, 15)
+POINTS_RANGE = (0, 15)
 MORALE_RANGE = (-3, 3)
 FANS_RANGE = (-60, 250)
+TRUST_RANGE = (-3, 3)
+TRUST_SHARE = (0.15, 0.4)
 RATING_STEP_MAX = 3
 RATING_GAIN_MAX = 3
 TENDENCY_STEP_MAX = 5
@@ -47,8 +48,29 @@ SIMILAR_BODY_RATIO = 0.6
 #   sliders     nudge to his play-style setting, used by the game sim
 #   morale      mood: scales how much weekly training sticks, drifts back toward normal
 #   fans        a fan count on his page, no gameplay effect yet
+#   trust       coach's trust, which scales his playing time in the game sim
 #   team_move   does nothing, so it must stay false
-# There is no coach memory, playing time, starting role, chemistry, trust, trade or transfer.
+# There is no chemistry, trade, transfer or contract effect. A card is dealt because of one moment
+# (when.moment): something the player really did last sim. Its text may quote that moment's facts
+# through placeholders and may not state any other box-score fact.
+
+# How many cards each moment needs. Every moment must also cover each level at least twice.
+QUOTA = {
+    "bench": 8, "deep_bench": 8, "dnp": 7,
+    "starter": 6, "sixth_man": 4, "rotation": 6, "minutes_up": 5, "minutes_down": 5,
+    "after_win": 6, "after_loss": 6, "big_game": 5, "rough_game": 5, "scoreless": 5,
+    "hot_hand": 5, "cold_hand": 5, "from_deep": 4, "bricks": 4, "free_throw_woes": 3, "turnovers": 4,
+    "foul_trouble": 4, "boards": 4, "dimes": 4, "stocks": 4, "career_high": 3, "double_double": 3, "player_of_game": 3,
+    "debut": 3, "first_start": 3, "spot_start": 3, "game_winner": 3, "player_of_week": 3, "milestone": 3, "injured": 3,
+    "preseason": 3, "playoffs": 3,
+    "quest_hit": 5, "quest_miss": 5, "no_show": 4, "rating_up": 5, "new_move": 4,
+    "brand_deal": 3, "fans_milestone": 3, "mood_high": 3, "mood_low": 3, "points_banked": 3, "offseason": 3, "mop_up": 6,
+}
+LEVEL_COVER = 2
+# Moments where the text may talk about minutes, the bench or starting, because that is the fact.
+MINUTES_MOMENTS = {"dnp", "mop_up", "minutes_up", "minutes_down", "first_start", "spot_start", "debut", "starter",
+                   "sixth_man", "rotation", "bench", "deep_bench"}
+RESULT_MOMENTS = {"after_win", "after_loss", "game_winner"}
 
 # A lesson that names a skill must sit on a card whose effects touch that skill.
 SKILL_WORDS = [
@@ -72,16 +94,20 @@ SKILL_WORDS = [
     (r"\bfoul", {"Fouling"}),
 ]
 
-# Mechanics that do not exist. Checked in lessons and results.
+# Mechanics that do not exist. Checked in bodies, labels, results and lessons.
 NO_SUCH_MECHANIC = [
-    r"\bcoach(es|'s)?\b[^.]{0,25}\b(notic|remember|won't forget|never forget|trust)",
-    r"\b(get|gets|got|earn|earns|more|lose|loses|your|his|heavy|limited|play(s|ing)?) minutes\b",
-    r"\bplaying time\b", r"\bstarter\b", r"\bstarting (spot|role|job|lineup|five)\b",
-    r"\bbenched\b", r"\brotation\b", r"\bdepth chart\b",
     r"\btrad(e|es|ed|ing)\b", r"\btransfer", r"\bportal\b",
-    r"\bchemistry\b", r"\btrust", r"\breputation\b", r"\bunlock", r"\binjur",
-    r"\beligib", r"\bcontract\b",
+    r"\bchemistry\b", r"\breputation\b", r"\bunlock", r"\beligib", r"\bcontract\b",
 ]
+# Trust and minutes are real, but only a trust effect moves them. A result or lesson may talk about them only
+# when its own option changes trust. A body may, when the moment itself is about minutes.
+TRUST_TALK = [
+    r"\bcoach(es|'s)?\b[^.]{0,25}\b(notic|remember|won't forget|never forget|trust)", r"\btrust",
+    r"\b(get|gets|got|earn|earns|more|lose|loses|heavy|limited) minutes\b", r"\bplaying time\b",
+    r"\bstarting (spot|role|job|lineup|five)\b", r"\bdepth chart\b",
+]
+MINUTES_TALK = [r"\bstarter\b", r"\bbenched\b", r"\brotation\b", r"\b(your|his|play(s|ing)?) minutes\b"]
+INJURY_TALK = [r"\binjur"]
 
 # Results must not invent box-score facts the player's real games may contradict.
 BOX_SCORE = [
@@ -126,11 +152,11 @@ def words(text):
 
 def upside(e):
     gains = sum(v for v in e["ratings"].values() if v > 0)
-    return max(e["points"], 0) + 2 * gains + max(e["morale"], 0)
+    return max(e["points"], 0) + 2 * gains + max(e["morale"], 0) + 2 * max(e["trust"], 0)
 
 
 def has_downside(e):
-    return (e["points"] < 0 or e["morale"] < 0 or e["team_move"]
+    return (e["points"] < 0 or e["morale"] < 0 or e["team_move"] or e["trust"] < 0
             or any(v < 0 for v in e["ratings"].values()))
 
 
@@ -157,6 +183,8 @@ def check_effects(cid, e):
         problem(cid, f"morale out of range: {e['morale']}")
     if type(e["fans"]) is not int or not FANS_RANGE[0] <= e["fans"] <= FANS_RANGE[1]:
         problem(cid, f"fans must be an int from {FANS_RANGE[0]} to {FANS_RANGE[1]}: {e['fans']}")
+    if type(e["trust"]) is not int or not TRUST_RANGE[0] <= e["trust"] <= TRUST_RANGE[1]:
+        problem(cid, f"trust must be an int from {TRUST_RANGE[0]} to {TRUST_RANGE[1]}: {e['trust']}")
     if not isinstance(e["team_move"], bool):
         problem(cid, "team_move must be a bool")
     for group, allowed, step in (("ratings", RATINGS, RATING_STEP_MAX),
@@ -177,7 +205,7 @@ def effect_keys(e):
 
 
 def effect_values(e):
-    values = {abs(e["points"]), abs(e["morale"]), abs(e["fans"])}
+    values = {abs(e["points"]), abs(e["morale"]), abs(e["fans"]), abs(e["trust"])}
     for group in ("ratings", "tendencies", "sliders"):
         values |= {abs(v) for v in e[group].values()}
     return values
@@ -187,13 +215,23 @@ def box_score_exempt(oid, pattern):
     return any(x_oid == oid and x_pattern == pattern for x_oid, x_pattern, _ in BOX_SCORE_EXCEPTIONS)
 
 
-def check_story(where, field, text):
-    """Bodies, labels and results must not claim missing mechanics or invent box-score facts."""
-    low = text.lower()
-    for pattern in NO_SUCH_MECHANIC:
+def check_story(where, field, text, moment=None, trust=False):
+    """Bodies, labels and results must not claim missing mechanics or invent box-score facts. `moment` is set for a
+    body, which may state what its moment makes true. `trust` says this option really changes trust."""
+    low = re.sub(r"\{[a-z_]+\}", "", text.lower())
+    banned = list(NO_SUCH_MECHANIC)
+    if not trust:
+        banned += TRUST_TALK
+    if not trust and moment not in MINUTES_MOMENTS:
+        banned += MINUTES_TALK
+    if moment != "injured":
+        banned += INJURY_TALK
+    for pattern in banned:
         if re.search(pattern, low):
-            problem(where, f"{field} claims a mechanic that doesn't exist /{pattern}/: {text}")
+            problem(where, f"{field} claims something its effects or moment don't back /{pattern}/: {text}")
     for pattern in BOX_SCORE:
+        if moment in RESULT_MOMENTS and re.search(r"win|lose|lost", pattern):
+            continue
         if re.search(pattern, low) and not box_score_exempt(where, pattern):
             problem(where, f"{field} invents a box-score fact /{pattern}/: {text}")
 
@@ -221,11 +259,12 @@ def check_truth(cid, options, effects):
             problem(oid, f"lesson mentions mood but no option on this card changes it: {lesson}")
         if re.search(r"\bfans?\b", low) and not card_has_fans:
             problem(oid, f"lesson mentions fans but no option on this card changes them: {lesson}")
-        for pattern in NO_SUCH_MECHANIC:
+        card_has_trust = any(x["trust"] for x in effects.values())
+        for pattern in NO_SUCH_MECHANIC + ([] if card_has_trust else TRUST_TALK + MINUTES_TALK) + INJURY_TALK:
             if re.search(pattern, low):
-                problem(oid, f"lesson claims a mechanic that doesn't exist /{pattern}/: {lesson}")
-        check_story(oid, "result", result)
-        check_story(f"{oid}.label", "label", o["label"])
+                problem(oid, f"lesson claims something no effect on this card backs /{pattern}/: {lesson}")
+        check_story(oid, "result", result, trust=bool(e["trust"]))
+        check_story(f"{oid}.label", "label", o["label"], trust=card_has_trust)
 
 
 def check_card(card, doc):
@@ -243,17 +282,14 @@ def check_card(card, doc):
     if card["path"] is not None and card["path"] not in PATHS:
         problem(cid, f"bad path {card['path']}")
     when = card["when"]
-    if not isinstance(when, dict) or set(when) != WHEN_KEYS:
-        problem(cid, f"when keys wrong: {when}")
-    else:
-        if not isinstance(when["min_sims_in_season"], int) or when["min_sims_in_season"] < 0:
-            problem(cid, "min_sims_in_season must be an int >= 0")
-        if when["role"] not in ROLES:
-            problem(cid, f"bad role {when['role']}")
-        if when["context"] is not None and when["context"] not in doc.get("contexts", {}):
-            problem(cid, f"undocumented context {when['context']}")
-
-    placeholders = doc.get("placeholders", {})
+    if not isinstance(when, dict) or set(when) != WHEN_KEYS or when["moment"] not in doc.get("moments", {}):
+        problem(cid, f"when must be one known moment: {when}")
+        return
+    moment = when["moment"]
+    facts = ["{" + f + "}" for f in doc["moments"][moment]["facts"]]
+    placeholders = set(doc.get("placeholders", {})) | set(facts)
+    if facts and not any(f in card["body"] for f in facts):
+        problem(cid, f"body must quote at least one fact of its moment {moment}: {', '.join(facts)}")
     check_text(cid, "title", card["title"], placeholders)
     check_text(cid, "body", card["body"], placeholders)
     if not TITLE_WORDS[0] <= words(card["title"]) <= TITLE_WORDS[1]:
@@ -286,7 +322,7 @@ def check_card(card, doc):
         if check_effects(oid, o["effects"]):
             effects[o["id"]] = o["effects"]
 
-    check_story(f"{cid}.body", "body", card["body"])
+    check_story(f"{cid}.body", "body", card["body"], moment=moment)
     check_truth(cid, [o for o in options if set(o) == OPTION_KEYS and o["id"] in effects], effects)
 
     safe = card["safe_option"]
@@ -302,18 +338,21 @@ def check_card(card, doc):
         problem(cid, "options are all the same value, no real trade-off")
 
 
-def check_set(doc):
+def check_set(doc, shard=False):
     cards = doc.get("cards")
     if not isinstance(cards, list):
         problem("file", "cards must be a list")
         return
-    if len(cards) != EXPECTED_COUNT:
+    if not shard and len(cards) != EXPECTED_COUNT:
         problem("file", f"expected {EXPECTED_COUNT} cards, found {len(cards)}")
-    for key in ("placeholders", "contexts", "tones"):
+    for key in ("placeholders", "moments", "tones"):
         if key not in doc:
             problem("file", f"missing top-level {key}")
+    if set(doc.get("moments", {})) != set(QUOTA) or sum(QUOTA.values()) != EXPECTED_COUNT:
+        problem("file", "QUOTA and the moments list must name the same moments and add up to the card count")
     for card in cards:
         check_card(card, doc)
+    check_spread(cards, shard)
 
     for field in ("id", "title"):
         seen = {}
@@ -349,22 +388,50 @@ def check_set(doc):
             problem(f"{a_id}/{b_id}", f"bodies too similar ({matcher.ratio():.2f})")
 
 
+def check_spread(cards, shard):
+    """Every moment gets its share of cards and can always find one for a player at any level."""
+    by_moment = {}
+    for card in cards:
+        by_moment.setdefault((card.get("when") or {}).get("moment"), []).append(card)
+    for moment, want in QUOTA.items():
+        mine = by_moment.get(moment, [])
+        if shard and not mine:
+            continue
+        if len(mine) != want:
+            problem("file", f"moment {moment} needs {want} cards, has {len(mine)}")
+        for level in sorted(LEVELS):
+            open_cards = [c for c in mine if level in c.get("level", []) and c.get("path") is None]
+            if len(open_cards) < min(LEVEL_COVER, want):
+                problem("file", f"moment {moment} needs {LEVEL_COVER} cards with no path for {level}, has {len(open_cards)}")
+    with_trust = [c for c in cards if any(o.get("effects", {}).get("trust") for o in c.get("options", []))]
+    share = len(with_trust) / max(1, len(cards))
+    if not TRUST_SHARE[0] <= share <= TRUST_SHARE[1]:
+        problem("file", f"{len(with_trust)} of {len(cards)} cards change trust, keep it between "
+                        f"{TRUST_SHARE[0]:.0%} and {TRUST_SHARE[1]:.0%}")
+
+
 def summary(doc):
     cards = doc.get("cards", [])
-    by_level, by_tone, by_role, by_path = {}, {}, {}, {}
+    by_level, by_tone, by_moment, by_path = {}, {}, {}, {}
     for c in cards:
         lv = "all" if len(c["level"]) == 3 else "+".join(c["level"])
         by_level[lv] = by_level.get(lv, 0) + 1
         by_tone[c.get("tone")] = by_tone.get(c.get("tone"), 0) + 1
-        by_role[c["when"]["role"]] = by_role.get(c["when"]["role"], 0) + 1
+        moment = (c.get("when") or {}).get("moment")
+        by_moment[moment] = by_moment.get(moment, 0) + 1
         by_path[c["path"] or "none"] = by_path.get(c["path"] or "none", 0) + 1
-    for name, counts in (("level", by_level), ("tone", by_tone), ("role", by_role), ("path", by_path)):
-        print(f"{name}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    for name, counts in (("level", by_level), ("tone", by_tone), ("moment", by_moment), ("path", by_path)):
+        print(f"{name}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: str(kv[0]))))
 
 
-def main():
+def main(argv):
+    """`choice_cards_check.py` checks the real file. `choice_cards_check.py shard.json` checks a part of it
+    (a file with just {"cards": [...]}) against the real file's moments, placeholders and tones."""
     doc = json.loads(CARDS_PATH.read_text(encoding="utf-8"))
-    check_set(doc)
+    shard = len(argv) > 1
+    if shard:
+        doc = dict(doc, cards=json.loads(Path(argv[1]).read_text(encoding="utf-8"))["cards"])
+    check_set(doc, shard)
     summary(doc)
     for p in problems:
         print(p)
@@ -373,4 +440,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

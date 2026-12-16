@@ -45,5 +45,6 @@ LINE_KEYS = {"min": "min", "pts": "pts", "fg": "fgm", "fga": "fga", "tp": "tpm",
 def line_of(stat):
     line = {out: stat.get(src, 0) for src, out in LINE_KEYS.items()}
     line["reb"] = stat.get("orb", 0) + stat.get("drb", 0)
+    line["played"] = (stat.get("min", 0) or 0) > 0
     line["min"] = round(line["min"])
     return line

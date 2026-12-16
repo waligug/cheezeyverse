@@ -10,191 +10,38 @@
  "age": 15,
  "hometown": "Ames, IA",
  "bio": "Plays PG for the Wetaskiwin Dealers. Known for stubborn defense.",
- "avatar": {
-  "skin": "s2",
-  "face": 1,
-  "hair": 5,
-  "hair_color": "brown",
-  "facial_hair": "stubble",
-  "headwear": "band",
-  "sleeve": "none",
-  "shoes": 5
- },
- "ratings": {
-  "InsideScoring": 58,
-  "JumpShot": 66,
-  "FtShot": 43,
-  "3pShot": 66,
-  "Handling": 60,
-  "Passing": 50,
-  "Quickness": 34,
-  "PostDefense": 64,
-  "PerimeterDefense": 51,
-  "Stealing": 46,
-  "Blocking": 55,
-  "OReb": 55,
-  "DReb": 65,
-  "Jumping": 42,
-  "Strength": 62,
-  "Stamina": 65
- },
- "tendencies": {
-  "3pUsage": 50,
-  "Fouling": 62
- },
+ "avatar": {"skin": "s2", "face": 1, "hair": 5, "hair_color": "brown", "facial_hair": "stubble", "headwear": "band", "sleeve": "none", "shoes": 5},
+ "ratings": {"InsideScoring": 58, "JumpShot": 66, "FtShot": 43, "3pShot": 66, "Handling": 60, "Passing": 50, "Quickness": 34, "PostDefense": 64, "PerimeterDefense": 51, "Stealing": 46, "Blocking": 55, "OReb": 55, "DReb": 65, "Jumping": 42, "Strength": 62, "Stamina": 65},
+ "tendencies": {"3pUsage": 50, "Fouling": 62},
  "seasons": [
-  {
-   "season": 2027,
-   "level": "prep",
-   "team": "WET",
-   "gp": 25,
-   "mpg": 29.9,
-   "pts": 17.0,
-   "reb": 5.9,
-   "oreb": 1.7,
-   "dreb": 4.2,
-   "ast": 5.7,
-   "stl": 1.4,
-   "blk": 1.2,
-   "tov": 1.8,
-   "fgm": 7.0,
-   "fga": 15.6,
-   "fg_pct": 0.449,
-   "tpm": 1.1,
-   "tpa": 3.3,
-   "tp_pct": 0.346,
-   "ftm": 1.9,
-   "fta": 3.0,
-   "ft_pct": 0.631
-  },
-  {
-   "season": 2028,
-   "level": "prep",
-   "team": "WET",
-   "gp": 24,
-   "mpg": 36.8,
-   "pts": 20.8,
-   "reb": 7.3,
-   "oreb": 2.2,
-   "dreb": 5.1,
-   "ast": 7.4,
-   "stl": 1.7,
-   "blk": 1.5,
-   "tov": 2.2,
-   "fgm": 8.3,
-   "fga": 18.1,
-   "fg_pct": 0.458,
-   "tpm": 1.6,
-   "tpa": 4.2,
-   "tp_pct": 0.376,
-   "ftm": 2.5,
-   "fta": 3.8,
-   "ft_pct": 0.667
-  }
+  {"season": 2027, "level": "prep", "team": "WET", "gp": 25, "mpg": 29.9, "pts": 17.0, "reb": 5.9, "oreb": 1.7, "dreb": 4.2, "ast": 5.7, "stl": 1.4, "blk": 1.2, "tov": 1.8, "fgm": 7.0, "fga": 15.6, "fg_pct": 0.449, "tpm": 1.1, "tpa": 3.3, "tp_pct": 0.346, "ftm": 1.9, "fta": 3.0, "ft_pct": 0.631},
+  {"season": 2028, "level": "prep", "team": "WET", "gp": 24, "mpg": 35.9, "pts": 20.0, "reb": 7.0, "oreb": 2.0, "dreb": 5.0, "ast": 7.5, "stl": 1.8, "blk": 1.5, "tov": 2.1, "fgm": 7.5, "fga": 16.1, "fg_pct": 0.465, "tpm": 1.5, "tpa": 4.1, "tp_pct": 0.354, "ftm": 3.6, "fta": 5.5, "ft_pct": 0.656}
  ],
  "awards": [
-  {
-   "season": 2027,
-   "name": "Player of the Week"
-  }
+  {"season": 2027, "name": "Player of the Week"}
  ],
  "path": [
-  {
-   "level": "prep",
-   "team": "WET",
-   "from": 2027,
-   "to": 2028
-  }
+  {"level": "prep", "team": "WET", "from": 2027, "to": 2028}
  ],
  "rating_history": [
   {
    "season": 2027,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 53,
-    "JumpShot": 63,
-    "FtShot": 37,
-    "3pShot": 64,
-    "Handling": 57,
-    "Passing": 48,
-    "Quickness": 29,
-    "PostDefense": 60,
-    "PerimeterDefense": 48,
-    "Stealing": 41,
-    "Blocking": 49,
-    "OReb": 53,
-    "DReb": 60,
-    "Jumping": 39,
-    "Strength": 57,
-    "Stamina": 61
-   }
+   "ratings": {"InsideScoring": 53, "JumpShot": 63, "FtShot": 37, "3pShot": 64, "Handling": 57, "Passing": 48, "Quickness": 29, "PostDefense": 60, "PerimeterDefense": 48, "Stealing": 41, "Blocking": 49, "OReb": 53, "DReb": 60, "Jumping": 39, "Strength": 57, "Stamina": 61}
   },
   {
    "season": 2028,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 58,
-    "JumpShot": 66,
-    "FtShot": 43,
-    "3pShot": 66,
-    "Handling": 60,
-    "Passing": 50,
-    "Quickness": 34,
-    "PostDefense": 64,
-    "PerimeterDefense": 51,
-    "Stealing": 46,
-    "Blocking": 55,
-    "OReb": 55,
-    "DReb": 65,
-    "Jumping": 42,
-    "Strength": 62,
-    "Stamina": 65
-   }
+   "ratings": {"InsideScoring": 58, "JumpShot": 66, "FtShot": 43, "3pShot": 66, "Handling": 60, "Passing": 50, "Quickness": 34, "PostDefense": 64, "PerimeterDefense": 51, "Stealing": 46, "Blocking": 55, "OReb": 55, "DReb": 65, "Jumping": 42, "Strength": 62, "Stamina": 65}
   }
  ],
  "game_highs": {
-  "pts": {
-   "v": 39,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_34_14",
-   "opp": "REN"
-  },
-  "reb": {
-   "v": 13,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_23_10",
-   "opp": "JER"
-  },
-  "ast": {
-   "v": 13,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_23_10",
-   "opp": "JER"
-  },
-  "stl": {
-   "v": 4,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_112_9",
-   "opp": null
-  },
-  "blk": {
-   "v": 3,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_137_2",
-   "opp": null
-  },
-  "tpm": {
-   "v": 3,
-   "season": 2027,
-   "level": "prep",
-   "g": "g_prep_25_6",
-   "opp": null
-  }
+  "pts": {"v": 39, "season": 2028, "level": "prep", "g": "g_prep_34_14", "opp": "REN"},
+  "reb": {"v": 13, "season": 2028, "level": "prep", "g": "g_prep_23_10", "opp": "JER"},
+  "ast": {"v": 13, "season": 2028, "level": "prep", "g": "g_prep_23_10", "opp": "JER"},
+  "stl": {"v": 4, "season": 2027, "level": "prep", "g": "g_prep_112_9", "opp": null},
+  "blk": {"v": 3, "season": 2027, "level": "prep", "g": "g_prep_137_2", "opp": null},
+  "tpm": {"v": 3, "season": 2027, "level": "prep", "g": "g_prep_25_6", "opp": null}
  },
  "game_log": {
   "season": 2028,

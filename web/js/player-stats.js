@@ -54,12 +54,13 @@ const BEST = [
 ];
 
 const shortSeason = (s) => "'" + String(s.season).slice(-2);
+const IN_HEADLINE = new Set(['pts', 'reb', 'ast', 'fg_pct']);
 
 export function bestsHtml(seasons, sel, mode, teams) {
   if (!seasons.length) return '';
   const rows = seasons.map((s) => asMode(s, mode));
   const picked = sel === 'career' ? null : rows[sel];
-  const cards = BEST.map((b) => {
+  const cards = BEST.filter((b) => !picked || !IN_HEADLINE.has(b.key)).map((b) => {
     const pool = rows.filter((r) => r[b.key] != null && (!b.min || (seasons[rows.indexOf(r)][b.min] || 0) >= 1));
     if (!pool.length) return '';
     const top = pool.reduce((a, r) => (r[b.key] > a[b.key] ? r : a));
@@ -76,8 +77,8 @@ export function bestsHtml(seasons, sel, mode, teams) {
       <span class="best-label">${b.label}</span><b class="best-val num">${fmt(v)}</b>
       <span class="best-when">${v == null || pool.length < 2 ? '' : high ? html`<span class="best-flag">Career high</span>` : html`Best ${fmt(top[b.key])} in ${shortSeason(top)}`}</span></li>`;
   });
-  const title = picked ? (seasons.length > 1 ? 'This season vs career best' : 'This season') : 'Career highs';
-  const note = picked ? (mode === 'tot' ? 'Season totals' : 'Per game') + ', ' + seasonLabel(seasons[sel], teams) : (mode === 'tot' ? 'Best season totals' : 'Best season averages');
+  const title = picked ? (seasons.length > 1 ? 'More this season, vs career best' : 'More this season') : 'Career highs';
+  const note = picked ? (mode === 'tot' ? 'Season totals' : 'Season average') + ', ' + seasonLabel(seasons[sel], teams) : (mode === 'tot' ? 'Best season totals' : 'Best season averages');
   return html`<div class="panel-title"><h2 id="h-best">${title}</h2><span class="muted">${note}</span></div><ul class="bests">${cards}</ul>`;
 }
 

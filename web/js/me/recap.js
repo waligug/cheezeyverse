@@ -3,7 +3,7 @@ import { overall } from '../lib/players.js';
 const SEEN_KEY = 'cv_recap_seen_';
 
 const PAY_WORDS = {
-  sim_pay: 'Showing up', challenge: 'Weekly challenge', double_double: 'Double-double', triple_double: 'Triple-double',
+  sim_pay: 'Showing up', challenge: 'Weekly challenge', coach_ask: "Coach's ask", summer: 'Summer', double_double: 'Double-double', triple_double: 'Triple-double',
   player_of_week: 'Player of the Week', career_high_points: 'Career high', card: 'Choice card', workload: 'Heavy minutes',
   brand_deal: 'Sponsor pay', brand_bonus: 'Sponsor bonus', award: 'Award', title: 'Title run', fans: 'Fan milestone',
   prestige: 'School prestige', move: 'Move', move_request: 'Move request', sim: 'Sim pay', offseason: 'Offseason',
@@ -29,7 +29,7 @@ export function simKicker(sim) {
   return [SIM_WORDS[sim?.kind] || '', most ? most + ' days' : ''].filter(Boolean).join(' · ');
 }
 
-function logRows(log) {
+export function logRows(log) {
   if (!log?.rows?.length) return [];
   const at = Object.fromEntries(log.cols.map((c, i) => [c, i]));
   return log.rows.map((r) => Object.fromEntries(log.cols.map((c) => [c, r[at[c]]])));
@@ -41,23 +41,26 @@ function benchRow(g, team) {
     tm: home ? g.home_score : g.away_score, op: home ? g.away_score : g.home_score, min: 0, pts: 0, reb: 0, ast: 0 };
 }
 
-export function gamesFor(log, days, schedule, team) {
+export function gamesFor(log, days, schedule, team, back = 0) {
   if (!days) return [];
   const rows = logRows(log).filter((r) => r.ph === 'r' || r.ph === 'p');
   const games = (schedule?.games || []).filter((g) => g.status === 'final' && ['regular', 'playoffs'].includes(g.phase));
   if (!games.length) {
     if (!rows.length) return [];
-    const end = Math.max(...rows.map((r) => Number(r.day) || 0));
-    return rows.filter((r) => Number(r.day) > end - days).sort((a, b) => a.day - b.day);
+    const end = Math.max(...rows.map((r) => Number(r.day) || 0)) - days * back;
+    return rows.filter((r) => Number(r.day) > end - days && Number(r.day) <= end).sort((a, b) => a.day - b.day);
   }
-  const end = Math.max(...games.map((g) => g.day));
+  const end = Math.max(...games.map((g) => g.day)) - days * back;
   const byId = Object.fromEntries(rows.map((r) => [r.g, r]));
-  return games.filter((g) => g.day > end - days && (byId[g.id] || g.home === team || g.away === team))
+  return games.filter((g) => g.day > end - days && g.day <= end && (byId[g.id] || g.home === team || g.away === team))
     .map((g) => byId[g.id] || benchRow(g, team)).sort((a, b) => a.day - b.day);
 }
 
+const onFloor = (r) => (r.played != null ? Boolean(r.played)
+  : Number(r.min) > 0 || ['pts', 'reb', 'ast', 'stl', 'blk', 'fga', 'fta', 'tov', 'pf'].some((k) => Number(r[k]) > 0));
+
 function gameSummary(rows) {
-  const played = rows.filter((r) => Number(r.min) > 0);
+  const played = rows.filter(onFloor);
   if (!rows.length) return null;
   const sum = (k) => played.reduce((s, r) => s + (Number(r[k]) || 0), 0);
   const avg = (k) => (played.length ? Math.round((sum(k) / played.length) * 10) / 10 : 0);
@@ -68,7 +71,7 @@ function gameSummary(rows) {
     games: rows.length, played: played.length, wins, losses: rows.length - wins,
     avg: { pts: avg('pts'), reb: avg('reb'), ast: avg('ast'), min: avg('min') },
     best: best && { pts: best.pts, reb: best.reb, ast: best.ast, opp: best.opp, home: Boolean(best.home), won: Number(best.tm) > Number(best.op), tm: best.tm, op: best.op },
-    bars: rows.map((r) => ({ pts: Number(r.pts) || 0, won: Number(r.tm) > Number(r.op), dnp: !(Number(r.min) > 0), opp: r.opp })),
+    bars: rows.map((r) => ({ pts: Number(r.pts) || 0, won: Number(r.tm) > Number(r.op), dnp: !onFloor(r), opp: r.opp })),
   };
 }
 
@@ -88,7 +91,8 @@ export function fanGain(rows, simId) {
   const before = sorted[1]?.total;
   const gain = parts.length ? parts.reduce((s, v) => s + v, 0) : before == null ? null : Number(top.total) - Number(before);
   if (gain == null) return null;
-  return { gain, total: Number(top.total), moment: (top.moments || [])[0] || null };
+  const first = (top.moments || [])[0];
+  return { gain, total: Number(top.total), moment: (typeof first === 'object' ? first?.text : first) || null };
 }
 
 export function buildRecap({ me, publicPlayer, schedule, fanRows, prevRatings }) {
@@ -128,6 +132,15 @@ export function shouldShow(seen, simId, fresh) {
   if (seen === simId + ':full') return false;
   if (seen === simId + ':part') return fresh;
   return true;
+}
+
+// Storage can be blocked (private mode, strict cookie settings). Then the recap just counts as not seen.
+export function readSeen(playerId) {
+  try { return globalThis.localStorage?.getItem(seenKey(playerId)) ?? null; } catch { return null; }
+}
+
+export function writeSeen(playerId, value) {
+  try { globalThis.localStorage?.setItem(seenKey(playerId), value); } catch { /* storage blocked */ }
 }
 
 export function seenValue(simId, fresh) {

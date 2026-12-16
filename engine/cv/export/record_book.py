@@ -4,7 +4,8 @@ import json
 import os
 from pathlib import Path
 
-from .build_gamelog import season_totals
+from ..season.traits import played
+from .build_gamelog import player_totals
 from .build_league import game_id
 from .qualify import season_length, season_over, team_games
 
@@ -64,7 +65,7 @@ class RecordBook:
             by_seat[str(fbpb_id)] = entry
             stats = player["season"]
             if stats.get("gp"):
-                entry["seasons"][season] = {"gp": stats["gp"], "team": team["id"], **season_totals(stats)}
+                entry["seasons"][season] = {"gp": stats["gp"], "team": team["id"], **player_totals(player)}
         self._highs(ctx, int(season), by_seat)
 
     def _highs(self, ctx, season, by_seat):
@@ -74,7 +75,7 @@ class RecordBook:
             for n, side in enumerate(sides):
                 opp = sides[1 - n]["name"] if len(sides) == 2 else ""
                 for p in side["players"]:
-                    if not p.get("min") or not p.get("fbpb_id"):
+                    if not played(p) or not p.get("fbpb_id"):
                         continue
                     entry = by_seat.get(str(p["fbpb_id"])) or self._entry(
                         ctx.key, f'{p["fbpb_id"]}|{p["name"]}', p["name"], p["fbpb_id"])

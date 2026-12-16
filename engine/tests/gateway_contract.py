@@ -1,11 +1,12 @@
 def run(gw, check, count, pids):
     a, b = pids
+    gw.claim_as("contract-run")
     gw.set_setting("sims_paused", True)
     check("settings round trip", gw.settings().get("sims_paused") is True)
-    sid = gw.schedule_sim("regular", 1, 1, "2030-01-01T19:00:00+00:00")
-    check("schedule is idempotent", gw.schedule_sim("regular", 1, 1, "2030-01-02T19:00:00+00:00", 3) == sid)
-    check("begin takes the scheduled sim", gw.begin_sim("regular", 1, 1) == sid)
-    check("begin again returns the running sim", gw.begin_sim("regular", 1, 1) == sid)
+    sid = gw.schedule_sim("regular", 1, 1, "2020-01-01T19:00:00+00:00")  # in the past: due by the database clock
+    check("schedule is idempotent", gw.schedule_sim("regular", 1, 1, "2020-01-02T19:00:00+00:00", 3) == sid)
+    check("begin takes the scheduled sim", gw.begin_sim("regular", 1, 1, seq=3) == sid)
+    check("begin again returns the running sim", gw.begin_sim("regular", 1, 1, seq=3) == sid)
     live = {p["id"]: p for p in gw.live_players()}
     check("live players listed with nodes and points", set(live) == {a, b} and live[a]["points"] == 5 and "nodes" in live[a])
     entry = {"player_id": a, "key": "s1:%s:sim_pay" % a, "reason": "sim_pay", "delta": 12}
@@ -52,7 +53,8 @@ def run(gw, check, count, pids):
     check("news once per key", count("cv2_news") == 1)
     gw.update_players({a: {"level": "college", "team": "Duke", "ratings": {"JumpShot": 55}}})
     check("player update lands", {p["id"]: p for p in gw.live_players()}[a]["team"] == "Duke")
-    gw.finish_sim(sid, "done", {"games": 3})
+    gw.finish_sim(sid, "done", {"games": 3, "run": "contract-run"})
+    gw.schedule_sim("regular", 1, 2, None)
     nxt = gw.begin_sim("regular", 1, 2)
     check("a finished sim is not reused", nxt != sid)
     check("week map is empty", gw.week(nxt) == {})

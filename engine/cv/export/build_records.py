@@ -1,6 +1,6 @@
 """records.json: per league, career totals, best season averages and single-game highs from the record book."""
 from .context import LEAGUE_NAMES
-from .qualify import season_record_floor
+from .qualify import season_record_floor, shown
 
 CAREER = (("pts", "Points"), ("reb", "Rebounds"), ("ast", "Assists"), ("stl", "Steals"), ("blk", "Blocks"),
           ("tpm", "Threes made"))
@@ -59,7 +59,7 @@ def season_tables(entries, info_of, current):
                 if s["gp"] < floor or not s.get(key):
                     continue
                 average = s[key] / s["gp"]
-                rows.append({**_who(who, e), "value": round(average, 1), "_sort": round(average, 4), "gp": s["gp"],
+                rows.append({**_who(who, e), "value": shown(average, 1), "_sort": round(average, 4), "gp": s["gp"],
                              "season": int(season), "team": s.get("team"),
                              "live": int(season) == current and not info.get("final", True)})
         tables.append({"key": key, "label": label, "rows": _ranked(rows)})

@@ -11,7 +11,7 @@ from .placement import departing_ids, fit_score, is_senior
 from .roles import ROTATION_MPG
 from .seats import Seats, league_teams, season_of
 from .stories import full_name
-from .util import clamp, rng_for, stable_hash
+from .util import clamp, identity, rng_for, stable_hash
 
 BURIED_RANK = 9
 NEED_SIMS = 3
@@ -140,12 +140,21 @@ def sim_phase(sim, level):
     return (sim.get("league_phases") or {}).get(level) or (sim.get("sim_id", "").split("-") + ["", ""])[1]
 
 
+def is_his(values, p, uni):
+    """Seat id and league when the news has them. Older news had only a name, so his team must match too."""
+    if values.get("fid"):
+        return identity(p) == (values.get("league"), str(values["fid"]))
+    team = full_name((uni.get("teams") or {}).get(p.get("team")))
+    names = {p["name"], (p.get("save") or {}).get("name")}
+    return bool(team) and values.get("team") == team and values.get("name") in names
+
+
 def step_watch(uni, sim, boxes, cfg=None):
     """Counts healthy regular-season sims under 14 mpg with his current team. Injured sims do not count."""
     if not enabled(uni):
         return {}
     season = season_of(uni)
-    hurt = {(n.get("values") or {}).get("name") for n in sim.get("news", []) if n.get("kind") == "injury"}
+    hurt = [n.get("values") or {} for n in sim.get("news", []) if n.get("kind") == "injury"]
     eligible = []
     for pid, p in sorted(uni["players"].items()):
         if not p.get("friend") or p.get("status") != "active":
@@ -154,8 +163,7 @@ def step_watch(uni, sim, boxes, cfg=None):
         if not w or w.get("season") != season or w.get("team") != p.get("team"):
             w = p["move_watch"] = fresh_watch(season, p.get("team"))
         lines = boxes.get(pid, [])
-        names = {p["name"], (p.get("save") or {}).get("name")}
-        if sim_phase(sim, p["level"]) == "regular" and lines and not names & hurt:
+        if sim_phase(sim, p["level"]) == "regular" and lines and not any(is_his(v, p, uni) for v in hurt):
             mpg = round(sum(l.get("min", 0) for l in lines) / len(lines), 1)
             w["last"] = (w["last"] + [mpg])[-NEED_SIMS:]
             w["buried"] = min(NEED_SIMS, w["buried"] + 1) if mpg < ROTATION_MPG else 0

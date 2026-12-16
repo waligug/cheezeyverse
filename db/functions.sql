@@ -1,3 +1,4 @@
+-- The decision windows (week, cards, signings, draft call, transfers) and cv2_me are in functions_windows.sql.
 alter table public.cv2_profiles add column if not exists is_admin boolean not null default false;
 
 drop function if exists public.cv2_buy_node(text);
@@ -366,118 +367,12 @@ begin
 end;
 $fn$;
 
-create or replace function public.cv2_set_week(focus text default null, challenge_id text default null, sliders jsonb default null, for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  f text := nullif(btrim(focus), '');
-  ch text := nullif(btrim(challenge_id), '');
-  sl jsonb := sliders;
-  pl public.cv2_players;
-  sim public.cv2_sims;
-  focuses jsonb := public.cv2_setting('focus_ids');
-  merged jsonb; k text; v numeric; rng jsonb;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into sim from public.cv2_sims where status = 'scheduled' order by id limit 1;
-  if not found then raise exception 'No sim is scheduled right now.'; end if;
-  if sim.scheduled_at is not null and sim.scheduled_at <= now() then
-    raise exception 'The sim is about to run. Try again once it finishes.'; end if;
-  if f is not null and jsonb_array_length(focuses) > 0 and not focuses ? f then
-    raise exception 'That training focus does not exist.'; end if;
-  if ch is not null and not exists (select 1 from public.cv2_challenge_offers o
-      where o.sim_id = sim.id and o.player_id = pl.id and o.challenge_id = ch) then
-    raise exception 'That challenge was not offered to you this sim.'; end if;
-
-  merged := pl.sliders;
-  if sl is not null then
-    if jsonb_typeof(sl) <> 'object' then raise exception 'Sliders must be an object.'; end if;
-    for k in select jsonb_object_keys(sl) loop
-      if not pl.slider_ranges ? k then raise exception 'Unknown slider: %.', k; end if;
-      if jsonb_typeof(sl -> k) <> 'number' then raise exception 'Slider % must be a number.', k; end if;
-      v := (sl ->> k)::numeric;
-      rng := pl.slider_ranges -> k;
-      if v < (rng ->> 'lo')::numeric or v > (rng ->> 'hi')::numeric then
-        raise exception 'Slider % can only go from % to %.', k, rng ->> 'lo', rng ->> 'hi'; end if;
-      merged := merged || jsonb_build_object(k, v);
-    end loop;
-  end if;
-
-  insert into public.cv2_player_week (player_id, sim_id, training_focus, challenge_id, sliders, updated_at)
-  values (pl.id, sim.id, f, ch, merged, now())
-  on conflict (player_id, sim_id) do update
-    set training_focus = excluded.training_focus, challenge_id = excluded.challenge_id,
-        sliders = excluded.sliders, updated_at = now();
-  return jsonb_build_object('sim_id', sim.id, 'training_focus', f, 'challenge_id', ch, 'sliders', merged);
-end;
-$fn$;
-
-create or replace function public.cv2_answer_card(deal_id bigint, option_id text) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  did bigint := deal_id;
-  oid text := option_id;
-  d public.cv2_choice_card_deals;
-  nxt bigint := public.cv2_next_sim_id();
-  nxt_seq int := (select s.seq from public.cv2_sims s where s.id = public.cv2_next_sim_id());
-begin
-  select d2.* into d from public.cv2_choice_card_deals d2
-    join public.cv2_players p on p.id = d2.player_id
-    where d2.id = did and p.profile_id = uid for update of d2;
-  if not found then raise exception 'That card is not yours.'; end if;
-  if d.resolved or d.answer is not null then raise exception 'You already answered that card.'; end if;
-  if d.deadline_seq is not null and (nxt is null or nxt_seq > d.deadline_seq) then
-    raise exception 'That card has expired.'; end if;
-  if not jsonb_path_exists(d.options, '$[*] ? (@.id == $id)', jsonb_build_object('id', oid)) then
-    raise exception 'That is not one of the options on this card.'; end if;
-  update public.cv2_choice_card_deals set answer = oid, answered_at = now() where id = did;
-  return jsonb_build_object('deal_id', did, 'answer', oid);
-end;
-$fn$;
-
-create or replace function public.cv2_pick_college(offer_id bigint, for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  oid bigint := offer_id;
-  pl public.cv2_players;
-  o public.cv2_college_offers;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into o from public.cv2_college_offers where id = oid and player_id = pl.id for update;
-  if not found then raise exception 'That offer is not yours.'; end if;
-  if o.status <> 'offered' then raise exception 'That offer is no longer open.'; end if;
-  if pl.college_pick is not null then raise exception 'You already picked %.', pl.college_pick; end if;
-  update public.cv2_college_offers set status = 'picked', picked_at = now() where id = o.id;
-  update public.cv2_college_offers set status = 'declined' where player_id = pl.id and status = 'offered' and id <> o.id;
-  update public.cv2_players set college_pick = o.team where id = pl.id;
-  return jsonb_build_object('offer_id', o.id, 'team', o.team);
-end;
-$fn$;
-
-create or replace function public.cv2_pick_contract(offer_id bigint, for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  oid bigint := offer_id;
-  pl public.cv2_players;
-  o public.cv2_contract_offers;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into o from public.cv2_contract_offers where id = oid and player_id = pl.id for update;
-  if not found then raise exception 'That offer is not yours.'; end if;
-  if o.status not in ('offered','picked') then raise exception 'That offer is no longer open.'; end if;
-  update public.cv2_contract_offers set status = 'picked', picked_at = now() where id = o.id;
-  update public.cv2_contract_offers set status = 'offered', picked_at = null
-    where player_id = pl.id and season = o.season and status = 'picked' and id <> o.id;
-  update public.cv2_players set contract_pick = jsonb_build_object('season', o.season, 'team', o.team) where id = pl.id;
-  return jsonb_build_object('offer_id', o.id, 'team', o.team, 'salary', o.salary, 'years', o.years);
-end;
+-- Each slider kept, moved inside its range when it has one.
+create or replace function public.cv2_clamp_sliders(sl jsonb, rngs jsonb) returns jsonb
+language sql immutable security definer set search_path = public as $fn$
+  select coalesce(jsonb_object_agg(e.key, case when rngs -> e.key is null then e.value::numeric
+      else greatest((rngs -> e.key ->> 'lo')::numeric, least((rngs -> e.key ->> 'hi')::numeric, e.value::numeric)) end), '{}'::jsonb)
+  from jsonb_each_text(coalesce(sl, '{}'::jsonb)) e
 $fn$;
 
 create or replace function public.cv2_respec(for_player uuid default null) returns jsonb
@@ -485,12 +380,17 @@ language plpgsql security definer set search_path = public as $fn$
 declare
   uid uuid := public.cv2_uid();
   pl public.cv2_players;
-  cost int; refund int; ids text[]; k text; v numeric; rng jsonb;
-  rngs jsonb; sl jsonb := '{}'::jsonb; bal int;
+  nxt public.cv2_sims;
+  cost int; refund int; ids text[];
+  rngs jsonb; bal int;
 begin
   pl := public.cv2_my_player(for_player);
   if pl.respec_until is null or pl.respec_until <= now() then
     raise exception 'Respec is only open for a short time after you move up a level.'; end if;
+  -- the next week's sliders change too, so this waits its turn like any choice; with no week open it just goes
+  if exists (select 1 from public.cv2_sims s where s.status in ('scheduled','running')) then
+    nxt := public.cv2_lock_sim();  -- functions_windows.sql
+  end if;
   cost := (public.cv2_setting('respec_cost') ->> pl.level)::int;
   if cost is null then raise exception 'There is no respec at the % level.', pl.level; end if;
   select coalesce(sum(pn.cost_paid), 0), coalesce(array_agg(pn.node_id), '{}') into refund, ids
@@ -504,235 +404,95 @@ begin
   if refund > 0 then perform public.cv2_ledger_add(pl.id, refund, 'respec_refund', null, null); end if;
   bal := public.cv2_ledger_add(pl.id, -cost, 'respec_cost', pl.level, null);
   rngs := public.cv2_slider_ranges(pl.id);
-  for k, v in select key, value::numeric from jsonb_each_text(pl.sliders) loop
-    rng := rngs -> k;
-    sl := sl || jsonb_build_object(k, case when rng is null then v
-      else greatest((rng ->> 'lo')::numeric, least((rng ->> 'hi')::numeric, v)) end);
-  end loop;
   update public.cv2_players set path = null, specialty = null, signature = null, side_path = null,
-    slider_ranges = rngs, sliders = sl, respec_until = null where id = pl.id;
-  update public.cv2_player_week set sliders = sl where player_id = pl.id and sim_id = public.cv2_next_sim_id();
+    slider_ranges = rngs, sliders = public.cv2_clamp_sliders(pl.sliders, rngs), respec_until = null where id = pl.id;
+  if nxt.id is not null then
+    update public.cv2_player_week w set sliders = public.cv2_clamp_sliders(w.sliders, rngs)
+      where w.player_id = pl.id and w.sim_id = nxt.id;
+    perform public.cv2_check_clock(nxt);
+  end if;
   insert into public.cv2_respecs (player_id, level, cost, refunded, node_ids) values (pl.id, pl.level, cost, refund, ids);
   return jsonb_build_object('points', bal, 'cost', cost, 'refunded', refund);
 end;
 $fn$;
 
-create or replace function public.cv2_declare_window_open() returns boolean
-language sql stable security definer set search_path = public as $fn$
-  select coalesce((select kind = 'offseason' from public.cv2_sims where status = 'scheduled' order by id limit 1), false)
+drop function if exists public.cv2_set_summer(jsonb, uuid);
+
+drop function if exists public.cv2_summer_step(int, text, uuid);
+
+drop function if exists public.cv2_summer_step(int, text, bigint, int, int, uuid);
+
+drop function if exists public.cv2_summer_step(int, text, bigint, int, int, uuid, int);
+
+-- What this build of the engine settles: content version, replay rules revision, content numbers (math), what the replay
+-- pays and the training focus map. content/summer_check.py keeps it equal to content/summer.json, both replays and
+-- game/training.json. A run stores it at its first pick and the page sends it with every pick, so a pick from another
+-- build is refused and nothing deployed later can reprice a run silently.
+create or replace function public.cv2_summer_build() returns jsonb
+language sql immutable set search_path = public as $fn$
+  select '{"version": 2, "rules": 2, "math": "a12bedcd5c121e89", "replay": "14523bdb25317e10", "focus": {"shooting": ["3pShot", "JumpShot", "FtShot"], "finishing": ["InsideScoring", "Jumping"], "handles": ["Handling", "Quickness"], "passing": ["Passing", "Handling"], "perimeter_d": ["PerimeterDefense", "Stealing"], "post_d": ["PostDefense", "Blocking", "Strength"], "rebounding": ["OReb", "DReb"], "athleticism": ["Quickness", "Jumping", "Stamina"]}}'::jsonb
 $fn$;
 
-create or replace function public.cv2_declare_early(declare_flag boolean, for_player uuid default null) returns jsonb
+create or replace function public.cv2_summer_step(step int, choice text, expected_sim bigint, expected_season int,
+    content_version int default null, for_player uuid default null, summer_age int default null, summer_build text default null) returns jsonb
 language plpgsql security definer set search_path = public as $fn$
 #variable_conflict use_variable
 declare
-  uid uuid := public.cv2_uid();
-  flag boolean := declare_flag;
+  n int := step;
+  pick text := choice;
   pl public.cv2_players;
+  nxt public.cv2_sims;
+  run jsonb;
+  made int;
+  build jsonb := public.cv2_summer_build();
+  focus text;
 begin
-  if flag is null then raise exception 'Say yes or no.'; end if;
   pl := public.cv2_my_player(for_player);
-  if pl.level <> 'college' then raise exception 'Only college players can enter the draft early.'; end if;
-  if not public.cv2_declare_window_open() then
-    raise exception 'The draft window is not open right now.'; end if;
-  update public.cv2_players set declare_early = flag where id = pl.id;
-  return jsonb_build_object('declare_early', flag);
-end;
-$fn$;
-
-create or replace function public.cv2_moves_open() returns boolean
-language sql stable security definer set search_path = public as $fn$
-  select coalesce((public.cv2_setting('moves_enabled') #>> '{}')::boolean, false)
-$fn$;
-
-create or replace function public.cv2_move_sim_check(nxt public.cv2_sims) returns void
-language plpgsql stable as $fn$
-begin
-  if nxt.id is not null and nxt.scheduled_at is not null and nxt.scheduled_at <= now() then
-    raise exception 'The sim is about to run. Try again once it finishes.'; end if;
-  if exists (select 1 from public.cv2_sims where status = 'running') then
+  if pl.status <> 'active' then raise exception 'You need a team before you can play a summer.'; end if;
+  if expected_sim is null or expected_season is null then raise exception 'Reload the page and try again.'; end if;
+  -- the lock keeps the runner from claiming this sim until the pick is saved; a claimed sim fails the recheck
+  select * into nxt from public.cv2_sims where id = expected_sim for update;
+  if not found or nxt.status <> 'scheduled' or nxt.kind <> 'offseason'
+      or exists (select 1 from public.cv2_sims s where s.status = 'scheduled' and s.id < nxt.id) then
+    raise exception 'Your summer opens when the offseason sim is next.'; end if;
+  if nxt.season <> expected_season then raise exception 'Reload the page and try again.'; end if;
+  if exists (select 1 from public.cv2_sims s where s.status = 'running') then
     raise exception 'A sim is running. Try again once it finishes.'; end if;
-end;
-$fn$;
-
-create or replace function public.cv2_request_move(prefs jsonb default null, for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  want jsonb := coalesce(prefs, '[]'::jsonb);
-  price jsonb := coalesce(public.cv2_setting('move_cost'), '{"fans":30,"mood":3}'::jsonb);
-  pl public.cv2_players;
-  nxt public.cv2_sims;
-  req public.cv2_move_requests;
-  ask text; fans_off int; mood_off int;
-begin
-  if not public.cv2_moves_open() then raise exception 'Transfers are not open yet.'; end if;
-  pl := public.cv2_my_player(for_player);
-  if pl.status <> 'active' then raise exception 'You need a team before you can ask to leave one.'; end if;
-  if jsonb_typeof(want) <> 'array' or jsonb_array_length(want) > 3
-      or exists (select 1 from jsonb_array_elements(want) e where jsonb_typeof(e) <> 'string') then
-    raise exception 'Preferences must be a list of up to 3 teams.'; end if;
-  select * into nxt from public.cv2_sims where status = 'scheduled' order by id limit 1;
-  if not found or nxt.kind not in ('regular','playoff') then
-    raise exception 'You can ask during the season. Moves happen in the offseason.'; end if;
-  perform public.cv2_move_sim_check(nxt);
-  if exists (select 1 from public.cv2_move_requests r where r.player_id = pl.id and r.season = nxt.season) then
-    raise exception 'You already asked this season. One ask per season.'; end if;
-  if pl.level <> 'pro' and exists (select 1 from public.cv2_move_requests r
-      where r.player_id = pl.id and r.level = pl.level and r.status = 'moved') then
-    raise exception 'You already moved once at this level.'; end if;
-  if pl.level = 'college' and pl.declare_early then
-    raise exception 'You declared for the draft, so the portal is closed to you.'; end if;
-  if not pl.move_eligible then
-    raise exception 'You can ask once you are outside the top 8 in minutes and under 14 a game for 3 straight healthy sims.'; end if;
-  ask := case pl.level when 'prep' then 'transfer' when 'college' then 'portal' else 'trade' end;
-  fans_off := least(pl.fans, coalesce((price ->> 'fans')::int, 30));
-  mood_off := least(pl.mood, coalesce((price ->> 'mood')::int, 3));
-  update public.cv2_players set fans = fans - fans_off, mood = mood - mood_off, move_eligible = false where id = pl.id;
-  insert into public.cv2_move_requests (player_id, season, level, kind, prefs, cost, filed_sim_id)
-  values (pl.id, nxt.season, pl.level, ask, want, jsonb_build_object('fans', fans_off, 'mood', mood_off), nxt.id)
-  returning * into req;
-  return to_jsonb(req);
-end;
-$fn$;
-
-create or replace function public.cv2_withdraw_move(for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-declare
-  uid uuid := public.cv2_uid();
-  pl public.cv2_players;
-  req public.cv2_move_requests;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into req from public.cv2_move_requests r where r.player_id = pl.id and r.status in ('open','offered')
-    order by r.id desc limit 1 for update;
-  if not found then raise exception 'You have no open request to pull back.'; end if;
-  perform public.cv2_move_sim_check((select s from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1));
-  update public.cv2_move_requests set status = 'withdrawn', updated_at = now() where id = req.id;
-  update public.cv2_transfer_offers set status = 'declined' where request_id = req.id and status in ('offered','picked');
-  return jsonb_build_object('request_id', req.id, 'status', 'withdrawn', 'refund', 0);
-end;
-$fn$;
-
-create or replace function public.cv2_pick_transfer(offer_id bigint, for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  oid bigint := offer_id;
-  pl public.cv2_players;
-  o public.cv2_transfer_offers;
-  req public.cv2_move_requests;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into o from public.cv2_transfer_offers t where t.id = oid and t.player_id = pl.id for update;
-  if not found then raise exception 'That offer is not yours.'; end if;
-  select * into req from public.cv2_move_requests r where r.id = o.request_id for update;
-  if req.status <> 'offered' or o.status not in ('offered','picked') then raise exception 'That offer is no longer open.'; end if;
-  if req.kind = 'trade' then raise exception 'Pro teams make the call. Rank them instead.'; end if;
-  perform public.cv2_move_sim_check((select s from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1));
-  update public.cv2_transfer_offers set status = 'offered', picked_at = null
-    where request_id = req.id and status = 'picked' and id <> o.id;
-  update public.cv2_transfer_offers set status = 'picked', picked_at = now() where id = o.id;
-  update public.cv2_move_requests set pick = o.team, updated_at = now() where id = req.id;
-  return jsonb_build_object('offer_id', o.id, 'team', o.team);
-end;
-$fn$;
-
-create or replace function public.cv2_rank_trade(offer_ids bigint[], for_player uuid default null) returns jsonb
-language plpgsql security definer set search_path = public as $fn$
-#variable_conflict use_variable
-declare
-  uid uuid := public.cv2_uid();
-  ids bigint[] := coalesce(offer_ids, '{}');
-  pl public.cv2_players;
-  req public.cv2_move_requests;
-  teams jsonb;
-begin
-  pl := public.cv2_my_player(for_player);
-  select * into req from public.cv2_move_requests r where r.player_id = pl.id and r.status = 'offered' and r.kind = 'trade'
-    order by r.id desc limit 1 for update;
-  if not found then raise exception 'You have no trade request with teams to rank.'; end if;
-  if cardinality(ids) > 3 or cardinality(ids) <> (select count(distinct x) from unnest(ids) x) then
-    raise exception 'Rank up to 3 different teams.'; end if;
-  if exists (select 1 from unnest(ids) x where not exists
-      (select 1 from public.cv2_transfer_offers t where t.id = x and t.request_id = req.id)) then
-    raise exception 'That offer is not yours.'; end if;
-  perform public.cv2_move_sim_check((select s from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1));
-  update public.cv2_transfer_offers set rank = null where request_id = req.id;
-  update public.cv2_transfer_offers t set rank = x.n from unnest(ids) with ordinality x(id, n) where t.id = x.id;
-  select coalesce(jsonb_agg(t.team order by x.n), '[]'::jsonb) into teams
-    from unnest(ids) with ordinality x(id, n) join public.cv2_transfer_offers t on t.id = x.id;
-  update public.cv2_move_requests set prefs = teams, updated_at = now() where id = req.id;
-  return jsonb_build_object('request_id', req.id, 'prefs', teams);
-end;
-$fn$;
-
-create or replace function public.cv2_my_move(for_player uuid default null) returns jsonb
-language plpgsql stable security definer set search_path = public as $fn$
-declare
-  uid uuid := public.cv2_uid();
-  pl public.cv2_players;
-  req public.cv2_move_requests;
-begin
-  select * into pl from public.cv2_players where profile_id = uid and (id = for_player or for_player is null)
-    order by (status in ('pending','active')) desc, created_at desc limit 1;
-  if not found then raise exception 'That player is not yours.'; end if;
-  select * into req from public.cv2_move_requests r where r.player_id = pl.id order by r.id desc limit 1;
-  return jsonb_build_object(
-    'player_id', pl.id,
-    'enabled', public.cv2_moves_open(),
-    'cost', coalesce(public.cv2_setting('move_cost'), '{"fans":30,"mood":3}'::jsonb),
-    'eligible', pl.move_eligible,
-    'watch', pl.move_watch,
-    'request', case when req.id is null then null else to_jsonb(req) end,
-    'offers', coalesce((select jsonb_agg(to_jsonb(o) order by o.rank nulls last, (o.details ->> 'score')::numeric desc nulls last, o.id)
-        from public.cv2_transfer_offers o where o.request_id = req.id), '[]'::jsonb));
-end;
-$fn$;
-
-create or replace function public.cv2_me(for_player uuid default null) returns jsonb
-language plpgsql stable security definer set search_path = public as $fn$
-declare
-  uid uuid := public.cv2_uid();
-  pl public.cv2_players;
-  nxt public.cv2_sims;
-  prev public.cv2_sims;
-begin
-  if for_player is not null then
-    select * into pl from public.cv2_players where id = for_player and profile_id = uid;
-    if not found then raise exception 'That player is not yours.'; end if;
-  else
-    select * into pl from public.cv2_players where profile_id = uid
-      order by (status in ('pending','active')) desc, created_at desc limit 1;
+  if nxt.scheduled_at is null then raise exception 'The offseason sim has no start time yet. Try again soon.'; end if;
+  -- the clock now, not now(): that is when this transaction began, maybe before it waited for the lock
+  if nxt.scheduled_at <= clock_timestamp() then raise exception 'The sim is about to run. Your summer is locked in.'; end if;
+  run := pl.summer_run;
+  if run is null or jsonb_typeof(run) <> 'object' or (run ->> 'season') is distinct from nxt.season::text
+      or jsonb_typeof(run -> 'picks') is distinct from 'array' then
+    run := jsonb_build_object('season', nxt.season, 'picks', '[]'::jsonb);
+  elsif jsonb_typeof(run -> 'sim_id') = 'number' and (run ->> 'sim_id')::bigint <> nxt.id then
+    -- the offseason sim his run started on was replaced. One that ran settled this summer already.
+    if exists (select 1 from public.cv2_sims s where s.id = (run ->> 'sim_id')::bigint and s.status = 'done') then
+      raise exception 'This summer was already played by the last offseason sim.'; end if;
+    run := run || jsonb_build_object('sim_id', nxt.id, 'carried_from', coalesce(run -> 'carried_from', run -> 'sim_id'));
   end if;
-  select * into nxt from public.cv2_sims where status = 'scheduled' order by id limit 1;
-  select * into prev from public.cv2_sims where status = 'done' order by id desc limit 1;
-  return jsonb_build_object(
-    'profile', (select to_jsonb(p) from public.cv2_profiles p where p.id = uid),
-    'player', to_jsonb(pl),
-    'players', public.cv2_my_players(),
-    'max_players', coalesce((public.cv2_setting('max_live_players') #>> '{}')::int, 1),
-    'last_sim', to_jsonb(prev),
-    'recent_cards', coalesce((select jsonb_agg(to_jsonb(d) order by d.resolved_at desc) from
-        (select * from public.cv2_choice_card_deals where player_id = pl.id and resolved
-          order by resolved_at desc nulls last limit 3) d), '[]'::jsonb),
-    'next_sim', to_jsonb(nxt),
-    'declare_open', public.cv2_declare_window_open() and pl.level = 'college' and pl.status in ('pending','active'),
-    'nodes', coalesce((select jsonb_agg(node_id) from public.cv2_player_nodes where player_id = pl.id), '[]'::jsonb),
-    'week', (select to_jsonb(w) from public.cv2_player_week w where w.player_id = pl.id and w.sim_id = nxt.id),
-    'challenge_offers', coalesce((select jsonb_agg(to_jsonb(o)) from public.cv2_challenge_offers o
-        where o.player_id = pl.id and o.sim_id = nxt.id), '[]'::jsonb),
-    'open_cards', coalesce((select jsonb_agg(to_jsonb(d) order by d.id) from public.cv2_choice_card_deals d
-        where d.player_id = pl.id and not d.resolved), '[]'::jsonb),
-    'college_offers', coalesce((select jsonb_agg(to_jsonb(c) order by c.id) from public.cv2_college_offers c
-        where c.player_id = pl.id and c.status in ('offered','picked')), '[]'::jsonb),
-    'contract_offers', coalesce((select jsonb_agg(to_jsonb(c) order by c.salary desc) from public.cv2_contract_offers c
-        where c.player_id = pl.id and c.status in ('offered','picked')), '[]'::jsonb),
-    'ledger', coalesce((select jsonb_agg(to_jsonb(l)) from (select * from public.cv2_point_ledger
-        where player_id = pl.id order by id desc limit 20) l), '[]'::jsonb)
-  );
+  made := jsonb_array_length(run -> 'picks');
+  if n is null or n < made then raise exception 'That choice is already made.'; end if;
+  if made >= 10 then raise exception 'Your summer is already played.'; end if;
+  if n > made then raise exception 'Make the choices in order.'; end if;
+  if pick is null or length(pick) < 1 or length(pick) > 24 then raise exception 'Pick one of the choices.'; end if;
+  -- every pick comes from the build this database settles, version included (a page left open across a deploy reloads first)
+  if summer_build is distinct from concat_ws('.', build ->> 'version', build ->> 'rules', build ->> 'math', build ->> 'replay')
+      or content_version is distinct from (build ->> 'version')::int then
+    raise exception 'Your summer got an update. Reload the page and try again.'; end if;
+  -- a run started under another build keeps what it has: a new pick would be priced by a different game
+  if made > 0 and ((run -> 'version') is distinct from (build -> 'version') or (run -> 'rules') is distinct from (build -> 'rules')
+      or (run -> 'math') is distinct from (build -> 'math') or (run -> 'replay') is distinct from (build -> 'replay')) then
+    raise exception 'Your summer started on an older version of the game, so it takes no new picks. The sim settles the ones you saved.'; end if;
+  if made = 0 then  -- freeze what the replay needs that could change later in the window
+    focus := coalesce((select w.training_focus from public.cv2_player_week w where w.player_id = pl.id and w.sim_id = nxt.id), pl.last_focus);
+    run := run || jsonb_build_object('sim_id', nxt.id, 'level', pl.level, 'ratings', pl.ratings, 'version', content_version,
+      'rules', build -> 'rules', 'math', build -> 'math', 'replay', build -> 'replay', 'age', case when summer_age between 10 and 60 then summer_age end,
+      'focus', focus, 'focus_ratings', build -> 'focus' -> focus);
+  end if;
+  run := jsonb_set(run, '{picks}', (run -> 'picks') || jsonb_build_array(jsonb_build_object('c', pick, 'r', floor(random() * 1000000)::int)));
+  update public.cv2_players set summer_run = run where id = pl.id;
+  return run;
 end;
 $fn$;
 
@@ -816,16 +576,12 @@ declare
 begin
   if not public.cv2_fans_open() then raise exception 'Brand deals are not open yet.'; end if;
   pl := public.cv2_my_player(for_player);
+  nxt := public.cv2_lock_sim();  -- functions_windows.sql: the claim waits for this pick
   select * into d from public.cv2_brand_deals b where b.id = oid and b.player_id = pl.id for update;
   if not found then raise exception 'That offer is not yours.'; end if;
+  perform public.cv2_check_clock(nxt);
   if d.status <> 'offered' then raise exception 'That offer is no longer open.'; end if;
-  select * into nxt from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1;
-  if nxt.id is null or (d.expires_seq is not null and coalesce(nxt.seq, 0) > d.expires_seq) then
-    raise exception 'That offer has expired.'; end if;
-  if nxt.scheduled_at is not null and nxt.scheduled_at <= now() then
-    raise exception 'The sim is about to run. Try again once it finishes.'; end if;
-  if exists (select 1 from public.cv2_sims where status = 'running') then
-    raise exception 'A sim is running. Try again once it finishes.'; end if;
+  if d.expires_seq is not null and coalesce(nxt.seq, 0) > d.expires_seq then raise exception 'That offer has expired.'; end if;
   if d.level <> pl.level then raise exception 'That offer was for your old level.'; end if;
   slots := coalesce((public.cv2_setting('brand_rules') -> 'slots' ->> pl.level)::int, 1);
   select count(*) into live from public.cv2_brand_deals b where b.player_id = pl.id and b.status = 'active';
@@ -835,6 +591,7 @@ begin
   if live + 1 >= slots then
     update public.cv2_brand_deals set status = 'passed', ended_at = now() where player_id = pl.id and status = 'offered';
   end if;
+  perform public.cv2_check_clock(nxt);
   return to_jsonb(d);
 end;
 $fn$;
@@ -846,15 +603,16 @@ declare
   did bigint := deal_id;
   pl public.cv2_players;
   d public.cv2_brand_deals;
+  nxt public.cv2_sims;
   cost int; n int; l int; h int;
   sp jsonb;
 begin
   pl := public.cv2_my_player(for_player);
+  nxt := public.cv2_lock_sim();  -- fans and fan_split are also written by the engine after the claim
   select * into d from public.cv2_brand_deals b where b.id = did and b.player_id = pl.id for update;
   if not found then raise exception 'That deal is not yours.'; end if;
+  perform public.cv2_check_clock(nxt);
   if d.status <> 'active' then raise exception 'That deal is not active.'; end if;
-  if exists (select 1 from public.cv2_sims where status = 'running') then
-    raise exception 'A sim is running. Try again once it finishes.'; end if;
   cost := public.cv2_drop_cost(pl.fans);
   sp := coalesce(pl.fan_split, '{}'::jsonb);
   if sp ? 'national' then
@@ -901,11 +659,16 @@ begin
       'id', pl.id,
       'drop_cost', public.cv2_drop_cost(pl.fans),
       'slots', coalesce((public.cv2_setting('brand_rules') -> 'slots' ->> pl.level)::int, 1),
+      'slots_full', (select count(*) from public.cv2_brand_deals b where b.player_id = pl.id and b.status = 'active')
+        >= coalesce((public.cv2_setting('brand_rules') -> 'slots' ->> pl.level)::int, 1),
       'next_seq', (select s.seq from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1),
+      'next_sim', (select to_jsonb(s) from public.cv2_sims s where s.status = 'scheduled' order by s.id limit 1),  -- as in cv2_me
+      'sim_running', exists (select 1 from public.cv2_sims s where s.status = 'running'),
+      'now', clock_timestamp(),
       'deals', coalesce((select jsonb_agg(to_jsonb(b) order by b.id desc) from public.cv2_brand_deals b
         where b.player_id = pl.id and b.status <> 'offered'), '[]'::jsonb),
       'offers', coalesce((select jsonb_agg(to_jsonb(b) order by b.tier desc, b.id) from public.cv2_brand_deals b
-        where b.player_id = pl.id and b.status = 'offered'), '[]'::jsonb));
+        where b.player_id = pl.id and b.status = 'offered' and b.level = pl.level), '[]'::jsonb));  -- only what can be signed
   end if;
   return out;
 end;

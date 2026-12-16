@@ -1,4 +1,5 @@
-import { html } from '../lib/dom.js';
+import { html, raw } from '../lib/dom.js';
+import { lockLine, pickState } from './due.js';
 
 const ORD = ['th', 'st', 'nd', 'rd'];
 const ordinal = (n) => n + (ORD[(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
@@ -47,7 +48,7 @@ function crest(team, id) {
   return html`<span class="crest" style="--tc:${team.color || 'var(--college)'}" aria-hidden="true">${tag}</span>`;
 }
 
-function offerCard(o, ctx, picked) {
+function offerCard(o, ctx, picked, shut) {
   const { team, row, place, role, fit } = offerFacts(o, ctx);
   const mine = o.status === 'picked';
   const state = picked ? (mine ? 'mine' : 'passed') : '';
@@ -68,7 +69,7 @@ function offerCard(o, ctx, picked) {
     </div>
     <div class="oc-foot">${picked
       ? html`<span class="oc-done">${mine ? 'This is your school' : 'Passed'}</span>`
-      : html`<button type="button" class="btn green" data-offer="${o.id}" data-team="${name}">Commit</button>`}</div>
+      : html`<button type="button" class="btn green" data-offer="${o.id}" data-team="${name}" ${shut ? raw('disabled') : ''}>Commit</button>`}</div>
   </article>`;
 }
 
@@ -76,11 +77,12 @@ export function collegeSection(ctx) {
   const offers = ctx.me.college_offers || [];
   if (!offers.length || ctx.me.player.level !== 'prep') return '';
   const picked = offers.find((o) => o.status === 'picked');
+  const shut = picked ? '' : lockLine(pickState(ctx.me), ctx.me);
   const name = picked ? (ctx.teams[picked.team] ? ctx.teams[picked.team].city + ' ' + ctx.teams[picked.team].nickname : picked.team) : '';
   return html`<section class="panel college" aria-labelledby="h-college" id="college">
     <div class="panel-title"><h2 id="h-college">College offers</h2><span class="muted">${picked ? 'Decided' : offers.length + ' schools'}</span></div>
-    <p class="college-sub">${picked ? html`You're going to <b>${name}</b>. See you on campus.` : 'Pick where you play next year. This one is for keeps.'}</p>
-    <div class="offer-row ${picked ? 'decided' : ''}" id="offer-row">${offers.map((o) => offerCard(o, ctx, picked))}</div>
+    <p class="college-sub">${picked ? html`You're going to <b>${name}</b>. See you on campus.` : shut || 'Pick where you play next year. This one is for keeps.'}</p>
+    <div class="offer-row ${picked ? 'decided' : ''}" id="offer-row">${offers.map((o) => offerCard(o, ctx, picked, shut))}</div>
     ${offers.length > 1 ? html`<div class="offer-dots" aria-hidden="true">${offers.map((o, i) => html`<i class="${i ? '' : 'on'}"></i>`)}</div>` : ''}
   </section>`;
 }

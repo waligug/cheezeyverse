@@ -58,5 +58,19 @@ def main():
     print("ok test_runner_cli")
 
 
+def now_names_its_sim():
+    cfg = rfakes.make_config()
+    svc = rfakes.make_services(cfg)
+    real, cli.build_services = cli.build_services, lambda config, lock, strict=True: svc
+    try:
+        assert run(["now", "--sim", "s1-regular-02"], cfg)[0] == 2 and svc.game.count("phase") == 0, \
+            "a named run refuses any other sim"
+        assert run(["now", "--sim", "s1-regular-01"], cfg)[0] == 0 and svc.season.recorded[-1][0] == "s1-regular-01"
+    finally:
+        cli.build_services = real
+    print("ok now --sim")
+
+
 if __name__ == "__main__":
     main()
+    now_names_its_sim()

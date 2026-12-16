@@ -87,17 +87,18 @@ def publish_now(config: Config, message: str | None = None) -> bool:
 
 def run_publisher(config: Config, events: EventLog, message: str | None = None) -> int:
     lock = SaveLock(config.data_dir / "publish.lock")
-    if not lock.acquire():
-        return 0
+    if not lock.acquire():  # every event names the message it was started with, so a waiter knows its own
+        events.emit("publish_busy", message=message)
+        return 3  # busy: another publisher holds the lock and nothing was published by this one
     try:
         for attempt in (1, 2):
             try:
                 pushed = publish_now(config, message)
-                events.emit("publish_done", pushed=pushed)
+                events.emit("publish_done", pushed=pushed, message=message)
                 return 0
             except Exception as exc:
                 if attempt == 2:
-                    events.emit("sim_failed", sim_id=None, step="publish", error=str(exc)[:500])
+                    events.emit("sim_failed", sim_id=None, step="publish", error=str(exc)[:500], message=message)
                     return 1
     finally:
         lock.release()

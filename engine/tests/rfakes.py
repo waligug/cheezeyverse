@@ -154,10 +154,14 @@ class FakeExporter:
 
 
 def make_services(config, game=None, season=None, store=None, writer=None, exporter=None):
-    published = []
+    published, events = [], EventLog(config.events_path)
+
+    def publish(cfg, message):  # a publisher that finishes at once and says so, like run.py publish
+        published.append(message)
+        events.emit("publish_done", pushed=True, message=message)
+        return 4242
     svc = Services(config, season or FakeSeason(), store or FakeStore(), writer or FakeWriter(),
-                   exporter or FakeExporter(), EventLog(config.events_path),
-                   game or FakeGame(config), lambda cfg, message: published.append(message) or 4242)
+                   exporter or FakeExporter(), events, game or FakeGame(config), publish)
     svc.published = published
     return svc
 

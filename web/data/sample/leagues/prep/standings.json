@@ -11,7 +11,7 @@
    "pct": 0.792,
    "ppg": 74.0,
    "opp_ppg": 70.4,
-   "streak": "W2",
+   "streak": "W1",
    "last10": "5-5"
   },
   {
@@ -22,7 +22,7 @@
    "pct": 0.75,
    "ppg": 90.0,
    "opp_ppg": 85.5,
-   "streak": "L1",
+   "streak": "L3",
    "last10": "3-7"
   },
   {
@@ -33,7 +33,7 @@
    "pct": 0.708,
    "ppg": 85.0,
    "opp_ppg": 82.2,
-   "streak": "W5",
+   "streak": "W1",
    "last10": "6-4"
   },
   {
@@ -44,7 +44,7 @@
    "pct": 0.667,
    "ppg": 86.0,
    "opp_ppg": 82.0,
-   "streak": "L1",
+   "streak": "W1",
    "last10": "7-3"
   },
   {
@@ -55,7 +55,7 @@
    "pct": 0.625,
    "ppg": 82.0,
    "opp_ppg": 81.9,
-   "streak": "L3",
+   "streak": "W3",
    "last10": "5-5"
   },
   {
@@ -66,7 +66,7 @@
    "pct": 0.583,
    "ppg": 88.0,
    "opp_ppg": 88.1,
-   "streak": "L2",
+   "streak": "L1",
    "last10": "8-2"
   },
   {
@@ -77,7 +77,7 @@
    "pct": 0.583,
    "ppg": 90.0,
    "opp_ppg": 95.8,
-   "streak": "W3",
+   "streak": "W1",
    "last10": "7-3"
   },
   {
@@ -99,7 +99,7 @@
    "pct": 0.458,
    "ppg": 81.0,
    "opp_ppg": 83.6,
-   "streak": "L5",
+   "streak": "W3",
    "last10": "5-5"
   },
   {
@@ -110,7 +110,7 @@
    "pct": 0.417,
    "ppg": 85.0,
    "opp_ppg": 80.6,
-   "streak": "L2",
+   "streak": "W2",
    "last10": "4-6"
   },
   {
@@ -121,7 +121,7 @@
    "pct": 0.375,
    "ppg": 82.0,
    "opp_ppg": 85.3,
-   "streak": "L2",
+   "streak": "L3",
    "last10": "5-5"
   },
   {
@@ -132,7 +132,7 @@
    "pct": 0.375,
    "ppg": 85.0,
    "opp_ppg": 81.4,
-   "streak": "L4",
+   "streak": "L1",
    "last10": "6-4"
   },
   {
@@ -143,7 +143,7 @@
    "pct": 0.375,
    "ppg": 94.0,
    "opp_ppg": 94.4,
-   "streak": "L1",
+   "streak": "L2",
    "last10": "5-5"
   },
   {
@@ -154,7 +154,7 @@
    "pct": 0.292,
    "ppg": 88.0,
    "opp_ppg": 87.9,
-   "streak": "W5",
+   "streak": "L2",
    "last10": "5-5"
   },
   {
@@ -165,7 +165,7 @@
    "pct": 0.25,
    "ppg": 91.0,
    "opp_ppg": 88.1,
-   "streak": "L3",
+   "streak": "L1",
    "last10": "6-4"
   },
   {
@@ -176,7 +176,7 @@
    "pct": 0.208,
    "ppg": 83.0,
    "opp_ppg": 83.6,
-   "streak": "L1",
+   "streak": "W2",
    "last10": "8-2"
   }
  ]

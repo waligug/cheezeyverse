@@ -4,14 +4,36 @@ import { mountCreator } from './creator-ui.js';
 import { mountInterview } from './interview-ui.js';
 import { renderReveal } from './reveal-ui.js';
 import { buildPlayer, buildPayload } from './build.js';
-import { submitPlayer } from './submit.js';
+import { submitPlayer, saveMode, startSignIn, takeResume } from './submit.js';
 
 const DRAFT = 'cv_join_draft';
 const root = document.getElementById('join');
 const $ = (sel) => root.querySelector(sel);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-import('../lib/shell.js').then((m) => m.initShell?.('join.html')).catch(() => {});
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+const mode = saveMode().catch(() => 'demo');
+
+function syncPad() {
+  const html = document.documentElement;
+  const head = document.querySelector('.site-head');
+  let top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+  const bar = $('.creator-bar');
+  if (!$('#step-create').hidden && bar && matchMedia('(max-width: 899px)').matches) {
+    top = Math.max(top, (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight);
+  }
+  const tabbar = document.querySelector('.tabbar');
+  let bottom = tabbar && getComputedStyle(tabbar).display !== 'none' ? tabbar.offsetHeight : 0;
+  const go = $('.go-row');
+  if (!$('#step-create').hidden && go && getComputedStyle(go).position === 'sticky') {
+    bottom = Math.max(bottom, (parseFloat(getComputedStyle(go).bottom) || 0) + go.offsetHeight);
+  }
+  html.style.scrollPaddingTop = Math.round(top + 10) + 'px';
+  html.style.scrollPaddingBottom = Math.round(bottom + 10) + 'px';
+}
+addEventListener('resize', syncPad);
+
+import('../lib/shell.js').then((m) => m.initShell?.('join.html')).catch(() => {}).then(() => requestAnimationFrame(syncPad));
 
 function freshState() {
   return {
@@ -31,7 +53,7 @@ function loadDraft() {
 }
 
 const state = loadDraft();
-const save = () => sessionStorage.setItem(DRAFT, JSON.stringify(state));
+const save = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify(state)); } catch { /* storage blocked */ } };
 let data;
 let interview;
 
@@ -39,12 +61,14 @@ function allAnswered() {
   return data.interview.questions.every((q) => state.answers[q.id]);
 }
 
-function showStep(step) {
+function showStep(step, scroll = true) {
   state.step = step;
   save();
   const onInterview = step !== 'create';
   $('#step-create').hidden = onInterview;
   $('#step-interview').hidden = !onInterview;
+  $('#join-lede').hidden = onInterview;
+  syncPad();
   root.querySelectorAll('.steps li').forEach((li) => {
     const order = ['create', 'interview', 'reveal'];
     const here = order.indexOf(step);
@@ -53,11 +77,11 @@ function showStep(step) {
     if (mine === here) li.setAttribute('aria-current', 'step');
     else li.removeAttribute('aria-current');
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (scroll) window.scrollTo({ top: 0, behavior: smooth() });
 }
 
 function reveal(scene, say) {
-  showStep('reveal');
+  showStep('reveal', false);
   const built = buildPlayer(data, state.profile, state.answers);
   scene.setMood('flip');
   say(pick(data.interview.reveal.intro), 'flip', () => {
@@ -66,24 +90,25 @@ function reveal(scene, say) {
   });
   $('#qa').innerHTML = '';
   const qa = $('#report');
-  setTimeout(() => {
-    renderReveal(qa, data, state, built, {
-      onSubmit: async () => {
-        const res = await submitPlayer(buildPayload(state.profile, state.avatar, state.answers, built));
-        sessionStorage.removeItem(DRAFT);
-        return res;
-      },
-      onRedo: () => {
-        qa.innerHTML = '';
-        state.answers = {};
-        save();
-        showStep('interview');
-        interview.start(0);
-      },
-      onEdit: () => showStep('create'),
-    });
-    setTimeout(() => qa.scrollIntoView({ behavior: 'smooth', block: 'start' }), 900);
-  }, 700);
+  renderReveal(qa, data, state, built, {
+    mode,
+    resume: takeResume(),
+    onSignIn: () => startSignIn(),
+    onSubmit: async () => {
+      const res = await submitPlayer(buildPayload(state.profile, state.avatar, state.answers, built));
+      try { sessionStorage.removeItem(DRAFT); } catch { /* storage blocked */ }
+      return res;
+    },
+    onRedo: () => {
+      qa.innerHTML = '';
+      state.answers = {};
+      save();
+      showStep('interview');
+      interview.start(0);
+    },
+    onEdit: () => showStep('create'),
+  });
+  qa.scrollIntoView({ behavior: smooth(), block: 'start' });
 }
 
 function enterInterview() {
@@ -101,7 +126,13 @@ function enterInterview() {
 }
 
 function updateNextLabel() {
-  $('#to-interview').textContent = data && allAnswered() ? 'Back to my report' : 'Next: meet the scout';
+  $('#to-interview').textContent = data && allAnswered() ? 'Back to my report' : 'Finish look and meet the scout';
+}
+
+async function lede() {
+  const n = data.interview.questions.length;
+  const how = { demo: 'This is a demo, so he only saves in this browser.', signin: 'Saving him needs a Discord sign-in.', ready: "You're signed in, so saving him takes one tap." };
+  $('#join-lede').textContent = `Make him, answer ${n} quick questions from Colby, then see his ratings. ${how[await mode] || how.signin}`;
 }
 
 async function boot() {
@@ -109,7 +140,13 @@ async function boot() {
     data = await loadGameData();
   } catch (err) {
     $('#load-err').hidden = false;
-    $('#load-err').textContent = `Couldn't load the game files (${err.message}). Try a refresh.`;
+    $('#load-err').textContent = `Couldn't load the game files (${err.message}). `;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn small';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', () => location.reload());
+    $('#load-err').append(retry);
     return;
   }
   mountCreator($('#step-create'), data, state, {
@@ -117,6 +154,8 @@ async function boot() {
     onDone: enterInterview,
   });
   root.classList.add('ready');
+  lede();
+  syncPad();
   import('./cap.js').then((m) => m.showPlayerCap(root)).catch(() => {});
   if (state.step !== 'create' && state.profile.first_name && state.profile.last_name) enterInterview();
   else showStep('create');

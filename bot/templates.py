@@ -35,6 +35,7 @@ BUILTIN = {
         "default": ["{name}, check the site."],
         "card_waiting": ["{name}, a choice card is waiting for you."],
         "challenge_done": ["{name}, your challenge is done."],
+        "trait_earned": ["{name}, you earned a trait."],
         "drafted": ["{name}, you got drafted."],
         "signed": ["{name}, you signed."],
         "award": ["{name}, you won {award}."],

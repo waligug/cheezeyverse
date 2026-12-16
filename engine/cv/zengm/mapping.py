@@ -1,6 +1,8 @@
 """Our ratings (FBPB3 names) to ZenGM's 15 plus shot tendencies."""
 from __future__ import annotations
 
+from ..season.training import slider_value
+
 
 def _avg(r, *keys):
     return sum(r.get(k, 0) for k in keys) / len(keys)
@@ -40,6 +42,7 @@ def sim_tendencies(p):
             "foul": max(0.5, min(1.8, (t.get("Fouling", 50) or 50) / 50))}
     for slider, step in (p.get("sliders") or {}).items():
         if isinstance(step, (int, float)):
+            step = slider_value(p, slider)
             for key, per in SLIDER_TEND.get(slider, ()):
                 tend[key] = tend.get(key, 1.0) + per * step
     tend["shoot"] = max(0.8, min(1.25, tend.get("shoot", 1.0)))

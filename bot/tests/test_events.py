@@ -93,6 +93,10 @@ def test_routing_and_pings():
                             challenge="Hit 3 threes", tier="easy", points=3))
     assert "<@555>" in done[0].content
     assert ann.handle(event("7", "unknown_type")) == []
+    got = ann.handle(event("9", "trait_earned", player_id="p_aaaa1111", name="Cheddar Jones", trait="Sniper", tier="Bronze",
+                           count=20, what="threes made"))
+    assert "<@555>" in got[0].content and got[0].embed["title"] == "Bronze Sniper"
+    assert got[0].embed["description"] == "Earned with 20 threes made."
 
 
 def test_signing_can_name_the_prep_team():

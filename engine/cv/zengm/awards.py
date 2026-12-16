@@ -1,6 +1,8 @@
 """Player of the Week and end-of-season awards from our own box scores."""
 from __future__ import annotations
 
+from ..export.qualify import shown
+from ..season.challenges import on_floor
 from .world import ranked, record
 
 
@@ -9,18 +11,26 @@ def eff(t):
     return t.get("pts", 0) + t.get("reb", 0) + t.get("ast", 0) + t.get("stl", 0) + t.get("blk", 0) - t.get("tov", 0) - missed
 
 
+def _ratio(t, key):
+    return t.get(key, 0) / max(1, t.get("gp", 0))
+
+
 def _per_game(t, key):
-    return round(t.get(key, 0) / max(1, t.get("gp", 0)), 1)
+    """For display only, rounded the way the site rounds. Rankings use _ratio."""
+    return shown(_ratio(t, key), 1)
+
+
+NOT_STATS = {"gs", "played", "injury", "injured"}
 
 
 def _sum_lines(lines):
     out = {"gp": 0}
     for line in lines:
-        if line.get("min", 0) <= 0:
+        if not on_floor(line):
             continue
         out["gp"] += 1
         for k, v in line.items():
-            if isinstance(v, (int, float)) and k not in ("gs",):
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and k not in NOT_STATS:
                 out[k] = out.get(k, 0) + v
     return out
 
@@ -68,7 +78,7 @@ def season_awards(world):
     by_value = sorted(pool, key=lambda sid: (-value(sid), sid))
     by_defense = sorted(pool, key=lambda sid: (-defense(sid), sid))
     rookies = [sid for sid in by_value if players.get(sid, {}).get("rookie")]
-    bench = [sid for sid in sorted(pool, key=lambda sid: (-_per_game(stats[sid], "pts"), sid))
+    bench = [sid for sid in sorted(pool, key=lambda sid: (-_ratio(stats[sid], "pts"), sid))
              if stats[sid].get("gs", 0) * 2 < stats[sid]["gp"]]
     improved = sorted([sid for sid in pool if players.get(sid, {}).get("last_eff") is not None],
                       key=lambda sid: (-(eff(stats[sid]) / max(1, stats[sid]["gp"]) - players[sid]["last_eff"]), sid))

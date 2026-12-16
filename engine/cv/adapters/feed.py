@@ -1,16 +1,19 @@
 """Turns what a sim left behind (HTML Output, league.dat) into plain dicts. Players are keyed by their FBPB3 id."""
 from __future__ import annotations
 
+from datetime import date, datetime
 from pathlib import Path
 
 from ..codec import LeagueDat, POTENTIALS, RATINGS
 from ..export.source import load_league_folder
 from ..season import stories
 from ..season.roles import depth_info
+from ..zengm.world import rules_for
 from .teams import directory, team_rows
 
 EMPTY = {"games": [], "box": {}, "box_ids": {}, "standings": {}, "ratings": {}, "awards": [], "weekly": [], "news": [],
-         "depth_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0, "highlights": [], "audit": []}
+         "depth_ids": {}, "totals_ids": {}, "champion": None, "playoff_wins": {}, "last_day": 0, "highlights": [], "audit": [], "playoff_alive": None,
+         "upcoming": {}}
 
 
 def empty():
@@ -21,6 +24,57 @@ def last_day(uni, league):
     """The last game day already read for this league, this season. Days start over every season."""
     same = uni.get("last_day_season", {}).get(league) == uni["calendar"]["season"]
     return uni.get("last_day", {}).get(league, 0) if same else 0
+
+
+def playoff_alive(source, league, tid):
+    """Teams with playoff games still ahead after this sim, or None while that cannot be told."""
+    rules = rules_for(league)
+    rounds = (source.playoffs or {}).get("rounds") or []
+    if not rounds:
+        regular = [g for g in source.games if g["phase"] == "regular"]
+        if not regular or not all(g["played"] for g in regular) or not source.standings:
+            return None
+        n = min(rules["playoff_teams"], len(source.standings))
+        while n & (n - 1):
+            n -= 1
+        return {tid(r["team_name"], r["team_ref"]) for r in source.standings[:n]}
+    lengths, at = list(rules["series"]), len(rounds) - 1
+    need = (lengths + [lengths[-1]] * (at + 1))[at] // 2 + 1
+    alive, last = set(), rounds[-1]["series"]
+    for s in last:
+        wins = s["a"]["wins"], s["b"]["wins"]
+        if max(wins) > need:
+            return None
+        sides = [s[x] for x, w in zip("ab", wins) if max(wins) < need or w >= need]
+        alive |= {tid(x["team_name"], x["team_ref"]) for x in sides}
+    return set() if len(last) == 1 and max(last[0]["a"]["wins"], last[0]["b"]["wins"]) >= need else alive
+
+
+def save_day(source, played_day):
+    """The day the league's save sits on, from its page date and the date-to-day step of its own games."""
+    raw, page = str(source.page_date or ""), None
+    for parse in (date.fromisoformat, lambda s: datetime.strptime(s, "%B %d, %Y").date()):
+        try:
+            page = parse(raw)
+            break
+        except ValueError:
+            continue
+    dated = next((g for g in source.games if isinstance(g.get("date"), date) and g.get("day")), None)
+    if page is None or dated is None:
+        return played_day
+    return max(played_day, page.toordinal() - (dated["date"].toordinal() - dated["day"]))
+
+
+def upcoming(source, tid, played_day, teams=()):
+    """Each team's unplayed fixtures as (days from now, phase). Every team listed, so none ahead reads as none."""
+    today = save_day(source, played_day)
+    out = {team: [] for team in teams}
+    for game in source.games:
+        if game["played"] or game["day"] <= today or game["phase"] == "allstar":
+            continue
+        for side in (game["home"], game["away"]):
+            out.setdefault(tid(side), []).append([game["day"] - today, game["phase"]])
+    return out
 
 
 class HtmlFeed:
@@ -74,12 +128,14 @@ class HtmlFeed:
                            "date": r["date"].isoformat()} for w in source.weekly_awards for r in w["rows"]]
         if source.champions and source.champions[0]["season"] == uni["calendar"]["season"]:
             data["champion"] = tid(source.champions[0]["champion"]["team_name"])
-        data["news"] = self._news(source, tid, teams)
+        data["news"] = self._news(source, tid, teams, league)
         for rnd in source.playoffs.get("rounds", []):
             for series in rnd["series"]:
                 for side in ("a", "b"):
                     team = tid(series[side]["team_name"], series[side]["team_ref"])
                     data["playoff_wins"][team] = data["playoff_wins"].get(team, 0) + series[side]["wins"]
+        data["playoff_alive"] = playoff_alive(source, league, tid)
+        data["upcoming"] = upcoming(source, tid, data["last_day"], data["standings"])
 
     def _rosters(self, data, source, tid):
         for ref, roster in source.rosters.items():
@@ -90,16 +146,24 @@ class HtmlFeed:
                 s = p["season"]
                 info = depth_info(s.get("gs", 0), s.get("gp", 0), games, s.get("mpg", 0.0), rank)
                 data["depth_ids"][str(p["fbpb_id"])] = dict(info, team=team)
+                if p.get("totals"):
+                    data["totals_ids"][str(p["fbpb_id"])] = dict(p["totals"], team=team)
 
-    def _news(self, source, tid, teams):
+    def _news(self, source, tid, teams, league=None):
         items = []
         for ref, roster in sorted(source.rosters.items()):
             team = teams.resolve(roster["team_name"], ref)
-            for row in roster.get("unavailable", []):
+            names = [p.get("name") for p in roster.get("players", [])]
+            ids = {p.get("name"): str(p.get("fbpb_id") or "") for p in roster.get("players", []) if names.count(p.get("name")) == 1}
+            seats = roster.get("unavailable_ids") or []
+            for n, row in enumerate(roster.get("unavailable", [])):
                 weeks = next((int(t) for t in row if t.isdigit()), None)
                 if len(row) >= 2 and weeks:
-                    items.append({"kind": "injury", "ref": f"{ref}:{row[0]}", "values": {
-                        "name": row[0], "team": stories.full_name(team), "injury": row[1], "weeks": weeks}})
+                    seat = str(seats[n]) if n < len(seats) and seats[n] else ""
+                    fid = seat or ids.get(row[0]) or ("?" if row[0] in names else "")
+                    items.append({"kind": "injury", "ref": f"{ref}:{seat or row[0]}", "values": {
+                        "name": row[0], "team": stories.full_name(team), "injury": row[1], "weeks": weeks,
+                        "fid": fid, "league": league, "team_id": team.get("id")}})
         return items
 
     def _from_save(self, league, friends):

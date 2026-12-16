@@ -123,32 +123,31 @@ def test_tree_apply_respec_prestige_soft_cap():
     assert high["potentials"]["PotJumpShot"] == 81, "potential rises to meet a rating that passes it"
 
 
-CARDS = [{"id": f"c{i}", "level": ["college"], "path": None, "when": {"min_sims_in_season": 0, "role": "any", "context": None},
+CARDS = [{"id": f"c{i}", "level": ["college"], "path": None, "when": {"moment": "bench"},
           "title": "t", "body": "b", "safe_option": "a",
           "options": [{"id": "a", "label": "A", "result": "r", "effects": {"points": 2, "ratings": {"Stealing": 1}}},
                       {"id": "b", "label": "B", "result": "r", "effects": {"sliders": {"threes": 1}, "morale": 5}}]}
          for i in range(4)] + [
-    {"id": "pro-only", "level": ["pro"], "path": None, "when": {}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]},
-    {"id": "late", "level": ["college"], "path": None, "when": {"min_sims_in_season": 5}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]},
-    {"id": "shooter", "level": ["college"], "path": "shooter", "when": {}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]}]
+    {"id": "pro-only", "level": ["pro"], "path": None, "when": {"moment": "bench"}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]},
+    {"id": "other", "level": ["college"], "path": None, "when": {"moment": "dnp"}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]},
+    {"id": "shooter", "level": ["college"], "path": "shooter", "when": {"moment": "career_high"}, "title": "", "body": "", "safe_option": "a", "options": [{"id": "a", "effects": {}}]}]
+BENCH = [{"id": "bench", "weight": 1, "facts": {}}]
 
 
 def test_cards_deal_no_repeat_safe_option():
     p = make_player()
-    dealt = []
-    for n in range(1, 61):
-        deal = cards.deal_card(CARDS, p, f"s{n}", n, {"sims_in_season": 2})
-        if deal:
-            dealt.append(deal)
-    assert 12 <= len(dealt) <= 30
+    dealt = [cards.deal_card(CARDS, p, f"s{n}", n, BENCH) for n in range(1, 41)]
+    assert all(dealt), "one card every sim while a moment has a card for him"
     ids = [d["card_id"] for d in dealt]
     assert set(ids) == {"c0", "c1", "c2", "c3"}
     for i in range(0, len(ids) - 3, 4):
         assert len(set(ids[i:i + 4])) == 4, ids
     again = make_player()
-    assert [d["card_id"] for d in (cards.deal_card(CARDS, again, f"s{n}", n, {"sims_in_season": 2}) for n in range(1, 61)) if d] == ids
+    assert [cards.deal_card(CARDS, again, f"s{n}", n, BENCH)["card_id"] for n in range(1, 41)] == ids
+    assert cards.deal_card(CARDS, make_player(), "s1", 1, []) is None
     shooter = make_player(path="shooter")
-    seen = [cards.deal_card(CARDS, shooter, f"q{n}", n, {"sims_in_season": 9}) for n in range(40)]
+    high = BENCH + [{"id": "career_high", "weight": 10, "facts": {}}]
+    seen = [cards.deal_card(CARDS, shooter, f"q{n}", n, high) for n in range(5)]
     assert "shooter" in {d["card_id"] for d in seen if d}
 
 

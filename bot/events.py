@@ -10,6 +10,7 @@ EVENT_TYPES = frozenset({
     "challenge_result", "signing_day_start", "signing", "draft_start", "draft_pick",
     "draft_end", "award", "highlight", "audit",
     "move_request", "transfer_offers", "transfer", "trade", "move_denied", "fan_milestone", "brand_deal_signed",
+    "trait_earned",
 })
 KEEP_IDS = 5000
 

@@ -1,4 +1,5 @@
-import { html } from '../lib/dom.js';
+import { html, raw } from '../lib/dom.js';
+import { lockLine, pickState } from './due.js';
 import { money } from '../lib/format.js';
 
 function crest(team, id) {
@@ -10,7 +11,7 @@ export function teamFull(ctx, id) {
   return t?.city ? t.city + ' ' + t.nickname : id;
 }
 
-function offerCard(o, ctx, best) {
+function offerCard(o, ctx, best, shut = '') {
   const team = ctx.teams?.[o.team] || {};
   const mine = o.status === 'picked';
   const home = o.team === ctx.me.player.team;
@@ -29,18 +30,28 @@ function offerCard(o, ctx, best) {
     </div>
     <div class="oc-foot">${mine
       ? html`<span class="oc-done">Signing here</span>`
-      : html`<button type="button" class="btn ${home ? 'green' : ''}" data-contract="${o.id}" data-team="${teamFull(ctx, o.team)}">${home ? 'Re-sign' : 'Sign here'}</button>`}</div>
+      : html`<button type="button" class="btn ${home ? 'green' : ''}" data-contract="${o.id}" data-team="${teamFull(ctx, o.team)}" ${shut ? raw('disabled') : ''}>${home ? 'Re-sign' : 'Sign here'}</button>`}</div>
   </article>`;
 }
 
+/** This season's offers only. An old pick next to a new offer would hide the choice he still has to make. */
+export function activeContracts(me) {
+  const offers = me.contract_offers || [];
+  if (!offers.length) return [];
+  const season = me.next_sim?.season ?? Math.max(...offers.map((o) => o.season));
+  return offers.filter((o) => o.season === season);
+}
+
 export function contractSection(ctx) {
-  const offers = ctx.me.contract_offers || [];
+  const offers = activeContracts(ctx.me);
   if (!offers.length || ctx.me.player.level !== 'pro') return '';
   const picked = offers.find((o) => o.status === 'picked');
   const best = Math.max(...offers.map((o) => o.salary));
+  const shut = lockLine(pickState(ctx.me), ctx.me);
   return html`<section class="panel college" aria-labelledby="h-deals" id="contracts">
     <div class="panel-title"><h2 id="h-deals">Contract offers</h2><span class="muted">${offers.length} ${offers.length === 1 ? 'team' : 'teams'}</span></div>
     <p class="college-sub">${picked ? html`You're set to sign with <b>${teamFull(ctx, picked.team)}</b>. You can still switch until free agency runs.` : 'Your deal is up. Pick where you sign next. No pick means you take the best money.'}</p>
-    <div class="offer-row">${offers.map((o) => offerCard(o, ctx, best))}</div>
+    ${shut ? html`<p class="college-sub">${shut}</p>` : ''}
+    <div class="offer-row">${offers.map((o) => offerCard(o, ctx, best, shut))}</div>
   </section>`;
 }

@@ -17,15 +17,15 @@
 .th-line b, .th-line .hot, .th-line .cold { font-weight: 800; }
 
 .crew .panel-title { margin-bottom: var(--s-2); }
-.crew-list { display: flex; gap: var(--s-2); list-style: none; margin: 0 calc(var(--s-4) * -1); padding: 2px var(--s-4) 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.crew-list li { flex: none; scroll-snap-align: start; }
-.crew-card { display: flex; align-items: center; gap: 10px; width: 232px; min-height: 68px; padding: 8px 12px 8px 8px; border-radius: var(--r-lg); background: linear-gradient(180deg, rgba(255,250,230,.95), rgba(255,240,200,.82)); border: 1px solid #e6c46a; color: var(--ink); transition: transform .2s var(--spring); }
+.crew-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+.crew-card { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 8px 12px 8px 8px; border-radius: var(--r-lg); background: linear-gradient(180deg, rgba(255,250,230,.95), rgba(255,240,200,.82)); border: 1px solid #e6c46a; color: var(--ink); transition: transform .2s var(--spring); }
 .crew-card:hover { color: var(--ink); text-decoration: none; transform: var(--lift); border-color: var(--cheddar); }
 .crew-av { flex: none; width: 52px; height: 52px; }
 .crew-txt { display: grid; min-width: 0; line-height: 1.25; }
 .crew-txt b { font-family: var(--display); font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.crew-txt small { font-size: .76rem; font-weight: 700; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crew-txt small { font-size: .8rem; font-weight: 700; color: var(--ink-2); }
 .crew-txt .crew-last { color: var(--cheddar-5); }
+@media (max-width: 480px) { #roster-body table.data { font-size: .86rem; } #roster-body thead th button { padding-left: 4px; padding-right: 4px; } }
 
 .tp .deep-body > .table-tools { padding-top: 0; }
 .role { display: inline-block; padding: 0 8px; border-radius: var(--r-pill); font-size: .76rem; font-weight: 800; color: var(--ink-2); background: rgba(18,50,74,.06); }
@@ -36,7 +36,7 @@
 .tg-row:nth-child(even) { background: var(--row-alt); }
 .tg-day { font-size: .78rem; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
 .tg-opp { display: flex; align-items: center; gap: 0; min-width: 0; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; }
-.tg-opp .tlink { overflow: hidden; text-overflow: ellipsis; }
+.tg-opp .tlink { display: inline-block; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 44px; }
 .tg-at { width: 1.9em; flex: none; font-size: .8rem; font-weight: 700; color: var(--ink-3); }
 .tg-res { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 44px; padding: 0 8px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tg-res.w { color: var(--good); }
@@ -52,7 +52,7 @@ a.tg-res:hover { text-decoration: none; background: var(--sel); box-shadow: inse
 .tl-val { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tl-who { font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
 .tl-who a { display: inline-block; padding: 4px 0; }
-.tl-next { font-size: .74rem; font-weight: 700; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-next { font-size: .8rem; font-weight: 700; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .th-hist { margin-bottom: 4px; }
 .th-hist .data td, .th-hist .data th { padding-top: 6px; padding-bottom: 6px; }
@@ -74,3 +74,8 @@ a.tg-res:hover { text-decoration: none; background: var(--sel); box-shadow: inse
   .th-facts { grid-column: auto; }
   .th-line { grid-column: 2 / -1; }
 }
+.crew-where { margin: 0 0 var(--s-2); font-weight: 700; color: var(--ink-2); }
+.crew-go { list-style: none; margin: 0 0 var(--s-3); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+.crew-go a { display: grid; min-height: 52px; align-content: center; padding: 6px 12px; border-radius: var(--r-md); background: linear-gradient(180deg, rgba(255,250,230,.98), rgba(255,240,200,.9)); box-shadow: inset 0 0 0 1px rgba(228,189,86,.55); color: var(--ink); }
+.crew-go a:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--cheddar); }
+.crew-go small { font-size: .84rem; font-weight: 700; color: var(--ink-2); }

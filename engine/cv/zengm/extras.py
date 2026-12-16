@@ -5,6 +5,9 @@ import hashlib
 import random
 import re
 
+from ..season import trust
+from ..season.challenges import on_floor
+
 STYLES = {
     "Run and gun": {"pace": 1.07, "three": 1.1, "depth": 10},
     "Grit and grind": {"pace": 0.93, "three": 0.85, "depth": 9},
@@ -92,8 +95,18 @@ def apply_nodes(sp, nodes):
     return sp
 
 
-def injury_scale(nodes):
-    scale = 1.0
+def node_push(nodes):
+    """What his signature nodes add, in the shape traits.apply caps against."""
+    push = {"tend": {}, "mods": {}}
+    for node in nodes or []:
+        for k, v in SIG.get(node, {}).get("tend", {}).items():
+            push["tend"][k] = push["tend"].get(k, 1.0) * v
+        for k, v in SIG.get(node, {}).get("mods", {}).items():
+            push["mods"][k] = push["mods"].get(k, 0) + v
+    return push
+
+
+def injury_scale(nodes, scale=1.0):
     for node in nodes or []:
         scale *= SIG.get(node, {}).get("injury", 1.0)
     return scale
@@ -118,16 +131,13 @@ def tick_injuries(world, game, played_sids):
                 del world["injuries"][sid]
 
 
-def game_score(line):
-    return (line.get("pts", 0) + 0.4 * line.get("fgm", 0) - 0.7 * line.get("fga", 0) - 0.4 * (line.get("fta", 0) - line.get("ftm", 0))
-            + 0.7 * line.get("oreb", 0) + 0.3 * (line.get("reb", 0) - line.get("oreb", 0)) + line.get("stl", 0)
-            + 0.7 * line.get("ast", 0) + 0.7 * line.get("blk", 0) - 0.4 * line.get("pf", 0) - line.get("tov", 0))
+game_score = trust.game_score
 
 
 def grade(line):
-    if line.get("min", 0) <= 0:
+    if not on_floor(line):
         return ""
-    score = game_score(line) * min(1.0, 36 / max(12, line["min"])) ** 0.5
+    score = game_score(line) * min(1.0, 36 / max(12, line.get("min", 0))) ** 0.5
     return next((g for floor, g in GRADES if score >= floor), "F")
 
 

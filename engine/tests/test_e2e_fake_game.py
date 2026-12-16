@@ -176,14 +176,17 @@ def test_seasons_end_to_end():
             levels.append(f["level"])
         if f["level"] != "pro" and f["class_year"] == 1 and hub.uni["calendar"]["phase"] in ("regular",):
             pass
-        if f["level"] == "college" and hub.uni["calendar"]["phase"] == "regular" and not declared:
-            gateway.players[FRIEND_DB_ID]["declare_early"] = declared = True
+        nxt = next((s for s in gateway.sims.values() if s["status"] == "scheduled"), {})
+        if f["level"] == "college" and nxt.get("kind") == "offseason" and not declared:  # a call counts for its own sim
+            gateway.players[FRIEND_DB_ID].update(declare_early=True, declare_sim_id=nxt["id"])
+            declared = True
         if hub.uni["calendar"]["phase"] == "offseason" and f["level"] != "pro":
             f["class_year"], f["age"] = 4, 17 if f["level"] == "prep" else 21
+            hub.save()  # the next run adopts the saved universe, so a test edit must be saved like any other
         if hub.uni["calendar"]["season"] >= 2033 and hub.uni["calendar"]["phase"] == "preseason":
             break
     assert levels == ["prep", "college", "pro"], levels
-    assert any(u.get("declare_early") is True for _, u in gateway.updates), "the early declaration was read"
+    assert any(u.get("declare_early") is False for _, u in gateway.updates), "the declaration it read was cleared"
     assert gateway.players[FRIEND_DB_ID]["declare_early"] is False, "the offseason clears declare_early and pushes it"
     f = friend(hub)
     kinds = [(league, kind) for league, kind, pid in svc.writer.applied if pid == f["id"]]

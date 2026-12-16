@@ -1,4 +1,4 @@
-import { shade } from './pixel.js';
+import { complexion, mix, ramp } from './avatar-palette.js';
 
 export const SKIN = {
   s1: '#ffe0c4', s9: '#fbe3d0', s10: '#f9d6b6', s2: '#f6c9a0', s11: '#f0c08e', s12: '#eab98f',
@@ -52,12 +52,27 @@ export function headRow(r) {
 }
 
 export function drawHead(p, hx, hy, skin, shape) {
-  const dark = shade(skin, -0.14);
+  const t = complexion(skin);
   HEAD.forEach(([a, b], r) => {
-    for (let i = a; i <= b; i++) p.set(hx + i, hy + r, i >= b - 1 ? dark : skin);
+    const y = hy + r;
+    p.rect(hx + a, y, b - a + 1, 1, r === 12 ? t.dark : t.base);
+    if (r < 10) p.rect(hx + a, y, r <= 5 ? 4 : 2, 1, t.light);
+    if (r >= 9) p.set(hx + a, y, t.dark);
+    p.rect(hx + b - (r >= 8 ? 2 : 1), y, r >= 8 ? 3 : 2, 1, t.dark);
+    p.set(hx + b, y, t.deep);
+    if (r >= 10) p.set(hx + b - 1, y, t.deep);
   });
-  if (shape === 'chiseled') { p.rect(hx + 5, hy + 12, 4, 1, dark); p.set(hx + 2, hy + 10, dark); p.set(hx + 11, hy + 10, dark); }
-  if (shape === 'wide') { p.set(hx + 2, hy + 9, shade(skin, 0.12)); p.set(hx + 11, hy + 9, shade(skin, -0.06)); }
+  p.rect(hx + 2, hy + 8, 2, 1, t.shine);
+  p.set(hx + 10, hy + 8, t.light);
+  p.rect(hx + 5, hy + 11, 3, 1, t.light);
+  p.rect(hx + 3, hy + 2, 4, 1, t.light);
+  p.set(hx + 6, hy + 7, t.shine);
+  if (shape === 'chiseled') {
+    p.rect(hx + 5, hy + 12, 4, 1, t.deep);
+    p.set(hx + 2, hy + 10, t.dark);
+    p.set(hx + 11, hy + 10, t.deep);
+  }
+  if (shape === 'wide') p.rect(hx + 2, hy + 9, 2, 1, t.light);
 }
 
 export const EARS = {
@@ -66,16 +81,17 @@ export const EARS = {
   big(p, hx, hy, skin) { ear(p, hx, hy, skin, 5, 9, 1); ear(p, hx, hy, skin, 6, 8, 2); },
   round(p, hx, hy, skin) { ear(p, hx, hy, skin, 6, 8, 2); },
   low(p, hx, hy, skin) { ear(p, hx, hy, skin, 7, 9, 1); },
-  pointy(p, hx, hy, skin) { ear(p, hx, hy, skin, 6, 8, 1); ear(p, hx, hy, skin, 5, 5, 1, 1); },
+  pointy(p, hx, hy, skin) { ear(p, hx, hy, skin, 6, 8, 1); ear(p, hx, hy, skin, 5, 6, 1, -1); },
 };
 
 function ear(p, hx, hy, skin, from, to, w, inset = 0) {
-  const dark = shade(skin, -0.14);
+  const t = complexion(skin);
   const row = headRow(7) || [0, 13];
   for (let r = from; r <= to; r++) {
     for (let k = 1; k <= w; k++) {
-      p.set(hx + row[0] - k + inset, hy + r, k === 1 && r === 7 ? dark : skin);
-      p.set(hx + row[1] + k - inset, hy + r, k === 1 && r === 7 ? shade(skin, -0.28) : dark);
+      const fold = k === 1 && r === 7;
+      p.set(hx + row[0] - k + inset, hy + r, fold ? t.deep : r === from ? t.shine : t.dark);
+      p.set(hx + row[1] + k - inset, hy + r, fold ? t.ink : r === from ? t.base : t.dark);
     }
   }
 }
@@ -89,11 +105,22 @@ const L = (p, hx, hy, pts, col) => pts.forEach(([x, y]) => p.set(hx + x, hy + y,
 const both = (p, hx, hy, pts, col) => { L(p, hx, hy, pts, col); L(p, hx, hy, pts.map(([x, y]) => [13 - x, y]), col); };
 
 export const EYES = {
-  classic(p, hx, hy, k) { p.rect(hx + 4, hy + 6, 1, 2, k.eye); p.rect(hx + 9, hy + 6, 1, 2, k.eye); p.set(hx + 3, hy + 6, '#ffffff'); p.set(hx + 10, hy + 6, '#ffffff'); },
+  classic(p, hx, hy, k) {
+    for (const x of [3, 9]) {
+      p.rect(hx + x, hy + 6, 2, 2, '#fff9eb');
+      const iris = hx + (x === 3 ? 4 : 9);
+      p.set(iris, hy + 6, '#141328');
+      p.set(iris, hy + 7, k.eye);
+    }
+  },
   dots(p, hx, hy, k) { p.set(hx + 4, hy + 7, k.eye); p.set(hx + 9, hy + 7, k.eye); },
   big(p, hx, hy, k) {
-    p.rect(hx + 3, hy + 6, 2, 2, k.eye); p.rect(hx + 9, hy + 6, 2, 2, k.eye);
-    p.set(hx + 3, hy + 6, '#ffffff'); p.set(hx + 9, hy + 6, '#ffffff');
+    for (const x of [3, 9]) {
+      p.rect(hx + x, hy + 6, 2, 2, k.eye);
+      p.set(hx + x, hy + 6, '#ffffff');
+      p.set(hx + x + 1, hy + 6, '#141328');
+      p.rect(hx + (x === 3 ? 2 : 11), hy + 6, 1, 2, '#fff9eb');
+    }
   },
   wide(p, hx, hy, k) {
     p.rect(hx + 3, hy + 6, 2, 2, '#ffffff'); p.rect(hx + 9, hy + 6, 2, 2, '#ffffff');
@@ -179,10 +206,12 @@ export const FACE_PRESETS = {
 };
 
 export function faceKit(skin, hair, brow, eye) {
+  const t = complexion(skin);
+  const h = ramp(brow || hair);
   return {
-    eye: eye || '#1b2230', brow: shade(brow || hair, -0.25), brow2: shade(brow || hair, -0.05), browSoft: shade(brow || hair, 0.1),
-    lip: shade(skin, -0.38), mouth: '#5b1f24', lid: shade(skin, -0.2), freckle: shade(skin, -0.25),
-    nose: shade(skin, -0.22), noseSoft: shade(skin, -0.12), noseHi: shade(skin, 0.12),
-    blush: '#ef8f8a', mole: shade(skin, -0.55), scar: shade(skin, 0.28),
+    eye: eye || '#141328', brow: h.dark, brow2: h.base, browSoft: mix(h.base, skin, 0.3),
+    lip: t.ink, mouth: '#311424', lid: t.deep, freckle: t.deep,
+    nose: mix(t.deep, t.base, 0.22), noseSoft: t.dark, noseHi: t.shine,
+    blush: mix(t.base, '#f35769', 0.53), mole: t.ink, scar: t.shine,
   };
 }

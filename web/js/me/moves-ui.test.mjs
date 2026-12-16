@@ -33,4 +33,23 @@ out = RAW(minutesSection(ctx({ ...old, request: { ...old.request, season: 2026 }
 ok(out.includes('No team bit this time'), 'a denied request explains itself');
 out = RAW(minutesSection(ctx({ enabled: true, watch, request: { season: 2026, kind: 'portal', status: 'moved', result: { to: 'ARI', would_be: 4 } } })));
 ok(out.includes('Arizona Suns') && out.includes('projected No. 4') && out.includes('earn'), 'a finished move says minutes are earned');
+
+// Review 2, finding 12: after rollover he still sees why he stayed or moved, through the first sim of the new season.
+const reset = { buried: 0, need: 3 };
+const rolled = (request, last, extra = {}) => ({ teams, me: { next_sim: { season: 2026, kind: 'regular' }, last_sim: last, player: { level: 'college', status: 'active', team: 'ALB' },
+  move: { enabled: true, eligible: false, watch: reset, request, ...extra } } });
+const stayed = { season: 2025, kind: 'portal', status: 'stayed', result: { reason: 'no_offers' } };
+out = RAW(minutesSection(rolled(stayed, { season: 2025, kind: 'offseason', number: 1 })));
+ok(out.includes('Nobody had a spot where you would play more') && out.includes('Last offseason'), 'right after the offseason sim the denial is still there');
+out = RAW(minutesSection(rolled(stayed, { season: 2026, kind: 'preseason', number: 1 })));
+ok(out.includes('Nobody had a spot where you would play more'), 'and through the first recap of the new season');
+ok(minutesSection(rolled(stayed, { season: 2026, kind: 'regular', number: 3 })) === '', 'gone a few sims into the new season');
+out = RAW(minutesSection(rolled({ ...stayed, status: 'moved', result: { to: 'ARI' } }, { season: 2025, kind: 'offseason', number: 1 })));
+ok(out.includes('Arizona Suns'), 'a finished move stays visible after rollover too');
+out = RAW(minutesSection(rolled(stayed, { season: 2025, kind: 'offseason', number: 1 }, { eligible: true, watch: { buried: 3, need: 3 } })));
+ok(out.includes('Nobody had a spot') && out.includes('data-move-ask'), 'last outcome and a new ask are separate');
+ok(currentRequest(rolled(stayed, { season: 2025, kind: 'offseason', number: 1 }).me) === null && !movePending(rolled(stayed, null).me), 'an old outcome is not a current request');
+out = RAW(minutesSection({ teams, me: { next_sim: { season: 2026 }, player: { level: 'prep', status: 'active' }, move: { failed: true } } }));
+ok(out.includes('data-move-retry') && /did not load/.test(out), 'a failed move call shows a retry, not nothing');
+ok(minutesSection({ teams, me: { player: { level: 'prep', status: 'pending' }, move: { failed: true } } }) === '', 'no retry for a player who is not active');
 console.log('ok moves-ui', checks, 'checks');

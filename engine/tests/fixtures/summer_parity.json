@@ -1,0 +1,6236 @@
+{
+ "note": "Written by engine/tests/test_summer.py (SUMMER_PARITY_WRITE=1). web/js/me/summer.test.mjs checks the same.",
+ "content": {
+  "version": 2,
+  "weeks": 4,
+  "energy": {
+   "start": 3,
+   "max": 5
+  },
+  "kinds": {
+   "work": "Work",
+   "people": "People",
+   "life": "Life",
+   "nothing": "Rest"
+  },
+  "growth": {
+   "budget": 50000,
+   "age": [
+    [
+     27,
+     10000
+    ],
+    [
+     30,
+     8500
+    ],
+    [
+     33,
+     7000
+    ],
+    [
+     99,
+     5500
+    ]
+   ],
+   "rating": [
+    [
+     60,
+     10000
+    ],
+    [
+     70,
+     8500
+    ],
+    [
+     80,
+     7000
+    ],
+    [
+     90,
+     5500
+    ],
+    [
+     100,
+     4000
+    ],
+    [
+     999,
+     2500
+    ]
+   ]
+  },
+  "default": {
+   "crew": "family",
+   "weeks": {
+    "prep": [
+     "p_camp",
+     "p_family",
+     "p_job",
+     "p_nothing"
+    ],
+    "pro": [
+     "x_body",
+     "x_family",
+     "x_body",
+     "x_nothing"
+    ],
+    "vet": [
+     "x_body",
+     "x_family",
+     "x_body",
+     "x_nothing"
+    ]
+   }
+  },
+  "endings": {
+   "variety": {
+    "kinds": 3,
+    "need": "work",
+    "effects": {
+     "points": 6
+    },
+    "lines": [
+     "variety line 0 for {name} with {crew}.",
+     "variety line 1 for {name} with {crew}.",
+     "variety line 2 for {name} with {crew}.",
+     "variety line 3 for {name} with {crew}."
+    ]
+   },
+   "fresh": {
+    "energy": 4,
+    "effects": {
+     "morale": 3
+    },
+    "lines": [
+     "fresh line 0 for {name} with {crew}.",
+     "fresh line 1 for {name} with {crew}.",
+     "fresh line 2 for {name} with {crew}.",
+     "fresh line 3 for {name} with {crew}."
+    ]
+   },
+   "cooked": {
+    "energy": 0,
+    "effects": {
+     "morale": -3
+    },
+    "lines": [
+     "cooked line 0 for {name} with {crew}.",
+     "cooked line 1 for {name} with {crew}.",
+     "cooked line 2 for {name} with {crew}.",
+     "cooked line 3 for {name} with {crew}."
+    ]
+   },
+   "unplanned": {
+    "lines": [
+     "unplanned line 0 for {name} with {crew}.",
+     "unplanned line 1 for {name} with {crew}.",
+     "unplanned line 2 for {name} with {crew}.",
+     "unplanned line 3 for {name} with {crew}."
+    ]
+   },
+   "partial": {
+    "lines": [
+     "partial line 0 for {name} with {crew}.",
+     "partial line 1 for {name} with {crew}.",
+     "partial line 2 for {name} with {crew}."
+    ]
+   }
+  },
+  "crews": [
+   {
+    "id": "grinders",
+    "names": {
+     "prep": "Grinders",
+     "pro": "GRINDERS",
+     "vet": "GRINDERS"
+    },
+    "blurbs": {
+     "prep": "b",
+     "pro": "b",
+     "vet": "b"
+    },
+    "great": {
+     "work": 0.15
+    },
+    "bust": {
+     "nothing": 0.15
+    },
+    "effects": {},
+    "lines": {
+     "prep": [
+      "grinders end line 0 for {name} with {crew}.",
+      "grinders end line 1 for {name} with {crew}.",
+      "grinders end line 2 for {name} with {crew}."
+     ],
+     "pro": [
+      "grinders end line 0 for {name} with {crew}.",
+      "grinders end line 1 for {name} with {crew}.",
+      "grinders end line 2 for {name} with {crew}."
+     ],
+     "vet": [
+      "grinders end line 0 for {name} with {crew}.",
+      "grinders end line 1 for {name} with {crew}.",
+      "grinders end line 2 for {name} with {crew}."
+     ]
+    }
+   },
+   {
+    "id": "family",
+    "names": {
+     "prep": "Family",
+     "pro": "FAMILY",
+     "vet": "FAMILY"
+    },
+    "blurbs": {
+     "prep": "b",
+     "pro": "b",
+     "vet": "b"
+    },
+    "great": {
+     "people": 0.2
+    },
+    "bust": {},
+    "effects": {
+     "morale": 2
+    },
+    "lines": {
+     "prep": [
+      "family end line 0 for {name} with {crew}.",
+      "family end line 1 for {name} with {crew}.",
+      "family end line 2 for {name} with {crew}."
+     ],
+     "pro": [
+      "family end line 0 for {name} with {crew}.",
+      "family end line 1 for {name} with {crew}.",
+      "family end line 2 for {name} with {crew}."
+     ],
+     "vet": [
+      "family end line 0 for {name} with {crew}.",
+      "family end line 1 for {name} with {crew}.",
+      "family end line 2 for {name} with {crew}."
+     ]
+    }
+   },
+   {
+    "id": "fun",
+    "names": {
+     "prep": "Fun",
+     "pro": "FUN",
+     "vet": "FUN"
+    },
+    "blurbs": {
+     "prep": "b",
+     "pro": "b",
+     "vet": "b"
+    },
+    "great": {
+     "people": 0.15,
+     "life": 0.15
+    },
+    "bust": {
+     "work": 0.1
+    },
+    "effects": {
+     "fans": 15
+    },
+    "lines": {
+     "prep": [
+      "fun end line 0 for {name} with {crew}.",
+      "fun end line 1 for {name} with {crew}.",
+      "fun end line 2 for {name} with {crew}."
+     ],
+     "pro": [
+      "fun end line 0 for {name} with {crew}.",
+      "fun end line 1 for {name} with {crew}.",
+      "fun end line 2 for {name} with {crew}."
+     ],
+     "vet": [
+      "fun end line 0 for {name} with {crew}.",
+      "fun end line 1 for {name} with {crew}.",
+      "fun end line 2 for {name} with {crew}."
+     ]
+    }
+   },
+   {
+    "id": "jerkoffs",
+    "names": {
+     "prep": "Jerkoffs",
+     "pro": "JERKOFFS",
+     "vet": "JERKOFFS"
+    },
+    "blurbs": {
+     "prep": "b",
+     "pro": "b",
+     "vet": "b"
+    },
+    "great": {
+     "nothing": 0.3
+    },
+    "bust": {
+     "work": 0.2
+    },
+    "effects": {
+     "morale": 3,
+     "trust": -2
+    },
+    "lines": {
+     "prep": [
+      "jerkoffs end line 0 for {name} with {crew}.",
+      "jerkoffs end line 1 for {name} with {crew}.",
+      "jerkoffs end line 2 for {name} with {crew}."
+     ],
+     "pro": [
+      "jerkoffs end line 0 for {name} with {crew}.",
+      "jerkoffs end line 1 for {name} with {crew}.",
+      "jerkoffs end line 2 for {name} with {crew}."
+     ],
+     "vet": [
+      "jerkoffs end line 0 for {name} with {crew}.",
+      "jerkoffs end line 1 for {name} with {crew}.",
+      "jerkoffs end line 2 for {name} with {crew}."
+     ]
+    }
+   }
+  ],
+  "activities": [
+   {
+    "id": "p_travel",
+    "kind": "work",
+    "energy": -2,
+    "bands": [
+     "prep"
+    ],
+    "name": "P_Travel in {city}",
+    "odds": [
+     0.3,
+     0.5,
+     0.2
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "focus": 2,
+       "fans": 30,
+       "trust": 1
+      },
+      "lines": [
+       "p_travel great line 0 for {name} with {crew}.",
+       "p_travel great line 1 for {name} with {crew}.",
+       "p_travel great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "focus": 1,
+       "fans": 10
+      },
+      "lines": [
+       "p_travel fine line 0 for {name} with {crew}.",
+       "p_travel fine line 1 for {name} with {crew}.",
+       "p_travel fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": -2
+      },
+      "lines": [
+       "p_travel bust line 0 for {name} with {crew}.",
+       "p_travel bust line 1 for {name} with {crew}.",
+       "p_travel bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "p_travel t0 scene in {city}.",
+      "options": [
+       {
+        "label": "p_travel t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "p_travel t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "p_travel t1 scene in {city}.",
+      "options": [
+       {
+        "label": "p_travel t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "p_travel t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "p_travel t2 scene in {city}.",
+      "options": [
+       {
+        "label": "p_travel t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "p_travel t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ],
+    "tired_lines": [
+     "p_travel tired line 0 for {name} with {crew}.",
+     "p_travel tired line 1 for {name} with {crew}."
+    ]
+   },
+   {
+    "id": "p_camp",
+    "kind": "work",
+    "energy": -1,
+    "bands": [
+     "prep"
+    ],
+    "name": "P_Camp in {city}",
+    "odds": [
+     0.3,
+     0.5,
+     0.2
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "focus": 1,
+       "ratings": {
+        "Passing": 1
+       }
+      },
+      "lines": [
+       "p_camp great line 0 for {name} with {crew}.",
+       "p_camp great line 1 for {name} with {crew}.",
+       "p_camp great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "focus": 1
+      },
+      "lines": [
+       "p_camp fine line 0 for {name} with {crew}.",
+       "p_camp fine line 1 for {name} with {crew}.",
+       "p_camp fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": -1
+      },
+      "lines": [
+       "p_camp bust line 0 for {name} with {crew}.",
+       "p_camp bust line 1 for {name} with {crew}.",
+       "p_camp bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "p_camp t0 scene in {city}.",
+      "options": [
+       {
+        "label": "p_camp t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "p_camp t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "p_camp t1 scene in {city}.",
+      "options": [
+       {
+        "label": "p_camp t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "p_camp t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "p_camp t2 scene in {city}.",
+      "options": [
+       {
+        "label": "p_camp t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "p_camp t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ],
+    "tired_lines": [
+     "p_camp tired line 0 for {name} with {crew}.",
+     "p_camp tired line 1 for {name} with {crew}."
+    ]
+   },
+   {
+    "id": "p_job",
+    "kind": "life",
+    "energy": -1,
+    "bands": [
+     "prep"
+    ],
+    "name": "P_Job in {city}",
+    "odds": [
+     0.35,
+     0.55,
+     0.1
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "points": 12,
+       "fans": 10
+      },
+      "lines": [
+       "p_job great line 0 for {name} with {crew}.",
+       "p_job great line 1 for {name} with {crew}.",
+       "p_job great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "points": 8
+      },
+      "lines": [
+       "p_job fine line 0 for {name} with {crew}.",
+       "p_job fine line 1 for {name} with {crew}.",
+       "p_job fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "points": 4,
+       "morale": -2
+      },
+      "lines": [
+       "p_job bust line 0 for {name} with {crew}.",
+       "p_job bust line 1 for {name} with {crew}.",
+       "p_job bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "p_job t0 scene in {city}.",
+      "options": [
+       {
+        "label": "p_job t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "p_job t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "p_job t1 scene in {city}.",
+      "options": [
+       {
+        "label": "p_job t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "p_job t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "p_job t2 scene in {city}.",
+      "options": [
+       {
+        "label": "p_job t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "p_job t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p_family",
+    "kind": "people",
+    "energy": 1,
+    "bands": [
+     "prep"
+    ],
+    "name": "P_Family in {city}",
+    "odds": [
+     0.35,
+     0.55,
+     0.1
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "morale": 5,
+       "points": 4
+      },
+      "lines": [
+       "p_family great line 0 for {name} with {crew}.",
+       "p_family great line 1 for {name} with {crew}.",
+       "p_family great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "morale": 3,
+       "points": 2
+      },
+      "lines": [
+       "p_family fine line 0 for {name} with {crew}.",
+       "p_family fine line 1 for {name} with {crew}.",
+       "p_family fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": 1
+      },
+      "lines": [
+       "p_family bust line 0 for {name} with {crew}.",
+       "p_family bust line 1 for {name} with {crew}.",
+       "p_family bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "p_family t0 scene in {city}.",
+      "options": [
+       {
+        "label": "p_family t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "p_family t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "p_family t1 scene in {city}.",
+      "options": [
+       {
+        "label": "p_family t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "p_family t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "p_family t2 scene in {city}.",
+      "options": [
+       {
+        "label": "p_family t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "p_family t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p_nothing",
+    "kind": "nothing",
+    "energy": 2,
+    "bands": [
+     "prep"
+    ],
+    "name": "P_Nothing in {city}",
+    "odds": [
+     0.3,
+     0.5,
+     0.2
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "morale": 4
+      },
+      "lines": [
+       "p_nothing great line 0 for {name} with {crew}.",
+       "p_nothing great line 1 for {name} with {crew}.",
+       "p_nothing great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "p_nothing fine line 0 for {name} with {crew}.",
+       "p_nothing fine line 1 for {name} with {crew}.",
+       "p_nothing fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": -1,
+       "trust": -1
+      },
+      "lines": [
+       "p_nothing bust line 0 for {name} with {crew}.",
+       "p_nothing bust line 1 for {name} with {crew}.",
+       "p_nothing bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "p_nothing t0 scene in {city}.",
+      "options": [
+       {
+        "label": "p_nothing t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "p_nothing t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "p_nothing t1 scene in {city}.",
+      "options": [
+       {
+        "label": "p_nothing t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "p_nothing t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "p_nothing t2 scene in {city}.",
+      "options": [
+       {
+        "label": "p_nothing t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "p_nothing t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "x_body",
+    "kind": "work",
+    "energy": -1,
+    "bands": [
+     "pro",
+     "vet"
+    ],
+    "name": "X_Body in {city}",
+    "odds": [
+     0.3,
+     0.5,
+     0.2
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "ratings": {
+        "Stamina": 1,
+        "Strength": 1
+       }
+      },
+      "lines": [
+       "x_body great line 0 for {name} with {crew}.",
+       "x_body great line 1 for {name} with {crew}.",
+       "x_body great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "ratings": {
+        "Stamina": 1
+       }
+      },
+      "lines": [
+       "x_body fine line 0 for {name} with {crew}.",
+       "x_body fine line 1 for {name} with {crew}.",
+       "x_body fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": -1
+      },
+      "lines": [
+       "x_body bust line 0 for {name} with {crew}.",
+       "x_body bust line 1 for {name} with {crew}.",
+       "x_body bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "x_body t0 scene in {city}.",
+      "options": [
+       {
+        "label": "x_body t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "x_body t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "x_body t1 scene in {city}.",
+      "options": [
+       {
+        "label": "x_body t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "x_body t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "x_body t2 scene in {city}.",
+      "options": [
+       {
+        "label": "x_body t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "x_body t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ],
+    "tired_lines": [
+     "x_body tired line 0 for {name} with {crew}.",
+     "x_body tired line 1 for {name} with {crew}."
+    ]
+   },
+   {
+    "id": "x_family",
+    "kind": "people",
+    "energy": 1,
+    "bands": [
+     "pro",
+     "vet"
+    ],
+    "name": "X_Family in {city}",
+    "odds": [
+     0.35,
+     0.55,
+     0.1
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "morale": 5
+      },
+      "lines": [
+       "x_family great line 0 for {name} with {crew}.",
+       "x_family great line 1 for {name} with {crew}.",
+       "x_family great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "morale": 3
+      },
+      "lines": [
+       "x_family fine line 0 for {name} with {crew}.",
+       "x_family fine line 1 for {name} with {crew}.",
+       "x_family fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": 1
+      },
+      "lines": [
+       "x_family bust line 0 for {name} with {crew}.",
+       "x_family bust line 1 for {name} with {crew}.",
+       "x_family bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "x_family t0 scene in {city}.",
+      "options": [
+       {
+        "label": "x_family t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "x_family t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "x_family t1 scene in {city}.",
+      "options": [
+       {
+        "label": "x_family t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "x_family t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "x_family t2 scene in {city}.",
+      "options": [
+       {
+        "label": "x_family t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "x_family t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "x_nothing",
+    "kind": "nothing",
+    "energy": 2,
+    "bands": [
+     "pro",
+     "vet"
+    ],
+    "name": "X_Nothing in {city}",
+    "odds": [
+     0.3,
+     0.5,
+     0.2
+    ],
+    "grades": {
+     "great": {
+      "effects": {
+       "morale": 4
+      },
+      "lines": [
+       "x_nothing great line 0 for {name} with {crew}.",
+       "x_nothing great line 1 for {name} with {crew}.",
+       "x_nothing great line 2 for {name} with {crew}."
+      ]
+     },
+     "fine": {
+      "effects": {
+       "morale": 2
+      },
+      "lines": [
+       "x_nothing fine line 0 for {name} with {crew}.",
+       "x_nothing fine line 1 for {name} with {crew}.",
+       "x_nothing fine line 2 for {name} with {crew}."
+      ]
+     },
+     "bust": {
+      "effects": {
+       "morale": -1
+      },
+      "lines": [
+       "x_nothing bust line 0 for {name} with {crew}.",
+       "x_nothing bust line 1 for {name} with {crew}.",
+       "x_nothing bust line 2 for {name} with {crew}."
+      ]
+     }
+    },
+    "twists": [
+     {
+      "text": "x_nothing t0 scene in {city}.",
+      "options": [
+       {
+        "label": "x_nothing t0 A",
+        "energy": -1,
+        "edge": 0.15
+       },
+       {
+        "label": "x_nothing t0 B",
+        "energy": 1,
+        "edge": -0.1
+       }
+      ]
+     },
+     {
+      "text": "x_nothing t1 scene in {city}.",
+      "options": [
+       {
+        "label": "x_nothing t1 A",
+        "energy": -1,
+        "edge": 0.1,
+        "effects": {
+         "trust": 1
+        }
+       },
+       {
+        "label": "x_nothing t1 B",
+        "effects": {
+         "morale": 1,
+         "fans": 10
+        }
+       }
+      ]
+     },
+     {
+      "text": "x_nothing t2 scene in {city}.",
+      "options": [
+       {
+        "label": "x_nothing t2 A",
+        "edge": 0.1,
+        "effects": {
+         "morale": -2
+        }
+       },
+       {
+        "label": "x_nothing t2 B",
+        "effects": {
+         "points": 2
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "finales": {
+   "prep": [
+    {
+     "text": "prep f0 finale with {coach}.",
+     "options": [
+      {
+       "id": "gym",
+       "label": "Open gym",
+       "energy": -1,
+       "effects": {
+        "focus": 1,
+        "trust": 1
+       },
+       "lines": [
+        "prep f0 gym line 0 for {name} with {crew}.",
+        "prep f0 gym line 1 for {name} with {crew}.",
+        "prep f0 gym line 2 for {name} with {crew}."
+       ]
+      },
+      {
+       "id": "dinner",
+       "label": "Family dinner",
+       "energy": 1,
+       "effects": {
+        "morale": 2
+       },
+       "lines": [
+        "prep f0 dinner line 0 for {name} with {crew}.",
+        "prep f0 dinner line 1 for {name} with {crew}.",
+        "prep f0 dinner line 2 for {name} with {crew}."
+       ]
+      },
+      {
+       "id": "swing",
+       "label": "Rope swing",
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       },
+       "lines": [
+        "prep f0 swing line 0 for {name} with {crew}.",
+        "prep f0 swing line 1 for {name} with {crew}.",
+        "prep f0 swing line 2 for {name} with {crew}."
+       ]
+      }
+     ]
+    },
+    {
+     "text": "prep f1 finale with {coach}.",
+     "options": [
+      {
+       "id": "gym",
+       "label": "Open gym",
+       "energy": -1,
+       "effects": {
+        "focus": 1,
+        "trust": 1
+       },
+       "lines": [
+        "prep f1 gym line 0 for {name} with {crew}.",
+        "prep f1 gym line 1 for {name} with {crew}.",
+        "prep f1 gym line 2 for {name} with {crew}."
+       ]
+      },
+      {
+       "id": "dinner",
+       "label": "Family dinner",
+       "energy": 1,
+       "effects": {
+        "morale": 2
+       },
+       "lines": [
+        "prep f1 dinner line 0 for {name} with {crew}.",
+        "prep f1 dinner line 1 for {name} with {crew}.",
+        "prep f1 dinner line 2 for {name} with {crew}."
+       ]
+      },
+      {
+       "id": "swing",
+       "label": "Rope swing",
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       },
+       "lines": [
+        "prep f1 swing line 0 for {name} with {crew}.",
+        "prep f1 swing line 1 for {name} with {crew}.",
+        "prep f1 swing line 2 for {name} with {crew}."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "name": "full grinders",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 483920
+     },
+     {
+      "c": "p_camp",
+      "r": 17
+     },
+     {
+      "c": "a",
+      "r": 999001
+     },
+     {
+      "c": "p_camp",
+      "r": 5
+     },
+     {
+      "c": "b",
+      "r": 120000
+     },
+     {
+      "c": "p_family",
+      "r": 7
+     },
+     {
+      "c": "a",
+      "r": 345678
+     },
+     {
+      "c": "p_job",
+      "r": 9
+     },
+     {
+      "c": "b",
+      "r": 765432
+     },
+     {
+      "c": "gym",
+      "r": 2345
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "grinders",
+    "crew_name": "Grinders",
+    "energy": 1,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp bust line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": -3
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       55,
+       25,
+       20
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_camp t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_camp t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 2,
+      "energy": 2,
+      "odds": [
+       15,
+       50,
+       35
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_camp t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "p_family fine line 1 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": 3,
+       "points": 2,
+       "trust": 1
+      },
+      "before": 2,
+      "energy": 2,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "p_job fine line 1 for Gravy Jones with Grinders.",
+      "effects": {
+       "points": 8
+      },
+      "before": 2,
+      "energy": 2,
+      "odds": [
+       25,
+       65,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_job t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 0,
+     "text": "prep f0 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f0 gym line 0 for Gravy Jones with Grinders.",
+     "effects": {
+      "trust": 1,
+      "ratings": {
+       "3pShot": 1
+      }
+     },
+     "energy": -1
+    },
+    "end": [],
+    "totals": {
+     "morale": 0,
+     "ratings": {
+      "3pShot": 2,
+      "Passing": 1
+     },
+     "points": 10,
+     "trust": 2
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "tired weeks",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 1
+     },
+     {
+      "c": "p_travel",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 450000
+     },
+     {
+      "c": "p_travel",
+      "r": 3
+     },
+     {
+      "c": "a",
+      "r": 9999
+     },
+     {
+      "c": "p_travel",
+      "r": 6
+     },
+     {
+      "c": "a",
+      "r": 10
+     },
+     {
+      "c": "p_camp",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 9999
+     },
+     {
+      "c": "dinner",
+      "r": 777777
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "grinders",
+    "crew_name": "Grinders",
+    "energy": 1,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel great line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "fans": 30,
+       "trust": 1,
+       "ratings": {
+        "3pShot": 1,
+        "JumpShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 0,
+      "odds": [
+       60,
+       20,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_travel t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": true,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel tired line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": -2
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       35,
+       65
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_travel t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t1 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "fine",
+      "tired": true,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel fine line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "fans": 5,
+       "morale": -2,
+       "ratings": {
+        "3pShot": 1
+       }
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       35,
+       65
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_travel t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": true,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp tired line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": -1
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       25,
+       75
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t1 B",
+       "effects": {},
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "pick": "dinner",
+     "label": "Family dinner",
+     "line_index": 2,
+     "line": "prep f1 dinner line 2 for Gravy Jones with Grinders.",
+     "effects": {
+      "morale": 2
+     },
+     "energy": 1
+    },
+    "end": [],
+    "totals": {
+     "fans": 35,
+     "trust": 1,
+     "ratings": {
+      "3pShot": 2,
+      "JumpShot": 1
+     },
+     "morale": -3
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "repeat and fresh",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 2
+     },
+     {
+      "c": "p_nothing",
+      "r": 2
+     },
+     {
+      "c": "b",
+      "r": 104999
+     },
+     {
+      "c": "p_nothing",
+      "r": 2
+     },
+     {
+      "c": "b",
+      "r": 55555
+     },
+     {
+      "c": "p_family",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 9000
+     },
+     {
+      "c": "p_family",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 3001
+     },
+     {
+      "c": "swing",
+      "r": 123456
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 5,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "p_nothing fine line 1 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2,
+       "points": 2
+      },
+      "before": 3,
+      "energy": 5,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_nothing t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 2,
+      "text": "p_nothing fine line 2 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       10,
+       55,
+       35
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_nothing t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family bust line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 1
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       70,
+       20,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_family t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "fine",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 4,
+       "points": 1,
+       "fans": 10
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       28,
+       48,
+       25
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_family t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "pick": "swing",
+     "label": "Rope swing",
+     "line_index": 0,
+     "line": "prep f1 swing line 0 for Gravy Jones with Family.",
+     "effects": {
+      "fans": 20,
+      "morale": 1
+     },
+     "energy": 0
+    },
+    "end": [
+     {
+      "id": "fresh",
+      "text": "fresh line 2 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 3
+      }
+     },
+     {
+      "id": "crew",
+      "text": "family end line 1 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      }
+     }
+    ],
+    "totals": {
+     "morale": 15,
+     "points": 3,
+     "fans": 30
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "fun crew",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "fun",
+      "r": 9
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 3400
+     },
+     {
+      "c": "p_travel",
+      "r": 2
+     },
+     {
+      "c": "b",
+      "r": 3500
+     },
+     {
+      "c": "p_family",
+      "r": 3
+     },
+     {
+      "c": "a",
+      "r": 8000
+     },
+     {
+      "c": "p_nothing",
+      "r": 4
+     },
+     {
+      "c": "b",
+      "r": 6000
+     },
+     {
+      "c": "dinner",
+      "r": 41
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "fun",
+    "crew_name": "Fun",
+    "energy": 3,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "points": 12,
+       "fans": 10,
+       "trust": 1
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       60,
+       30,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_job t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": true,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel tired line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": -2
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       0,
+       25,
+       75
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_travel t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_travel t2 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family fine line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": 3,
+       "points": 2
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       65,
+       25,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_family t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing fine line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": 3,
+       "fans": 10
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 0,
+     "text": "prep f0 finale with Coach Hale.",
+     "pick": "dinner",
+     "label": "Family dinner",
+     "line_index": 0,
+     "line": "prep f0 dinner line 0 for Gravy Jones with Fun.",
+     "effects": {
+      "morale": 2
+     },
+     "energy": 1
+    },
+    "end": [
+     {
+      "id": "variety",
+      "text": "variety line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "points": 6
+      }
+     },
+     {
+      "id": "crew",
+      "text": "fun end line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "fans": 15
+      }
+     }
+    ],
+    "totals": {
+     "points": 20,
+     "fans": 35,
+     "trust": 1,
+     "morale": 6
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "jerkoffs",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "jerkoffs",
+      "r": 9
+     },
+     {
+      "c": "p_nothing",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 2999
+     },
+     {
+      "c": "p_nothing",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 3000
+     },
+     {
+      "c": "p_camp",
+      "r": 2
+     },
+     {
+      "c": "b",
+      "r": 100
+     },
+     {
+      "c": "p_nothing",
+      "r": 3
+     },
+     {
+      "c": "a",
+      "r": 9999
+     },
+     {
+      "c": "gym",
+      "r": 999999
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "jerkoffs",
+    "crew_name": "Jerkoffs",
+    "energy": 4,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing great line 0 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "morale": 4
+      },
+      "before": 3,
+      "energy": 4,
+      "odds": [
+       75,
+       5,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_nothing t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_nothing t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing fine line 0 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "morale": 3,
+       "fans": 10
+      },
+      "before": 4,
+      "energy": 5,
+      "odds": [
+       30,
+       35,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "points": 2,
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 5,
+      "energy": 4,
+      "odds": [
+       40,
+       20,
+       40
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_camp t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing bust line 0 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "morale": -3,
+       "trust": -1
+      },
+      "before": 4,
+      "energy": 5,
+      "odds": [
+       70,
+       10,
+       20
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_nothing t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_nothing t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f1 gym line 0 for Gravy Jones with Jerkoffs.",
+     "effects": {
+      "trust": 1,
+      "ratings": {
+       "3pShot": 1
+      }
+     },
+     "energy": -1
+    },
+    "end": [
+     {
+      "id": "fresh",
+      "text": "fresh line 3 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "morale": 3
+      }
+     },
+     {
+      "id": "crew",
+      "text": "jerkoffs end line 0 for Gravy Jones with Jerkoffs.",
+      "effects": {
+       "morale": 3,
+       "trust": -2
+      }
+     }
+    ],
+    "totals": {
+     "morale": 10,
+     "fans": 10,
+     "points": 2,
+     "ratings": {
+      "3pShot": 2,
+      "Passing": 1
+     },
+     "trust": -2
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "invalid choices",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "nope",
+      "r": 5
+     },
+     {
+      "c": "x_body",
+      "r": 4
+     },
+     {
+      "c": "c",
+      "r": 5000
+     },
+     {
+      "c": "p_camp",
+      "r": 8
+     },
+     {
+      "c": "",
+      "r": 7000
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 1
+     },
+     {
+      "c": "p_job",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 2
+     },
+     {
+      "c": "zzz",
+      "r": 99
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 0,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 1,
+       "fans": 10,
+       "ratings": {
+        "3pShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      },
+      "swapped": true
+     },
+     {
+      "week": 2,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp bust line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": -1,
+       "points": 2
+      },
+      "before": 2,
+      "energy": 1,
+      "odds": [
+       13,
+       53,
+       35
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_camp t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      },
+      "swapped": true
+     },
+     {
+      "week": 3,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 12,
+       "fans": 20,
+       "morale": 1
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       35,
+       55,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "fine",
+      "tired": true,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 4,
+       "morale": -2
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       43,
+       58
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_job t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_job t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 0,
+     "text": "prep f0 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f0 gym line 0 for Gravy Jones with Family.",
+     "effects": {
+      "trust": 1,
+      "ratings": {
+       "3pShot": 1
+      }
+     },
+     "energy": -1,
+     "swapped": true
+    },
+    "end": [
+     {
+      "id": "cooked",
+      "text": "cooked line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": -3
+      }
+     },
+     {
+      "id": "crew",
+      "text": "family end line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      }
+     }
+    ],
+    "totals": {
+     "morale": -2,
+     "fans": 30,
+     "ratings": {
+      "3pShot": 2
+     },
+     "points": 18,
+     "trust": 1
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "negative edge",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 3
+     },
+     {
+      "c": "p_camp",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 4400
+     },
+     {
+      "c": "p_camp",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 1999
+     },
+     {
+      "c": "p_nothing",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 2500
+     },
+     {
+      "c": "p_travel",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 4499
+     },
+     {
+      "c": "gym",
+      "r": 0
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "grinders",
+    "crew_name": "Grinders",
+    "energy": 3,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp fine line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "ratings": {
+        "3pShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 3,
+      "odds": [
+       35,
+       45,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_camp t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": 1,
+       "fans": 10,
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       23,
+       43,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing fine line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": 2
+      },
+      "before": 2,
+      "energy": 5,
+      "odds": [
+       20,
+       45,
+       35
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_nothing t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel great line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "fans": 30,
+       "trust": 1,
+       "ratings": {
+        "3pShot": 1,
+        "JumpShot": 1
+       }
+      },
+      "before": 5,
+      "energy": 4,
+      "odds": [
+       45,
+       35,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_travel t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_travel t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f1 gym line 0 for Gravy Jones with Grinders.",
+     "effects": {
+      "trust": 1
+     },
+     "energy": -1,
+     "capped": {
+      "3pShot": 1
+     }
+    },
+    "end": [],
+    "totals": {
+     "ratings": {
+      "3pShot": 3,
+      "Passing": 1,
+      "JumpShot": 1
+     },
+     "morale": 3,
+     "fans": 40,
+     "trust": 2
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "partial at twist",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "fun",
+      "r": 1
+     },
+     {
+      "c": "p_travel",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 3
+     },
+     {
+      "c": "p_job",
+      "r": 4
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 4,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": "fun",
+    "crew_name": "Fun",
+    "energy": 1,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel great line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "fans": 30,
+       "trust": 1,
+       "morale": -2,
+       "ratings": {
+        "3pShot": 1,
+        "JumpShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       40,
+       30,
+       30
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_travel t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": {
+     "kind": "twist",
+     "week": 2,
+     "activity": "p_job",
+     "name": "P_Job in Wheel City",
+     "repeat": false,
+     "index": 1,
+     "tired": false,
+     "text": "p_job t1 scene in Wheel City.",
+     "options": [
+      {
+       "pick": "a",
+       "label": "p_job t1 A",
+       "energy": -1,
+       "edge": 0.1,
+       "effects": {
+        "trust": 1
+       },
+       "odds": [
+        60,
+        30,
+        10
+       ],
+       "after": 0,
+       "gain": 0
+      },
+      {
+       "pick": "b",
+       "label": "p_job t1 B",
+       "energy": 0,
+       "edge": 0,
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "odds": [
+        50,
+        40,
+        10
+       ],
+       "after": 0,
+       "gain": 0
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {
+     "fans": 30,
+     "trust": 1,
+     "morale": -2,
+     "ratings": {
+      "3pShot": 1,
+      "JumpShot": 1
+     }
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "partial at activity",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 1
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 1,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 3,
+    "weeks": [],
+    "pending": {
+     "kind": "activity",
+     "week": 1,
+     "options": [
+      {
+       "id": "p_travel",
+       "name": "P_Travel in Wheel City",
+       "kind": "work",
+       "energy": -2,
+       "repeat": false,
+       "tired": false,
+       "odds": [
+        30,
+        50,
+        20
+       ],
+       "great": {
+        "fans": 30,
+        "trust": 1,
+        "ratings": {
+         "3pShot": 1,
+         "JumpShot": 1
+        }
+       }
+      },
+      {
+       "id": "p_camp",
+       "name": "P_Camp in Wheel City",
+       "kind": "work",
+       "energy": -1,
+       "repeat": false,
+       "tired": false,
+       "odds": [
+        30,
+        50,
+        20
+       ],
+       "great": {
+        "ratings": {
+         "3pShot": 1,
+         "Passing": 1
+        }
+       }
+      },
+      {
+       "id": "p_job",
+       "name": "P_Job in Wheel City",
+       "kind": "life",
+       "energy": -1,
+       "repeat": false,
+       "tired": false,
+       "odds": [
+        35,
+        55,
+        10
+       ],
+       "great": {
+        "points": 12,
+        "fans": 10
+       }
+      },
+      {
+       "id": "p_family",
+       "name": "P_Family in Wheel City",
+       "kind": "people",
+       "energy": 1,
+       "repeat": false,
+       "tired": false,
+       "odds": [
+        55,
+        35,
+        10
+       ],
+       "great": {
+        "morale": 5,
+        "points": 4
+       }
+      },
+      {
+       "id": "p_nothing",
+       "name": "P_Nothing in Wheel City",
+       "kind": "nothing",
+       "energy": 2,
+       "repeat": false,
+       "tired": false,
+       "odds": [
+        30,
+        50,
+        20
+       ],
+       "great": {
+        "morale": 4
+       }
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {},
+    "season": 2026
+   }
+  },
+  {
+   "name": "at finale",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 1
+     },
+     {
+      "c": "p_family",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 1
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 1
+     },
+     {
+      "c": "p_camp",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 1
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 5
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 0,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 5,
+       "points": 4,
+       "trust": 1
+      },
+      "before": 3,
+      "energy": 3,
+      "odds": [
+       65,
+       25,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 12,
+       "fans": 10,
+       "trust": 1
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_job t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "trust": 1,
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_camp t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "fine",
+      "tired": true,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 10
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       30,
+       70
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_job t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": {
+     "kind": "finale",
+     "week": 5,
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "options": [
+      {
+       "id": "gym",
+       "label": "Open gym",
+       "energy": -1,
+       "effects": {
+        "trust": 1,
+        "ratings": {
+         "3pShot": 1
+        }
+       },
+       "after": 0,
+       "gain": 0,
+       "ends": [
+        {
+         "id": "cooked",
+         "effects": {
+          "morale": -3
+         }
+        }
+       ]
+      },
+      {
+       "id": "dinner",
+       "label": "Family dinner",
+       "energy": 1,
+       "effects": {
+        "morale": 2
+       },
+       "after": 1,
+       "gain": 1,
+       "ends": []
+      },
+      {
+       "id": "swing",
+       "label": "Rope swing",
+       "energy": 0,
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       },
+       "after": 0,
+       "gain": 0,
+       "ends": [
+        {
+         "id": "cooked",
+         "effects": {
+          "morale": -3
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {
+     "morale": 5,
+     "points": 26,
+     "trust": 3,
+     "fans": 10,
+     "ratings": {
+      "3pShot": 1,
+      "Passing": 1
+     }
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "no run",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": null,
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 0,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": null,
+    "crew_name": null,
+    "energy": 3,
+    "weeks": [],
+    "pending": {
+     "kind": "crew",
+     "week": 0,
+     "options": [
+      {
+       "id": "grinders",
+       "name": "Grinders",
+       "blurb": "b",
+       "great": {
+        "work": 0.15
+       },
+       "bust": {
+        "nothing": 0.15
+       },
+       "effects": {}
+      },
+      {
+       "id": "family",
+       "name": "Family",
+       "blurb": "b",
+       "great": {
+        "people": 0.2
+       },
+       "bust": {},
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "id": "fun",
+       "name": "Fun",
+       "blurb": "b",
+       "great": {
+        "people": 0.15,
+        "life": 0.15
+       },
+       "bust": {
+        "work": 0.1
+       },
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "id": "jerkoffs",
+       "name": "Jerkoffs",
+       "blurb": "b",
+       "great": {
+        "nothing": 0.3
+       },
+       "bust": {
+        "work": 0.2
+       },
+       "effects": {
+        "morale": 3,
+        "trust": -2
+       }
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {},
+    "season": 2026
+   }
+  },
+  {
+   "name": "old season",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2025,
+    "picks": [
+     {
+      "c": "fun",
+      "r": 1
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 0,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": null,
+    "crew_name": null,
+    "energy": 3,
+    "weeks": [],
+    "pending": {
+     "kind": "crew",
+     "week": 0,
+     "options": [
+      {
+       "id": "grinders",
+       "name": "Grinders",
+       "blurb": "b",
+       "great": {
+        "work": 0.15
+       },
+       "bust": {
+        "nothing": 0.15
+       },
+       "effects": {}
+      },
+      {
+       "id": "family",
+       "name": "Family",
+       "blurb": "b",
+       "great": {
+        "people": 0.2
+       },
+       "bust": {},
+       "effects": {
+        "morale": 2
+       }
+      },
+      {
+       "id": "fun",
+       "name": "Fun",
+       "blurb": "b",
+       "great": {
+        "people": 0.15,
+        "life": 0.15
+       },
+       "bust": {
+        "work": 0.1
+       },
+       "effects": {
+        "fans": 15
+       }
+      },
+      {
+       "id": "jerkoffs",
+       "name": "Jerkoffs",
+       "blurb": "b",
+       "great": {
+        "nothing": 0.3
+       },
+       "bust": {
+        "work": 0.2
+       },
+       "effects": {
+        "morale": 3,
+        "trust": -2
+       }
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {},
+    "season": 2026
+   }
+  },
+  {
+   "name": "pro no finale",
+   "player": {
+    "id": "p2",
+    "name": "Tom Goldman",
+    "level": "pro",
+    "age": 25
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 11
+     },
+     {
+      "c": "x_body",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 7000
+     },
+     {
+      "c": "x_body",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 2000
+     },
+     {
+      "c": "x_family",
+      "r": 3
+     },
+     {
+      "c": "b",
+      "r": 9000
+     },
+     {
+      "c": "x_nothing",
+      "r": 4
+     },
+     {
+      "c": "b",
+      "r": 4321
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": true,
+    "planned": true,
+    "band": "pro",
+    "crew": "grinders",
+    "crew_name": "GRINDERS",
+    "energy": 4,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_body fine line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "trust": 1,
+       "ratings": {
+        "Stamina": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       55,
+       25,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_body t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "x_body great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": -2,
+       "ratings": {
+        "Stamina": 1,
+        "Strength": 1
+       }
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       23,
+       43,
+       35
+      ],
+      "twist": {
+       "index": 2,
+       "text": "x_body t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "x_family",
+      "name": "X_Family in Wheel City",
+      "kind": "people",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_family bust line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 1
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       25,
+       65,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "x_family t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_family t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "x_nothing",
+      "name": "X_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_nothing fine line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 3,
+       "fans": 10
+      },
+      "before": 2,
+      "energy": 4,
+      "odds": [
+       30,
+       35,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [
+     {
+      "id": "fresh",
+      "text": "fresh line 3 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 3
+      }
+     }
+    ],
+    "totals": {
+     "trust": 1,
+     "ratings": {
+      "Stamina": 2,
+      "Strength": 1
+     },
+     "morale": 5,
+     "fans": 10
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "vet frozen",
+   "player": {
+    "id": "p3",
+    "name": "Old Hoss",
+    "level": "college",
+    "age": 33,
+    "ratings": {
+     "Stamina": 88,
+     "Strength": 79,
+     "3pShot": 59,
+     "JumpShot": 99
+    }
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 11
+     },
+     {
+      "c": "x_body",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_family",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_body",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_nothing",
+      "r": 4
+     },
+     {
+      "c": "b",
+      "r": 0
+     }
+    ],
+    "level": "pro",
+    "focus": "shooting",
+    "version": 2,
+    "ratings": {
+     "Stamina": 124,
+     "Strength": 50
+    }
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": true,
+    "planned": true,
+    "band": "vet",
+    "crew": "grinders",
+    "crew_name": "GRINDERS",
+    "energy": 2,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_body great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "ratings": {
+        "Strength": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       60,
+       20,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "x_body t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t0 A",
+       "effects": {},
+       "energy": -1
+      },
+      "capped": {
+       "Stamina": 1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "x_family",
+      "name": "X_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_family great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 3
+      },
+      "before": 1,
+      "energy": 2,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 2,
+       "text": "x_family t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_family t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "x_body great line 1 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "trust": 1,
+       "ratings": {
+        "Strength": 1
+       }
+      },
+      "before": 2,
+      "energy": 0,
+      "odds": [
+       50,
+       30,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_body t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      },
+      "capped": {
+       "Stamina": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "x_nothing",
+      "name": "X_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_nothing great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 5,
+       "fans": 10
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       30,
+       35,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [],
+    "totals": {
+     "ratings": {
+      "Strength": 2
+     },
+     "morale": 8,
+     "trust": 1,
+     "fans": 10
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "vet unfrozen ratings",
+   "player": {
+    "id": "p3",
+    "name": "Old Hoss",
+    "level": "pro",
+    "age": 33,
+    "ratings": {
+     "Stamina": 88,
+     "Strength": 79,
+     "3pShot": 59,
+     "JumpShot": 99
+    }
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 11
+     },
+     {
+      "c": "x_body",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_family",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_body",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_nothing",
+      "r": 4
+     },
+     {
+      "c": "b",
+      "r": 0
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": true,
+    "planned": true,
+    "band": "vet",
+    "crew": "grinders",
+    "crew_name": "GRINDERS",
+    "energy": 2,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_body great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "ratings": {
+        "Stamina": 1,
+        "Strength": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       60,
+       20,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "x_body t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "x_family",
+      "name": "X_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_family great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 3
+      },
+      "before": 1,
+      "energy": 2,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 2,
+       "text": "x_family t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_family t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "x_body great line 1 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "trust": 1
+      },
+      "before": 2,
+      "energy": 0,
+      "odds": [
+       50,
+       30,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_body t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      },
+      "capped": {
+       "Stamina": 1,
+       "Strength": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "x_nothing",
+      "name": "X_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_nothing great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 5,
+       "fans": 10
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       30,
+       35,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [],
+    "totals": {
+     "ratings": {
+      "Stamina": 1,
+      "Strength": 1
+     },
+     "morale": 8,
+     "trust": 1,
+     "fans": 10
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "young lift",
+   "player": {
+    "id": "p2",
+    "name": "Tom Goldman",
+    "level": "pro",
+    "age": 25,
+    "ratings": {
+     "Stamina": 45
+    }
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 11
+     },
+     {
+      "c": "x_body",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_family",
+      "r": 2
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_body",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "x_nothing",
+      "r": 4
+     },
+     {
+      "c": "b",
+      "r": 0
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": true,
+    "planned": true,
+    "band": "pro",
+    "crew": "grinders",
+    "crew_name": "GRINDERS",
+    "energy": 2,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_body great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "ratings": {
+        "Stamina": 1,
+        "Strength": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       60,
+       20,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "x_body t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "x_family",
+      "name": "X_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_family great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 3
+      },
+      "before": 1,
+      "energy": 2,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 2,
+       "text": "x_family t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_family t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "x_body great line 1 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "trust": 1,
+       "ratings": {
+        "Stamina": 1,
+        "Strength": 1
+       }
+      },
+      "before": 2,
+      "energy": 0,
+      "odds": [
+       50,
+       30,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_body t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "x_body t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "x_nothing",
+      "name": "X_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "x_nothing great line 0 for Gravy Jones with GRINDERS.",
+      "effects": {
+       "morale": 5,
+       "fans": 10
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       30,
+       35,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [],
+    "totals": {
+     "ratings": {
+      "Stamina": 2,
+      "Strength": 2
+     },
+     "morale": 8,
+     "trust": 1,
+     "fans": 10
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "bad finale",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 1
+     },
+     {
+      "c": "p_camp",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 0
+     },
+     {
+      "c": "p_family",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 1
+     },
+     {
+      "c": "p_job",
+      "r": 1
+     },
+     {
+      "c": "a",
+      "r": 1
+     },
+     {
+      "c": "p_nothing",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 5
+     },
+     {
+      "c": "nope",
+      "r": 4
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 1,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       45,
+       35,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_camp t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_camp t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 5,
+       "points": 4,
+       "trust": 1
+      },
+      "before": 1,
+      "energy": 1,
+      "odds": [
+       65,
+       25,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 12,
+       "fans": 10,
+       "trust": 1
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_job t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 5,
+       "fans": 10
+      },
+      "before": 0,
+      "energy": 2,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_nothing t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f1 gym line 0 for Gravy Jones with Family.",
+     "effects": {
+      "trust": 1,
+      "ratings": {
+       "3pShot": 1
+      }
+     },
+     "energy": -1,
+     "swapped": true
+    },
+    "end": [
+     {
+      "id": "variety",
+      "text": "variety line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 6
+      }
+     },
+     {
+      "id": "crew",
+      "text": "family end line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      }
+     }
+    ],
+    "totals": {
+     "ratings": {
+      "3pShot": 2,
+      "Passing": 1
+     },
+     "morale": 12,
+     "points": 22,
+     "trust": 3,
+     "fans": 20
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "tired push",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "grinders",
+      "r": 1
+     },
+     {
+      "c": "p_travel",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 450000
+     },
+     {
+      "c": "p_travel",
+      "r": 0
+     },
+     {
+      "c": "a",
+      "r": 3800
+     },
+     {
+      "c": "p_camp",
+      "r": 0
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 6,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": "grinders",
+    "crew_name": "Grinders",
+    "energy": 0,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel great line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "fans": 30,
+       "trust": 1,
+       "ratings": {
+        "3pShot": 1,
+        "JumpShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 0,
+      "odds": [
+       60,
+       20,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_travel t0 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t0 A",
+       "effects": {},
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": true,
+      "repeat": true,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel tired line 0 for Gravy Jones with Grinders.",
+      "effects": {
+       "morale": -2
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       35,
+       65
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_travel t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t1 A",
+       "effects": {},
+       "energy": -1
+      }
+     }
+    ],
+    "pending": {
+     "kind": "twist",
+     "week": 3,
+     "activity": "p_camp",
+     "name": "P_Camp in Wheel City",
+     "repeat": false,
+     "index": 0,
+     "tired": true,
+     "text": "p_camp t0 scene in Wheel City.",
+     "options": [
+      {
+       "pick": "a",
+       "label": "p_camp t0 A",
+       "energy": -1,
+       "edge": 0.15,
+       "effects": {},
+       "odds": [
+        0,
+        40,
+        60
+       ],
+       "after": 0,
+       "gain": 0
+      },
+      {
+       "pick": "b",
+       "label": "p_camp t0 B",
+       "energy": 1,
+       "edge": -0.1,
+       "effects": {},
+       "odds": [
+        0,
+        15,
+        85
+       ],
+       "after": 0,
+       "gain": 0
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {
+     "fans": 30,
+     "trust": 1,
+     "ratings": {
+      "3pShot": 1,
+      "JumpShot": 1
+     },
+     "morale": -2
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "finale full tank",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 2
+     },
+     {
+      "c": "p_nothing",
+      "r": 2
+     },
+     {
+      "c": "b",
+      "r": 104999
+     },
+     {
+      "c": "p_family",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 9000
+     },
+     {
+      "c": "p_nothing",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 3001
+     },
+     {
+      "c": "p_family",
+      "r": 1
+     },
+     {
+      "c": "b",
+      "r": 3001
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": false,
+    "planned": false,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 5,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 1,
+      "text": "p_nothing fine line 1 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2,
+       "points": 2
+      },
+      "before": 3,
+      "energy": 5,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_nothing t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family bust line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 1
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_family t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_family t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "fine",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_nothing fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       20,
+       60,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_nothing t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 6,
+       "points": 4,
+       "fans": 10
+      },
+      "before": 5,
+      "energy": 5,
+      "odds": [
+       55,
+       35,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_family t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": {
+     "kind": "finale",
+     "week": 5,
+     "index": 1,
+     "text": "prep f1 finale with Coach Hale.",
+     "options": [
+      {
+       "id": "gym",
+       "label": "Open gym",
+       "energy": -1,
+       "effects": {
+        "trust": 1,
+        "ratings": {
+         "3pShot": 1
+        }
+       },
+       "after": 4,
+       "gain": -1,
+       "ends": [
+        {
+         "id": "fresh",
+         "effects": {
+          "morale": 3
+         }
+        }
+       ]
+      },
+      {
+       "id": "dinner",
+       "label": "Family dinner",
+       "energy": 1,
+       "effects": {
+        "morale": 2
+       },
+       "after": 5,
+       "gain": 0,
+       "ends": [
+        {
+         "id": "fresh",
+         "effects": {
+          "morale": 3
+         }
+        }
+       ]
+      },
+      {
+       "id": "swing",
+       "label": "Rope swing",
+       "energy": 0,
+       "effects": {
+        "fans": 20,
+        "morale": 1
+       },
+       "after": 5,
+       "gain": 0,
+       "ends": [
+        {
+         "id": "fresh",
+         "effects": {
+          "morale": 3
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "finale": null,
+    "end": [],
+    "totals": {
+     "morale": 11,
+     "points": 6,
+     "fans": 10
+    },
+    "season": 2026
+   }
+  },
+  {
+   "name": "no scene twice",
+   "player": {
+    "id": "p1",
+    "name": "Gravy Jones",
+    "level": "prep",
+    "age": 15
+   },
+   "run": {
+    "season": 2026,
+    "picks": [
+     {
+      "c": "family",
+      "r": 0
+     },
+     {
+      "c": "p_camp",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 0
+     },
+     {
+      "c": "p_camp",
+      "r": 3
+     },
+     {
+      "c": "b",
+      "r": 0
+     },
+     {
+      "c": "p_job",
+      "r": 0
+     },
+     {
+      "c": "b",
+      "r": 0
+     },
+     {
+      "c": "p_camp",
+      "r": 6
+     },
+     {
+      "c": "b",
+      "r": 0
+     },
+     {
+      "c": "gym",
+      "r": 0
+     }
+    ]
+   },
+   "season": 2026,
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": true,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 0,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 3,
+      "energy": 3,
+      "odds": [
+       20,
+       60,
+       20
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_camp t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": true,
+      "away": false,
+      "line_index": 1,
+      "text": "p_camp great line 1 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 1,
+       "fans": 10,
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       15,
+       50,
+       35
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t1 B",
+       "effects": {
+        "morale": 1,
+        "fans": 10
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 12,
+       "fans": 10
+      },
+      "before": 2,
+      "energy": 2,
+      "odds": [
+       25,
+       65,
+       10
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_job t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 2,
+      "text": "p_camp great line 2 for Gravy Jones with Family.",
+      "effects": {
+       "points": 2,
+       "ratings": {
+        "3pShot": 1
+       }
+      },
+      "before": 2,
+      "energy": 1,
+      "odds": [
+       25,
+       55,
+       20
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_camp t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_camp t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      },
+      "capped": {
+       "Passing": 1
+      }
+     }
+    ],
+    "pending": null,
+    "finale": {
+     "index": 0,
+     "text": "prep f0 finale with Coach Hale.",
+     "pick": "gym",
+     "label": "Open gym",
+     "line_index": 0,
+     "line": "prep f0 gym line 0 for Gravy Jones with Family.",
+     "effects": {
+      "trust": 1
+     },
+     "energy": -1,
+     "capped": {
+      "3pShot": 1
+     }
+    },
+    "end": [
+     {
+      "id": "cooked",
+      "text": "cooked line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": -3
+      }
+     },
+     {
+      "id": "crew",
+      "text": "family end line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      }
+     }
+    ],
+    "totals": {
+     "ratings": {
+      "3pShot": 3,
+      "Passing": 2
+     },
+     "morale": 0,
+     "fans": 20,
+     "points": 14,
+     "trust": 1
+    },
+    "season": 2026
+   }
+  }
+ ],
+ "filled": [
+  {
+   "name": "filled from week 2",
+   "band": "prep",
+   "picks": [
+    {
+     "c": "fun",
+     "r": 1
+    },
+    {
+     "c": "p_travel",
+     "r": 2
+    },
+    {
+     "c": "a",
+     "r": 3
+    },
+    {
+     "c": "p_job",
+     "r": 4
+    },
+    {
+     "c": "b",
+     "r": 417972,
+     "mine": false
+    },
+    {
+     "c": "p_job",
+     "r": 322718,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 667900,
+     "mine": false
+    },
+    {
+     "c": "p_nothing",
+     "r": 855909,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 865695,
+     "mine": false
+    },
+    {
+     "c": "",
+     "r": 972893,
+     "mine": false
+    }
+   ],
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": false,
+    "band": "prep",
+    "crew": "fun",
+    "crew_name": "Fun",
+    "energy": 3,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_travel",
+      "name": "P_Travel in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_travel great line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "fans": 30,
+       "trust": 1,
+       "morale": -2,
+       "ratings": {
+        "3pShot": 1,
+        "JumpShot": 1
+       }
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       40,
+       30,
+       30
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_travel t2 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_travel t2 A",
+       "effects": {
+        "morale": -2
+       },
+       "energy": 0
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 2,
+      "text": "p_job bust line 2 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": -2
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t1 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "bust",
+      "tired": true,
+      "repeat": true,
+      "away": true,
+      "line_index": 0,
+      "text": "p_job bust line 0 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": -2
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_job t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t2 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_nothing",
+      "name": "P_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 2,
+      "text": "p_nothing bust line 2 for Gravy Jones with Fun.",
+      "effects": {
+       "morale": -1,
+       "trust": -1
+      },
+      "before": 0,
+      "energy": 3,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 0,
+       "text": "p_nothing t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_nothing t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [
+     {
+      "id": "partial",
+      "text": "partial line 2 for Gravy Jones with Fun.",
+      "effects": {}
+     }
+    ],
+    "totals": {
+     "fans": 30,
+     "trust": 0,
+     "morale": -7,
+     "ratings": {
+      "3pShot": 1,
+      "JumpShot": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "filled no-show",
+   "band": "pro",
+   "picks": [
+    {
+     "c": "family",
+     "r": 935066,
+     "mine": false
+    },
+    {
+     "c": "x_body",
+     "r": 18062,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 278195,
+     "mine": false
+    },
+    {
+     "c": "x_family",
+     "r": 587731,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 218330,
+     "mine": false
+    },
+    {
+     "c": "x_body",
+     "r": 755323,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 341171,
+     "mine": false
+    },
+    {
+     "c": "x_nothing",
+     "r": 275067,
+     "mine": false
+    },
+    {
+     "c": "b",
+     "r": 531659,
+     "mine": false
+    }
+   ],
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 9,
+    "done": true,
+    "planned": false,
+    "band": "pro",
+    "crew": "family",
+    "crew_name": "FAMILY",
+    "energy": 5,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 0,
+      "text": "x_body bust line 0 for Gravy Jones with FAMILY.",
+      "effects": {
+       "morale": -1
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 2,
+       "text": "x_body t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_body t2 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 2,
+      "activity": "x_family",
+      "name": "X_Family in Wheel City",
+      "kind": "people",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 0,
+      "text": "x_family bust line 0 for Gravy Jones with FAMILY.",
+      "effects": {},
+      "before": 2,
+      "energy": 3,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_family t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_family t1 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 3,
+      "activity": "x_body",
+      "name": "X_Body in Wheel City",
+      "kind": "work",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 1,
+      "text": "x_body bust line 1 for Gravy Jones with FAMILY.",
+      "effects": {
+       "morale": -1
+      },
+      "before": 3,
+      "energy": 2,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 1,
+       "text": "x_body t1 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_body t1 B",
+       "effects": {},
+       "energy": 0
+      }
+     },
+     {
+      "week": 4,
+      "activity": "x_nothing",
+      "name": "X_Nothing in Wheel City",
+      "kind": "nothing",
+      "grade": "bust",
+      "tired": false,
+      "repeat": false,
+      "away": true,
+      "line_index": 2,
+      "text": "x_nothing bust line 2 for Gravy Jones with FAMILY.",
+      "effects": {
+       "morale": -1
+      },
+      "before": 2,
+      "energy": 5,
+      "odds": [
+       0,
+       0,
+       100
+      ],
+      "twist": {
+       "index": 0,
+       "text": "x_nothing t0 scene in Wheel City.",
+       "pick": "b",
+       "label": "x_nothing t0 B",
+       "effects": {},
+       "energy": 1
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [
+     {
+      "id": "unplanned",
+      "text": "unplanned line 0 for Gravy Jones with FAMILY.",
+      "effects": {}
+     }
+    ],
+    "totals": {
+     "morale": -3
+    }
+   }
+  },
+  {
+   "name": "filled at finale",
+   "band": "prep",
+   "picks": [
+    {
+     "c": "family",
+     "r": 1
+    },
+    {
+     "c": "p_family",
+     "r": 1
+    },
+    {
+     "c": "a",
+     "r": 1
+    },
+    {
+     "c": "p_job",
+     "r": 1
+    },
+    {
+     "c": "a",
+     "r": 1
+    },
+    {
+     "c": "p_camp",
+     "r": 1
+    },
+    {
+     "c": "a",
+     "r": 1
+    },
+    {
+     "c": "p_job",
+     "r": 1
+    },
+    {
+     "c": "b",
+     "r": 5
+    },
+    {
+     "c": "",
+     "r": 972893,
+     "mine": false
+    }
+   ],
+   "focus": [
+    "3pShot",
+    "JumpShot",
+    "FtShot"
+   ],
+   "fill": {
+    "name": "Gravy Jones",
+    "city": "Wheel City",
+    "coach": "Coach Hale"
+   },
+   "expect": {
+    "step": 10,
+    "done": true,
+    "planned": false,
+    "band": "prep",
+    "crew": "family",
+    "crew_name": "Family",
+    "energy": 0,
+    "weeks": [
+     {
+      "week": 1,
+      "activity": "p_family",
+      "name": "P_Family in Wheel City",
+      "kind": "people",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_family great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 5,
+       "points": 4,
+       "trust": 1
+      },
+      "before": 3,
+      "energy": 3,
+      "odds": [
+       65,
+       25,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_family t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_family t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 2,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 12,
+       "fans": 10,
+       "trust": 1
+      },
+      "before": 3,
+      "energy": 1,
+      "odds": [
+       45,
+       45,
+       10
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_job t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_job t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 3,
+      "activity": "p_camp",
+      "name": "P_Camp in Wheel City",
+      "kind": "work",
+      "grade": "great",
+      "tired": false,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_camp great line 0 for Gravy Jones with Family.",
+      "effects": {
+       "trust": 1,
+       "ratings": {
+        "3pShot": 1,
+        "Passing": 1
+       }
+      },
+      "before": 1,
+      "energy": 0,
+      "odds": [
+       30,
+       50,
+       20
+      ],
+      "twist": {
+       "index": 1,
+       "text": "p_camp t1 scene in Wheel City.",
+       "pick": "a",
+       "label": "p_camp t1 A",
+       "effects": {
+        "trust": 1
+       },
+       "energy": -1
+      }
+     },
+     {
+      "week": 4,
+      "activity": "p_job",
+      "name": "P_Job in Wheel City",
+      "kind": "life",
+      "grade": "fine",
+      "tired": true,
+      "repeat": false,
+      "away": false,
+      "line_index": 0,
+      "text": "p_job fine line 0 for Gravy Jones with Family.",
+      "effects": {
+       "points": 10
+      },
+      "before": 0,
+      "energy": 0,
+      "odds": [
+       0,
+       30,
+       70
+      ],
+      "twist": {
+       "index": 2,
+       "text": "p_job t2 scene in Wheel City.",
+       "pick": "b",
+       "label": "p_job t2 B",
+       "effects": {
+        "points": 2
+       },
+       "energy": 0
+      }
+     }
+    ],
+    "pending": null,
+    "finale": null,
+    "end": [
+     {
+      "id": "partial",
+      "text": "partial line 2 for Gravy Jones with Family.",
+      "effects": {}
+     },
+     {
+      "id": "cooked",
+      "text": "cooked line 0 for Gravy Jones with Family.",
+      "effects": {
+       "morale": -3
+      }
+     },
+     {
+      "id": "crew",
+      "text": "family end line 2 for Gravy Jones with Family.",
+      "effects": {
+       "morale": 2
+      }
+     }
+    ],
+    "totals": {
+     "morale": 4,
+     "points": 26,
+     "trust": 3,
+     "fans": 10,
+     "ratings": {
+      "3pShot": 1,
+      "Passing": 1
+     }
+    }
+   }
+  }
+ ]
+}

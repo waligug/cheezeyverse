@@ -10,145 +10,32 @@
  "age": 15,
  "hometown": "Macon, GA",
  "bio": "Plays PG for the Lincoln Rails. Known for never getting rattled.",
- "avatar": {
-  "skin": "s5",
-  "face": 4,
-  "hair": 5,
-  "hair_color": "brown",
-  "facial_hair": "none",
-  "headwear": "none",
-  "sleeve": "none",
-  "shoes": 2
- },
- "ratings": {
-  "InsideScoring": 45,
-  "JumpShot": 50,
-  "FtShot": 56,
-  "3pShot": 55,
-  "Handling": 57,
-  "Passing": 53,
-  "Quickness": 49,
-  "PostDefense": 59,
-  "PerimeterDefense": 52,
-  "Stealing": 44,
-  "Blocking": 46,
-  "OReb": 51,
-  "DReb": 51,
-  "Jumping": 53,
-  "Strength": 51,
-  "Stamina": 53
- },
- "tendencies": {
-  "3pUsage": 66,
-  "Fouling": 52
- },
+ "avatar": {"skin": "s5", "face": 4, "hair": 5, "hair_color": "brown", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 2},
+ "ratings": {"InsideScoring": 45, "JumpShot": 50, "FtShot": 56, "3pShot": 55, "Handling": 57, "Passing": 53, "Quickness": 49, "PostDefense": 59, "PerimeterDefense": 52, "Stealing": 44, "Blocking": 46, "OReb": 51, "DReb": 51, "Jumping": 53, "Strength": 51, "Stamina": 53},
+ "tendencies": {"3pUsage": 66, "Fouling": 52},
  "seasons": [
-  {
-   "season": 2028,
-   "level": "prep",
-   "team": "LIN",
-   "gp": 22,
-   "mpg": 27.4,
-   "pts": 12.2,
-   "reb": 4.7,
-   "oreb": 1.4,
-   "dreb": 3.3,
-   "ast": 4.9,
-   "stl": 1.9,
-   "blk": 0.6,
-   "tov": 1.3,
-   "fgm": 5.0,
-   "fga": 9.9,
-   "fg_pct": 0.503,
-   "tpm": 0.5,
-   "tpa": 1.3,
-   "tp_pct": 0.384,
-   "ftm": 1.6,
-   "fta": 2.2,
-   "ft_pct": 0.741
-  }
+  {"season": 2028, "level": "prep", "team": "LIN", "gp": 22, "mpg": 26.9, "pts": 12.2, "reb": 4.7, "oreb": 1.4, "dreb": 3.3, "ast": 4.9, "stl": 1.9, "blk": 0.6, "tov": 1.3, "fgm": 4.6, "fga": 9.1, "fg_pct": 0.507, "tpm": 0.5, "tpa": 1.3, "tp_pct": 0.379, "ftm": 2.4, "fta": 3.4, "ft_pct": 0.716}
  ],
  "awards": [
-  {
-   "season": 2027,
-   "name": "All-Prep Second Team"
-  }
+  {"season": 2027, "name": "All-Prep Second Team"}
  ],
  "path": [
-  {
-   "level": "prep",
-   "team": "LIN",
-   "from": 2028,
-   "to": 2028
-  }
+  {"level": "prep", "team": "LIN", "from": 2028, "to": 2028}
  ],
  "rating_history": [
   {
    "season": 2028,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 45,
-    "JumpShot": 50,
-    "FtShot": 56,
-    "3pShot": 55,
-    "Handling": 57,
-    "Passing": 53,
-    "Quickness": 49,
-    "PostDefense": 59,
-    "PerimeterDefense": 52,
-    "Stealing": 44,
-    "Blocking": 46,
-    "OReb": 51,
-    "DReb": 51,
-    "Jumping": 53,
-    "Strength": 51,
-    "Stamina": 53
-   }
+   "ratings": {"InsideScoring": 45, "JumpShot": 50, "FtShot": 56, "3pShot": 55, "Handling": 57, "Passing": 53, "Quickness": 49, "PostDefense": 59, "PerimeterDefense": 52, "Stealing": 44, "Blocking": 46, "OReb": 51, "DReb": 51, "Jumping": 53, "Strength": 51, "Stamina": 53}
   }
  ],
  "game_highs": {
-  "pts": {
-   "v": 22,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_20_13",
-   "opp": "JAC"
-  },
-  "reb": {
-   "v": 6,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_17_10",
-   "opp": "MTL"
-  },
-  "ast": {
-   "v": 8,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_30_15",
-   "opp": "DAL"
-  },
-  "stl": {
-   "v": 3,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_19_12",
-   "opp": "MEM"
-  },
-  "tpm": {
-   "v": 1,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_16_9",
-   "opp": "FLE"
-  },
-  "blk": {
-   "v": 1,
-   "season": 2028,
-   "level": "prep",
-   "g": "g_prep_19_12",
-   "opp": "MEM"
-  }
+  "pts": {"v": 22, "season": 2028, "level": "prep", "g": "g_prep_20_13", "opp": "JAC"},
+  "reb": {"v": 6, "season": 2028, "level": "prep", "g": "g_prep_17_10", "opp": "MTL"},
+  "ast": {"v": 8, "season": 2028, "level": "prep", "g": "g_prep_30_15", "opp": "DAL"},
+  "stl": {"v": 3, "season": 2028, "level": "prep", "g": "g_prep_19_12", "opp": "MEM"},
+  "tpm": {"v": 1, "season": 2028, "level": "prep", "g": "g_prep_16_9", "opp": "FLE"},
+  "blk": {"v": 1, "season": 2028, "level": "prep", "g": "g_prep_19_12", "opp": "MEM"}
  },
  "game_log": {
   "season": 2028,

@@ -64,6 +64,9 @@ def finish_playoffs(uni, sim, leagues=None):
 def snapshot_schools(uni):
     if uni.get("offseason_done") == season_of(uni):
         return
+    run = (uni.get("journal") or {}).get(f"offseason:{season_of(uni)}") or {}
+    if any((rec or {}).get("status") == "done" for rec in run.values()):
+        return  # a resumed offseason: players already moved, keep the first snapshot
     uni.setdefault("schools", {}).update({p["id"]: p["team"] for p in uni["players"].values()
                                           if p["status"] == "active" and p["level"] in ("prep", "college")})
 

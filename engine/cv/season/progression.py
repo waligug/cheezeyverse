@@ -1,12 +1,15 @@
 from dataclasses import dataclass, field
 
+from . import cards as cards_mod
 from . import contracts as money
 from . import draft as draft_mod
+from . import fans as fans_mod
 from . import height as height_mod
 from .constants import LEAGUE_YEARS
 from . import journal as jr
 from . import moves
 from . import placement
+from . import summer as summer_mod
 from .generate import develop_ai, new_player, overall
 from .audit import rating_audit
 from .names import taken_names
@@ -38,9 +41,12 @@ class ProgressionConfig:
     sliders: dict | None = None
     height_per_inch: dict | None = None
     contracts: bool = False
+    summer: dict | None = None
+    summer_fill: object = None
 
     def fingerprint(self):
-        return {k: v for k, v in self.__dict__.items() if k not in ("tree", "training", "sliders", "height_per_inch")}
+        skip = ("tree", "training", "sliders", "height_per_inch", "summer", "summer_fill")
+        return {k: v for k, v in self.__dict__.items() if k not in skip}
 
 
 def _live(uni, level=None):
@@ -211,6 +217,26 @@ def verify(uni, cfg):
     return {"ok": True, "teams": len(seats.rosters)}
 
 
+def step_card_room(uni, cfg):
+    """After growth and age-up: the card budget on his page is next season's, so it never promises an old room."""
+    season = season_of(uni) + 1
+    for p in uni["players"].values():
+        if p.get("friend") and isinstance(p.get("card_room"), dict):
+            cards_mod.refresh_room(p, season, cfg.training)
+    return {"season": season}
+
+
+def unplaced(uni, cfg=None):
+    """Active friends with no team the universe knows, who the offseason will not seat either (prep and college
+    seniors get a seat from placement or the draft). verify() would stop the offseason on them after the claim, so the
+    runner names them before it and the owner fixes the seat by hand."""
+    cfg = cfg or ProgressionConfig()
+    return [f"friend {p['id']} ({p.get('name')}) is active with no team (team {p.get('team')!r}); fix his seat, then run again"
+            for _, p in sorted(uni["players"].items())
+            if p.get("friend") and p.get("status") == "active" and p.get("team") not in (uni.get("teams") or {})
+            and not (p.get("level") in ("prep", "college") and placement.is_senior(p, cfg))]
+
+
 def step_verify(uni, cfg):
     result = verify(uni, cfg)
     warnings = rating_audit(uni) + (money.contract_audit(uni, season_of(uni) + 1) if cfg.contracts else [])
@@ -223,6 +249,7 @@ def step_verify(uni, cfg):
 
 
 STEPS = (
+    ("summer", summer_mod.step_summer),
     ("pro_retirements", step_pro_retirements),
     ("college_offers", step_college_offers),
     ("draft_declare", step_declare),
@@ -235,6 +262,8 @@ STEPS = (
     ("growth", step_growth),
     ("balance_rosters", step_balance),
     ("reset_records", step_reset_records),
+    ("fans_log", fans_mod.close_log),
+    ("card_room", step_card_room),
     ("verify", step_verify),
 )
 STEP_NAMES = tuple(name for name, _ in STEPS)

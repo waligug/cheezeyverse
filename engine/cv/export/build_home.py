@@ -1,5 +1,7 @@
-from .build_league import last_played_day
+from ..season.traits import played
+from .build_league import game_id, last_played_day
 from .build_players import stat_line
+from .qualify import leaders_of
 
 STREAK_MIN = 5
 
@@ -20,7 +22,7 @@ def league_headlines(ctx):
         slump = [r for r in standings if r["streak"].startswith("L") and int(r["streak"][1:] or 0) >= STREAK_MIN]
         for r in sorted(slump, key=lambda r: -int(r["streak"][1:]))[:1]:
             out.append(f'{r["team_name"]} have lost {r["streak"][1:]} in a row.')
-    points = next((c for c in source.leaders if c["key"] == "pts" and c["rows"]), None)
+    points = next((c for c in leaders_of(source) if c["key"] == "pts" and c["rows"]), None)
     if points:
         top = points["rows"][0]
         out.append(f'{top["name"]} leads the {ctx.key} league in scoring at {top["value"]:.1f} a game.')
@@ -50,12 +52,13 @@ def top_performers(ctx, limit=3):
         box = ctx.source.boxes.get(game["box"])
         for team in (box or {}).get("teams", []):
             for p in team["players"]:
-                lines.append((p["pts"], p, ctx.team_id(team["name"])))
+                lines.append((p["pts"], p, ctx.team_id(team["name"]), game))
     if lines:
         best = sorted(lines, key=lambda x: -x[0])[:limit]
         return [{"player_id": ctx.player_id(p["fbpb_id"], p["name"]), "name": p["name"], "team": team, "league": ctx.key,
-                 "line": f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast'} for _, p, team in best]
-    points = next((c for c in ctx.source.leaders if c["key"] == "pts"), {"rows": []})
+                 "line": f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast', "day": game["day"], "g": game_id(ctx, game)}
+                for _, p, team, game in best]
+    points = next((c for c in leaders_of(ctx.source) if c["key"] == "pts"), {"rows": []})
     out = []
     for row in points["rows"][:limit]:
         entry = ctx.players.get(row["fbpb_id"])
@@ -71,20 +74,23 @@ def friend_lines(ctx):
         if not ctx.is_friend(fbpb_id):
             continue
         player, _, team = ctx.players[fbpb_id]
-        game_line, dnp = None, False
+        game_line, dnp, seen = None, False, None
         for game in (g for g in last_day_results(ctx) if g["phase"] != "allstar"):
             sides = (ctx.source.boxes.get(game["box"]) or {}).get("teams", [])
             mine = [p for side in sides for p in side["players"] if p["fbpb_id"] == fbpb_id]
             team_played = any(ctx.team_id(side["name"]) == team["id"] for side in sides)
-            if mine and mine[0].get("min", 1):
+            if mine and played(dict({"min": 1}, **mine[0])):  # a few seconds round to 0 minutes
                 p = mine[0]
-                game_line, dnp = f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast', False
+                game_line, dnp, seen = f'{p["pts"]} pts, {p["reb"]} reb, {p["ast"]} ast', False, game
             elif (mine or team_played) and game_line is None:
-                dnp = True
+                dnp, seen = True, game
         entry = {"player_id": ctx.player_id(fbpb_id, player["name"]), "name": player["name"], "team": team["id"],
-                 "league": ctx.key, "line": "Did not play" if dnp else game_line or stat_line(player["season"])}
+                 "league": ctx.key, "line": "Did not play" if dnp else game_line or stat_line(player["season"]),
+                 "window": "last_game" if dnp or game_line else "season"}
         if dnp:
             entry["dnp"] = True
+        if seen and (dnp or game_line):
+            entry.update(day=seen["day"], g=game_id(ctx, seen))
         out.append(entry)
     return out
 

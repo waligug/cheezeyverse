@@ -142,7 +142,7 @@ def test_extras():
 
 def test_mapping():
     p = {"height": 84, "ratings": {"InsideScoring": 80, "Jumping": 60, "3pShot": 20}, "tendencies": {"3pUsage": 70},
-         "sliders": {"post_up": 2, "pass_first": 1}}
+         "sliders": {"post_up": 2, "pass_first": 1}, "slider_ranges": {"post_up": {"lo": -1, "hi": 2}}}
     r, t = sim_ratings(p), sim_tendencies(p)
     assert r["hgt"] == 67 and r["ins"] == 80 and r["tp"] == 20 and 0 <= min(r.values())
     assert t["three"] == 2.0 and t["post"] == 1.6 and t["shoot"] == 0.92

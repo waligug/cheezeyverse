@@ -39,6 +39,23 @@
       "You've got a card to answer before the next sim, so go do the thing.",
       "New card alert for {name}, and this one's kind of a weird one."
     ],
+    "trait_earned": [
+      "{name}, you just earned {award}. That one is yours for good.",
+      "New trait for {name}: {award}. You did that with your own two hands.",
+      "{value} {stat} later, {name} has {award}.",
+      "Colby saw {value} {stat} and wrote it down. {award} for {name}.",
+      "{name} keeps doing the thing, so the thing is now a trait: {award}.",
+      "{award} unlocked, {name}. Nobody gave you that. You earned it.",
+      "{name}, {value} {stat} is a habit now. Habits get names. Yours is {award}.",
+      "The box scores added up, {name}. {award} is on your page.",
+      "{name} has {award} now. The sim will feel it, a little.",
+      "It took {value} {stat}, {name}. Colby counted every one. {award}.",
+      "{award} for {name}. You play that way, so now you are that guy.",
+      "{name}, go look at your traits. {award} just showed up.",
+      "Colby does not hand these out. {name} earned {award} with {value} {stat}.",
+      "{name} did it the slow way, one game at a time. {award}.",
+      "{award} earned, {name}. It changes how you play from the next sim on."
+    ],
     "challenge_done": [
       "You finished your challenge, {name}, and that's +{points} points.",
       "You did it, \"{challenge}\" is checked off and you get +{points}.",

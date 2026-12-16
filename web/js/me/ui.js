@@ -1,6 +1,7 @@
 import { esc } from '../lib/dom.js';
 import { iconPix } from '../join/icons.js';
 import { toCanvas } from '../join/pixel.js';
+import { gateButton } from '../lib/countdown.js';
 
 const iconCache = new Map();
 const RATING_ICON = {
@@ -72,15 +73,43 @@ export function openSheet(content, { label = 'Details' } = {}) {
   return { body, close };
 }
 
-export function confirmSheet({ title, text, yes = 'Yes', no = 'Never mind' }) {
+export function confirmSheet({ title, text, yes = 'Yes', no = 'Never mind', check = null }) {
   return new Promise((resolve) => {
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    const sheet = openSheet(`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="sheet-actions"><button type="button" class="btn go" data-yes>${esc(yes)}</button><button type="button" class="btn ghost" data-no>${esc(no)}</button></div>`, { label: title });
+    const sheet = openSheet(`<h3>${esc(title)}</h3><p>${esc(text)}</p><p class="sheet-why" role="status" aria-live="assertive" hidden></p><div class="sheet-actions"><button type="button" class="btn go" data-yes>${esc(yes)}</button><button type="button" class="btn ghost" data-no>${esc(no)}</button></div>`, { label: title });
     let done = false;
-    const finish = (v) => { if (!done) { done = true; resolve(v); sheet.close(); } };
-    sheet.body.querySelector('[data-yes]').addEventListener('click', () => finish(true));
+    const gate = gateButton(sheet.body.querySelector('[data-yes]'), sheet.body.querySelector('.sheet-why'), check);
+    const finish = (v) => { if (!done) { done = true; gate.stop(); resolve(v); sheet.close(); } };
+    sheet.body.querySelector('[data-yes]').addEventListener('click', () => { if (!gate.run()) finish(true); });
     sheet.body.querySelector('[data-no]').addEventListener('click', () => finish(false));
     const observer = new MutationObserver(() => { if (!sheet.body.isConnected) { observer.disconnect(); finish(false); } });
     observer.observe(document.body, { childList: true });
   });
+}
+
+// What the sticky bars cover at the top of the window once scrolled: the strip sits under the header.
+function topCover() {
+  const strip = document.querySelector('.me-strip');
+  if (strip) return (parseFloat(getComputedStyle(strip).top) || 0) + strip.offsetHeight;
+  const head = document.querySelector('.site-head');
+  return head && /fixed|sticky/.test(getComputedStyle(head).position) ? head.getBoundingClientRect().bottom : 0;
+}
+
+/** Scrolls to an anchor on this page, opening any fold it sits in first, and lands it below the sticky bars. */
+export function jumpTo(el, { smooth = false } = {}) {
+  if (!el) return false;
+  for (let d = el.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])')) d.open = true;
+  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - topCover() - 10), behavior: smooth ? 'smooth' : 'auto' });
+  return true;
+}
+
+/** Brings the whole of el into view above the bottom dock (phones), if any of it is under the dock or below the window. */
+export function liftAbove(el) {
+  if (!el) return;
+  const bar = document.querySelector('.tabbar .tb-in') || document.querySelector('.tabbar');
+  const r = bar?.getClientRects().length ? bar.getBoundingClientRect() : null;
+  const top = r && r.height ? r.top : window.innerHeight;
+  const floor = Math.min(window.innerHeight, top);
+  const box = el.getBoundingClientRect();
+  if (box.bottom > floor - 8) window.scrollBy({ top: box.bottom - floor + 16, behavior: 'smooth' });
 }

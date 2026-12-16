@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from ..season import stories
+from ..season.challenges import on_floor
 from ..season.postsim import emit
 from ..season.util import identity, rng_for
 from .ingest import line_text
@@ -9,6 +10,7 @@ from .phases import team_card
 
 CAREER_TOTALS = (500, 1000, 2500, 5000, 10000)
 LEAGUE_NAMES = {"prep": "Prep League", "college": "College League", "pro": "Pro League"}
+LEAGUE_ORDER = {"prep": 0, "college": 1, "pro": 2}
 HIGHLIGHTS_PER_SIM = 3
 HIGHLIGHT_WEIGHT = {"clutch": 40, "triple_double": 30, "big_night": 25, "all_star": 20, "marathon": 10}
 HIGHLIGHT_TITLES = {"clutch": "Game winner", "triple_double": "Triple-double", "big_night": "Big night",
@@ -48,7 +50,8 @@ def recap(uni, hub, step, plan, sim, friends, templates):
     mine = {(identity(p), p["save"]["team"]): p["id"] for p in friends.values() if identity(p)}
     leagues = [{"key": key, "name": LEAGUE_NAMES.get(key, key), "top": [
         {"player_id": mine.get(((key, str(t.get("fid"))), t["team"])), "name": t["name"],
-         "team": team_card(uni, t["team"]), "line": t["line"]} for t in tops]} for key, tops in sim["top"].items()]
+         "team": team_card(uni, t["team"]), "line": t["line"]} for t in tops]}
+        for key, tops in sorted(sim["top"].items(), key=lambda kv: (LEAGUE_ORDER.get(kv[0], 9), kv[0]))]
     day = max(uni["last_day"].values(), default=0)
     emit(uni, f"{step.key}:recap", "recap", sim_id=step.key, season=plan.season, day=day, headline=headline,
          situation=situation, leagues=leagues, friends=friend_rows)
@@ -57,7 +60,7 @@ def recap(uni, hub, step, plan, sim, friends, templates):
 def milestones(uni, step, sim):
     for pid, lines in sim["boxes"].items():
         friend = uni["players"][pid]
-        played = [l for l in lines if l.get("min", 1) > 0]
+        played = [l for l in lines if on_floor(l)]
         prev = sim["flags"].get(pid, {}).get("career_high")
         best = max((l["pts"] for l in played), default=0)
         if prev is not None and best > prev:

@@ -5,6 +5,7 @@ import requests
 
 RETRY_STATUS = {429, 502, 503, 504, 520, 521, 522, 523, 524}
 RETRY_WAITS = (2, 5, 10)
+NEVER_REACHED = {429, 521, 522, 523, 525}
 
 
 def _eq(match):
@@ -39,7 +40,7 @@ class HttpRest:
                 if wait is None or not safe:
                     raise
             else:
-                gateway = response.status_code in (502, 520, 521, 522, 523, 525) or response.status_code == 429
+                gateway = response.status_code in NEVER_REACHED  # 502 and 520 may come after the database ran it
                 if wait is None or response.status_code not in RETRY_STATUS or not (safe or gateway):
                     break
             time.sleep(wait)

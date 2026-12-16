@@ -13,6 +13,7 @@ for a pro star. Awards, playoff runs, highlights and brand deals add the rest. S
 is already big for his level, so a four-year prep legend lands at a few thousand, never 50,000."""
 from __future__ import annotations
 
+from .cards import options_of
 from .util import identity
 
 LEVELS = ("prep", "college", "pro")
@@ -135,9 +136,20 @@ def team_name(uni, tid):
     return team.get("name") or tid or "somebody"
 
 
-def game_gains(player, lines, uni=None):
-    """(base, spot, wins, moments) in prep units for the games he played."""
-    level = player.get("level", "prep")
+def game_moment(text, line, games, level, phase=None):
+    """A game moment names its game (the box score id the site uses) and day. Preseason games count for fans, so
+    they stay, marked pre so the site can say so."""
+    game = games.get((level, line.get("day"), line.get("team"))) or {}
+    out = {"text": text, "g": game.get("id"), "day": line.get("day")}
+    if (game.get("phase") or phase) == "preseason":
+        out["pre"] = True
+    return out
+
+
+def game_gains(player, lines, uni=None, games=None, phase=None):
+    """(base, spot, wins, moments) in prep units for the games he played. games maps (league, day, team) to the
+    sim's games."""
+    level, games = player.get("level", "prep"), games or {}
     base = spot = wins = 0.0
     moments = []
     for line in lines:
@@ -155,9 +167,9 @@ def game_gains(player, lines, uni=None):
         spot += TRIPLE_DOUBLE if dd >= 3 else DOUBLE_DOUBLE if dd == 2 else 0
         opp = team_name(uni or {}, line.get("opp"))
         if dd >= 3:
-            moments.append((pts + 100, f"Triple-double against {opp}"))
+            moments.append((pts + 100, game_moment(f"Triple-double against {opp}", line, games, level, phase)))
         elif pts >= 30:
-            moments.append((pts, f"Dropped {pts} on {opp}"))
+            moments.append((pts, game_moment(f"Dropped {pts} on {opp}", line, games, level, phase)))
     return base, spot, wins, moments
 
 
@@ -212,7 +224,7 @@ def card_fans(uni, player, sim, cards):
         if deal.get("player_id") != player["id"] or deal.get("resolved_sim_no") != sim.get("sim_no_global"):
             continue
         card = (cards or {}).get(deal.get("card_id")) or {}
-        option = next((o for o in card.get("options", []) if o.get("id") == deal.get("answer")), {})
+        option = next((o for o in options_of(deal, card) if o.get("id") == deal.get("answer")), {})
         out += int(option.get("effects", {}).get("fans", 0) or 0)
     return out
 
@@ -246,7 +258,9 @@ def sim_fans(uni, player, sim, lines, flags, cards=None):
     cards_moved = shift(player, split, cards_delta)
     before = total(split)
     k = damp(player, before) * SCALE.get(level, 1.0)
-    base, spot, wins, moments = game_gains(player, lines, uni)
+    games = {(g.get("league"), g.get("day"), team): g for g in sim.get("games") or [] if isinstance(g, dict)
+             for team in (g.get("home"), g.get("away"))}
+    base, spot, wins, moments = game_gains(player, lines, uni, games, (sim.get("league_phases") or {}).get(level))
     po, po_moments = playoff_gains(player, sim, season)
     aw, aw_moments = award_gains(uni, player, sim, flags or {})
     hl, hl_moments = highlight_gains(player, sim)
@@ -267,7 +281,7 @@ def sim_fans(uni, player, sim, lines, flags, cards=None):
     if other:
         sources["other"] = other
     player["fans"] = total(split)
-    picked = [text for _, text in sorted(moments, key=lambda m: -m[0])[:MAX_MOMENTS]]
+    picked = [m if isinstance(m, dict) else {"text": m} for _, m in sorted(moments, key=lambda m: -m[0])[:MAX_MOMENTS]]
     return {"sim_id": sim.get("sim_id"), "season": season, "level": level, "team": player.get("team"), "total": player["fans"],
             "split": dict(split), "sources": sources, "moments": picked}
 
@@ -289,13 +303,68 @@ def on_team_change(player, keep=TEAM_CHANGE_KEEP):
     Anything the site already took off player['fans'] (the transfer ask) comes out of the split first, national first,
     so fans and fan_split always agree afterwards. moves._settle calls this when fans v2 is on."""
     split = seed_split(player)
-    shift(player, split, int(player.get("fans", 0)) - total(split))
+    other = shift(player, split, int(player.get("fans", 0)) - total(split))
     local = int(split.get("local", 0))
     kept = int(round(local * keep))
     split["local"] = 0
     split["national"] = int(split.get("national", 0)) + kept
     player["fans"] = total(split)
+    note(player, {"other": other, "move": kept - local})
     return local - kept
+
+
+def note(player, parts):
+    """Fans that changed after this sim's row was made go onto that row as their own sources, so the row, last_total
+    and the split all match player['fans']. Milestones already reached stay reached."""
+    st = state(player)
+    rows = st["pending"]
+    if rows and rows[-1]["sim_id"] == st.get("last_sim"):  # this sim's own row, not pushed yet
+        for key, value in parts.items():
+            if value:
+                rows[-1]["sources"][key] = rows[-1]["sources"].get(key, 0) + value
+        rows[-1].update(total=player["fans"], split=dict(seed_split(player)))
+    st["last_total"] = player["fans"]
+
+
+def close_log(uni, cfg=None):
+    """Last offseason step: after the summer, trades and transfers each friend's open row ends at his real total."""
+    if not enabled(uni):
+        return {}
+    fixed = []
+    for p in friends(uni):
+        st = p.get("fan_state")
+        if not st or not isinstance(p.get("fan_split"), dict):
+            continue
+        shift(p, p["fan_split"], int(p.get("fans", 0)) - total(p["fan_split"]))
+        p["fans"] = total(p["fan_split"])
+        rows = st["pending"]
+        logged = rows[-1]["total"] if rows and rows[-1]["sim_id"] == st.get("last_sim") else st.get("last_total")
+        if logged != p["fans"] or st.get("last_total") != p["fans"]:
+            note(p, {"other": p["fans"] - logged if logged is not None else 0})
+            fixed.append(p["id"])
+    return {"fixed": fixed}
+
+
+def summer_fans(uni, player, amount):
+    """Fans the summer paid (or cost). The summer runs after this offseason's fan row was made, so the fans go into the
+    split as their own source and onto that row: the total always equals home + local + national."""
+    if not enabled(uni) or not amount:
+        return 0
+    split = seed_split(player, amount)
+    other = shift(player, split, int(player.get("fans", 0)) - amount - total(split))
+    moved = shift(player, split, amount)
+    player["fans"] = total(split)
+    st = state(player)
+    before = st.get("last_total", player["fans"] - moved - other)
+    note(player, {"summer": moved, "other": other})
+    for value in crossed(before, player["fans"], st["milestones"]):
+        st["milestones"].append(value)
+        text = milestone_news(player, value)
+        emit(uni, f"fans:{player['id']}:{value}", "fan_milestone", player_id=player["id"], name=player["name"], fans=value,
+             total=player["fans"], level=player.get("level"), text=text)
+        uni.setdefault("news", []).append({"key": f"fans:{player['id']}:{value}", "kind": "fans", "player_id": player["id"],
+                                           "headline": text, "values": {"fans": value}})
+    return moved
 
 
 def step_fans(uni, sim, boxes, flags, content):

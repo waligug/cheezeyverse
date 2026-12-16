@@ -25,6 +25,16 @@ create table if not exists public.cv2_sims (
   summary jsonb not null default '{}'::jsonb
 );
 create index if not exists cv2_sims_status_idx on public.cv2_sims (status, id);
+do $do$
+begin
+  if (select count(*) from public.cv2_sims where status = 'scheduled') > 1 then
+    raise notice 'Sims % are all scheduled. Keep one, mark the others failed, then run this again.',
+      (select string_agg(id::text, ', ' order by id) from public.cv2_sims where status = 'scheduled');
+  else
+    create unique index if not exists cv2_sims_one_scheduled on public.cv2_sims ((status)) where status = 'scheduled';
+  end if;
+end
+$do$;
 
 create table if not exists public.cv2_settings (
   key text primary key,
@@ -105,6 +115,10 @@ alter table public.cv2_players add column if not exists ratings_prev jsonb not n
 alter table public.cv2_players add column if not exists public_id text;
 alter table public.cv2_players add column if not exists last_focus text;
 alter table public.cv2_players add column if not exists declare_early boolean not null default false;
+alter table public.cv2_players add column if not exists declare_sim_id bigint references public.cv2_sims(id) on delete set null;
+alter table public.cv2_players add column if not exists class_year int;  -- written by the engine; the draft call needs 2+
+alter table public.cv2_players add column if not exists summer_run jsonb;
+alter table public.cv2_players drop column if exists summer_plan;
 alter table public.cv2_players add column if not exists height_target int;
 alter table public.cv2_players add column if not exists growth text;
 alter table public.cv2_players add column if not exists archetype2 text;
@@ -209,6 +223,7 @@ create table if not exists public.cv2_college_offers (
   created_at timestamptz not null default now()
 );
 create index if not exists cv2_offers_player_idx on public.cv2_college_offers (player_id, status);
+alter table public.cv2_college_offers add column if not exists season int;
 
 create table if not exists public.cv2_draft_board (
   id bigint generated always as identity primary key,

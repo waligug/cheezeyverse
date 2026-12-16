@@ -153,7 +153,7 @@ def pay_deals(uni, player, sim, lines, content):
 
 def expire(player, sim):
     for deal in open_deals(player, "offered"):
-        if int(sim.get("sim_no_global", 0)) >= deal["expires_no"]:
+        if int(sim.get("sim_no_global", 0)) >= deal["expires_no"] or deal.get("level", player.get("level")) != player.get("level"):
             deal.update(status="expired", dirty=True)
 
 

@@ -5,305 +5,61 @@
  "level": "college",
  "team": "MJW",
  "pos": "SG",
+ "number": 8,
  "height": 76,
  "weight": 189,
  "age": 20,
  "hometown": "Ames, IA",
  "bio": "Plays SG for the Moose Jaw Mandibles. Known for hitting threes late.",
- "avatar": {
-  "skin": "s2",
-  "face": 2,
-  "hair": 2,
-  "hair_color": "red",
-  "facial_hair": "none",
-  "headwear": "none",
-  "sleeve": "none",
-  "shoes": 4
- },
- "ratings": {
-  "InsideScoring": 84,
-  "JumpShot": 58,
-  "FtShot": 62,
-  "3pShot": 64,
-  "Handling": 41,
-  "Passing": 64,
-  "Quickness": 61,
-  "PostDefense": 71,
-  "PerimeterDefense": 62,
-  "Stealing": 44,
-  "Blocking": 61,
-  "OReb": 52,
-  "DReb": 58,
-  "Jumping": 66,
-  "Strength": 59,
-  "Stamina": 66
- },
- "tendencies": {
-  "3pUsage": 48,
-  "Fouling": 35
- },
+ "avatar": {"skin": "s2", "face": 2, "hair": 2, "hair_color": "red", "facial_hair": "none", "headwear": "none", "sleeve": "none", "shoes": 4},
+ "ratings": {"InsideScoring": 84, "JumpShot": 58, "FtShot": 62, "3pShot": 64, "Handling": 41, "Passing": 64, "Quickness": 61, "PostDefense": 71, "PerimeterDefense": 62, "Stealing": 44, "Blocking": 61, "OReb": 52, "DReb": 58, "Jumping": 66, "Strength": 59, "Stamina": 66},
+ "tendencies": {"3pUsage": 48, "Fouling": 35},
  "seasons": [
-  {
-   "season": 2023,
-   "level": "prep",
-   "team": "LIT",
-   "gp": 22,
-   "mpg": 28.4,
-   "pts": 17.8,
-   "reb": 2.3,
-   "oreb": 0.7,
-   "dreb": 1.6,
-   "ast": 1.2,
-   "stl": 1.2,
-   "blk": 0.4,
-   "tov": 1.8,
-   "fgm": 7.4,
-   "fga": 17.5,
-   "fg_pct": 0.423,
-   "tpm": 0.9,
-   "tpa": 3.0,
-   "tp_pct": 0.284,
-   "ftm": 2.2,
-   "fta": 3.1,
-   "ft_pct": 0.722
-  },
-  {
-   "season": 2024,
-   "level": "prep",
-   "team": "LIT",
-   "gp": 20,
-   "mpg": 32.7,
-   "pts": 18.4,
-   "reb": 2.7,
-   "oreb": 0.9,
-   "dreb": 1.8,
-   "ast": 1.5,
-   "stl": 1.3,
-   "blk": 0.5,
-   "tov": 2.0,
-   "fgm": 7.3,
-   "fga": 16.2,
-   "fg_pct": 0.451,
-   "tpm": 1.1,
-   "tpa": 3.5,
-   "tp_pct": 0.31,
-   "ftm": 2.7,
-   "fta": 3.6,
-   "ft_pct": 0.746
-  },
-  {
-   "season": 2025,
-   "level": "prep",
-   "team": "LIT",
-   "gp": 25,
-   "mpg": 40.6,
-   "pts": 22.3,
-   "reb": 3.1,
-   "oreb": 1.0,
-   "dreb": 2.1,
-   "ast": 1.5,
-   "stl": 1.5,
-   "blk": 0.5,
-   "tov": 2.2,
-   "fgm": 9.2,
-   "fga": 19.8,
-   "fg_pct": 0.465,
-   "tpm": 1.1,
-   "tpa": 3.9,
-   "tp_pct": 0.294,
-   "ftm": 2.9,
-   "fta": 4.0,
-   "ft_pct": 0.731
-  },
-  {
-   "season": 2026,
-   "level": "college",
-   "team": "MJW",
-   "gp": 20,
-   "mpg": 36.7,
-   "pts": 20.7,
-   "reb": 2.8,
-   "oreb": 0.9,
-   "dreb": 2.0,
-   "ast": 1.5,
-   "stl": 1.4,
-   "blk": 0.5,
-   "tov": 2.1,
-   "fgm": 8.4,
-   "fga": 18.3,
-   "fg_pct": 0.458,
-   "tpm": 1.1,
-   "tpa": 3.7,
-   "tp_pct": 0.299,
-   "ftm": 2.8,
-   "fta": 3.8,
-   "ft_pct": 0.735
-  }
+  {"season": 2023, "level": "prep", "team": "LIT", "gp": 22, "mpg": 28.4, "pts": 17.8, "reb": 2.3, "oreb": 0.7, "dreb": 1.6, "ast": 1.2, "stl": 1.2, "blk": 0.4, "tov": 1.8, "fgm": 7.4, "fga": 17.5, "fg_pct": 0.423, "tpm": 0.9, "tpa": 3.0, "tp_pct": 0.284, "ftm": 2.2, "fta": 3.1, "ft_pct": 0.722},
+  {"season": 2024, "level": "prep", "team": "LIT", "gp": 20, "mpg": 32.7, "pts": 18.4, "reb": 2.7, "oreb": 0.9, "dreb": 1.8, "ast": 1.5, "stl": 1.3, "blk": 0.5, "tov": 2.0, "fgm": 7.3, "fga": 16.2, "fg_pct": 0.451, "tpm": 1.1, "tpa": 3.5, "tp_pct": 0.31, "ftm": 2.7, "fta": 3.6, "ft_pct": 0.746},
+  {"season": 2025, "level": "prep", "team": "LIT", "gp": 25, "mpg": 40.6, "pts": 22.3, "reb": 3.1, "oreb": 1.0, "dreb": 2.1, "ast": 1.5, "stl": 1.5, "blk": 0.5, "tov": 2.2, "fgm": 9.2, "fga": 19.8, "fg_pct": 0.465, "tpm": 1.1, "tpa": 3.9, "tp_pct": 0.294, "ftm": 2.9, "fta": 4.0, "ft_pct": 0.731},
+  {"season": 2026, "level": "college", "team": "MJW", "gp": 20, "mpg": 36.7, "pts": 20.7, "reb": 2.8, "oreb": 0.9, "dreb": 2.0, "ast": 1.5, "stl": 1.4, "blk": 0.5, "tov": 2.1, "fgm": 8.4, "fga": 18.3, "fg_pct": 0.458, "tpm": 1.1, "tpa": 3.7, "tp_pct": 0.299, "ftm": 2.8, "fta": 3.8, "ft_pct": 0.735},
+  {"season": 2027, "level": "college", "team": "MJW", "gp": 23, "mpg": 30.2, "pts": 15.3, "reb": 2.6, "oreb": 0.8, "dreb": 1.8, "ast": 2.4, "stl": 1.1, "blk": 0.4, "tov": 1.9, "fgm": 6.1, "fga": 14.2, "fg_pct": 0.43, "tpm": 1.0, "tpa": 3.3, "tp_pct": 0.303, "ftm": 2.1, "fta": 2.9, "ft_pct": 0.724},
+  {"season": 2028, "level": "college", "team": "MJW", "gp": 24, "mpg": 27.6, "pts": 13.8, "reb": 2.4, "oreb": 0.7, "dreb": 1.7, "ast": 3.4, "stl": 1.0, "blk": 0.3, "tov": 1.8, "fgm": 5.4, "fga": 12.6, "fg_pct": 0.43, "tpm": 1.0, "tpa": 3.1, "tp_pct": 0.32, "ftm": 2.0, "fta": 2.7, "ft_pct": 0.738}
  ],
  "awards": [
-  {
-   "season": 2024,
-   "name": "All-Prep First Team"
-  },
-  {
-   "season": 2025,
-   "name": "Prep All-Star"
-  },
-  {
-   "season": 2027,
-   "name": "All-College Second Team"
-  },
-  {
-   "season": 2027,
-   "name": "Player of the Week"
-  }
+  {"season": 2024, "name": "All-Prep First Team"},
+  {"season": 2025, "name": "Prep All-Star"},
+  {"season": 2027, "name": "All-College Second Team"},
+  {"season": 2027, "name": "Player of the Week"}
  ],
  "path": [
-  {
-   "level": "prep",
-   "team": "LIT",
-   "from": 2023,
-   "to": 2025
-  },
-  {
-   "level": "college",
-   "team": "MJW",
-   "from": 2026,
-   "to": 2028
-  }
+  {"level": "prep", "team": "LIT", "from": 2023, "to": 2025},
+  {"level": "college", "team": "MJW", "from": 2026, "to": 2028}
  ],
  "rating_history": [
   {
    "season": 2023,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 71,
-    "JumpShot": 44,
-    "FtShot": 47,
-    "3pShot": 54,
-    "Handling": 29,
-    "Passing": 51,
-    "Quickness": 46,
-    "PostDefense": 64,
-    "PerimeterDefense": 54,
-    "Stealing": 33,
-    "Blocking": 47,
-    "OReb": 47,
-    "DReb": 46,
-    "Jumping": 56,
-    "Strength": 44,
-    "Stamina": 56
-   }
+   "ratings": {"InsideScoring": 71, "JumpShot": 44, "FtShot": 47, "3pShot": 54, "Handling": 29, "Passing": 51, "Quickness": 46, "PostDefense": 64, "PerimeterDefense": 54, "Stealing": 33, "Blocking": 47, "OReb": 47, "DReb": 46, "Jumping": 56, "Strength": 44, "Stamina": 56}
   },
   {
    "season": 2024,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 77,
-    "JumpShot": 49,
-    "FtShot": 55,
-    "3pShot": 61,
-    "Handling": 36,
-    "Passing": 58,
-    "Quickness": 54,
-    "PostDefense": 61,
-    "PerimeterDefense": 56,
-    "Stealing": 37,
-    "Blocking": 53,
-    "OReb": 45,
-    "DReb": 48,
-    "Jumping": 56,
-    "Strength": 50,
-    "Stamina": 59
-   }
+   "ratings": {"InsideScoring": 77, "JumpShot": 49, "FtShot": 55, "3pShot": 61, "Handling": 36, "Passing": 58, "Quickness": 54, "PostDefense": 61, "PerimeterDefense": 56, "Stealing": 37, "Blocking": 53, "OReb": 45, "DReb": 48, "Jumping": 56, "Strength": 50, "Stamina": 59}
   },
   {
    "season": 2025,
    "level": "prep",
-   "ratings": {
-    "InsideScoring": 79,
-    "JumpShot": 55,
-    "FtShot": 57,
-    "3pShot": 60,
-    "Handling": 38,
-    "Passing": 60,
-    "Quickness": 58,
-    "PostDefense": 68,
-    "PerimeterDefense": 57,
-    "Stealing": 40,
-    "Blocking": 57,
-    "OReb": 50,
-    "DReb": 56,
-    "Jumping": 63,
-    "Strength": 54,
-    "Stamina": 61
-   }
+   "ratings": {"InsideScoring": 79, "JumpShot": 55, "FtShot": 57, "3pShot": 60, "Handling": 38, "Passing": 60, "Quickness": 58, "PostDefense": 68, "PerimeterDefense": 57, "Stealing": 40, "Blocking": 57, "OReb": 50, "DReb": 56, "Jumping": 63, "Strength": 54, "Stamina": 61}
   },
   {
    "season": 2026,
    "level": "college",
-   "ratings": {
-    "InsideScoring": 84,
-    "JumpShot": 58,
-    "FtShot": 62,
-    "3pShot": 64,
-    "Handling": 41,
-    "Passing": 64,
-    "Quickness": 61,
-    "PostDefense": 71,
-    "PerimeterDefense": 62,
-    "Stealing": 44,
-    "Blocking": 61,
-    "OReb": 52,
-    "DReb": 58,
-    "Jumping": 66,
-    "Strength": 59,
-    "Stamina": 66
-   }
+   "ratings": {"InsideScoring": 84, "JumpShot": 58, "FtShot": 62, "3pShot": 64, "Handling": 41, "Passing": 64, "Quickness": 61, "PostDefense": 71, "PerimeterDefense": 62, "Stealing": 44, "Blocking": 61, "OReb": 52, "DReb": 58, "Jumping": 66, "Strength": 59, "Stamina": 66}
   }
  ],
  "game_highs": {
-  "pts": {
-   "v": 45,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_57_7",
-   "opp": null
-  },
-  "reb": {
-   "v": 7,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_108_6",
-   "opp": null
-  },
-  "ast": {
-   "v": 4,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_64_2",
-   "opp": null
-  },
-  "stl": {
-   "v": 4,
-   "season": 2025,
-   "level": "prep",
-   "g": "g_prep_112_2",
-   "opp": null
-  },
-  "blk": {
-   "v": 2,
-   "season": 2023,
-   "level": "prep",
-   "g": "g_prep_157_9",
-   "opp": null
-  },
-  "tpm": {
-   "v": 3,
-   "season": 2023,
-   "level": "prep",
-   "g": "g_prep_51_6",
-   "opp": null
-  }
+  "pts": {"v": 45, "season": 2025, "level": "prep", "g": "g_prep_57_7", "opp": null},
+  "reb": {"v": 7, "season": 2025, "level": "prep", "g": "g_prep_108_6", "opp": null},
+  "ast": {"v": 4, "season": 2025, "level": "prep", "g": "g_prep_64_2", "opp": null},
+  "stl": {"v": 4, "season": 2025, "level": "prep", "g": "g_prep_112_2", "opp": null},
+  "blk": {"v": 2, "season": 2023, "level": "prep", "g": "g_prep_157_9", "opp": null},
+  "tpm": {"v": 3, "season": 2023, "level": "prep", "g": "g_prep_51_6", "opp": null}
  }
 }

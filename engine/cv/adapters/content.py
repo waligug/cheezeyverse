@@ -28,4 +28,5 @@ def load_content(repo=REPO):
         "templates": load_templates(repo),
         "height_per_inch": _json(game / "creator.json").get("height_per_inch", {}) if (game / "creator.json").exists() else {},
         "college_pitches": _json(content / "college_pitches.json") if (content / "college_pitches.json").exists() else {},
+        "summer": _json(content / "summer.json") if (content / "summer.json").exists() else None,
     }

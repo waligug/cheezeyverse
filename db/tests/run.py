@@ -172,7 +172,7 @@ def main():
         subprocess.run([sys.executable, str(DB / "seed_tree.py"), str(src), str(data / "seed.sql")], check=True)
         conn.execute((HERE / "auth_stub.sql").read_text())
         for _ in range(2):
-            apply(conn, "schema.sql", "functions.sql", "policies.sql")
+            apply(conn, "schema.sql", "functions.sql", "functions_windows.sql", "policies.sql")
             conn.execute((data / "seed.sql").read_text())
         check("schema, functions, policies, seed apply twice", True)
         run_tests(conn, src is fixture)
@@ -181,6 +181,12 @@ def main():
         run_fans_tests(conn)
         from moves_tests import run_moves_tests
         run_moves_tests(conn, sys.modules[__name__])
+        from windows_tests import run_review4_tests, run_review5_tests, run_review6_tests, run_review7_tests, run_windows_tests
+        run_windows_tests(conn, sys.modules[__name__])
+        run_review4_tests(conn, sys.modules[__name__])
+        run_review5_tests(conn, sys.modules[__name__])
+        run_review6_tests(conn, sys.modules[__name__])
+        run_review7_tests(conn, sys.modules[__name__])
         conn.close()
     finally:
         if not dsn:
@@ -330,19 +336,19 @@ def run_tests(conn, fixture):
     as_user(conn, alice)
     expect_error(conn, "week refused with no sim", "No sim is scheduled", "select public.cv2_set_week('x', null, null)")
     as_admin(conn)
-    sim = conn.execute("insert into cv2_sims (kind, status, scheduled_at) values ('regular', 'scheduled', now() + interval '1 day') returning id").fetchone()[0]
+    sim = conn.execute("insert into cv2_sims (season, kind, status, scheduled_at) values (2030, 'regular', 'scheduled', now() + interval '1 day') returning id").fetchone()[0]
     conn.execute("insert into cv2_challenge_offers (sim_id, player_id, challenge_id, tier, text) values (%s, %s, 'ch1', 'easy', 'Score 10')", [sim, p["id"]])
     conn.execute("update cv2_settings set value = '[\"shooting\",\"defense\"]' where key = 'focus_ids'")
     as_user(conn, alice)
     closed = next(k for k, v in expected_ranges(nodes, owned_alice).items() if v == {"lo": -1, "hi": 1})
-    r = call(conn, "cv2_set_week", "shooting", "ch1", {style: wide, closed: 0})
+    r = call(conn, "cv2_set_week", "shooting", "ch1", {style: wide, closed: 0}, None, sim)
     check("set_week happy path", r["training_focus"] == "shooting" and r["sliders"][style] == wide and r["sliders"][closed] == 0, str(r))
-    expect_error(conn, "week refuses unknown focus", "training focus", "select public.cv2_set_week('juggling', null, null)")
-    expect_error(conn, "week refuses unoffered challenge", "not offered", "select public.cv2_set_week('shooting', 'ch9', null)")
-    expect_error(conn, "week refuses slider past range", "can only go", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({closed: 2})])
-    expect_error(conn, "week refuses the closed side", "can only go", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({style: -wide})])
-    expect_error(conn, "week refuses unknown slider", "Unknown slider", "select public.cv2_set_week('shooting', null, %s)", [psycopg.types.json.Jsonb({"foo": 1})])
-    r = call(conn, "cv2_set_week", "defense", None, None)
+    expect_error(conn, "week refuses unknown focus", "training focus", "select public.cv2_set_week('juggling', null, null, null, %s)", [sim])
+    expect_error(conn, "week refuses unoffered challenge", "not offered", "select public.cv2_set_week('shooting', 'ch9', null, null, %s)", [sim])
+    expect_error(conn, "week refuses slider past range", "can only go", "select public.cv2_set_week('shooting', null, %s, null, %s)", [psycopg.types.json.Jsonb({closed: 2}), sim])
+    expect_error(conn, "week refuses the closed side", "can only go", "select public.cv2_set_week('shooting', null, %s, null, %s)", [psycopg.types.json.Jsonb({style: -wide}), sim])
+    expect_error(conn, "week refuses unknown slider", "Unknown slider", "select public.cv2_set_week('shooting', null, %s, null, %s)", [psycopg.types.json.Jsonb({"foo": 1}), sim])
+    r = call(conn, "cv2_set_week", "defense", None, None, None, sim)
     check("set_week keeps sliders when none sent", r["sliders"][style] == good_payload()["sliders"].get(style, 0) and r["challenge_id"] is None, str(r))
     as_admin(conn)
     conn.execute("update cv2_sims set scheduled_at = now() - interval '1 minute' where id = %s", [sim])
@@ -371,7 +377,7 @@ def run_tests(conn, fixture):
     d3 = conn.execute("""insert into cv2_choice_card_deals (player_id, card_id, options, deadline_seq) values (%s, 'c3', %s, 9) returning id""",
                       [p["id"], psycopg.types.json.Jsonb([{"id": "a"}])]).fetchone()[0]
     as_user(conn, alice)
-    expect_error(conn, "card with no sim scheduled is refused", "expired", "select public.cv2_answer_card(%s, 'a')", [d3])
+    expect_error(conn, "card with no sim scheduled is refused", "No sim is scheduled", "select public.cv2_answer_card(%s, 'a')", [d3])
     as_admin(conn)
     conn.execute("update cv2_sims set status = 'scheduled' where id = %s", [sim])
 
@@ -444,6 +450,7 @@ def run_tests(conn, fixture):
     expect_error(conn, "declare refused outside the window", "not open", "select public.cv2_declare_early(true)")
     as_admin(conn)
     conn.execute("update cv2_sims set kind = 'offseason' where id = %s", [sim])
+    conn.execute("update cv2_players set class_year = 2 where id = %s", [p["id"]])
     as_user(conn, alice)
     check("declare window flag in cv2_me", call(conn, "cv2_me")["declare_open"] is True)
     check("declare early works for a college player in the window", call(conn, "cv2_declare_early", True)["declare_early"] is True
@@ -762,6 +769,7 @@ def run_fans_tests(conn):
         apply(conn, DB / "migrations" / "2026-12-16-fans.sql")
     check("the fans migration runs twice on a live database",
           conn.execute("select fans from cv2_players where id = %s", [mine["id"]]).fetchone()[0] == 980)
+    apply(conn, "functions.sql", "functions_windows.sql", "policies.sql")  # that old file carries older deal functions
     conn.execute("update cv2_settings set value = 'false' where key = 'fans_v2_enabled'")
 
 
