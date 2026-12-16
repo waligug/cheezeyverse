@@ -38,7 +38,7 @@ function strip(player, g, league, teams, day) {
       <span class="lg-line">
         ${stat(g.min, 'MIN')}${stat(g.pts, 'PTS', isHigh(player, g, 'pts'))}${stat(g.reb, 'REB', isHigh(player, g, 'reb'))}${stat(g.ast, 'AST', isHigh(player, g, 'ast'))}</span>
       <span class="lg-go is-wait">Box score</span></a>
-    ${missed ? html`<p class="lg-note">Did not play in the last sim (day ${day}).</p>` : ''}`;
+    ${missed ? html`<p class="lg-note" data-missed="${day}" hidden>Did not play in the last sim (day ${day}).</p>` : ''}`;
 }
 
 function rowHtml(player, g, league, teams, hidden) {
@@ -196,18 +196,33 @@ export function markBoxes(scope, boxed) {
   }
 }
 
+const schedules = new Map();
+const scheduleOf = (level, getJson) => {
+  if (!schedules.has(level)) schedules.set(level, getJson('leagues/' + level + '/schedule.json').catch(() => null));
+  return schedules.get(level);
+};
+
 const boxLists = new Map();
 export function boxIds(level, getJson) {
-  if (!boxLists.has(level)) {
-    boxLists.set(level, getJson('leagues/' + level + '/schedule.json')
-      .then((s) => new Set((s?.games || []).filter((g) => g.has_box).map((g) => g.id))).catch(() => new Set()));
-  }
+  if (!boxLists.has(level)) boxLists.set(level, scheduleOf(level, getJson).then((s) => new Set((s?.games || []).filter((g) => g.has_box).map((g) => g.id))));
   return boxLists.get(level);
+}
+
+// Leagues do not all play every sim day. "Did not play" only shows when the team really had a game that day.
+export function markMissed(scope, schedule, team) {
+  for (const el of scope.querySelectorAll('.lg-note[data-missed]')) {
+    const day = Number(el.dataset.missed);
+    el.hidden = !(schedule?.games || []).some((g) => g.day === day && (g.home === team || g.away === team) && (g.status === 'final' || g.home_score != null));
+  }
 }
 
 export function recentPanel(host, player, teams, day) {
   mount(host, recentHtml(player, teams, day));
   wireRecent(host, player);
   const level = player.game_log?.level;
-  if (level) import('../lib/data.js').then(({ getJson }) => boxIds(level, getJson)).then((boxed) => markBoxes(host.ownerDocument || document, boxed));
+  if (!level) return;
+  import('../lib/data.js').then(({ getJson }) => Promise.all([boxIds(level, getJson), scheduleOf(level, getJson)])).then(([boxed, schedule]) => {
+    markBoxes(host.ownerDocument || document, boxed);
+    markMissed(host, schedule, player.team);
+  });
 }

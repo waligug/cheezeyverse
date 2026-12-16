@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { boxIds, lastGameText, markBoxes, openGame, recentHtml, shortDate } from './recent.js';
+import { boxIds, lastGameText, markBoxes, markMissed, openGame, recentHtml, shortDate } from './recent.js';
 
 const cols = ['g', 'day', 'date', 'ph', 'opp', 'home', 'tm', 'op', 'min', 'pts', 'reb', 'oreb', 'ast', 'stl', 'blk', 'tov', 'pf', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta'];
 const game = (day, opp, home, tm, op, pts) => ['g_' + day, day, '2027-11-0' + (day % 9 + 1), 'r', opp, home, tm, op, 30, pts, 5, 1, 3, 1, 0, 2, 2, 10, 15, 0, 4, 8, 9];
@@ -36,6 +36,7 @@ const text = (v) => (v && typeof v === 'object' ? Object.getOwnPropertySymbols(v
 {
   const out = text(recentHtml(player(8), teams, 20));
   assert.match(out, /Did not play in the last sim \(day 20\)/);
+  assert.match(out, /<p class="lg-note" data-missed="20" hidden>/, 'the note waits for the schedule before it shows');
 }
 
 {
@@ -95,4 +96,22 @@ console.log('recent tests passed');
   await boxIds('college', getJson);
   assert.deepEqual(asked, ['leagues/college/schedule.json'], 'one schedule fetch per league');
   assert.deepEqual([...await boxIds('pro', async () => { throw new Error('offline'); })], [], 'no schedule means no Box links');
+}
+
+{
+  // Live leagues skip days: Prep can sit out a sim that only the Pros played. No "Did not play" then.
+  const note = (day) => ({ dataset: { missed: String(day) }, hidden: true });
+  const schedule = { games: [
+    { day: 95, home: 'WET', away: 'SAS', status: 'final', home_score: 48, away_score: 67 },
+    { day: 96, home: 'PLY', away: 'GOU', status: 'final', home_score: 121, away_score: 85 },
+    { day: 101, home: 'WET', away: 'LIN', status: 'scheduled' },
+  ] };
+  const off = note(96), benched = note(95), future = note(101);
+  for (const [el, want] of [[off, true], [benched, false], [future, true]]) {
+    markMissed({ querySelectorAll: () => [el] }, schedule, 'WET');
+    assert.equal(el.hidden, want);
+  }
+  const lost = note(95);
+  markMissed({ querySelectorAll: () => [lost] }, null, 'WET');
+  assert.equal(lost.hidden, true, 'no schedule, no claim');
 }
