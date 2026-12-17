@@ -2,3 +2,5 @@
 # other engine packages may add their own lines
 tzdata; sys_platform == "win32"
 psutil>=5.9
+# run.py migrate talks to Postgres directly (CV_DB_URL); only needed where migrations are applied
+psycopg[binary]>=3.2

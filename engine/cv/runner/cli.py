@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from .. import config as cfgmod
-from . import adapters, backup, control, publish, remote
+from . import adapters, backup, control, migrate, publish, remote
 from .daily import EXIT_BUSY, EXIT_FATAL, EXIT_OK, run_daily
 from .lock import SaveLock
 from .notify import EventLog
@@ -60,14 +60,40 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("what", choices=["labels", "click"])
     probe.add_argument("--save", required=True)
     probe.add_argument("--target", default="sim_to_game")
+    mig = sub.add_parser("migrate", help="manage SQL migrations in db/migrations/")
+    mig_sub = mig.add_subparsers(dest="migrate_command", required=True)
+    mig_status = mig_sub.add_parser("status", help="list applied, pending, and mismatched migrations")
+    mig_status.add_argument("--json", action="store_true")
+    mig_apply = mig_sub.add_parser("apply", help="apply pending migrations in name order")
+    mig_apply.add_argument("--dry-run", action="store_true")
+    mig_apply.add_argument("--force", action="store_true")
+    mig_base = mig_sub.add_parser("baseline", help="record migrations as applied without running them")
+    mig_base.add_argument("--through", required=True)
+    mig_base.add_argument("--force", action="store_true")
+    mig_sub.add_parser("rehearse", help="apply schema and migrations on a throwaway local Postgres and verify")
+    mig_down = mig_sub.add_parser("down", help="roll back the last applied migration using its .down.sql file")
+    mig_down.add_argument("--last", action="store_true", required=True)
+    mig_down.add_argument("--name", help="verify the last applied migration has this exact filename")
+    mig_down.add_argument("--sha256", help="verify the last applied migration has this exact sha256")
+    mig_down.add_argument("--force", action="store_true")
+    st = sub.add_parser("setting", help="get or set allowlisted cv2_settings via the service gateway")
+    st_sub = st.add_subparsers(dest="setting_command", required=True)
+    st_get = st_sub.add_parser("get", help="read a setting value")
+    st_get.add_argument("key")
+    st_set = st_sub.add_parser("set", help="update a setting value as JSON")
+    st_set.add_argument("key")
+    st_set.add_argument("value")
     return p
 
 
 def main(argv=None, config=None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "migrate" and args.migrate_command == "rehearse":
+        return migrate.handle_migrate(args, config or cfgmod.load(env={}, dotenv=None))
     config = config or cfgmod.load()
     handler = {"status": _status, "pause": _pause, "resume": _resume, "publish": _publish,
-               "repair": _repair, "watch": _watch, "journal": _journal}.get(args.command)
+               "repair": _repair, "watch": _watch, "journal": _journal,
+               "migrate": migrate.handle_migrate, "setting": migrate.handle_setting}.get(args.command)
     if handler:
         return handler(args, config)
     lock = SaveLock(config.lock_path)
