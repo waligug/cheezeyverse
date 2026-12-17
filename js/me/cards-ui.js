@@ -3,7 +3,7 @@ import { dateTime, ratingLabel } from '../lib/format.js?v=017155518b';
 import { iconUrl } from './ui.js?v=08f9c71f49';
 import { oneDecimal } from '../lib/format.js?v=017155518b';
 import { cardDue, clockText, closedText, dayWord, pickState, respecShut, simAt } from './due.js?v=6b138427d7';
-import { statusFacts } from './status-ui.js?v=2cf5a5fea9';
+import { statusFacts } from './status-ui.js?v=19b2260212';
 
 const many = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 

@@ -1,4 +1,4 @@
-import { rememberPlayer } from '../lib/players.js?v=02201e2d97';
+import { rememberPlayer } from '../lib/players.js?v=509cec4c2a';
 import { getConfig, rpc, signIn } from '../lib/supabase.js?v=996be4daca';
 import { initAuth } from '../lib/auth.js?v=829a35a507';
 

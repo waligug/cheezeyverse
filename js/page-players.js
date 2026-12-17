@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param, setParams } from './lib/data.js?v=4887853df1';
 import { afterPaint, html, mount, raw, runPage, whenNear } from './lib/dom.js?v=f1078e2427';
-import { initShell } from './lib/shell.js?v=3201227ae6';
+import { initShell } from './lib/shell.js?v=b6cd1e1f26';
 import { LEVELS, levelBadge, teamName } from './lib/format.js?v=017155518b';
 import { faceOf, kitFor, mountAvatar, stashPeek, warmAvatars } from './lib/avatar-slot.js?v=ab74a8b180';
 import { friendsOnly, mountFriendToggle } from './lib/friend-filter.js?v=c4db9f2922';

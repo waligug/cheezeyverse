@@ -1,6 +1,6 @@
 import { NoDataError, getJson, hasUniverse, loadUniverse, param } from './lib/data.js?v=4887853df1';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=f1078e2427';
-import { initShell } from './lib/shell.js?v=3201227ae6';
+import { initShell } from './lib/shell.js?v=b6cd1e1f26';
 import { height, levelBadge, oneDecimal, money, ovrTier, pct, pixelLevel, ratingLabel, teamAbbr, teamLink, LEVELS } from './lib/format.js?v=017155518b';
 import { cachedFace, kitFor, mountSprite, takePeek, warmAvatars } from './lib/avatar-slot.js?v=ab74a8b180';
 

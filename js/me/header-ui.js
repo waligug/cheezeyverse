@@ -5,11 +5,11 @@ import { renderAvatar } from '../join/avatar.js?v=7c815eeba1';
 import { colbyPix } from '../join/colby.js?v=4f8b1ee6ad';
 import { toCanvas } from '../join/pixel.js?v=0d6f0f46e0';
 import { dueCount, todoGroups, todoList } from './todo.js?v=8572b07ad0';
-import { resultLine, statusFacts, statusSection } from './status-ui.js?v=2cf5a5fea9';
+import { resultLine, statusFacts, statusSection } from './status-ui.js?v=19b2260212';
 import { lockAt, nowFor, simAt, whenText } from './due.js?v=6b138427d7';
 import { iconUrl } from './ui.js?v=08f9c71f49';
 import { scoutCard, scoutTake } from './scout.js?v=242841ed08';
-import { previousRatings } from './ratings-ui.js?v=1c245e4bcf';
+import { previousRatings } from './ratings-ui.js?v=b02f0795d3';
 
 const SCOUT_KEY = 'cv_scout_open';
 const scoutOpen = () => {

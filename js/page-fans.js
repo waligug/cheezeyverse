@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param } from './lib/data.js?v=4887853df1';
 import { html, mount, runPage } from './lib/dom.js?v=f1078e2427';
-import { initShell } from './lib/shell.js?v=3201227ae6';
+import { initShell } from './lib/shell.js?v=b6cd1e1f26';
 import { kitFor, mountSprite, warmAvatars } from './lib/avatar-slot.js?v=ab74a8b180';
 import { lineChart } from './charts/line.js?v=889e4fb822';
 import { stackedBars } from './charts/bars.js?v=992c5e3ffe';

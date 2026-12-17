@@ -1,4 +1,4 @@
-import { overall } from '../lib/players.js?v=02201e2d97';
+import { overall } from '../lib/players.js?v=509cec4c2a';
 
 const SEEN_KEY = 'cv_recap_seen_';
 

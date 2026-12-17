@@ -1,10 +1,10 @@
 import { html } from '../lib/dom.js?v=f1078e2427';
 import { oneDecimal } from '../lib/format.js?v=017155518b';
-import { gamesFor, logRows } from './recap.js?v=8023e4f813';
+import { gamesFor, logRows } from './recap.js?v=da524e0c17';
 import { spotFacts } from './spot-ui.js?v=9d71bf1a53';
-import { coachView, signed } from './coach-ui.js?v=7aa00c813c';
+import { coachView, signed } from './coach-ui.js?v=811da5ae20';
 import { todoList } from './todo.js?v=8572b07ad0';
-import { nearestTrait } from './traits-ui.js?v=f57b2ef236';
+import { nearestTrait } from './traits-ui.js?v=4616fc89c7';
 
 const avgMin = (rows) => (rows.length ? rows.reduce((s, r) => s + Number(r.min || 0), 0) / rows.length : null);
 

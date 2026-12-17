@@ -1,7 +1,7 @@
 import { esc } from './dom.js?v=f1078e2427';
 import { LEVELS } from './format.js?v=017155518b';
 import { loadUniverse } from './data.js?v=4887853df1';
-import { chosenPlayerId, loadMyPlayers, overall, playerHref, rememberPlayer } from './players.js?v=02201e2d97';
+import { chosenPlayerId, loadMyPlayers, overall, playerHref, rememberPlayer } from './players.js?v=509cec4c2a';
 
 const STYLE = `
 .pp-back { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(10,40,70,.34); opacity: 0; transition: opacity .18s; }

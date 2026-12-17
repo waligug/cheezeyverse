@@ -4,7 +4,7 @@ import { mountCreator } from './creator-ui.js?v=d7b02ff493';
 import { mountInterview } from './interview-ui.js?v=94b5240955';
 import { renderReveal } from './reveal-ui.js?v=1b0b64e95a';
 import { buildPlayer, buildPayload } from './build.js?v=301f44015d';
-import { submitPlayer, saveMode, startSignIn, takeResume } from './submit.js?v=6566f68bae';
+import { submitPlayer, saveMode, startSignIn, takeResume } from './submit.js?v=9bf6abfb38';
 
 const DRAFT = 'cv_join_draft';
 const root = document.getElementById('join');
@@ -33,7 +33,7 @@ function syncPad() {
 }
 addEventListener('resize', syncPad);
 
-import('../lib/shell.js?v=3201227ae6').then((m) => m.initShell?.('join.html')).catch(() => {}).then(() => requestAnimationFrame(syncPad));
+import('../lib/shell.js?v=b6cd1e1f26').then((m) => m.initShell?.('join.html')).catch(() => {}).then(() => requestAnimationFrame(syncPad));
 
 function freshState() {
   return {
@@ -156,7 +156,7 @@ async function boot() {
   root.classList.add('ready');
   lede();
   syncPad();
-  import('./cap.js?v=c6a50f8551').then((m) => m.showPlayerCap(root)).catch(() => {});
+  import('./cap.js?v=b1bb891b98').then((m) => m.showPlayerCap(root)).catch(() => {});
   if (state.step !== 'create' && state.profile.first_name && state.profile.last_name) enterInterview();
   else showStep('create');
 }

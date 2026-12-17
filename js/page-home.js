@@ -1,6 +1,6 @@
 import { checkPublished, getJson, loadUniverse } from './lib/data.js?v=4887853df1';
 import { errorMessage, html, mount, raw, whenNear } from './lib/dom.js?v=f1078e2427';
-import { initShell, openSearch } from './lib/shell.js?v=3201227ae6';
+import { initShell, openSearch } from './lib/shell.js?v=b6cd1e1f26';
 import { startCountdown } from './lib/countdown.js?v=de97c88ce4';
 import { renderTabs } from './lib/tabs.js?v=c41c697b3b';
 import { LEVELS, levelBadge, oneDecimal, honor, plural, rankMark, teamLink } from './lib/format.js?v=017155518b';
@@ -16,7 +16,7 @@ const ARROW = raw('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path
 
 async function mine() {
   try {
-    const [{ loadMine }, { moveFor, todoGroups }, { iconUrl }, { callForPlayer }, { nowFor, atLock }] = await Promise.all([import('./me/mine.js?v=fa9dd92f27'), import('./me/todo.js?v=8572b07ad0'), import('./me/ui.js?v=08f9c71f49'), import('./lib/players.js?v=02201e2d97'), import('./me/due.js?v=6b138427d7')]);
+    const [{ loadMine }, { moveFor, todoGroups }, { iconUrl }, { callForPlayer }, { nowFor, atLock }] = await Promise.all([import('./me/mine.js?v=f9e2ad1a3f'), import('./me/todo.js?v=8572b07ad0'), import('./me/ui.js?v=08f9c71f49'), import('./lib/players.js?v=509cec4c2a'), import('./me/due.js?v=6b138427d7')]);
     const got = await loadMine();
     if (got) got.me.move = await moveFor(got.me, got.call || ((name, args) => callForPlayer(name, args, got.me.player.id)));
     return got && { ...got, groups: todoGroups, iconUrl, clockNow: () => nowFor(got.me), atLock };

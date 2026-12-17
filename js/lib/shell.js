@@ -272,5 +272,5 @@ function openPickerFromMeLinks(e) {
   if (!link || document.documentElement.dataset.players !== 'many') return;
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  import('./player-picker.js?v=b89432aaf5').then((m) => m.openPlayerPicker()).catch(() => { location.href = 'me.html'; });
+  import('./player-picker.js?v=d3669d698f').then((m) => m.openPlayerPicker()).catch(() => { location.href = 'me.html'; });
 }

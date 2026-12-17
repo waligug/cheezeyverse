@@ -1,6 +1,6 @@
 import { getJson, loadUniverse, param } from './lib/data.js?v=4887853df1';
 import { html, mount, raw, runPage, whenNear } from './lib/dom.js?v=f1078e2427';
-import { initShell } from './lib/shell.js?v=3201227ae6';
+import { initShell } from './lib/shell.js?v=b6cd1e1f26';
 import { createTable } from './lib/table.js?v=eebb46bc80';
 import { LEVELS, oneDecimal, pct, pixelLevel, playerLink, plural, teamLink } from './lib/format.js?v=017155518b';
 import { kitFor, mountAvatar } from './lib/avatar-slot.js?v=ab74a8b180';

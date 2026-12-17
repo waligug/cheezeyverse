@@ -3,7 +3,8 @@ import { oneDecimal, ratingLabel } from '../lib/format.js?v=017155518b';
 import { CHALLENGE_PAY, sliderRange } from './rules.js?v=a92b5e133b';
 import { FOCUS_ICON, iconUrl, toast } from './ui.js?v=08f9c71f49';
 import { closedText, simAt, simState, whenText } from './due.js?v=6b138427d7';
-import { coachView } from './coach-ui.js?v=7aa00c813c';
+import { coachView } from './coach-ui.js?v=811da5ae20';
+import { weekProgressLine } from './progress-ui.js?v=3c8da02883';
 
 const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -160,8 +161,13 @@ export function savedGoal(me) {
   return { tier: o.tier[0].toUpperCase() + o.tier.slice(1), text: o.text.replace(/\.?$/, '.'), pay: CHALLENGE_PAY[o.tier] || 0 };
 }
 
-function askLine(ctx) {
-  const v = coachView(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth);
+export function askLine(ctx) {
+  const v = coachView(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth, {
+    progressView: ctx.flags?.progress_view_v1 === true,
+    ownerTrust: ctx.me?.player?.owner_progress?.trust,
+    stalePublic: ctx.recapFresh === false,
+    publicTeam: ctx.publicPlayer?.team || null,
+  });
   if (!v?.ask) return '';
   return html`<a class="ask-line" id="coach-ask" href="#coach"><span class="ask-k">${v.name} asks</span><span class="ask-t"><b>${v.ask.text}.</b> <small>${v.ask.stakes}</small></span></a>`;
 }
@@ -311,7 +317,15 @@ export function weekSection(ctx) {
     ${noGames ? '' : challengeCards(ctx, locked)}
     <h3 class="sub-h">Training focus</h3>
     <div class="focus-grid">${focusCards(ctx, locked)}</div>
-    ${focusNote(ctx)}
+    ${ctx.flags?.progress_view_v1 === true
+      ? weekProgressLine(
+          ctx.me.player.owner_progress?.training,
+          ctx.draft.focus,
+          ctx.data.training.focuses.find((x) => x.id === ctx.draft.focus),
+          focusEffect(ctx, ctx.data.training.focuses.find((x) => x.id === ctx.draft.focus)),
+          (k) => ctx.data?.creator?.ratings?.find((r) => r.id === k)?.label || ratingLabel(k),
+        )
+      : focusNote(ctx)}
     <details class="fold play-fold" ${ctx.playOpen ? raw('open') : ''}>
       <summary><span>How you play</span><small>${playSummary(ctx)}</small></summary>
       <p class="slider-help">0 is balanced. + means more of it, − means less. You start with −1 to +1. Skills can unlock −2 and +2. Each step slowly grows matching ratings and drains the opposite ones.</p>

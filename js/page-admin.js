@@ -1,5 +1,5 @@
 import { html, mount, runPage } from './lib/dom.js?v=f1078e2427';
-import { initShell } from './lib/shell.js?v=3201227ae6';
+import { initShell } from './lib/shell.js?v=b6cd1e1f26';
 import { createTable } from './lib/table.js?v=eebb46bc80';
 import { dateTime } from './lib/format.js?v=017155518b';
 import { initAuth } from './lib/auth.js?v=829a35a507';
