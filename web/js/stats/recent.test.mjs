@@ -115,3 +115,13 @@ console.log('recent tests passed');
   markMissed({ querySelectorAll: () => [lost] }, null, 'WET');
   assert.equal(lost.hidden, true, 'no schedule, no claim');
 }
+
+{
+  // Desktop copies the last-game card and its note into the hero column; both copies follow the schedule.
+  const notes = [{ dataset: { missed: '112' }, hidden: true }, { dataset: { missed: '112' }, hidden: true }];
+  const day112 = { games: [{ day: 112, home: 'ALB', away: 'DAL', status: 'final', home_score: 70, away_score: 60 }] };
+  markMissed({ querySelectorAll: () => notes }, day112, 'ALB');
+  assert.deepEqual(notes.map((n) => n.hidden), [false, false], 'phone and desktop notes both show');
+  markMissed({ querySelectorAll: () => notes }, day112, 'WET');
+  assert.deepEqual(notes.map((n) => n.hidden), [true, true], 'and both hide on an off day');
+}

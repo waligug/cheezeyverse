@@ -1,9 +1,9 @@
 import { html, raw } from '../lib/dom.js';
+import { oneDecimal, ratingLabel } from '../lib/format.js';
 import { CHALLENGE_PAY, sliderRange } from './rules.js';
 import { FOCUS_ICON, iconUrl, toast } from './ui.js';
 import { closedText, simAt, simState, whenText } from './due.js';
 import { coachView } from './coach-ui.js';
-import { goalWords } from './todo.js';
 
 const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
@@ -24,6 +24,17 @@ export function freshDraft(me) {
   };
 }
 
+export function isDraftDirty(me, draft) {
+  const base = freshDraft(me);
+  if ((draft.focus || null) !== (base.focus || null)) return true;
+  if ((draft.challenge || null) !== (base.challenge || null)) return true;
+  const keys = new Set([...Object.keys(base.sliders || {}), ...Object.keys(draft.sliders || {})]);
+  for (const k of keys) {
+    if (Number(draft.sliders?.[k] || 0) !== Number(base.sliders?.[k] || 0)) return true;
+  }
+  return false;
+}
+
 function inRange(player, sliders) {
   return Object.fromEntries(Object.entries(sliders).map(([id, v]) => {
     const { lo, hi } = sliderRange(player, id);
@@ -38,26 +49,87 @@ function focusCards(ctx, locked) {
     </button>`);
 }
 
+const RATING_MAX = 125;
+const joinList = (items) => (items.length <= 1 ? items[0] || '' : items.slice(0, -1).join(', ') + ' and ' + items.at(-1));
+
+/** Exact per-sim rating growth for a training focus, matching engine/cv/season/training.py. */
+export function focusEffect(ctx, focus) {
+  const tr = ctx.data?.training;
+  const p = ctx.me?.player;
+  if (!tr || !focus || !p) return null;
+  const ratings = p.ratings || ctx.publicPlayer?.ratings || {};
+  const labelOf = (k) => ctx.data?.creator?.ratings?.find((r) => r.id === k)?.label || ratingLabel(k);
+  const ageVal = p.age ?? ctx.publicPlayer?.age ?? null;
+  if (ageVal == null) {
+    return { ageKnown: false, items: (focus.ratings || []).map((k) => ({ key: k, label: labelOf(k), step: null, capped: Number(ratings[k] ?? 0) >= RATING_MAX })) };
+  }
+  const level = tr.level_mult?.[p.level] ?? 1.0;
+  const ageRule = (tr.age_mult || []).find((a) => ageVal <= a.max_age) || (tr.age_mult || []).at(-1);
+  const age = ageRule ? ageRule.mult : 1.0;
+  let bonusSum = 0;
+  for (const id of ctx.me?.nodes || []) {
+    const tb = ctx.index?.byId?.get(id)?.effects?.training_bonus;
+    if (tb) bonusSum += (tb[focus.id] || 0) + (tb.all || 0);
+  }
+  const bonus = 1 + Math.max(0, Math.min(tr.bonus_cap ?? 0.5, bonusSum));
+  const moodVal = Math.max(0, Math.min(100, p.mood ?? 50));
+  const moodMult = Math.max(0.75, Math.min(1.25, 1 + (moodVal - 50) / 200));
+  const items = (focus.ratings || []).map((k) => {
+    const cur = ratings[k] ?? 50;
+    const capped = cur >= RATING_MAX;
+    const rRule = (tr.rating_mult || []).find((r) => cur < r.below) || (tr.rating_mult || []).at(-1);
+    const rMult = rRule ? rRule.mult : 1.0;
+    const step = capped ? 0 : (focus.per_sim || 0) * level * age * rMult * bonus * moodMult;
+    return { key: k, label: labelOf(k), step: Math.round(step * 100) / 100, capped };
+  });
+  return { ageKnown: true, items };
+}
+
 function focusNote(ctx) {
   const f = ctx.data.training.focuses.find((x) => x.id === ctx.draft.focus);
   if (!f) return html`<p class="focus-note muted">Pick one thing to work on this week.</p>`;
   const carry = !ctx.me.week?.training_focus && carryFocus(ctx.me) === f.id;
-  return html`<p class="focus-note"><b>${f.name}.</b> ${f.blurb}${carry ? html` <span class="tag">Carried over from last week</span>` : ''}</p>`;
+  const eff = focusEffect(ctx, f);
+  let text = html`<b>${f.name}.</b> ${f.blurb}`;
+  if (eff?.items?.length) {
+    const open = eff.items.filter((x) => !x.capped);
+    const capped = eff.items.filter((x) => x.capped);
+    const capText = capped.length ? ` At maximum for ${joinList(capped.map((x) => x.label))}.` : '';
+    if (!eff.ageKnown) {
+      text = html`<b>${f.name}.</b> Trains ${joinList(eff.items.map((x) => x.label))}.${capText}`;
+    } else if (!open.length) {
+      text = html`<b>${f.name}.</b> At maximum for ${joinList(capped.map((x) => x.label))}.`;
+    } else if (open.every((x) => x.step === open[0].step)) {
+      text = html`<b>${f.name}</b> adds about ${open[0].step.toFixed(2)} rating points per sim to ${joinList(open.map((x) => x.label))}.${capText}`;
+    } else {
+      text = html`<b>${f.name}</b> adds about ${joinList(open.map((x) => `${x.step.toFixed(2)} to ${x.label}`))} rating points per sim.${capText}`;
+    }
+  }
+  return html`<p class="focus-note">${text}${carry ? html` <span class="tag">Carried over from last week</span>` : ''}</p>`;
 }
 
-const STAT_WORDS = { pts: 'pts', reb: 'reb', ast: 'ast', stl: 'stl', blk: 'blk', tpm: '3s', ftm: 'FT', fta: 'FTA', fgm: 'FG', oreb: 'off reb', dreb: 'def reb', min: 'min', tov: 'TO', dd: 'double-doubles' };
+const STAT_WORDS = { pts: 'pts', reb: 'reb', ast: 'ast', stl: 'steals', blk: 'blocks', tpm: 'threes', ftm: 'FT', fta: 'FTA', fgm: 'FG', oreb: 'offensive rebounds', dreb: 'defensive rebounds', min: 'min', tov: 'TO', dd: 'double-doubles' };
+
+export function sampleLabel(offers) {
+  const c = offers.find((o) => o.stat_check?.avg_peers != null || o.stat_check?.avg_games != null)?.stat_check;
+  if (!c) return '';
+  if (c.avg_peers) return 'Estimate, includes similar players';
+  const n = Number(c.avg_games);
+  return n > 0 ? `Your average over ${n} ${n === 1 ? 'game' : 'games'} played` : '';
+}
 
 function myNumbers(offers) {
   const seen = new Map();
   for (const o of offers) {
     const c = o.stat_check || {};
     if (c.avg == null || seen.has(c.stat)) continue;
-    seen.set(c.stat, `${c.avg} ${STAT_WORDS[c.stat] || c.stat}`);
+    seen.set(c.stat, `${oneDecimal(c.avg)} ${STAT_WORDS[c.stat] || c.stat}`);
   }
   if (!seen.size) return '';
   const c = offers.find((o) => o.stat_check?.games_next)?.stat_check;
   const g = c && gamesAhead(c);
-  return html`<p class="my-numbers"><span>Your recent games</span>${[...seen.values()].map((v) => html`<b>${v}</b>`)}${g ? html`<span class="next-games">${g[0].toUpperCase() + g.slice(1)}</span>` : ''}</p>`;
+  const label = sampleLabel(offers);
+  return html`<p class="my-numbers">${label ? html`<span>${label}</span>` : ''}${[...seen.values()].map((v) => html`<b>${v}</b>`)}${g ? html`<span class="next-games">${g[0].toUpperCase() + g.slice(1)}</span>` : ''}</p>`;
 }
 
 /** The games he has next sim, said only as surely as the engine knows it: fixtures, a playoff minimum or a guess. */
@@ -91,27 +163,41 @@ export function savedGoal(me) {
 function askLine(ctx) {
   const v = coachView(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth);
   if (!v?.ask) return '';
-  return html`<a class="ask-line" href="#coach"><span class="ask-k">${v.name} asks</span><span class="ask-t"><b>${v.ask.text}.</b> <small>${v.ask.stakes}</small></span></a>`;
+  return html`<a class="ask-line" id="coach-ask" href="#coach"><span class="ask-k">${v.name} asks</span><span class="ask-t"><b>${v.ask.text}.</b> <small>${v.ask.stakes}</small></span></a>`;
 }
 
 function challengeCards(ctx, locked) {
   const offers = [...ctx.me.challenge_offers].sort((a, b) => CHALLENGE_PAY[a.tier] - CHALLENGE_PAY[b.tier]);
   if (!offers.length) return html`<p class="muted">No challenges yet. They show up after the next sim is scheduled.</p>`;
-  return html`${myNumbers(offers)}<div class="challenge-list">${offers.map((o) => html`
-    <button type="button" class="challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
-      <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}${gameTag(o)}</span><span class="pay num">+${CHALLENGE_PAY[o.tier] || 0}</span>
-    </button>`)}</div>`;
+  return html`${myNumbers(offers)}<div class="challenge-list">${offers.map((o) => {
+    const pay = CHALLENGE_PAY[o.tier] || 0;
+    return html`<button type="button" class="challenge tier-${o.tier}" data-challenge="${o.challenge_id}" aria-pressed="${ctx.draft.challenge === o.challenge_id}" ${locked ? raw('disabled') : ''}>
+      <span class="radio" aria-hidden="true"></span><span class="ch-text"><span class="tier">${o.tier}</span>${o.text}${gameTag(o)}</span><span class="pay num">${pay} skill ${pay === 1 ? 'point' : 'points'}</span>
+    </button>`;
+  })}</div>`;
 }
 
 function gameTag(o) {
   const g = gamesNote(o.stat_check);
-  // The games this sim are said once above the list; a card repeats them only when it needs more than that.
-  return g ? html`<small class="ch-games ${g.short ? 'short' : ''}">${g.short ? g.text : g.text.split(' · ')[0]}</small>` : '';
+  return g?.short ? html`<small class="ch-games short">${g.text}</small>` : '';
 }
 
-function playSummary(ctx) {
-  const on = ctx.data.sliders.sliders.map((s) => [s.name, Number(ctx.draft.sliders[s.id] || 0)]).filter(([, v]) => v);
-  return on.length ? on.map(([n, v]) => n + ' ' + signed(v)).join(', ') : 'Everything even';
+const PLAY_PHRASE = {
+  threes: 'threes', attack_rim: 'rim attacks', post_up: 'post ups', pass_first: 'passing',
+  crash_boards: 'crashing the boards', gamble_defense: 'gambling on D', physical: 'physical play',
+};
+
+export function playSummary(ctx) {
+  const more = [];
+  const less = [];
+  for (const s of ctx.data.sliders.sliders) {
+    const v = Number(ctx.draft.sliders[s.id] || 0);
+    if (!v) continue;
+    const label = PLAY_PHRASE[s.id] || s.name.toLowerCase();
+    (v > 0 ? more : less).push(label);
+  }
+  if (!more.length && !less.length) return 'Balanced (all at 0)';
+  return [more.length ? 'More: ' + more.join(', ') + '.' : '', less.length ? 'Less: ' + less.join(', ') + '.' : ''].filter(Boolean).join(' ');
 }
 
 const POS = (n) => (n + 2) * 25;
@@ -209,29 +295,18 @@ function wireSliders(panel, ctx, commit) {
   });
 }
 
-function leadLine(ctx) {
-  const goal = !ctx.draft.dirty && savedGoal(ctx.me);
-  if (!goal) return html`<p class="ch-lead">Choose one, then save your week.</p>`;
-  return html`<p class="ch-lead saved-goal"><span class="sg-k">Saved</span><span><b>${goal.tier}, +${goal.pay}.</b> ${goal.text} You can still switch before the lock.</span></p>`;
-}
-
-function savedMsg(ctx, at) {
-  const goal = savedGoal(ctx.me);
-  const focus = ctx.data.training.focuses.find((f) => f.id === ctx.me.week?.training_focus)?.name;
-  const parts = [goal && goalWords(ctx.me), focus && focus + ' focus'].filter(Boolean);
-  const noGoal = ctx.me.next_sim?.kind !== 'offseason' && (ctx.me.challenge_offers || []).length && !goal;
-  return (parts.length ? 'Saved. ' + parts.join('. ') + '.' : 'Saved.') + (noGoal ? ' No challenge picked.' : '') + ' Locks in ' + at + '.';
-}
-
 export function weekSection(ctx) {
   const locked = weekLocked(ctx.me);
   const at = whenText(simAt(ctx.me));
   // The offseason sim has no games, so it has no challenge to play for.
   const noGames = ctx.me.next_sim?.kind === 'offseason';
+  const dirty = isDraftDirty(ctx.me, ctx.draft);
+  const challengeSaved = Boolean(savedGoal(ctx.me)) && ctx.draft.challenge === ctx.me.week?.challenge_id;
+  const isSaved = !locked && !dirty && Boolean(ctx.me.week);
   return html`<section class="panel week" aria-labelledby="h-week" id="week">
     <div class="panel-title"><h2 id="h-week">This week</h2><span class="muted">${locked ? 'Locked' : 'Locks ' + at}</span></div>
-    ${noGames ? '' : html`<h3 class="sub-h" id="week-challenge">Weekly challenge</h3>
-    ${locked ? '' : leadLine(ctx)}`}
+    ${noGames ? '' : html`<div class="sub-h-row"><h3 class="sub-h" id="week-challenge">Weekly challenge</h3>${!locked && challengeSaved ? html`<span class="saved-pill">Saved</span>` : ''}</div>
+    ${locked || challengeSaved ? '' : html`<p class="ch-lead">Choose one, then save your week.</p>`}`}
     ${askLine(ctx)}
     ${noGames ? '' : challengeCards(ctx, locked)}
     <h3 class="sub-h">Training focus</h3>
@@ -239,11 +314,14 @@ export function weekSection(ctx) {
     ${focusNote(ctx)}
     <details class="fold play-fold" ${ctx.playOpen ? raw('open') : ''}>
       <summary><span>How you play</span><small>${playSummary(ctx)}</small></summary>
+      <p class="slider-help">0 is balanced. + means more of it, − means less. You start with −1 to +1. Skills can unlock −2 and +2. Each step slowly grows matching ratings and drains the opposite ones.</p>
       <div class="slider-list">${sliderRows(ctx, locked)}</div>
     </details>
     <div class="save-row">
-      <button type="button" class="btn go" id="save-week" ${locked ? raw('disabled') : ''}>Save my week</button>
-      ${locked ? html`<p class="muted" id="week-msg" role="status">${closedText(ctx.me, 'paused')}</p>` : html`<p class="save-msg" id="week-msg" role="status">${ctx.weekSaved ? savedMsg(ctx, at) : ctx.draft.dirty ? 'Not saved yet.' : ''}</p>`}
+      <button type="button" class="btn ${isSaved ? 'ghost saved-btn' : 'go'}" id="save-week" ${locked || isSaved ? raw('disabled') : ''}>${isSaved ? 'Saved' : 'Save my week'}</button>
+      ${locked ? html`<p class="muted" id="week-msg" role="status">${closedText(ctx.me, 'paused')}</p>`
+        : isSaved ? html`<p class="save-msg" id="week-msg" role="status"></p>`
+        : html`<p class="save-msg unsaved" id="week-msg" role="status">${dirty ? 'Unsaved changes.' : 'Not saved for this sim yet.'}</p>`}
     </div>
   </section>`;
 }
@@ -251,7 +329,7 @@ export function weekSection(ctx) {
 export function wireWeek(root, ctx, { redraw, save }) {
   const panel = root.querySelector('#week');
   const touched = (from) => {
-    ctx.draft.dirty = true;
+    ctx.draft.dirty = isDraftDirty(ctx.me, ctx.draft);
     ctx.weekSaved = false;
     redraw(from);
   };

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { capPreview, cardBudget, filler, outcomeGains } from './cards-ui.js';
+import { capPreview, cardBudget, filler, outcomeGains, resultWhen, takeawayText } from './cards-ui.js';
 
 const texts = (effects) => outcomeGains(effects).map((g) => g.text);
 
@@ -36,5 +36,12 @@ assert.equal(dealt.note, '', 'a live deal with its gains needs no general note')
 assert.equal(cardBudget({ card_room: room, coach: { card_room: { room: {} } } }), room, 'the page field wins');
 assert.equal(cardBudget({ coach: { card_room: room } }), room, 'an older page keeps it in the coach block');
 assert.equal(cardBudget({}), undefined);
+
+assert.deepEqual(texts({ points: 1, sliders: { threes: 1 }, tendencies: { '3pUsage': 2, Fouling: -1 } }), ['+1 skill point', 'Takes more threes', 'Fouls less']);
+assert.equal(takeawayText('The logo shot paid 8 points and 50 fans.', { points: 8, fans: 50 }, [{ text: '+8 skill points' }]), '', 'redundant takeaway hidden');
+assert.equal(takeawayText('No points, but 60 fans and a mood lift of 2. A good mood helps training stick.', { fans: 60, morale: 2 }, [{ text: '+60 fans' }, { text: 'Mood up' }]), 'A good mood helps training stick.', 'removes repeated sentence, keeps separate tip');
+assert.equal(takeawayText('Your play style nudges toward taking more threes.', { sliders: { threes: 1 } }, [{ text: 'Takes more threes' }]), '', 'hides slider repeat');
+assert.equal(resultWhen({ next_sim: { scheduled_at: new Date(2026, 11, 16, 19).toISOString() } }, new Date(2026, 11, 15, 10)), "Result after tomorrow's 7 PM sim.");
+assert.equal(resultWhen({ next_sim: null }), 'Result after the next sim.');
 
 console.log('cards-ui ok');

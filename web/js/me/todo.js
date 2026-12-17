@@ -73,23 +73,26 @@ export function todoList(me, index, summer = null, now = nowFor(me)) {
   if (week === 'open') {
     // One job, one line: the challenge is picked on the same panel and goes in with the same Save.
     const pickGoal = !offseason && !me.week?.challenge_id && (me.challenge_offers || []).length;
-    if (!me.week) items.push({ label: 'Save your week', href: '#week', icon: 'whistle', sub: pickGoal ? 'Pick a challenge for free bonus points, then save. Skip it and last week carries over.' : 'Skip it and last week carries over', tone: 'sky', due: true });
-    else if (pickGoal) items.push({ label: 'Pick a challenge', href: '#week', icon: 'target', sub: 'Free bonus skill points', tone: 'sky', due: true });
+    if (!me.week) items.push({ label: 'Save your week', href: '#week', icon: 'whistle', sub: pickGoal ? 'Pick a challenge for bonus skill points, then save. Skip it and last week carries over.' : 'Skip it and last week carries over', tone: 'sky', due: true });
+    else if (pickGoal) items.push({ label: 'Pick a challenge', href: '#week', icon: 'target', sub: 'Bonus skill points', tone: 'sky', due: true });
   }
   const goal = !offseason && goalWords(me);
-  if (goal) items.push({ label: 'Goal saved. ' + goal, href: '#week', icon: 'target', sub: week === 'open' ? 'Saved. You can switch before the lock.' : 'Locked in. The sim settles it.', tone: 'sky', quiet: true });
+  if (goal) {
+    items.push({ label: goal, href: '#week', icon: 'target', sub: week === 'open' ? 'Change it until the sim.' : 'Locked in. The sim settles it.', tone: 'sky', quiet: true });
+  }
   const buy = index ? buyableCount(me, index) : 0;
   if (buy) items.push({ label: buy + (buy === 1 ? ' skill' : ' skills') + ' you can buy', href: '#spend', icon: 'star', sub: 'Optional. Your skill points keep.', tone: 'gold' });
   return items.map((t) => ({ ...t, due: Boolean(t.due) }));
 }
 
-/** The saved weekly goal in a few words, like "Easy: score 10 in any game, +3". '' with none saved. */
+/** The saved weekly challenge with its reward unit, like "Get one steal in one game. Earn 6 skill points if you do." '' with none saved. */
 export function goalWords(me) {
   const id = me?.week?.challenge_id;
   const o = id && (me.challenge_offers || []).find((x) => x.challenge_id === id);
   if (!o?.text) return '';
   const text = o.text.replace(/[.!]+$/, '');
-  return o.tier[0].toUpperCase() + o.tier.slice(1) + ': ' + text[0].toLowerCase() + text.slice(1) + ', +' + (CHALLENGE_PAY[o.tier] || 0);
+  const pay = CHALLENGE_PAY[o.tier] || 0;
+  return `${text[0].toUpperCase() + text.slice(1)}. Earn ${pay} skill point${pay === 1 ? '' : 's'} if you do.`;
 }
 
 /** The transfer state Home and My Player both read, so both list a due transfer. */

@@ -2,7 +2,7 @@ import { html, raw } from '../lib/dom.js';
 import { dateTime, ratingLabel } from '../lib/format.js';
 import { iconUrl } from './ui.js';
 import { oneDecimal } from '../lib/format.js';
-import { cardDue, closedText, pickState, respecShut } from './due.js';
+import { cardDue, clockText, closedText, dayWord, pickState, respecShut, simAt } from './due.js';
 import { statusFacts } from './status-ui.js';
 
 const many = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
@@ -60,25 +60,42 @@ export function capPreview(budget, options = []) {
 /** The season's card budget. Pages exported before it had its own field carry it in the coach block. */
 export const cardBudget = (pub) => pub?.card_room || pub?.coach?.card_room;
 
+export function resultWhen(me, now = new Date()) {
+  const iso = simAt(me);
+  if (!iso) return 'Result after the next sim.';
+  const day = dayWord(iso, now);
+  const clk = clockText(iso);
+  if (day.includes(',')) return `Result after the ${day} ${clk} sim.`;
+  return `Result after ${day}'s ${clk} sim.`;
+}
+
 function cardView(deal, ctx) {
   const f = filler(cardWords(ctx));
   const due = cardDue(deal, ctx.me);
   const picked = deal.options.find((o) => o.id === deal.answer);
   const cap = picked ? { options: {}, note: '' } : capPreview(cardBudget(ctx.publicPlayer), deal.options);
+  const body = f(deal.body, 'Your last game has people talking, and they want to know how you will handle it.');
+  if (picked) {
+    return html`<article class="choice-card cc-locked" data-deal="${deal.id}">
+      <div class="cc-top"><span class="cc-kicker"><img src="${iconUrl('megaphone')}" alt="" width="20" height="20">Choice card</span><span class="cc-due">Locked in</span></div>
+      <h3 id="card-q-${deal.id}">${f(deal.title, 'Something came up')}</h3>
+      <div class="cc-result"><p class="cc-picked-lead"><span class="muted">You picked</span> <b>${f(picked.label, 'Your answer')}</b></p><p class="cc-when">${picked.result && f(picked.result) ? f(picked.result) : resultWhen(ctx.me)}</p></div>
+      <p class="cc-body cc-body-sub">${body}</p>
+    </article>`;
+  }
   return html`<article class="choice-card" data-deal="${deal.id}">
-    <div class="cc-top"><span class="cc-kicker"><img src="${iconUrl('megaphone')}" alt="" width="20" height="20">Choice card</span><span class="cc-due ${due.tonight && !picked ? 'soon' : ''}">${picked ? 'Locked in' : due.state === 'paused' ? 'Paused' : due.text}</span></div>
+    <div class="cc-top"><span class="cc-kicker"><img src="${iconUrl('megaphone')}" alt="" width="20" height="20">Choice card</span><span class="cc-due ${due.tonight ? 'soon' : ''}">${due.state === 'paused' ? 'Paused' : due.text}</span></div>
     <h3 id="card-q-${deal.id}">${f(deal.title, 'Something came up')}</h3>
-    <p class="cc-body">${f(deal.body, 'Your last game has people talking, and they want to know how you will handle it.')}</p>
-    ${picked
-      ? html`<div class="cc-result"><span class="muted">You picked</span><b>${f(picked.label, 'Your answer')}</b>${picked.result && f(picked.result) ? html`<p>${f(picked.result)}</p>` : html`<p>You'll see how it plays out after the sim.</p>`}</div>`
-      : due.expired ? html`<p class="cc-safe">Time ran out on this one, so it takes the safe pick. You'll see how it went after the sim.</p>`
+    <p class="cc-body">${body}</p>
+    ${due.expired ? html`<p class="cc-safe">Time ran out on this one, so it takes the safe pick. You'll see how it went after the sim.</p>`
       : html`<div class="cc-options" role="group" aria-labelledby="card-q-${deal.id}">${deal.options.map((o, i) => html`<button type="button" class="cc-opt" data-option="${o.id}" ${due.open ? '' : raw('disabled')}>${f(o.label, 'Option ' + 'ABCD'[i])}${cap.options[o.id] ? html` <small class="muted cc-cap">${cap.options[o.id]}</small>` : ''}</button>`)}</div>
         ${cap.note ? html`<p class="cc-safe cc-cap">${cap.note}</p>` : ''}<p class="cc-safe">${due.open ? 'No answer by then takes the safe pick.' : closedText(ctx.me, due.state)}</p>`}
   </article>`;
 }
 
-const SLIDER_WORDS = { threes: 'Threes', attack_rim: 'Attack the rim', post_up: 'Post ups', pass_first: 'Pass first',
+const SLIDER_WORDS = { attack_rim: 'Attack the rim', post_up: 'Post ups', pass_first: 'Pass first',
   crash_boards: 'Crash the boards', gamble_defense: 'Gamble on D', physical: 'Physical' };
+const TENDENCY_WORDS = { '3pUsage': ['Takes fewer threes', 'Takes more threes'], Fouling: ['Fouls less', 'Fouls more'] };
 
 function signed(n) {
   return (n > 0 ? '+' : '') + n;
@@ -86,18 +103,54 @@ function signed(n) {
 
 export function outcomeGains(effects = {}) {
   const gains = [];
-  if (effects.points) gains.push({ tone: effects.points > 0 ? 'up' : 'down', text: signed(effects.points) + ' skill points' });
-  for (const [k, v] of Object.entries(effects.ratings || {})) if (v) gains.push({ tone: v > 0 ? 'up' : 'down', text: signed(v) + ' ' + ratingLabel(k) });
-  if (effects.fans) gains.push({ tone: effects.fans > 0 ? 'fans' : 'down', text: signed(effects.fans) + (Math.abs(effects.fans) === 1 ? ' fan' : ' fans') });
+  const seen = new Set();
+  const push = (tone, text) => {
+    if (seen.has(text)) return;
+    seen.add(text);
+    gains.push({ tone, text });
+  };
+  if (effects.points) push(effects.points > 0 ? 'up' : 'down', signed(effects.points) + (Math.abs(effects.points) === 1 ? ' skill point' : ' skill points'));
+  for (const [k, v] of Object.entries(effects.ratings || {})) if (v) push(v > 0 ? 'up' : 'down', signed(v) + ' ' + ratingLabel(k));
+  if (effects.fans) push(effects.fans > 0 ? 'fans' : 'down', signed(effects.fans) + (Math.abs(effects.fans) === 1 ? ' fan' : ' fans'));
   const capped = Object.entries(effects.capped || {}).filter(([, v]) => v > 0);
-  for (const [k, v] of capped) gains.push({ tone: 'cap', text: ratingLabel(k) + ' hit its season limit. You got ' + signed(v) + ' mood instead.' });
+  for (const [k, v] of capped) push('cap', ratingLabel(k) + ' hit its season limit. You got ' + signed(v) + ' mood instead.');
   const mood = (effects.morale || 0) - capped.reduce((sum, [, v]) => sum + v, 0);
-  if (mood) gains.push({ tone: mood > 0 ? 'up' : 'down', text: mood > 0 ? 'Mood up' : 'Mood down' });
-  if (effects.trust) gains.push({ tone: effects.trust > 0 ? 'up' : 'down', text: signed(effects.trust) + " coach's trust" });
-  for (const [k, v] of Object.entries(effects.sliders || {})) if (v) gains.push({ tone: 'style', text: (SLIDER_WORDS[k] || k) + (v > 0 ? ' more' : ' less') });
-  for (const [k, v] of Object.entries(effects.tendencies || {})) if (v) gains.push({ tone: 'style', text: ratingLabel(k) + (v > 0 ? ' up' : ' down') });
-  if (effects.team_move) gains.push({ tone: 'style', text: 'Wants a new team' });
+  if (mood) push(mood > 0 ? 'up' : 'down', mood > 0 ? 'Mood up' : 'Mood down');
+  if (effects.trust) push(effects.trust > 0 ? 'up' : 'down', signed(effects.trust) + " coach's trust");
+  for (const [k, v] of Object.entries(effects.sliders || {})) {
+    if (!v) continue;
+    if (k === 'threes') push('style', v > 0 ? 'Takes more threes' : 'Takes fewer threes');
+    else push('style', (SLIDER_WORDS[k] || k) + (v > 0 ? ' more' : ' less'));
+  }
+  for (const [k, v] of Object.entries(effects.tendencies || {})) {
+    if (!v) continue;
+    const pair = TENDENCY_WORDS[k];
+    push('style', pair ? pair[v > 0 ? 1 : 0] : ratingLabel(k) + (v > 0 ? ' up' : ' down'));
+  }
+  if (effects.team_move) push('style', 'Wants a new team');
   return gains;
+}
+
+/** Drop only clauses/sentences that repeat outcome chips, keeping any separate tip. */
+export function takeawayText(lesson, effects = {}, gains = []) {
+  const text = String(lesson || '').trim();
+  if (!text) return '';
+  if (!gains.length) return text;
+  const chipTexts = new Set(gains.map((g) => g.text));
+  const repeats = [
+    effects.points && new RegExp(`\\b${Math.abs(effects.points)}\\s+(skill\\s+)?points?\\b`, 'i'),
+    effects.fans && new RegExp(`\\b${Math.abs(effects.fans)}\\s+fans?\\b`, 'i'),
+    effects.trust && new RegExp(`\\b${Math.abs(effects.trust)}\\s+trust\\b`, 'i'),
+    effects.morale && new RegExp(`\\bmood\\b.*\\b${Math.abs(effects.morale)}\\b|\\b${Math.abs(effects.morale)}\\s+mood\\b|\\bmood (lift|dip|loss|drop)\\b`, 'i'),
+    chipTexts.has('Takes more threes') && /\b(more threes|look for threes|taking more threes)\b/i,
+    chipTexts.has('Takes fewer threes') && /\b(fewer threes|less threes)\b/i,
+    chipTexts.has('Fouls more') && /\bfouls? more\b/i,
+    chipTexts.has('Fouls less') && /\bfouls? less\b/i,
+    /\bnothing else\b|\bnothing risked\b|\bno points\b/i,
+  ].filter(Boolean);
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  const kept = sentences.map((s) => s.trim()).filter((s) => s && !repeats.some((re) => re.test(s)));
+  return kept.join(' ').trim();
 }
 
 function freshOutcomes(me) {
@@ -110,13 +163,14 @@ function outcomeView(deal, ctx) {
   const r = deal.result || {};
   const picked = r.label || deal.options?.find((o) => o.id === (r.answer || deal.answer))?.label;
   const gains = outcomeGains(r.effects);
+  const takeaway = takeawayText(r.lesson ? f(r.lesson) : '', r.effects, gains);
   return html`<article class="choice-card cc-outcome" aria-label="How ${f(deal.title, 'your card')} played out">
     <div class="cc-top"><span class="cc-kicker"><img src="${iconUrl('star')}" alt="" width="20" height="20">How it played out</span><span class="cc-due">${r.status === 'expired' ? 'No answer, safe pick' : 'Last sim'}</span></div>
     <h3>${f(deal.title) || 'Your choice'}</h3>
     ${picked ? html`<p class="cc-picked"><span class="muted">You picked</span> <b>${f(picked, 'your answer')}</b></p>` : ''}
     ${r.text ? html`<p class="cc-story">${f(r.text)}</p>` : ''}
     ${gains.length ? html`<ul class="cc-gains" aria-label="What changed">${gains.map((g) => html`<li class="g-${g.tone}">${g.text}</li>`)}</ul>` : html`<p class="muted cc-none">Nothing moved this time.</p>`}
-    ${r.lesson ? html`<p class="cc-lesson"><img src="${iconUrl('brain')}" alt="" width="18" height="18"><span><b>Take this with you</b>${f(r.lesson)}</span></p>` : ''}
+    ${takeaway ? html`<p class="cc-lesson"><img src="${iconUrl('brain')}" alt="" width="18" height="18"><span><b>Take this with you</b>${takeaway}</span></p>` : ''}
   </article>`;
 }
 

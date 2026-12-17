@@ -152,6 +152,9 @@ def offer_id(tpl, n, g):
 def deal(templates, player, sim_id, history, prior=None, seed="cv", games=None, basis="estimate"):
     """Three offers (easy, medium, hard), each a different stat, as {id: spec}. `games` is what the caller knows of
     his team's games next sim (fixtures, a playoff minimum); without it the recent sims stand in."""
+    own_log = list(player.get("game_log", []))
+    avg_peers = len(own_log) < MIN_HISTORY and bool(prior)
+    avg_games = sum(1 for l in own_log if played(l))
     lines = lines_for(player, prior)
     if not lines:
         return {}
@@ -185,7 +188,9 @@ def deal(templates, player, sim_id, history, prior=None, seed="cv", games=None, 
         specs[offer_id(tpl, n, g)] = {
             "tier": tier, "text": fill_text(tpl, n, g),
             "stat_check": {"stat": tpl["stat"], "op": tpl["op"], "value": n,
-                           "games": games_of(tpl, g), "window": "sim", "avg": avg, "games_next": games, "games_basis": basis,
+                           "games": games_of(tpl, g), "window": "sim", "avg": avg,
+                           "avg_games": avg_games, "avg_peers": avg_peers,
+                           "games_next": games, "games_basis": basis,
                            "odds": round(p, 2)}}
     order = {"easy": 0, "medium": 1, "hard": 2}
     return dict(sorted(specs.items(), key=lambda kv: order[kv[1]["tier"]]))

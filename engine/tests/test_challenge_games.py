@@ -62,7 +62,7 @@ def test_a_dry_tier_gets_a_points_total():
     specs = challenges.deal(pool, {"id": "p1", "pos": "PG", "level": "prep"}, "s1", [], 2)
     assert list(specs) == ["ch_total_easy_8", "ch_total_medium_16", "ch_total_hard_28"]
     easy = specs["ch_total_easy_8"]
-    assert easy["text"] == "Score 8 points across the sim, any way you can."
+    assert easy["text"] == "Score 8 points across this sim's games."
     assert challenges.evaluate(easy, [{"pts": 5, "min": 20}, {"pts": 3, "min": 18}])["passed"]
     assert specs == challenges.deal(pool, {"id": "p1", "pos": "PG", "level": "prep"}, "s1", [], 2), "same seed, same deal"
 

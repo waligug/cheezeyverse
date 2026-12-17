@@ -24,6 +24,7 @@ PRACTICE_SHARE = 0.3
 PRACTICE_MPG = 6.0
 MIN_GAMES = 4
 LABELS = ((85, "Coach's favorite"), (68, "Trusted"), (45, "Proving it"), (28, "On thin ice"), (0, "Doghouse"))
+LEVEL_NAMES = {"prep": "Prep", "college": "College", "pro": "Pro"}
 
 ASKS = (
     {"id": "tov", "stat": "tov", "op": "<=", "text": "Keep it to {n} turnover{s} or fewer"},
@@ -314,8 +315,13 @@ def settle_sim(player, lines, peers, week, sim_id):
         practiced = ask["kind"] == "practice"
     delta, detail = form_delta(lines, peers)
     if detail:
-        word = "better than" if delta > 0 else "worse than" if delta < 0 else "about like"
-        bump(player, delta, "form", f"You played {word} others getting your minutes (game score {detail['mine']} to their {detail['peers']}).")
+        n_games = len(played(lines))
+        level = LEVEL_NAMES.get(player.get("level"))
+        group = f"other {level} games" if level else "other league games"
+        mine_text = (f"Last sim your game score was {detail['mine']}" if n_games == 1
+                     else f"Last sim your game score averaged {detail['mine']} over {n_games} games")
+        bump(player, delta, "form",
+             f"{mine_text}. The middle score was {detail['peers']} for {group} within {PEER_SPREAD} minutes of your average.")
     if (lines or week) and not practiced and not (week or {}).get("focus"):
         bump(player, NO_SHOW, "practice", "You did not set a training focus.")
     pull = -int(round((value(player) - START) * PULL))

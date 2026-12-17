@@ -233,6 +233,8 @@ function liftLast(root) {
   const when = panel.querySelector(':scope > .panel-title .muted')?.textContent || '';
   mount(slot, html`<p class="ph-last-cap">Last game${when ? html` <span>${when}</span>` : ''}</p>`);
   slot.append(strip.cloneNode(true));
+  const note = panel.querySelector(':scope > .lg-note');
+  if (note) slot.append(note.cloneNode(true));
   panel.classList.add('is-lifted');
 }
 

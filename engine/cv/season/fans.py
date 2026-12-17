@@ -14,6 +14,7 @@ is already big for his level, so a four-year prep legend lands at a few thousand
 from __future__ import annotations
 
 from .cards import options_of
+from .traits import played
 from .util import identity
 
 LEVELS = ("prep", "college", "pro")
@@ -153,11 +154,11 @@ def game_gains(player, lines, uni=None, games=None, phase=None):
     base = spot = wins = 0.0
     moments = []
     for line in lines:
-        mins = line.get("min", 0) or 0
-        if mins <= 0:
+        if not played(line):
             continue
+        mins = max(0, line.get("min", 0) or 0)
         if line.get("win"):
-            wins += WIN
+            wins += WIN if mins > 0 else WIN * 0.3
         share = min(1.0, mins / STARTER_MIN.get(level, 24))
         base += PER_GAME * (0.3 + 0.7 * share) + PER_POINT * line.get("pts", 0)
         base += PER_STOCK * sum(line.get(k, 0) for k in ("reb", "ast", "stl", "blk"))
@@ -240,7 +241,7 @@ def damp(player, fans_now):
 
 
 def quiet_kind(lines):
-    if any((l.get("min", 0) or 0) > 0 for l in lines):
+    if any(played(l) for l in lines):
         return None
     return "dnp" if lines else "idle"
 

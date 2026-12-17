@@ -213,6 +213,15 @@ def test_pt_swing_is_modest():
     assert trust.pt_factor({"friend": False, "trust": 100}) == 1.0
 
 
+def test_form_reason_names_level_period_and_peer_group():
+    p = friend(level="prep")
+    peers = {"scores": [5.8] * 20, "days": [1, 2]}
+    rows, _ = trust.settle_sim(p, [line(min=20, pts=3, day=1), line(min=22, pts=3, day=2)], peers, {"focus": "shooting"}, "s1")
+    form = next(r for r in rows if r["reason"] == "form")
+    assert "Last sim your game score averaged" in form["text"] and "over 2 games." in form["text"]
+    assert "The middle score was 5.8 for other Prep games within 5 minutes of your average." in form["text"]
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):

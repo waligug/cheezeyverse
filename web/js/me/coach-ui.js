@@ -1,11 +1,14 @@
 import { html } from '../lib/dom.js';
 
 const WORD = { ask: "Coach's ask", form: 'How you played', practice: 'Practice', drift: 'Time', new_team: 'New coach', summer: 'Summer', card: 'Choice card' };
-const LEAN = { '1': 'You come off the bench earlier and stay on longer.', '0': 'You get the minutes your ratings earn, no more and no less.',
-  '-1': 'You sit longer and come out quicker.' };
-const LEAN_STARTER = { '1': 'You start, and he leaves you out there longer.', '0': 'You start and play the minutes your ratings earn.',
-  '-1': 'You still start, but he pulls you sooner.' };
-const isStarter = (depth) => depth?.role === 'starter' || depth?.tier === 'starter';
+
+function leanLine(trust) {
+  const base = 'Coach sets the rotation from your ratings. Trust shifts your share of minutes by up to 6% either way.';
+  const pct = Math.round(((trust - 50) / 50) * 6 * 10) / 10;
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+  if (!pct) return `${base} At 50 it changes nothing.`;
+  return `${base} At ${trust} it is ${fmt(Math.abs(pct))}% ${pct > 0 ? 'higher' : 'lower'}.`;
+}
 
 export function signed(n) {
   return n > 0 ? '+' + n : String(n);
@@ -23,7 +26,7 @@ export function coachView(coach, depth = null) {
   const rows = (coach.last?.rows || []).map((r) => ({ tag: WORD[String(r.reason || '').split(':')[0]] || 'Coach', text: r.text || '', amount: r.amount || 0,
     tone: r.amount > 0 ? 'up' : r.amount < 0 ? 'down' : 'flat' }));
   const ask = coach.ask?.text ? { text: coach.ask.text, practice: coach.ask.kind === 'practice', stakes: stakes(coach.ask) } : null;
-  return { name: coach.name || 'Coach', trust, label: coach.label || '', lean: (isStarter(depth) ? LEAN_STARTER : LEAN)[String(coach.lean || 0)], ask, rows,
+  return { name: coach.name || 'Coach', trust, label: coach.label || '', lean: leanLine(trust), ask, rows,
     net: rows.reduce((sum, r) => sum + r.amount, 0) };
 }
 
@@ -35,8 +38,7 @@ export function coachBlock(coach, depth = null) {
     <div class="co-head"><span class="co-label">${v.label}</span><span class="co-num"><b class="num">${v.trust}</b> / 100</span></div>
     <div class="co-bar" role="img" aria-label="Trust ${v.trust} out of 100"><i style="width:${v.trust}%"></i></div>
     <p class="co-lean">${v.lean}</p>
-    ${v.ask ? html`<div class="co-ask"><span class="sp-label">This sim's ask</span><b>${v.ask.text}.</b>
-      <small>${v.ask.stakes}${v.ask.practice ? html` <a href="#week">Set your focus</a>` : ''}</small></div>` : ''}
+    ${v.ask ? html`<p class="co-ask-link"><a href="#coach-ask">See what ${v.name} wants this week</a></p>` : ''}
     ${v.rows.length ? html`<span class="sp-label co-last">Last sim <i class="${v.net > 0 ? 'up' : v.net < 0 ? 'down' : ''}">${signed(v.net)}</i></span>
       <ul class="co-rows">${v.rows.map((r) => html`<li><span class="co-tag">${r.tag}</span><span class="co-text">${r.text}</span><b class="num ${r.tone}">${signed(r.amount)}</b></li>`)}</ul>` : ''}
   </div>`;

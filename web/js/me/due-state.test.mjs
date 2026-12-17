@@ -117,7 +117,7 @@ assert.equal(simState({ ...senior(soon), sim_running: true }, { seq: 3 }, now), 
   const after = todoList(saved, null, summer).filter((t) => t.href === '#week');
   assert.equal(after.length, 1, 'after saving, one line');
   assert.equal(after[0].due, false);
-  assert.equal(after[0].label, 'Goal saved. Easy: score 10 in any game, we believe in you, +3', 'it names the actual goal and pay');
+  assert.equal(after[0].label, 'Score 10 in any game, we believe in you. Earn 3 skill points if you do.', 'it names the actual goal and pay with unit');
   const half = todoList({ ...saved, week: { training_focus: 'shooting' } }, null, summer).filter((t) => t.href === '#week');
   assert.deepEqual(half.map((t) => t.label), ['Pick a challenge'], 'saved without a goal: just the goal is left');
 }

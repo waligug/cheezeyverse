@@ -58,7 +58,22 @@ def test_new_player_uses_peer_games():
     p = {"id": "new", "pos": "C", "ratings": {}, "game_log": []}
     assert quests.deal(TEMPLATES, p, "s1", []) == {}
     peers = starter()["game_log"]
-    assert len(quests.deal(TEMPLATES, p, "s1", [], prior=peers)) == 3
+    dealt = quests.deal(TEMPLATES, p, "s1", [], prior=peers)
+    assert len(dealt) == 3
+    for spec in dealt.values():
+        assert spec["stat_check"]["avg_games"] == 0 and spec["stat_check"]["avg_peers"] is True
+
+
+def test_offer_reports_own_played_games_and_peer_flag():
+    p = starter()
+    p["game_log"] = p["game_log"][:5] + [line(0, pts=0), line(0, pts=0)]
+    dealt = quests.deal(TEMPLATES, p, "s2", [], prior=starter()["game_log"])
+    for spec in dealt.values():
+        assert spec["stat_check"]["avg_games"] == 5 and spec["stat_check"]["avg_peers"] is False
+    short = dict(p, game_log=[line(18, pts=8), line(0, pts=0)])
+    mixed = quests.deal(TEMPLATES, short, "s2", [], prior=starter()["game_log"])
+    for spec in mixed.values():
+        assert spec["stat_check"]["avg_games"] == 1 and spec["stat_check"]["avg_peers"] is True
 
 
 def test_evaluates_and_stores_tailored_offer():

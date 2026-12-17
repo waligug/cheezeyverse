@@ -127,7 +127,9 @@ const count = (s, re) => (s.match(re) || []).length;
   const me = { player: { level: 'prep', sliders: {}, slider_ranges: {} }, next_sim: { id: 12, seq: 40, kind: 'regular', status: 'scheduled', scheduled_at: later(3 * 3600e3) },
     week: { challenge_id: 'c1', training_focus: focus.id }, challenge_offers: [{ challenge_id: 'c1', tier: 'easy', text: 'Grab six boards in a game.' }] };
   const html = draw(weekSection, { me, data, draft: freshDraft(me), publicPlayer: null, weekSaved: true });
-  assert.match(html, new RegExp('Saved\\. Easy: grab six boards in a game, \\+3\\. ' + focus.name + ' focus\\. Locks in'), 'the receipt says the goal, not just its tier');
+  assert.match(html, /class="saved-pill">Saved<\/span>/, 'saved pill shows by Weekly challenge');
+  assert.match(html, /id="save-week" disabled>Saved<\/button>/, 'saved state shows quiet disabled Saved button');
+  assert.match(html, /id="week-msg" role="status"><\/p>/, 'no redundant recap text under Saved button');
 }
 
 // Review 5, finding 10: one boundary and one clock for the state, the redraw timer and the countdown.

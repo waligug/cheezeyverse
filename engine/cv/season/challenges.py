@@ -55,7 +55,7 @@ def stand_in(tier, games):
     """A pool with nothing playable left for a tier: points across the sim, sized to the games he has."""
     n = STAND_IN[tier] * games
     return f"ch_total_{tier}_{n}", {"id": f"ch_total_{tier}_{n}", "tier": tier, "positions": None,
-                                    "text": f"Score {n} points across the sim, any way you can.",
+                                    "text": f"Score {n} points across this sim's games.",
                                     "stat_check": {"stat": "pts", "op": ">=", "value": n, "games": "total",
                                                    "window": "sim"}}
 

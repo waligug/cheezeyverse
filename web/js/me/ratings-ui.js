@@ -24,11 +24,16 @@ export function previousRatings(me) {
 export function ratingsSection(ctx) {
   const ratings = ctx.me.player.ratings || ctx.publicPlayer?.ratings;
   if (!ratings || !Object.keys(ratings).length) return '';
-  const prev = previousRatings(ctx.me) || {};
+  const hasSimSnap = Boolean(ctx.me.player.ratings_prev);
+  const prevRaw = previousRatings(ctx.me);
+  const prev = prevRaw || {};
   const label = Object.fromEntries(ctx.data.creator.ratings.map((r) => [r.id, r.label]));
   const boost = ctx.index && ctx.me.player.ratings ? new Map(weakLinks(ctx.me, ctx.index).map((w) => [w.key, w.node])) : new Map();
+  const hasChanges = GROUPS.some(([, keys]) => keys.some((k) => ratings[k] != null && prev[k] != null && Number(ratings[k]) !== Number(prev[k])));
+  const sub = hasSimSnap ? (hasChanges ? 'Change since last sim' : 'No rating changes last sim')
+    : prevRaw ? 'Change since your last visit' : '';
   return html`<section class="panel ratings-panel" aria-labelledby="h-ratings" id="ratings">
-    <div class="panel-title"><h2 id="h-ratings">Ratings</h2><span class="muted">Change since last sim</span></div>
+    <div class="panel-title"><h2 id="h-ratings">Ratings</h2>${sub ? html`<span class="muted">${sub}</span>` : ''}</div>
     <div class="rating-groups">${GROUPS.map(([name, keys]) => html`<div class="rgroup">
       <h3>${name}</h3>
       ${keys.filter((k) => ratings[k] != null).map((k) => {

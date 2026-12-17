@@ -38,8 +38,9 @@ const MOOD_WORDS = [[35, 'Down'], [45, 'Meh'], [56, 'Steady'], [66, 'Good'], [10
 function moodMeter(p) {
   const mood = Math.max(0, Math.min(100, p.mood ?? 50));
   const word = MOOD_WORDS.find(([top]) => mood < top)[1];
-  const pct = Math.round(Math.max(-25, Math.min(25, (mood - 50) / 2)));
-  const effect = pct === 0 ? 'Training sticks like normal.' : `Training sticks ${Math.abs(pct)}% ${pct > 0 ? 'better' : 'less'}.`;
+  const pct = Math.max(-25, Math.min(25, (mood - 50) / 2));
+  const pctStr = Number.isInteger(pct) ? String(Math.abs(pct)) : Math.abs(pct).toFixed(1);
+  const effect = pct === 0 ? 'Training sticks like normal.' : `Training sticks ${pctStr}% ${pct > 0 ? 'better' : 'less'}.`;
   return html`<div class="me-mood" title="Mood drifts back to steady by itself"><span class="lbl">Mood</span><span class="mood-bar"><i style="width:${mood}%"></i></span><b>${word}</b><span class="muted">${effect}</span></div>`;
 }
 
@@ -56,7 +57,7 @@ export function stripSection(ctx) {
   return html`<div class="me-strip sticky-strip" role="region" aria-label="Summary">
     <a class="ms-item ms-pts" href="#spend"><b class="num" id="me-points">${p.points ?? 0}</b><span class="caption">skill points</span></a>
     <span class="ms-item"><b class="num" id="me-clock">${next ? '--:--:--' : 'Not set'}</b><span class="caption">next sim</span></span>
-    <a class="ms-item ms-todo ${due ? 'has' : ''}" href="#me-todo"><b class="num">${due}</b><span class="caption">due</span></a>
+    <a class="ms-item ms-todo ${due ? 'has' : 'ok'}" href="#me-todo">${due ? html`<b class="num">${due}</b><span class="caption">due</span>` : html`<b class="ms-ok">All set</b>`}</a>
   </div>`;
 }
 
@@ -67,13 +68,15 @@ function todoItem(t) {
 function todoBlock(ctx) {
   const { due, later, quiet } = todoGroups(ctx.me, ctx.index, ctx.summer);
   const at = simAt(ctx.me);
+  const focus = !due.length && !quiet.length && ctx.me.week?.training_focus
+    ? ctx.data?.training?.focuses?.find((f) => f.id === ctx.me.week.training_focus)?.name : '';
   return html`<div class="me-todo" id="me-todo">
     <h2 class="todo-head">${due.length ? 'Due ' + whenText(at) : 'Next sim ' + whenText(at)}</h2>
-    ${due.length ? html`<ul class="todo">${due.map(todoItem)}</ul>`
-      : html`<p class="you-done"><img src="${iconUrl('star')}" alt="" width="20" height="20">Nothing due. You're all set.</p>`}
+    ${due.length ? html`<ul class="todo">${due.map(todoItem)}</ul>` : ''}
     ${later.length ? html`<details class="fold todo-fold" ${due.length ? '' : raw('open')}><summary><span>Optional or later · ${later.length}</span><small>${later.map((t) => t.label).join(', ')}</small></summary>
       <ul class="todo todo-later">${later.map(todoItem)}</ul></details>` : ''}
     ${quiet.map((t) => html`<p class="todo-quiet"><a href="${t.href}">${t.label}</a> <small>${t.sub}</small></p>`)}
+    ${focus ? html`<p class="todo-quiet"><a href="#week">Week saved: ${focus} focus.</a></p>` : ''}
   </div>`;
 }
 

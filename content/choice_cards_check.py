@@ -312,9 +312,12 @@ def check_card(card, doc):
             continue
         check_text(oid, "label", o["label"], placeholders)
         check_text(oid, "result", o["result"], placeholders)
-        check_text(oid, "lesson", o["lesson"], placeholders)
-        if isinstance(o["lesson"], str) and len(o["lesson"]) > LESSON_CHARS_MAX:
-            problem(oid, f"lesson over {LESSON_CHARS_MAX} chars: {o['lesson']}")
+        if not isinstance(o["lesson"], str):
+            problem(oid, "lesson must be a string")
+        elif o["lesson"]:
+            check_text(oid, "lesson", o["lesson"], placeholders)
+            if len(o["lesson"]) > LESSON_CHARS_MAX:
+                problem(oid, f"lesson over {LESSON_CHARS_MAX} chars: {o['lesson']}")
         if words(o["label"]) > LABEL_WORDS_MAX:
             problem(oid, f"label over {LABEL_WORDS_MAX} words: {o['label']}")
         if words(o["result"]) > RESULT_WORDS_MAX or sentences(o["result"]) > RESULT_SENTENCES_MAX:
@@ -367,11 +370,13 @@ def check_set(doc, shard=False):
         for card in cards:
             for o in card.get("options", []):
                 text = str(o.get(field, "")).strip().lower()
+                if field == "lesson" and not text:
+                    continue
                 if text in seen:
                     problem(card["id"], f"{field} repeated from {seen[text]}: {o.get(field)}")
                 seen[text] = card["id"]
 
-    lessons = [str(o.get("lesson", "")) for card in cards for o in card.get("options", [])]
+    lessons = [str(o.get("lesson", "")) for card in cards for o in card.get("options", []) if str(o.get("lesson", "")).strip()]
     openers = {}
     for text in lessons:
         opener = " ".join(re.findall(r"[a-z']+", text.lower())[:2])

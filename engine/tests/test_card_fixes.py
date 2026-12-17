@@ -230,6 +230,32 @@ def test_legacy_deal_expires_into_its_declared_safe_option():
         assert cards.safe_of(legacy, None) == card["safe_option"], card["id"]
 
 
+def test_choice_cards_checker_opener_rule_applies_to_small_sets():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("choice_cards_check", ROOT / "content" / "choice_cards_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    base = json.loads((ROOT / "content" / "choice_cards.json").read_text(encoding="utf-8"))
+    # Shard with 5 cards (10 non-empty lessons, 2 sharing "you look", plus 5 empty lessons)
+    sample = json.loads(json.dumps(base["cards"][:5]))
+    lessons = ["You look calmer now.", "You look steadier now.", "Alpha line.", "Beta line.", "Gamma line.",
+               "Delta line.", "Epsilon line.", "Zeta line.", "Eta line.", "Theta line."]
+    idx = 0
+    for c in sample:
+        for i, o in enumerate(c["options"]):
+            if i < 2 and idx < len(lessons):
+                o["lesson"] = lessons[idx]
+                idx += 1
+            else:
+                o["lesson"] = ""
+    mod.problems.clear()
+    mod.check_set(dict(base, cards=sample), shard=True)
+    opener_errs = [p for p in mod.problems if "start with 'you look'" in p]
+    empty_errs = [p for p in mod.problems if "lesson is empty" in p or "lesson repeated" in p]
+    assert opener_errs, f"expected 10-lesson opener failure, got {mod.problems}"
+    assert not empty_errs, f"empty lessons should pass and skip uniqueness: {empty_errs}"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

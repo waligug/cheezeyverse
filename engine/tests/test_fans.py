@@ -383,6 +383,90 @@ def test_points_entries_are_ledger_safe():
     assert entry["key"] == "s1:p_1:brand_deal:gooch_pizza"
 
 
+def cameo(win=True, pts=0, reb=0, ast=0, stl=0, blk=0):
+    return dict(min=0, played=True, pts=pts, reb=reb, ast=ast, stl=stl, blk=blk, win=win, opp="T2")
+
+
+def test_cameo_in_win_and_loss():
+    expected = {"prep": (2, 3), "college": (7, 11), "pro": (32, 48)}
+    for level, (loss_exp, win_exp) in expected.items():
+        got_loss, p_loss = gain(level, [cameo(win=False)])
+        got_win, p_win = gain(level, [cameo(win=True)])
+        assert got_loss == loss_exp and p_loss["fan_state"]["pending"][-1]["sources"]["wins"] == 0, (level, got_loss)
+        assert got_win == win_exp and p_win["fan_state"]["pending"][-1]["sources"]["wins"] == win_exp - loss_exp
+        assert p_loss["fan_state"]["pending"][-1]["sources"]["decay"] == 0
+        assert p_win["fan_state"]["pending"][-1]["sources"]["decay"] == 0
+    # Cameo with existing fans takes no DNP decay; real stats in a cameo still count.
+    p = friend("college", 10_000)
+    u = uni_with(p)
+    run_fans(u, sim(1), [line(10)])
+    before = p["fans"]
+    run_fans(u, sim(2), [cameo(win=False)])
+    row = p["fan_state"]["pending"][-1]
+    assert row["sources"]["decay"] == 0 and p["fans"] > before
+    with_stats, _ = gain("college", [cameo(win=False, pts=2, reb=1)])
+    assert with_stats == round((fans.PER_GAME * 0.3 + 2 * fans.PER_POINT + fans.PER_STOCK) * fans.SCALE["college"])
+
+
+def test_real_dnp_with_played_false_still_decays():
+    p = friend("college", 10_000)
+    u = uni_with(p)
+    run_fans(u, sim(1), [line(10)])
+    start = dict(p["fan_split"])
+    dnp = dict(min=0, played=False, pts=0, reb=0, ast=0, stl=0, blk=0, win=True, opp="T2")
+    run_fans(u, sim(2), [dnp])
+    row = p["fan_state"]["pending"][-1]
+    assert row["sources"]["games"] == 0 and row["sources"]["wins"] == 0 and row["sources"]["decay"] < 0
+    assert p["fan_split"]["home"] == start["home"]
+    assert p["fan_split"]["local"] < start["local"] and p["fan_split"]["national"] < start["national"]
+
+
+def test_one_minute_and_normal_lines_unchanged():
+    def before_gains(level, row):
+        mins = row.get("min", 0) or 0
+        if mins <= 0:
+            return 0.0, 0.0, 0.0
+        wins = float(fans.WIN) if row.get("win") else 0.0
+        share = min(1.0, mins / fans.STARTER_MIN.get(level, 24))
+        base = fans.PER_GAME * (0.3 + 0.7 * share) + fans.PER_POINT * row.get("pts", 0)
+        base += fans.PER_STOCK * sum(row.get(k, 0) for k in ("reb", "ast", "stl", "blk"))
+        dd = fans.doubles(row)
+        spot = float(fans.big_night(row.get("pts", 0)) + (fans.TRIPLE_DOUBLE if dd >= 3 else fans.DOUBLE_DOUBLE if dd == 2 else 0))
+        return base, spot, wins
+
+    for level in fans.LEVELS:
+        cases = [
+            dict(min=1, pts=0, reb=0, ast=0, stl=0, blk=0, opp="T2"),
+            dict(min=12, pts=4, reb=2, ast=1, stl=0, blk=0, opp="T2"),
+            dict(min=fans.STARTER_MIN[level], pts=12, reb=3, ast=2, stl=1, blk=0, opp="T2"),
+            dict(min=36, pts=34, reb=11, ast=10, stl=2, blk=1, opp="T2"),
+        ]
+        for base_case in cases:
+            for win in (False, True):
+                old_line = dict(base_case, win=win)
+                new_line = dict(old_line, played=True)
+                exp = before_gains(level, old_line)
+                for row in (old_line, new_line):
+                    got_b, got_s, got_w, _ = fans.game_gains(friend(level), [row])
+                    assert (got_b, got_s, got_w) == exp, (level, row, (got_b, got_s, got_w), exp)
+                g_old, _ = gain(level, [old_line])
+                g_new, _ = gain(level, [new_line])
+                k = fans.SCALE[level]
+                assert g_old == g_new == round((exp[0] + exp[1]) * k) + round(exp[2] * k)
+
+
+def test_old_lines_without_played_flag_behave_as_before():
+    for old_dnp in (dict(min=0, pts=0, reb=0, ast=0, stl=0, blk=0, win=True, opp="T2"), dict(pts=0, win=True, opp="T2")):
+        p = friend("college", 10_000)
+        u = uni_with(p)
+        run_fans(u, sim(1), [line(10)])
+        run_fans(u, sim(2), [old_dnp])
+        row = p["fan_state"]["pending"][-1]
+        assert row["sources"]["games"] == 0 and row["sources"]["wins"] == 0 and row["sources"]["decay"] < 0
+    old_played = dict(min=1, pts=0, reb=0, ast=0, stl=0, blk=0, win=True, opp="T2")
+    assert gain("pro", [old_played])[0] == gain("pro", [dict(old_played, played=True)])[0]
+
+
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     for name, fn in list(globals().items()):
