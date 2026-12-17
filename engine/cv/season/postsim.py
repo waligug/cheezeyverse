@@ -76,7 +76,9 @@ def step_growth(uni, sim, boxes, flags, content):
     for p in _friends(uni):
         fresh = tree_mod.apply_pending(p, content["tree"]) if content.get("tree") else []
         p["last_nodes"] = [content["tree"]["nodes"][n].get("name", n) for n in fresh]
-        p["last_gains"] = training.apply_sim_training(p, content["training"], content["sliders"])["ratings"]
+        col = training.TrainingCollector(p, sim["sim_id"])
+        p["last_gains"] = training.apply_sim_training(p, content["training"], content["sliders"], collector=col)["ratings"]
+        p["training_last"] = col.snapshot(p)
     return {}
 
 
@@ -103,6 +105,7 @@ def step_traits(uni, sim, boxes, flags, content):
                  for l in boxes.get(p["id"], [])]
         fresh = traits.settle(p, lines, sim["sim_id"], (sim.get("totals") or {}).get(p["id"]),
                               phase != "preseason", phase == "playoffs", seq=sim.get("sim_no_global"))
+        traits.settle_trial(p, sim["sim_id"])
         earned += len(fresh)
         for t in fresh:
             emit(uni, f"{sim['sim_id']}:trait:{p['id']}:{t['id']}", "trait_earned", player_id=p["id"], name=p["name"],

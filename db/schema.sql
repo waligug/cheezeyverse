@@ -394,3 +394,13 @@ insert into public.cv2_settings (key, value) values
   ('fans_v2_enabled', 'false'),
   ('brand_rules', '{"slots":{"prep":1,"college":1,"pro":2},"drop":{"pct":0.02,"min":5}}')
 on conflict (key) do nothing;
+
+-- Pacing WP5 (same as migrations/2026-12-19-progress.sql)
+alter table public.cv2_players
+  add column if not exists pinned_trait text,
+  add column if not exists owner_progress jsonb not null default '{}'::jsonb;
+
+insert into public.cv2_settings (key, value) values
+  ('progress_view_v1', 'false'::jsonb),
+  ('trait_loadout_v1', 'false'::jsonb)
+on conflict (key) do nothing;

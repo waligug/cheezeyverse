@@ -8,7 +8,7 @@ const PLAYER_KEY = 'cv_demo_player';
 const STATE_KEY = 'cv_demo_state';
 const STYLES = ['threes', 'attack_rim', 'post_up', 'pass_first', 'crash_boards', 'gamble_defense', 'physical'];
 const LOCKED = new Set(['cv2_set_week', 'cv2_answer_card', 'cv2_pick_college', 'cv2_pick_contract', 'cv2_declare_early', 'cv2_request_move',
-  'cv2_withdraw_move', 'cv2_pick_transfer', 'cv2_rank_trade', 'cv2_respec']);
+  'cv2_withdraw_move', 'cv2_pick_transfer', 'cv2_rank_trade', 'cv2_respec', 'cv2_pin_trait']);
 const FALLBACK = {
   first_name: 'Demo', last_name: 'Rookie', jersey: 23, position: 'SG', height_in: 75, weight: 185, build: 'athletic',
   avatar: { skin: 's3', face: 1, hair: 3, hair_color: 'black', facial_hair: 'none', headwear: 'none', sleeve: 'none', shoes: 1, number: 23, jersey_color: 'blue' },
@@ -153,6 +153,8 @@ export function createDemo(data) {
     sliders: state.sliders, slider_ranges: state.slider_ranges, path: state.path, specialty: state.specialty, signature: state.signature,
     college_pick: state.college_pick, points: state.points, fans: state.fans || 0, mood: state.mood ?? 62, start_boost: { overall: 5, reason: 'Freshman catch-up: starts at the average for his age.' }, side_path: state.side_path || null, respec_until: state.respec_until, last_focus: state.last_focus, declare_early: state.declare_early,
     summer_run: state.summer_run || null,
+    pinned_trait: state.pinned_trait ?? null,
+    owner_progress: state.owner_progress || null,
     ...(summerDemo() ? { summer_band: state.level === 'pro' ? 'pro' : state.level, summer_age: { prep: 16, college: 20, pro: 25 }[state.level] } : {}),
   });
 
@@ -301,6 +303,12 @@ export function createDemo(data) {
       req.prefs = ids.map((id) => state.move.offers.find((o) => o.id === id)?.team);
       return { prefs: req.prefs };
     },
+    cv2_pin_trait({ trait_id: tid = null }) {
+      const earned = state.owner_progress?.traits?.earned || [];
+      if (tid !== null && !earned.includes(tid)) throw new Error('Earn Bronze before pinning this trait.');
+      state.pinned_trait = tid;
+      return { pinned_trait: tid, sim_id: 41 };
+    },
     cv2_respec() {
       if (!state.respec_until || new Date(state.respec_until) < new Date()) throw new Error('Respec is only open for a short time after you move up a level.');
       const cost = data.tree.respec_cost?.[state.level] || 0;
@@ -317,8 +325,23 @@ export function createDemo(data) {
     },
   };
 
+  const demoFlags = () => {
+    const out = { progress_view_v1: false, trait_loadout_v1: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem('cv_demo_flags') || '{}');
+      for (const k of Object.keys(out)) if (saved[k] === true) out[k] = true;
+    } catch {}
+    if (typeof location !== 'undefined') {
+      const q = new URLSearchParams(location.search);
+      if (q.get('progress') === '1') out.progress_view_v1 = true;
+      if (q.get('traits') === '1') out.trait_loadout_v1 = true;
+    }
+    return { flags: out, failed: false };
+  };
+
   return {
     mode: 'demo',
+    flags: async () => demoFlags(),
     fanLog: () => LAST_FANS,
     adopt(pub) {
       twin = pub;

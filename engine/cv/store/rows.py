@@ -73,6 +73,9 @@ def sync_from_row(friend, row, week, season_sim_db_id=None, claimed_sim=None):
         friend["hometown"] = row["hometown"]
     friend["nodes"] = list(row.get("nodes", []))
     friend["path"] = row.get("path")
+    friend["specialty"] = row.get("specialty")
+    if "pinned_trait" in row:
+        friend["pinned_trait"] = row.get("pinned_trait")
     sliders = dict(row.get("sliders") or {})
     focus = challenge = None
     if week:
@@ -126,6 +129,8 @@ def player_update(friend, respec_until=None):
     if watch:
         update["move_eligible"] = bool(watch.get("eligible"))
         update["move_watch"] = {k: watch.get(k) for k in ("season", "buried", "need", "last", "rank", "mpg")}
+    if isinstance(friend.get("owner_progress"), dict):
+        update["owner_progress"] = friend["owner_progress"]
     return update
 
 

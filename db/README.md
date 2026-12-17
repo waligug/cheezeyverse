@@ -7,6 +7,7 @@ Apply in the SQL editor, in this order. All files are safe to run again.
 1. `schema.sql` tables and default settings
 2. `functions.sql` auth trigger and RPCs
    `functions_windows.sql` the decision RPCs (week, cards, signings, draft call, transfers) and `cv2_me`, right after
+   `functions_pacing.sql` pacing RPCs (`cv2_pin_trait`), right after `functions_windows.sql`
 3. `policies.sql` RLS, grants
 4. `seed_tree.sql`, made by `python3 db/seed_tree.py` (reads `game/tree.json`, and `game/training.json` if present)
 

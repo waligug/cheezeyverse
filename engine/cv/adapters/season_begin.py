@@ -1,5 +1,5 @@
 from ..store.rows import DB_SIM_KIND
-from ..season import training
+from ..season import pacing, training
 from . import friends as fr
 
 
@@ -12,10 +12,13 @@ def ensure_sim_begun(hub):
     number = uni["calendar"]["sims_in_phase"] + 1
     seq = uni.get("sim_no_global", 0) + 1  # as outbound scheduled it; the count moves on at ingest, after the claim
     db_id = hub.gateway.begin_sim(DB_SIM_KIND.get(planned["kind"], planned["kind"]), calendar["season"], number, seq=seq)
+    # the weeks and flags are read once, right after the claim, and saved with it: a restart reuses this copy
+    weeks = {pid: dict(w) for pid, w in hub.gateway.week(db_id).items()}
+    flags = pacing.read_flags(hub.gateway)
     uni["db"]["sims"][planned["key"]] = db_id
     uni["db"]["current"] = {"key": planned["key"], "id": db_id}
-    # the weeks are read once, right after the claim, and saved with it: a restart reuses this copy
-    uni["db"]["weeks"] = {"key": planned["key"], "rows": {pid: dict(w) for pid, w in hub.gateway.week(db_id).items()}}
+    uni["db"]["weeks"] = {"key": planned["key"], "rows": weeks}
+    uni["db"]["pacing_flags"] = {"key": planned["key"], "flags": flags}
     hub.save()
 
 
@@ -30,6 +33,9 @@ def claim_and_pull(hub):
     snap = uni["db"].get("weeks") or {}
     fr.pull_friends(hub, (uni["db"].get("sims") or {}).get(key) if key else None,
                     weeks=snap["rows"] if key and snap.get("key") == key else None)
+    flags = pacing.snapshot_flags(uni, key)
+    for p in fr.friends_of(uni, status="active"):
+        pacing.prepare_friend(p, key, flags)
     sliders = (getattr(hub, "content", None) or {}).get("sliders")
     if sliders:  # every engine reads tendencies built from this sim's sliders, not the ones settled last sim
         for p in fr.friends_of(uni, status="active"):

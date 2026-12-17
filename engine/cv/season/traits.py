@@ -2,10 +2,14 @@
 
 The stored truth is a book of whole counts per level, regular season and playoff games apart (trait_book). Progress
 is derived from it: each level's count / UNITS[level][stat], summed, in seasons. Only the display is rounded."""
+import logging
 from fractions import Fraction
 from math import ceil
 
+from . import pacing
 from .util import ensure
+
+LOG = logging.getLogger(__name__)
 
 BOOK_VERSION = 3
 KEEP_IDS = 64
@@ -347,11 +351,102 @@ def slots(player):
     return SLOTS.get(player.get("level"), min(SLOTS.values()))
 
 
-def worn(player):
-    """Best tier first, then the one he earned first. He wears as many as his level has slots."""
+def auto_order(player):
+    """All valid earned trait IDs sorted by best tier first, then earned order (default 0), then ID."""
     have = {t: v for t, v in (player.get("traits") or {}).items() if t in CATALOG and _held(player, t)}
-    order = sorted(have, key=lambda t: (-_held(player, t), have[t].get("n", 0), t))
-    return order[:slots(player)]
+    return sorted(have, key=lambda t: (-_held(player, t), have[t].get("n", 0), t))
+
+
+def _loadout_on(player):
+    return pacing.flag(player, "trait_loadout_v1")
+
+
+def settle_trial(player, sim_id):
+    """Update p.trait_trial after normal traits.settle when trait_loadout_v1 is enabled.
+    Official awards always run first; any earned tier anywhere retires the preview permanently."""
+    if not _loadout_on(player):
+        return None
+    if not isinstance(player.get("trait_book"), dict):
+        return None
+    trial = player.get("trait_trial")
+    if not isinstance(trial, dict):
+        trial = player["trait_trial"] = {"id": None, "first_key": None, "retired": False}
+    if any(_held(player, t) >= 1 for t in CATALOG):
+        trial["retired"] = True
+        return trial
+    if trial.get("retired"):
+        return trial
+    if trial.get("id") is None:
+        se = progress(player)
+        for tid, trait in CATALOG.items():
+            if se[trait["stat"]] >= Fraction(1):
+                trial["id"] = tid
+                trial["first_key"] = sim_id
+                break
+    return trial
+
+
+def active_preview(player):
+    """The currently active preview trait ID, or None if disabled, retired, earned, missing book, or below 1 unit."""
+    if not _loadout_on(player):
+        return None
+    if not isinstance(player.get("trait_book"), dict):
+        return None
+    if any(_held(player, t) >= 1 for t in CATALOG):
+        return None
+    trial = player.get("trait_trial")
+    if not isinstance(trial, dict) or trial.get("retired"):
+        return None
+    tid = trial.get("id")
+    if tid not in CATALOG:
+        return None
+    if progress(player)[CATALOG[tid]["stat"]] < Fraction(1):
+        return None
+    return tid
+
+
+def valid_pin(player):
+    """Return the active valid pinned trait ID when trait_loadout_v1 is enabled, else None.
+    Consumes the validated claim-time pin in p.pacing when present."""
+    if not _loadout_on(player):
+        return None
+    pac = player.get("pacing") if isinstance(player.get("pacing"), dict) else {}
+    if "pin" in pac:
+        pin = pac["pin"]
+        return pin if (pin in CATALOG and _held(player, pin) > 0) else None
+    pin = player.get("pinned_trait")
+    if pin is None:
+        return None
+    if pin in CATALOG and _held(player, pin) > 0:
+        return pin
+    LOG.warning("Ignoring invalid pinned_trait %r for %s", pin, player.get("id"))
+    return None
+
+
+def effective_strength(player, tid):
+    """Real tier (1..3) for an earned trait, 0.5 for an active preview, else 0."""
+    tier = _held(player, tid)
+    if tier > 0:
+        return tier
+    if tid == active_preview(player):
+        return 0.5
+    return 0
+
+
+def worn(player):
+    """Best tier first, then the one he earned first. With trait_loadout_v1 on, a valid pin takes slot 1,
+    or an active preview fills one slot when no trait is earned."""
+    order = auto_order(player)
+    limit = slots(player)
+    if not _loadout_on(player):
+        return order[:limit]
+    if order:
+        pin = valid_pin(player)
+        if pin and pin in order:
+            order = [pin] + [t for t in order if t != pin]
+        return order[:limit]
+    prev = active_preview(player)
+    return [prev] if prev and limit > 0 else []
 
 
 def _cap(kind):
@@ -375,7 +470,7 @@ def shooting_room(player, on):
     left, out = float(STACK), {}
     shooters = [t for t in on if any(k in SHOOTING for kind in ("tend", "mods") for k in CATALOG[t].get(kind, {}))]
     for tid in sorted(shooters, key=lambda t: earned_order(player, t)):
-        want = _held(player, tid) / len(TIERS)
+        want = effective_strength(player, tid) / len(TIERS)
         give = max(0.0, min(want, left))
         out[tid], left = (give / want if want else 1.0), left - give
     return out
@@ -390,10 +485,11 @@ def apply(sp, player, push=None):
     on = worn(player)
     room = shooting_room(player, on)
     for tid in on:
+        strength = effective_strength(player, tid)
         for kind in add:
             for k, step in CATALOG[tid].get(kind, {}).items():
                 share = room.get(tid, 1.0) if k in SHOOTING else 1
-                add[kind][k] = add[kind].get(k, 0) + step * _held(player, tid) * scale * share
+                add[kind][k] = add[kind].get(k, 0) + step * strength * scale * share
     for k, v in add["tend"].items():
         node = (push.get("tend") or {}).get(k, 1.0) or 1.0
         factor = min(1 + min(v, CAPS["tend"][k]), max(1.0, (1 + CAPS["tend"][k]) / node))
@@ -409,12 +505,13 @@ def apply(sp, player, push=None):
 def injury_scale(player):
     scale = 1.0
     for tid in worn(player or {}):
-        scale *= 1 - CATALOG[tid].get("injury", 0) * _held(player, tid)
+        scale *= 1 - CATALOG[tid].get("injury", 0) * effective_strength(player, tid)
     return scale
 
 
 def public(player):
-    tally, on, level = player.get("tally") or {}, worn(player), player.get("level")
+    tally, level = player.get("tally") or {}, player.get("level")
+    on = [t for t in worn(player) if _held(player, t) > 0]
     room = shooting_room(player, on)
     prog = player.get("trait_prog") if isinstance(player.get("trait_prog"), dict) else {}
     exact = progress(player) if isinstance(player.get("trait_book"), dict) else {}

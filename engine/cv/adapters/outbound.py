@@ -6,6 +6,7 @@ from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from ..season.points import CHALLENGE_PAY, refused
+from ..season import progress_view
 from ..store import rows
 from . import fans_io, phases
 
@@ -253,6 +254,7 @@ def sync_out(hub, step, next_plan, summary):
         push_news(hub, sim_db_id)
         push_moves(hub, sim_db_id)
         fans_io.push(hub, sim_db_id)
+        progress_view.finalize_friends(uni, step.key)
         push_players(hub)
         reads = hasattr(gw, "sim_row")
         slot = (gw.sim_row(sim_db_id) or {}).get("scheduled_at") if reads else None

@@ -172,7 +172,7 @@ def main():
         subprocess.run([sys.executable, str(DB / "seed_tree.py"), str(src), str(data / "seed.sql")], check=True)
         conn.execute((HERE / "auth_stub.sql").read_text())
         for _ in range(2):
-            apply(conn, "schema.sql", "functions.sql", "functions_windows.sql", "policies.sql")
+            apply(conn, "schema.sql", "functions.sql", "functions_windows.sql", "functions_pacing.sql", "policies.sql")
             conn.execute((data / "seed.sql").read_text())
         check("schema, functions, policies, seed apply twice", True)
         run_tests(conn, src is fixture)

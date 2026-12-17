@@ -3,7 +3,7 @@ import { initShell } from '../lib/shell.js';
 import { getJson, loadUniverse } from '../lib/data.js';
 import { initAuth } from '../lib/auth.js';
 import { select, signIn } from '../lib/supabase.js';
-import { callForPlayer, loadMe, rememberPlayer } from '../lib/players.js';
+import { callForPlayer, loadMe, loadPacingFlags, rememberPlayer } from '../lib/players.js';
 import { loadContentFile, loadGameFile } from '../join/data.js';
 import { colbyPix } from '../join/colby.js';
 import { toCanvas } from '../join/pixel.js';
@@ -19,7 +19,7 @@ import { costLine, minutesSection, rankedOffers } from './moves-ui.js';
 import { loadSpot, spotSection } from './spot-ui.js';
 import { focusNode, treeSection, wireTree } from './tree-ui.js';
 import { coachSection } from './coach-ui.js';
-import { atLock, lockLine, moveState, nowFor, pickState, respecShut, simName, timed } from './due.js';
+import { atLock, lockLine, moveState, nowFor, pickState, respecShut, simName, simState, timed } from './due.js';
 import { atTime } from '../lib/countdown.js';
 import { ratingLabel } from '../lib/format.js';
 import { previousRatings, ratingsSection } from './ratings-ui.js';
@@ -87,6 +87,7 @@ function render() {
   for (const cut of [atLock(ctx.me, render), atTime(ctx.me.player?.respec_until, render, { now: () => nowFor(ctx.me) })]) if (cut) ctx.timers.push(cut);
   mount(app, html`
     ${ctx.mode === 'demo' ? html`<p class="demo-note">Demo mode. Everything you do here is saved in this browser only. ${demoSummerLink(ctx)}</p>` : ''}
+    ${ctx.flagsFailed ? html`<p class="pacing-err" role="alert">Reload to check your choices.</p>` : ''}
     ${stripSection(ctx)}
     ${respecSection(ctx)}
     ${declareSection(ctx)}
@@ -100,8 +101,20 @@ function render() {
     ${minutesSection(ctx)}
     ${summerJournal(ctx)}
     ${treeSection(ctx)}
-    ${traitsBlock(ctx.publicPlayer?.traits)}
-    ${coachSection(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth)}
+    ${traitsBlock(ctx.publicPlayer?.traits, {
+      loadoutOn: ctx.flags?.trait_loadout_v1 === true && ctx.me.player.status === 'active',
+      ownerTraits: ctx.me.player.owner_progress?.traits,
+      pinnedTrait: ctx.me.player.pinned_trait,
+      locked: simState(ctx.me) !== 'open',
+      busy: Boolean(ctx.pinBusy),
+      flagsFailed: Boolean(ctx.flagsFailed),
+    })}
+    ${coachSection(ctx.publicPlayer?.coach, ctx.publicPlayer?.depth, {
+      progressView: ctx.flags?.progress_view_v1 === true,
+      ownerTrust: ctx.me.player.owner_progress?.trust,
+      stalePublic: ctx.recapFresh === false,
+      publicTeam: ctx.publicPlayer?.team || null,
+    })}
     <div class="grid two me-bottom">${ratingsSection(ctx)}${spotSection(ctx)}</div>`);
   wireHeaderTimed();
   wireWeek(app, ctx, { redraw: redrawWeek, save: saveWeek });
@@ -134,8 +147,19 @@ function syncDraft() {
   ctx.draftKey = key;
 }
 
+async function loadFlags() {
+  const res = ctx.mode === 'demo' && ctx.backend.flags
+    ? await ctx.backend.flags()
+    : await loadPacingFlags();
+  ctx.flags = res.flags;
+  ctx.flagsFailed = res.failed;
+}
+
 async function refresh() {
-  ctx.me = await ctx.backend.me();
+  await Promise.all([
+    ctx.backend.me().then((m) => { ctx.me = m; }),
+    loadFlags(),
+  ]);
   await loadMove();
   syncDraft();
   render();
@@ -356,6 +380,23 @@ app.addEventListener('click', async (e) => {
     return confirmPick({ title: 'Reset your skill tree?', text: 'Your path, specialty and signature skills go back and you get those points, minus the reset cost. Your core skills stay. Your path, specialty and signature open up again.', yes: 'Reset it' },
       shut, 'cv2_respec', {}, 'Tree reset. Fresh start.', () => 'Your tree is as it was.');
   }
+  const pinBtn = e.target.closest('[data-pin-trait]');
+  if (pinBtn) {
+    if (ctx.pinBusy || ctx.flagsFailed || simState(ctx.me) !== 'open') return;
+    const traitId = pinBtn.dataset.pinTrait || null;
+    ctx.pinBusy = true;
+    render();
+    try {
+      await ctx.backend.call('cv2_pin_trait', { trait_id: traitId, expected_sim: ctx.me.next_sim?.id ?? null });
+      toast(traitId ? 'Trait pinned for next sim.' : 'Back to automatic picks.', 'good');
+    } catch (err) {
+      toast(err.message || 'Could not update your pinned trait.');
+    } finally {
+      ctx.pinBusy = false;
+      await refresh().catch(() => render());
+    }
+    return;
+  }
 });
 
 app.addEventListener('change', (e) => {
@@ -391,6 +432,7 @@ async function boot() {
     const rawMe = ctx.backend.me.bind(ctx.backend);
     ctx.backend.me = () => timed(rawMe);
     ctx.me = await ctx.backend.me();
+    await loadFlags();
     if (ctx.me?.player) await loadMove();
     if (!ctx.me?.player) {
       mount(app, html`<section class="panel signin-card"><h1>No player yet</h1><p>Make your guy and sit down with Colby. Takes about five minutes.</p><a class="btn go" href="join.html">Make my player</a></section>`);
@@ -436,7 +478,10 @@ async function republish() {
     const demo = ctx.mode === 'demo';
     const uni = await loadUniverse({ orEmpty: true });
     Object.assign(ctx, { universe: uni.universe, teams: uni.teams });
-    ctx.me = await ctx.backend.me();
+    await Promise.all([
+      ctx.backend.me().then((m) => { ctx.me = m; }),
+      loadFlags(),
+    ]);
     if (!ctx.me?.player) return location.reload();
     await loadMove();
     const level = ctx.me.player.level;
