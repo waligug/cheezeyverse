@@ -1,11 +1,60 @@
 {
  "league": "pro",
  "season": 2026,
- "season_awards": [],
+ "season_awards": [
+  {
+   "award": "Three-Point Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "SG",
+   "name": "Georgios Oikonomou",
+   "player_id": "p_7b9a09e6",
+   "team": "LCH"
+  },
+  {
+   "award": "Slam Dunk Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Stefano Costa",
+   "player_id": "p_e7d5c2ba",
+   "team": "PAR"
+  }
+ ],
  "weekly": [
   {
    "award": "Player of the Week",
    "rows": [
+    {
+     "date": "2027-02-03",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 31.0,
+     "rpg": 12.0,
+     "apg": 10.0,
+     "spg": 1.5,
+     "bpg": 2.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
+    {
+     "date": "2027-01-27",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 37.7,
+     "rpg": 8.7,
+     "apg": 7.3,
+     "spg": 1.7,
+     "bpg": 1.7,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
     {
      "date": "2027-01-20",
      "pos": "SF",

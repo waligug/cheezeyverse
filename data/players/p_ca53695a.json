@@ -64,7 +64,7 @@
   "pts": 10.2,
   "reb": 3.3,
   "oreb": 0.3,
-  "dreb": 3.0,
+  "dreb": 2.9,
   "ast": 1.1,
   "stl": 0.7,
   "blk": 0.2,
@@ -108,7 +108,7 @@
    "pts": 10.2,
    "reb": 3.3,
    "oreb": 0.3,
-   "dreb": 3.0,
+   "dreb": 2.9,
    "ast": 1.1,
    "stl": 0.7,
    "blk": 0.2,
@@ -239,12 +239,12 @@
   "role_name": "Starter",
   "tier": "starter",
   "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
+  "spot": "No. 2 in minutes",
   "gs": 15,
   "gp": 15,
-  "team_games": 15,
+  "team_games": 18,
   "mpg": 25.4,
-  "minutes_rank": 1
+  "minutes_rank": 2
  },
  "recent_games": []
 }

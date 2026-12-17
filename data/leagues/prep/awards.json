@@ -1,11 +1,60 @@
 {
  "league": "prep",
  "season": 2026,
- "season_awards": [],
+ "season_awards": [
+  {
+   "award": "Three-Point Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "SG",
+   "name": "Jarrett Roberts",
+   "player_id": "p_e831c775",
+   "team": "LIT"
+  },
+  {
+   "award": "Slam Dunk Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "PG",
+   "name": "Damian Foster",
+   "player_id": "p_fb78b8ac",
+   "team": "JER"
+  }
+ ],
  "weekly": [
   {
    "award": "Player of the Week",
    "rows": [
+    {
+     "date": "2027-02-03",
+     "pos": "SF",
+     "name": "Guerschon Petit",
+     "ppg": 20.0,
+     "rpg": 7.0,
+     "apg": 0.5,
+     "spg": 0.5,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b63a312b",
+     "team": "WET"
+    },
+    {
+     "date": "2027-01-27",
+     "pos": "PG",
+     "name": "Lamar Sullivan",
+     "ppg": 15.0,
+     "rpg": 8.0,
+     "apg": 5.0,
+     "spg": 1.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_0b86c659",
+     "team": "JAC"
+    },
     {
      "date": "2027-01-20",
      "pos": "SF",
