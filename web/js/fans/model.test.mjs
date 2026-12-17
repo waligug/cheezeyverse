@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { SOURCES, crowdBoard, fanRace, momentGame, momentText, momentWhen, plotLines } from './model.js';
 import { bestMoments, topMarks, careerSources, dealProgress, fanCount, gainOf, growthPoints, leaderboard, nextMilestone, normalSplit, signedCount, simLabel, stateOf, thinPoints } from './model.js';
 import { offerWindow } from './manage.js';
-import { momentLines } from './view.js';
+import { emptyLogHtml, momentLines } from './view.js';
 
 assert.equal(fanCount(0), '0');
 assert.equal(fanCount(973), '973');
@@ -123,4 +123,9 @@ assert.match(markup, /<details class="fm-game fm-more">.*31 pts.*player\.html\?i
 assert.match(markup, /c <small class="fm-pre">Preseason\. No box kept\.<\/small>/);
 const unknown = momentLines({ season: 2028, level: 'college', kind: 'regular', moments: [{ text: 'a', g: 'g_college_38_0', day: 38 }] }, glog, {});
 assert.doesNotMatch(unknown[Object.getOwnPropertySymbols(unknown)[0]], /leagues\.html/);
+const rawOf = (h) => h[Object.getOwnPropertySymbols(h)[0]];
+assert.match(rawOf(emptyLogHtml(0)), /No fans tracked yet.*Go win a game or two\./);
+assert.match(rawOf(emptyLogHtml(null)), /No fans tracked yet/);
+assert.match(rawOf(emptyLogHtml(50)), /No fan history yet.*Fan history starts with the next sim\./);
+assert.doesNotMatch(rawOf(emptyLogHtml(5)), /No fans tracked yet/);
 console.log('fans model ok');

@@ -5,7 +5,7 @@ import { kitFor, mountSprite, warmAvatars } from './lib/avatar-slot.js';
 import { lineChart } from './charts/line.js';
 import { stackedBars } from './charts/bars.js';
 import { SOURCES, crowdBoard, fanCount, momentText, friendsOnly, growthPoints, signedCount, sourceRows, thinPoints, topMarks } from './fans/model.js';
-import { boardHtml, careerHtml, fullName, heroHtml, kindsHtml, legendHtml, momentsHtml, simDetail } from './fans/view.js';
+import { boardHtml, careerHtml, emptyLogHtml, fullName, heroHtml, kindsHtml, legendHtml, momentsHtml, simDetail } from './fans/view.js';
 import { manageHtml, wireManage } from './fans/manage.js';
 import { dropDeal, live, loadBoard, loadMine, loadPage, pickDeal } from './fans/data.js';
 
@@ -51,10 +51,6 @@ function sourcesHtml(log) {
     <div class="panel-title"><h2 id="h-sources">Where they came from</h2><span class="muted">Last ${Math.min(12, log.length)} sims</span></div>
     <div class="fs-grid"><div><div id="bars" class="fs-chart"></div>${legendHtml(SOURCES.map(([k]) => k).filter((k) => log.some((r) => r.sources?.[k])))}</div>
     <div class="fs-side"><div id="sim-detail" class="fs-detail" aria-live="polite"></div>${careerHtml(log)}</div></div></section>`;
-}
-
-function emptyLog() {
-  return html`<section class="panel fan-empty"><h2>No fans tracked yet</h2><p>Fans come from games played, wins and big nights. Go win a game or two.</p></section>`;
 }
 
 function paintCharts(log) {
@@ -118,7 +114,7 @@ function paint() {
   mount(app, html`${heroHtml(page, state.teams, state.mine)}
     <div id="manage">${manageHtml(page)}</div>
     ${!page.enabled && !page.owner ? html`<p class="fan-note">Fan counts are warming up. Sponsors and milestones switch on soon.</p>` : ''}
-    ${log.length ? html`${growthHtml(log)}<div class="grid two">${sourcesHtml(log)}${kindsHtml(page, state.teams)}</div>${momentsHtml(log, state.gameLogs.get(page.player.public_id), state.teams, { boxes: state.boxes, pid: page.player.public_id })}` : html`${emptyLog()}${kindsHtml(page, state.teams)}`}
+    ${log.length ? html`${growthHtml(log)}<div class="grid two">${sourcesHtml(log)}${kindsHtml(page, state.teams)}</div>${momentsHtml(log, state.gameLogs.get(page.player.public_id), state.teams, { boxes: state.boxes, pid: page.player.public_id })}` : html`${emptyLogHtml(page.player.fans)}${kindsHtml(page, state.teams)}`}
     ${board}`);
   paintAvatar();
   paintCharts(log);
