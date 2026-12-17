@@ -4,7 +4,7 @@
   "stat": "pts",
   "mode": "game",
   "op": ">=",
-  "text": "Score {n} in a game, we believe in you.",
+  "text": "Score {n} point{s} in one game.",
   "positions": null
  },
  {
@@ -12,7 +12,7 @@
   "stat": "pts",
   "mode": "game",
   "op": ">=",
-  "text": "Put up {n} in one night.",
+  "text": "Put up {n} point{s} in one game.",
   "positions": null
  },
  {
@@ -20,7 +20,7 @@
   "stat": "pts",
   "mode": "game",
   "op": ">=",
-  "text": "Get {n} on the board in a single game and make your mom proud.",
+  "text": "Finish with {n} point{s} in one game.",
   "positions": null
  },
  {
@@ -28,7 +28,7 @@
   "stat": "pts",
   "mode": "games",
   "op": ">=",
-  "text": "Score {n} or more in {g} different games.",
+  "text": "Score {n} point{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -36,7 +36,7 @@
   "stat": "pts",
   "mode": "games",
   "op": ">=",
-  "text": "Score {n} a night in {g} games and be Mr. Reliable.",
+  "text": "Put up {n} point{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -44,7 +44,7 @@
   "stat": "pts",
   "mode": "total",
   "op": ">=",
-  "text": "Score {n} total this sim.",
+  "text": "Score {n} point{s} across this sim's games.",
   "positions": null
  },
  {
@@ -52,7 +52,7 @@
   "stat": "pts",
   "mode": "total",
   "op": ">=",
-  "text": "Pile up {n} points across the whole sim.",
+  "text": "Put up {n} point{s} across this sim's games.",
   "positions": null
  },
  {
@@ -60,7 +60,7 @@
   "stat": "reb",
   "mode": "game",
   "op": ">=",
-  "text": "Grab {n} board{s} in a game.",
+  "text": "Grab {n} rebound{s} in one game.",
   "positions": null
  },
  {
@@ -68,7 +68,7 @@
   "stat": "reb",
   "mode": "game",
   "op": ">=",
-  "text": "Pull down {n} rebound{s} in one night, just box somebody out.",
+  "text": "Pull down {n} rebound{s} in one game.",
   "positions": null
  },
  {
@@ -76,7 +76,7 @@
   "stat": "reb",
   "mode": "games",
   "op": ">=",
-  "text": "Get {n} rebound{s} in {g} different games.",
+  "text": "Get {n} rebound{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -84,7 +84,7 @@
   "stat": "reb",
   "mode": "games",
   "op": ">=",
-  "text": "Grab {n} board{s} a night for {g} games and rent a room on the block.",
+  "text": "Grab {n} rebound{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -92,7 +92,7 @@
   "stat": "reb",
   "mode": "total",
   "op": ">=",
-  "text": "Pull down {n} rebound{s} total this sim.",
+  "text": "Pull down {n} rebound{s} across this sim's games.",
   "positions": null
  },
  {
@@ -100,7 +100,7 @@
   "stat": "ast",
   "mode": "game",
   "op": ">=",
-  "text": "Hand out {n} assist{s} in one night.",
+  "text": "Hand out {n} assist{s} in one game.",
   "positions": null
  },
  {
@@ -108,7 +108,7 @@
   "stat": "ast",
   "mode": "game",
   "op": ">=",
-  "text": "Get {n} assist{s} in a game and make your teammates look good.",
+  "text": "Get {n} assist{s} in one game.",
   "positions": null
  },
  {
@@ -116,7 +116,7 @@
   "stat": "ast",
   "mode": "games",
   "op": ">=",
-  "text": "Get {n} assist{s} in {g} different games and share the ball a little.",
+  "text": "Get {n} assist{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -124,7 +124,7 @@
   "stat": "ast",
   "mode": "total",
   "op": ">=",
-  "text": "Rack up {n} assist{s} across the sim and keep the shooters fed.",
+  "text": "Hand out {n} assist{s} across this sim's games.",
   "positions": null
  },
  {
@@ -132,7 +132,7 @@
   "stat": "stl",
   "mode": "game",
   "op": ">=",
-  "text": "Get {n} steal{s} in a game with those raccoon hands.",
+  "text": "Get {n} steal{s} in one game.",
   "positions": null
  },
  {
@@ -140,7 +140,7 @@
   "stat": "stl",
   "mode": "game",
   "op": ">=",
-  "text": "Pick {n} pocket{s} in one game.",
+  "text": "Record {n} steal{s} in one game.",
   "positions": null
  },
  {
@@ -148,7 +148,7 @@
   "stat": "stl",
   "mode": "games",
   "op": ">=",
-  "text": "Get a steal in {g} different games.",
+  "text": "Get a steal in each of {g} games.",
   "positions": null,
   "n": 1
  },
@@ -157,7 +157,7 @@
   "stat": "stl",
   "mode": "games",
   "op": ">=",
-  "text": "Swipe {n} in {g} separate games and be annoying on purpose.",
+  "text": "Get {n} steal{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -165,7 +165,7 @@
   "stat": "stl",
   "mode": "total",
   "op": ">=",
-  "text": "Swipe {n} steal{s} total this sim.",
+  "text": "Get {n} steal{s} across this sim's games.",
   "positions": null
  },
  {
@@ -173,7 +173,7 @@
   "stat": "blk",
   "mode": "game",
   "op": ">=",
-  "text": "Block {n} shot{s} in a game, not in your house.",
+  "text": "Get {n} block{s} in one game.",
   "positions": null
  },
  {
@@ -181,7 +181,7 @@
   "stat": "blk",
   "mode": "game",
   "op": ">=",
-  "text": "Send back {n} shot{s} in one night.",
+  "text": "Record {n} block{s} in one game.",
   "positions": null
  },
  {
@@ -189,7 +189,7 @@
   "stat": "blk",
   "mode": "games",
   "op": ">=",
-  "text": "Swat a shot in {g} separate games.",
+  "text": "Get a block in each of {g} games.",
   "positions": null,
   "n": 1
  },
@@ -198,7 +198,7 @@
   "stat": "blk",
   "mode": "total",
   "op": ">=",
-  "text": "Get {n} block{s} over the sim.",
+  "text": "Get {n} block{s} across this sim's games.",
   "positions": null
  },
  {
@@ -206,7 +206,7 @@
   "stat": "tpm",
   "mode": "game",
   "op": ">=",
-  "text": "Hit {n} three{s} in one night, shooter.",
+  "text": "Make {n} three{s} in one game.",
   "positions": null
  },
  {
@@ -214,7 +214,7 @@
   "stat": "tpm",
   "mode": "game",
   "op": ">=",
-  "text": "Knock down {n} three{s} in a game and just let it fly.",
+  "text": "Hit {n} three{s} in one game.",
   "positions": null
  },
  {
@@ -222,7 +222,7 @@
   "stat": "tpm",
   "mode": "games",
   "op": ">=",
-  "text": "Make {n} three{s} in {g} different games.",
+  "text": "Make {n} three{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -230,7 +230,7 @@
   "stat": "tpm",
   "mode": "total",
   "op": ">=",
-  "text": "Make {n} three{s} across the whole sim.",
+  "text": "Make {n} three{s} across this sim's games.",
   "positions": null
  },
  {
@@ -238,7 +238,7 @@
   "stat": "ftm",
   "mode": "game",
   "op": ">=",
-  "text": "Make {n} free throw{s} in a game, they're free for a reason.",
+  "text": "Make {n} free throw{s} in one game.",
   "positions": null
  },
  {
@@ -246,7 +246,7 @@
   "stat": "ftm",
   "mode": "total",
   "op": ">=",
-  "text": "Sink {n} free throw{s} this sim.",
+  "text": "Make {n} free throw{s} across this sim's games.",
   "positions": null
  },
  {
@@ -254,7 +254,7 @@
   "stat": "fta",
   "mode": "game",
   "op": ">=",
-  "text": "Get to the line {n} time{s} in a game by going looking for contact.",
+  "text": "Shoot {n} free throw{s} in one game.",
   "positions": null
  },
  {
@@ -262,7 +262,7 @@
   "stat": "fgm",
   "mode": "game",
   "op": ">=",
-  "text": "Knock down {n} bucket{s} in one game, any kind counts.",
+  "text": "Make {n} field goal{s} in one game.",
   "positions": null
  },
  {
@@ -270,7 +270,7 @@
   "stat": "fgm",
   "mode": "game",
   "op": ">=",
-  "text": "Make {n} field goal{s} in a game.",
+  "text": "Hit {n} field goal{s} in one game.",
   "positions": null
  },
  {
@@ -278,7 +278,7 @@
   "stat": "fgm",
   "mode": "games",
   "op": ">=",
-  "text": "Make {n} bucket{s} in {g} different games.",
+  "text": "Make {n} field goal{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -286,7 +286,7 @@
   "stat": "oreb",
   "mode": "game",
   "op": ">=",
-  "text": "Grab {n} offensive board{s} in a game and clean up the misses.",
+  "text": "Grab {n} offensive rebound{s} in one game.",
   "positions": null
  },
  {
@@ -294,7 +294,7 @@
   "stat": "oreb",
   "mode": "game",
   "op": ">=",
-  "text": "Snag {n} offensive rebound{s} in one night, it's rude and it's great.",
+  "text": "Get {n} offensive rebound{s} in one game.",
   "positions": null
  },
  {
@@ -302,7 +302,7 @@
   "stat": "oreb",
   "mode": "total",
   "op": ">=",
-  "text": "Grab {n} offensive board{s} across the sim.",
+  "text": "Grab {n} offensive rebound{s} across this sim's games.",
   "positions": null
  },
  {
@@ -310,7 +310,7 @@
   "stat": "dreb",
   "mode": "game",
   "op": ">=",
-  "text": "Get {n} defensive board{s} in a game and end their trip.",
+  "text": "Grab {n} defensive rebound{s} in one game.",
   "positions": null
  },
  {
@@ -318,7 +318,7 @@
   "stat": "dreb",
   "mode": "total",
   "op": ">=",
-  "text": "Pull down {n} defensive board{s} this sim.",
+  "text": "Pull down {n} defensive rebound{s} across this sim's games.",
   "positions": null
  },
  {
@@ -326,7 +326,7 @@
   "stat": "min",
   "mode": "game",
   "op": ">=",
-  "text": "Play {n} minute{s} in a game and earn every one.",
+  "text": "Play {n} minute{s} in one game.",
   "positions": null
  },
  {
@@ -334,7 +334,7 @@
   "stat": "min",
   "mode": "games",
   "op": ">=",
-  "text": "Log {n} minute{s} in {g} different games.",
+  "text": "Play {n} minute{s} in each of {g} games.",
   "positions": null
  },
  {
@@ -342,7 +342,7 @@
   "stat": "dd",
   "mode": "game",
   "op": ">=",
-  "text": "Get a double-double, any combo works.",
+  "text": "Get a double-double in one game.",
   "positions": null,
   "n": 1
  },
@@ -351,7 +351,7 @@
   "stat": "tov",
   "mode": "game",
   "op": "<=",
-  "text": "Go a whole game with {n} turnover{s} or fewer.",
+  "text": "Have {n} turnover{s} or fewer in one game.",
   "positions": null
  },
  {
@@ -359,7 +359,7 @@
   "stat": "tov",
   "mode": "game",
   "op": "<=",
-  "text": "Keep it to {n} turnover{s} or fewer in a game, be boring with the ball.",
+  "text": "Keep it to {n} turnover{s} or fewer in one game.",
   "positions": null
  },
  {
@@ -367,7 +367,7 @@
   "stat": "tov",
   "mode": "games",
   "op": "<=",
-  "text": "Have {g} games with {n} turnover{s} or fewer.",
+  "text": "Have {n} turnover{s} or fewer in each of {g} games.",
   "positions": null
  }
 ]

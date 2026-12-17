@@ -226,202 +226,180 @@
     "I'm going to read this in my announcer voice. Ahem."
   ],
   "scout_takes": {
-   "strength": {
-    "InsideScoring": [
-     "Finishes through contact",
-     "Eats at the rim",
-     "Soft hands inside"
+    "strength": {
+      "InsideScoring": [
+        "{rating} {value}: finishes through contact",
+        "{rating} {value}: eats at the rim",
+        "{rating} {value}: soft hands inside"
+      ],
+      "JumpShot": [
+        "{rating} {value}: silky mid range",
+        "{rating} {value}: pull up artist",
+        "{rating} {value}: money from the elbow"
+      ],
+      "3pShot": [
+        "{rating} {value}: deep range",
+        "{rating} {value}: lights out from three",
+        "{rating} {value}: catch and splash"
+      ],
+      "FtShot": [
+        "{rating} {value}: automatic at the line",
+        "{rating} {value}: ice at the stripe",
+        "{rating} {value}: free throw machine"
+      ],
+      "Handling": [
+        "{rating} {value}: ball on a string",
+        "{rating} {value}: tight handle",
+        "{rating} {value}: breaks ankles"
+      ],
+      "Passing": [
+        "{rating} {value}: elite floor general",
+        "{rating} {value}: sees everything",
+        "{rating} {value}: pinpoint passer"
+      ],
+      "Quickness": [
+        "{rating} {value}: blur in the open floor",
+        "{rating} {value}: quick first step",
+        "{rating} {value}: gone in a flash"
+      ],
+      "PerimeterDefense": [
+        "{rating} {value}: lockdown on the wing",
+        "{rating} {value}: sticky defender",
+        "{rating} {value}: shuts down scorers"
+      ],
+      "PostDefense": [
+        "{rating} {value}: anchor down low",
+        "{rating} {value}: walls up the post",
+        "{rating} {value}: tough to back down"
+      ],
+      "Stealing": [
+        "{rating} {value}: quick hands",
+        "{rating} {value}: lives in passing lanes",
+        "{rating} {value}: pickpocket"
+      ],
+      "Blocking": [
+        "{rating} {value}: rim protector",
+        "{rating} {value}: swats everything",
+        "{rating} {value}: no fly zone"
+      ],
+      "OReb": [
+        "{rating} {value}: second chance king",
+        "{rating} {value}: crashes every miss",
+        "{rating} {value}: motor on the glass"
+      ],
+      "DReb": [
+        "{rating} {value}: cleans the glass",
+        "{rating} {value}: one and done defense",
+        "{rating} {value}: vacuum on the boards"
+      ],
+      "Jumping": [
+        "{rating} {value}: bouncy",
+        "{rating} {value}: plays above the rim",
+        "{rating} {value}: springs for legs"
+      ],
+      "Strength": [
+        "{rating} {value}: built like a fridge",
+        "{rating} {value}: bully ball",
+        "{rating} {value}: plays through contact"
+      ],
+      "Stamina": [
+        "{rating} {value}: never gets tired",
+        "{rating} {value}: iron lungs",
+        "{rating} {value}: plays all night"
+      ]
+    },
+    "weakness": {
+      "InsideScoring": [
+        "{rating} {value}: shy at the rim",
+        "{rating} {value}: needs a finish",
+        "{rating} {value}: bricks bunnies"
+      ],
+      "JumpShot": [
+        "{rating} {value}: shaky jumper",
+        "{rating} {value}: mid range is cold",
+        "{rating} {value}: jumper needs reps"
+      ],
+      "3pShot": [
+        "{rating} {value}: no range yet",
+        "{rating} {value}: leave him open",
+        "{rating} {value}: three ball is a work in progress"
+      ],
+      "FtShot": [
+        "{rating} {value}: shaky at the line",
+        "{rating} {value}: free throws need work",
+        "{rating} {value}: hack-a target"
+      ],
+      "Handling": [
+        "{rating} {value}: needs a left hand",
+        "{rating} {value}: loose handle",
+        "{rating} {value}: dribbles off his foot"
+      ],
+      "Passing": [
+        "{rating} {value}: tunnel vision",
+        "{rating} {value}: passing needs work",
+        "{rating} {value}: forgets teammates exist"
+      ],
+      "Quickness": [
+        "{rating} {value}: a step slow",
+        "{rating} {value}: needs more burst",
+        "{rating} {value}: slow first step"
+      ],
+      "PerimeterDefense": [
+        "{rating} {value}: gets blown by",
+        "{rating} {value}: wing D needs work",
+        "{rating} {value}: turnstile on the perimeter"
+      ],
+      "PostDefense": [
+        "{rating} {value}: soft in the post",
+        "{rating} {value}: gets backed down",
+        "{rating} {value}: post D needs work"
+      ],
+      "Stealing": [
+        "{rating} {value}: hands need to be quicker",
+        "{rating} {value}: few steals",
+        "{rating} {value}: doesn't jump lanes"
+      ],
+      "Blocking": [
+        "{rating} {value}: doesn't protect the rim",
+        "{rating} {value}: no shot blocking",
+        "{rating} {value}: gets dunked on"
+      ],
+      "OReb": [
+        "{rating} {value}: doesn't crash",
+        "{rating} {value}: watches misses",
+        "{rating} {value}: offensive glass is empty"
+      ],
+      "DReb": [
+        "{rating} {value}: needs to box out",
+        "{rating} {value}: gives up boards",
+        "{rating} {value}: soft on the glass"
+      ],
+      "Jumping": [
+        "{rating} {value}: ground bound",
+        "{rating} {value}: needs more hops",
+        "{rating} {value}: plays below the rim"
+      ],
+      "Strength": [
+        "{rating} {value}: needs to hit the weights",
+        "{rating} {value}: gets pushed around",
+        "{rating} {value}: skinny for now"
+      ],
+      "Stamina": [
+        "{rating} {value}: gasses out late",
+        "{rating} {value}: needs more legs",
+        "{rating} {value}: tired by the fourth"
+      ]
+    },
+    "trend_up": [
+      "{rating} +{n} (now {value})",
+      "{rating} up {n} to {value}",
+      "{rating} climbed +{n} to {value}"
     ],
-    "JumpShot": [
-     "Silky mid range",
-     "Pull up artist",
-     "Money from the elbow"
+    "trend_down": [
+      "{rating} -{n} (now {value})",
+      "{rating} down {n} to {value}",
+      "{rating} slipped -{n} to {value}"
     ],
-    "3pShot": [
-     "Deep range",
-     "Lights out from three",
-     "Catch and splash"
-    ],
-    "FtShot": [
-     "Automatic at the line",
-     "Ice at the stripe",
-     "Free throw machine"
-    ],
-    "Handling": [
-     "Ball on a string",
-     "Tight handle",
-     "Breaks ankles"
-    ],
-    "Passing": [
-     "Elite floor general",
-     "Sees everything",
-     "Pinpoint passer"
-    ],
-    "Quickness": [
-     "Blur in the open floor",
-     "Quick first step",
-     "Gone in a flash"
-    ],
-    "PerimeterDefense": [
-     "Lockdown on the wing",
-     "Sticky defender",
-     "Shuts down scorers"
-    ],
-    "PostDefense": [
-     "Anchor down low",
-     "Walls up the post",
-     "Tough to back down"
-    ],
-    "Stealing": [
-     "Quick hands",
-     "Lives in passing lanes",
-     "Pickpocket"
-    ],
-    "Blocking": [
-     "Rim protector",
-     "Swats everything",
-     "No fly zone"
-    ],
-    "OReb": [
-     "Second chance king",
-     "Crashes every miss",
-     "Motor on the glass"
-    ],
-    "DReb": [
-     "Cleans the glass",
-     "One and done defense",
-     "Vacuum on the boards"
-    ],
-    "Jumping": [
-     "Bouncy",
-     "Plays above the rim",
-     "Springs for legs"
-    ],
-    "Strength": [
-     "Built like a fridge",
-     "Bully ball",
-     "Plays through contact"
-    ],
-    "Stamina": [
-     "Never gets tired",
-     "Iron lungs",
-     "Plays all night"
-    ]
-   },
-   "weakness": {
-    "InsideScoring": [
-     "Shy at the rim",
-     "Needs a finish",
-     "Bricks bunnies"
-    ],
-    "JumpShot": [
-     "Shaky jumper",
-     "Mid range is cold",
-     "Jumper needs reps"
-    ],
-    "3pShot": [
-     "No range yet",
-     "Leave him open",
-     "Three ball is a work in progress"
-    ],
-    "FtShot": [
-     "Shaky at the line",
-     "Free throws need work",
-     "Hack-a target"
-    ],
-    "Handling": [
-     "Needs a left hand",
-     "Loose handle",
-     "Dribbles off his foot"
-    ],
-    "Passing": [
-     "Tunnel vision",
-     "Passing needs work",
-     "Forgets teammates exist"
-    ],
-    "Quickness": [
-     "A step slow",
-     "Needs more burst",
-     "Slow first step"
-    ],
-    "PerimeterDefense": [
-     "Gets blown by",
-     "Wing D needs work",
-     "Turnstile on the perimeter"
-    ],
-    "PostDefense": [
-     "Soft in the post",
-     "Gets backed down",
-     "Post D needs work"
-    ],
-    "Stealing": [
-     "Hands need to be quicker",
-     "Few steals",
-     "Doesn't jump lanes"
-    ],
-    "Blocking": [
-     "Doesn't protect the rim",
-     "No shot blocking",
-     "Gets dunked on"
-    ],
-    "OReb": [
-     "Doesn't crash",
-     "Watches misses",
-     "Offensive glass is empty"
-    ],
-    "DReb": [
-     "Needs to box out",
-     "Gives up boards",
-     "Soft on the glass"
-    ],
-    "Jumping": [
-     "Ground bound",
-     "Needs more hops",
-     "Plays below the rim"
-    ],
-    "Strength": [
-     "Needs to hit the weights",
-     "Gets pushed around",
-     "Skinny for now"
-    ],
-    "Stamina": [
-     "Gasses out late",
-     "Needs more legs",
-     "Tired by the fourth"
-    ]
-   },
-   "trend_up": [
-    "{trend_skill} up {n}",
-    "Hot {trend_skill}, +{n}",
-    "{trend_skill} climbing, +{n}"
-   ],
-   "trend_down": [
-    "{trend_skill} down {n}",
-    "{trend_skill} slipping, -{n}",
-    "Cold {trend_skill}, -{n}"
-   ],
-   "steady": [
-    "Holding steady",
-    "No change this sim",
-    "Steady as ever"
-   ],
-   "fun": [
-    "Firm handshake",
-    "Clipboard approved",
-    "Eats his vegetables",
-    "Fast shoe tier",
-    "Good hair day",
-    "Snack budget: high",
-    "Locker is clean",
-    "Warmup routine: 9 out of 10",
-    "Water boy approved",
-    "Future autograph",
-    "Big heart",
-    "Colby's favorite",
-    "Shows up early",
-    "High five pro",
-    "Good teammate",
-    "Loud on the bench"
-   ]
+    "steady": []
   }
 }

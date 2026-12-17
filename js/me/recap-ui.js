@@ -1,7 +1,7 @@
 import { html, mount, raw } from '../lib/dom.js?v=f1078e2427';
 import { ratingLabel } from '../lib/format.js?v=017155518b';
 import { renderAvatar } from '../join/avatar.js?v=7c815eeba1';
-import { dueCount, todoList } from './todo.js?v=14437b111f';
+import { dueCount, todoList } from './todo.js?v=8572b07ad0';
 import { seenValue, writeSeen } from './recap.js?v=8023e4f813';
 
 const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString();

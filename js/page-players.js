@@ -105,7 +105,7 @@ runPage(app, async () => {
   const fillGames = (shown) => {
     const want = home ? shown.filter((p) => p.friend && !games.has(p.id) && last.get(p.id)?.window === 'last_game' && !last.get(p.id).dnp) : [];
     if (!want.length) return;
-    recent ||= import('./stats/recent.js?v=877fb9db92');
+    recent ||= import('./stats/recent.js?v=6659716c7b');
     recent.then(({ dayGame }) => Promise.all(want.map(async (p) => {
       const g = await dayGame(p, home, getJson).catch(() => null);
       games.set(p.id, g);

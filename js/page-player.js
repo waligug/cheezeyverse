@@ -12,7 +12,7 @@ warmAvatars();
 let createTable, lineChart, delta, meter, sparkline, deepShell, wireDeep, dayFallback, hasGames, homeEntry, recentPanel;
 let asMode, bestsHtml, careerTotals, num, seasonLabel, statControls, trophyCase;
 const heavy = Promise.all([import('./lib/table.js?v=eebb46bc80'), import('./charts/line.js?v=889e4fb822'), import('./charts/mini.js?v=8693187410'), import('./stats/player-deep.js?v=6306f87e29'),
-  import('./stats/recent.js?v=877fb9db92'), import('./player-stats.js?v=edaf27ab64')]).then(([table, line, mini, deep, recent, stats]) => {
+  import('./stats/recent.js?v=6659716c7b'), import('./player-stats.js?v=edaf27ab64')]).then(([table, line, mini, deep, recent, stats]) => {
   ({ createTable } = table);
   ({ lineChart } = line);
   ({ delta, meter, sparkline } = mini);
@@ -233,6 +233,8 @@ function liftLast(root) {
   const when = panel.querySelector(':scope > .panel-title .muted')?.textContent || '';
   mount(slot, html`<p class="ph-last-cap">Last game${when ? html` <span>${when}</span>` : ''}</p>`);
   slot.append(strip.cloneNode(true));
+  const note = panel.querySelector(':scope > .lg-note');
+  if (note) slot.append(note.cloneNode(true));
   panel.classList.add('is-lifted');
 }
 

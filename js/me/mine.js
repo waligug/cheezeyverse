@@ -3,7 +3,7 @@ import { loadMe } from '../lib/players.js?v=02201e2d97';
 import { loadUniverse } from '../lib/data.js?v=4887853df1';
 import { loadContentFile, loadGameFile } from '../join/data.js?v=e98c5fcd4e';
 import { indexTree } from './rules.js?v=a92b5e133b';
-import { createDemo } from './demo.js?v=66a2fa4ccf';
+import { createDemo } from './demo.js?v=92ebd82134';
 import { timed } from './due.js?v=6b138427d7';
 
 export async function loadMine() {

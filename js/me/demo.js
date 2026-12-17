@@ -329,7 +329,7 @@ export function createDemo(data) {
       const recent = rows.filter((r) => Number(r.day) > end - 7);
       for (const o of state.offers) {
         const vals = recent.map((r) => Number(r[o.stat_check?.stat])).filter(Number.isFinite);
-        o.stat_check = { ...o.stat_check, avg: vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : undefined };
+        o.stat_check = { ...o.stat_check, avg: vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : undefined, avg_games: vals.length || undefined, avg_peers: false };
       }
       const deal = state.deals.find((d) => !d.resolved && !d.answer);
       const now = deal && data.cards.cards.find((c) => c.id === deal.card_id);

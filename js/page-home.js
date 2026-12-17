@@ -16,7 +16,7 @@ const ARROW = raw('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path
 
 async function mine() {
   try {
-    const [{ loadMine }, { moveFor, todoGroups }, { iconUrl }, { callForPlayer }, { nowFor, atLock }] = await Promise.all([import('./me/mine.js?v=ed42374542'), import('./me/todo.js?v=14437b111f'), import('./me/ui.js?v=08f9c71f49'), import('./lib/players.js?v=02201e2d97'), import('./me/due.js?v=6b138427d7')]);
+    const [{ loadMine }, { moveFor, todoGroups }, { iconUrl }, { callForPlayer }, { nowFor, atLock }] = await Promise.all([import('./me/mine.js?v=fa9dd92f27'), import('./me/todo.js?v=8572b07ad0'), import('./me/ui.js?v=08f9c71f49'), import('./lib/players.js?v=02201e2d97'), import('./me/due.js?v=6b138427d7')]);
     const got = await loadMine();
     if (got) got.me.move = await moveFor(got.me, got.call || ((name, args) => callForPlayer(name, args, got.me.player.id)));
     return got && { ...got, groups: todoGroups, iconUrl, clockNow: () => nowFor(got.me), atLock };

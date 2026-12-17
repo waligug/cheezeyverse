@@ -6,7 +6,7 @@ import { LEVELS, oneDecimal, pct, pixelLevel, playerLink, plural, teamLink } fro
 import { kitFor, mountAvatar } from './lib/avatar-slot.js?v=ab74a8b180';
 import { historyHtml, loadHistory } from './team/history.js?v=2ea3c19c5c';
 import { decode } from './stats/calc.js?v=0a6a3202cb';
-import { dayFallback } from './stats/recent.js?v=877fb9db92';
+import { dayFallback } from './stats/recent.js?v=6659716c7b';
 
 const app = document.getElementById('app');
 initShell('leagues.html');

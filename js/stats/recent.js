@@ -223,6 +223,6 @@ export function recentPanel(host, player, teams, day) {
   if (!level) return;
   import('../lib/data.js?v=4887853df1').then(({ getJson }) => Promise.all([boxIds(level, getJson), scheduleOf(level, getJson)])).then(([boxed, schedule]) => {
     markBoxes(host.ownerDocument || document, boxed);
-    markMissed(host, schedule, player.team);
+    markMissed(host.ownerDocument || document, schedule, player.team);
   });
 }
