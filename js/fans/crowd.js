@@ -2,7 +2,7 @@ import { html, mount } from '../lib/dom.js?v=f1078e2427';
 import { pixelLevel } from '../lib/format.js?v=017155518b';
 import { kitFor, mountSprite } from '../lib/avatar-slot.js?v=ab74a8b180';
 import { crowdBoard, fanCount, fanRace, plotLines, signedCount } from './model.js?v=da44c21b66';
-import { fullName, momentLines } from './view.js?v=8f66eafdfe';
+import { fullName, momentLines } from './view.js?v=a00e7f1e03';
 
 const href = (p) => 'fans.html?player=' + encodeURIComponent(p.public_id);
 const face = (p, size) => html`<span class="crowd-face" aria-hidden="true" data-face="${p.public_id}" data-size="${size}"></span>`;

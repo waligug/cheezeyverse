@@ -650,7 +650,7 @@
      "id": "b",
      "label": "Keep the streak alive",
      "result": "Nobody will sit next to you on the bus, but you feel locked in.",
-     "lesson": "",
+     "lesson": "Shooting practice works on your free throws too. You can wash the socks.",
      "effects": {
       "points": 4,
       "ratings": {
@@ -736,7 +736,7 @@
      "id": "c",
      "label": "Point at the screen, say bad spacing",
      "result": "{coach} rewinds. You were not in the game, and he lets the room think about it.",
-     "lesson": "",
+     "lesson": "The joke pays best. The apology can help you get off the bench.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -788,7 +788,7 @@
      "id": "b",
      "label": "Challenge him to one on one",
      "result": "He guards you with his whole shell. The crowd chants for the clam, and you laugh anyway.",
-     "lesson": "",
+     "lesson": "For skill points, shake the clam's hand. For a better practice, play him.",
      "effects": {
       "points": 0,
       "ratings": {},
@@ -920,7 +920,7 @@
      "id": "b",
      "label": "Ask what gets you in a game",
      "result": "{coach} names one thing to fix and says it in front of everybody.",
-     "lesson": "",
+     "lesson": "You can earn a longer look from Coach without logging a second.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -986,7 +986,7 @@
      "id": "b",
      "label": "Grow the mustache for real",
      "result": "It grows in patchy, but you are fully committed now.",
-     "lesson": "",
+     "lesson": "Signing her sign still wins fans and can help your next workout.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -1036,7 +1036,7 @@
      "id": "a",
      "label": "Take every charge, pop back up",
      "result": "By Friday nobody on the team falls down better. {coach} calls it a skill and means it.",
-     "lesson": "",
+     "lesson": "Taking the charge can earn you minutes. Selling it can help your next workout instead.",
      "effects": {
       "points": 1,
       "ratings": {
@@ -1122,7 +1122,7 @@
      "id": "b",
      "label": "Sleep in, guilt free",
      "result": "You wake up feeling like a brand new person, just a lazier one.",
-     "lesson": "",
+     "lesson": "Sleeping in can help whatever you train next. Getting up early gives your jumper a chance now.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -1272,7 +1272,7 @@
      "id": "c",
      "label": "Train until the photo is old",
      "result": "Two weeks later you send a new video. The chat goes very quiet.",
-     "lesson": "",
+     "lesson": "Both Finishing and Athleticism can help you get higher off the floor.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -1340,7 +1340,7 @@
      "id": "c",
      "label": "Say you'll be starting by spring",
      "result": "{coach} cuts it out and tapes it inside your locker. He does not say why.",
-     "lesson": "",
+     "lesson": "Your dog draws more fans than a promise to start. He's also easier on Coach.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -1390,7 +1390,7 @@
      "id": "b",
      "label": "Talk back",
      "result": "You two go at it for an hour. Both benches agree it beat the real game.",
-     "lesson": "",
+     "lesson": "The jacket compliment wins fewer fans but can help you get more out of practice.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -1440,7 +1440,7 @@
      "id": "a",
      "label": "Run it exactly as drawn",
      "result": "At practice you stand in the corner perfectly. Nobody even looks at you, which is the play.",
-     "lesson": "",
+     "lesson": "Living out behind the arc can sharpen your aim while your inside touch slips.",
      "effects": {
       "points": 1,
       "ratings": {},
@@ -1458,7 +1458,7 @@
      "id": "b",
      "label": "Freelance a little",
      "result": "You go off script at the walkthrough and get a long stare from {coach}.",
-     "lesson": "",
+     "lesson": "Freelancing can give you a taste for drives and leave you less time on the floor.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -1674,7 +1674,7 @@
      "id": "c",
      "label": "Give them something to scout",
      "result": "You drill one hard drive all week until it deserves its own bold sentence.",
-     "lesson": "",
+     "lesson": "Want to keep working on that drive? Finishing trains your touch around the rim.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -1776,7 +1776,7 @@
      "id": "a",
      "label": "Confess to {coach}",
      "result": "{coach} looks at your feet for a long time. Then he puts you in charge of spare shoes.",
-     "lesson": "",
+     "lesson": "Hiding the flip flops pays just as well. Owning up can help you get on the floor.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -1842,7 +1842,7 @@
      "id": "a",
      "label": "Say yes, eat one on camera",
      "result": "You take a huge bite and give a thumbs up. It sells out by lunch.",
-     "lesson": "",
+     "lesson": "Turning down the sandwich pays just as well and spares you the hit to your mood.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -2074,7 +2074,7 @@
      "id": "c",
      "label": "Play one more game",
      "result": "You play 14 more. In your heart you are 7 foot 4 now.",
-     "lesson": "",
+     "lesson": "Your mood settles on its own. To get your stamina back, try Athleticism.",
      "effects": {
       "points": 4,
       "ratings": {
@@ -2244,7 +2244,7 @@
      "id": "a",
      "label": "Drill the tearaway at home",
      "result": "You get it down to one motion. Your neighbors have seen things.",
-     "lesson": "",
+     "lesson": "Athleticism can help you get quicker. The pants have done all they can.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -2346,7 +2346,7 @@
      "id": "c",
      "label": "Tell {coach} you can go longer",
      "result": "{coach} writes it down. Your hamstrings read it over his shoulder and weep.",
-     "lesson": "",
+     "lesson": "Telling Coach you can go longer may help you get the minutes. It won't build your stamina.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -2412,7 +2412,7 @@
      "id": "c",
      "label": "Leave a traffic cone in his spot",
      "result": "{coach} drives around it for a week. The message board calls it a statement.",
-     "lesson": "",
+     "lesson": "Your new fans don't get a vote on your minutes. The guy with the parking spot does.",
      "effects": {
       "points": 8,
       "ratings": {},
@@ -2528,7 +2528,7 @@
      "id": "b",
      "label": "Invite him to a game",
      "result": "He comes and yells 'box out' on every single shot, including yours.",
-     "lesson": "",
+     "lesson": "Your rebounding rating gives twice the weight to your work on the defensive glass.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -2580,7 +2580,7 @@
      "id": "a",
      "label": "Ask {coach} what starting takes",
      "result": "He says 'talk on defense' and goes back to his sandwich. It is a complete answer.",
-     "lesson": "",
+     "lesson": "Asking Coach helps your case for a start, though your ratings still do the heavy lifting.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -2714,7 +2714,7 @@
      "id": "a",
      "label": "Play him straight",
      "result": "He beats you by a bucket. You go home with his hook shot, though.",
-     "lesson": "",
+     "lesson": "Your inside scoring counts toward dunking too. That old hook has its uses.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -2812,7 +2812,7 @@
      "id": "c",
      "label": "Let her send it",
      "result": "The subject line is in all capitals. {coach} reads it twice and says nothing at practice.",
-     "lesson": "",
+     "lesson": "Mom's email pays more. Talking to Coach yourself makes a better case for minutes.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -3115,7 +3115,7 @@
      "id": "a",
      "label": "Pick guarding their best scorer",
      "result": "Nobody claps for a good closeout. You do forty of them anyway.",
-     "lesson": "",
+     "lesson": "Perimeter D works on your steals along with those closeouts.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -3150,7 +3150,7 @@
      "id": "c",
      "label": "Pick rebounds nobody else wants",
      "result": "You learn that every loose ball comes with somebody's elbow attached.",
-     "lesson": "",
+     "lesson": "Backing off the boards won't get rid of a fouling habit you picked up chasing them.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -3190,7 +3190,7 @@
      "id": "a",
      "label": "Credit your new breakfast",
      "result": "By Friday a cereal you have never eaten is sold out across {city}.",
-     "lesson": "",
+     "lesson": "The cereal and the speech pay the same. Only the speech can build your stamina.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -3274,7 +3274,7 @@
      "id": "b",
      "label": "Demand a rematch",
      "result": "You go full speed at a 10 year old. It works, and you look like a monster.",
-     "lesson": "",
+     "lesson": "You can work on your inside game with Finishing. No rematch with a kid required.",
      "effects": {
       "points": 5,
       "ratings": {
@@ -3460,7 +3460,7 @@
      "id": "a",
      "label": "Take the firing napkin",
      "result": "It has a lot of arrows, and they all point at the basket.",
-     "lesson": "",
+     "lesson": "The firing napkin can make you eager to shoot without making you any better from deep.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -3478,7 +3478,7 @@
      "id": "b",
      "label": "Take the calm napkin",
      "result": "It has one arrow, and it points at a teammate. {coach} laminates it for you.",
-     "lesson": "",
+     "lesson": "Playing pass first makes you less likely to go one on one.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -3532,7 +3532,7 @@
      "id": "a",
      "label": "Study the film clips",
      "result": "You watch every clip twice. One is about a habit of yours, and now you cannot unsee it.",
-     "lesson": "",
+     "lesson": "Your work on the perimeter counts extra toward your defensive IQ.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -3631,7 +3631,7 @@
      "id": "c",
      "label": "Hug and take a photo",
      "result": "The photo goes around. People think he's your dad, and he doesn't correct them.",
-     "lesson": "",
+     "lesson": "The camera brings in more fans. The hug without it does more for your mood.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -3733,7 +3733,7 @@
      "id": "a",
      "label": "Ask him how he lasted",
      "result": "He says know every play from every spot. Then he quizzes you for an hour.",
-     "lesson": "",
+     "lesson": "Coach's trust can fade. Playing well can help you hang on to it even in short minutes.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -3863,7 +3863,7 @@
      "id": "a",
      "label": "Do the whole thing yourself",
      "result": "You get an A on three hours of sleep. Your legs feel like noodles.",
-     "lesson": "",
+     "lesson": "That all-nighter can follow you onto the court. Athleticism helps rebuild stamina.",
      "effects": {
       "points": 8,
       "ratings": {
@@ -3947,7 +3947,7 @@
      "id": "b",
      "label": "Shower first, catch the last song",
      "result": "You make the final slow song and step on exactly one foot.",
-     "lesson": "",
+     "lesson": "Show up for the last song and you can win fans without spending any stamina.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -4079,7 +4079,7 @@
      "id": "b",
      "label": "Stare at the ball until he cracks",
      "result": "{coach} tosses it to you just to end the staring.",
-     "lesson": "",
+     "lesson": "Keeping the ball can help your next workout. Giving it away can help you earn minutes.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -4229,7 +4229,7 @@
      "id": "c",
      "label": "Step back and film it",
      "result": "Your video is mostly ceiling, but the scream comes through clearly.",
-     "lesson": "",
+     "lesson": "The video wins you fans without the risk to your minutes that comes with soaking Coach.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -4477,7 +4477,7 @@
      "id": "b",
      "label": "Open the loud bag of chips",
      "result": "Every crunch echoes. {coach} turns around once, very slowly.",
-     "lesson": "",
+     "lesson": "Sharing the bag feels just as good and keeps you square with Coach.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -4679,7 +4679,7 @@
      "id": "b",
      "label": "Study it until it makes sense",
      "result": "By two you know what went wrong. You also know what two looks like.",
-     "lesson": "",
+     "lesson": "The late night can cost you a little progress on whatever you train next.",
      "effects": {
       "points": 8,
       "ratings": {},
@@ -4933,7 +4933,7 @@
      "id": "a",
      "label": "Make it a pregame ritual",
      "result": "The sushi is now tradition. Your stomach would like a word.",
-     "lesson": "",
+     "lesson": "Buy for everyone and you get the same lift. It costs you trust instead of stamina.",
      "effects": {
       "points": 6,
       "ratings": {
@@ -5001,7 +5001,7 @@
      "id": "a",
      "label": "Say he's here to stay",
      "result": "He raises one eyebrow and calls your number in the next drill. You asked for this.",
-     "lesson": "",
+     "lesson": "A taste for driving to the rim can help you draw more whistles, too.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -5087,7 +5087,7 @@
      "id": "b",
      "label": "Play him and talk trash",
      "result": "He gets so mad he fouls you into a bush.",
-     "lesson": "",
+     "lesson": "Your mood drifts back to normal. Your fouling habit doesn't.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -5205,7 +5205,7 @@
      "id": "a",
      "label": "Take notes on every clip",
      "result": "You fill three pages. {coach} sees the notebook and eases off the button.",
-     "lesson": "",
+     "lesson": "A rough game can hurt your standing. What you do in the film room counts separately.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -5473,7 +5473,7 @@
      "id": "b",
      "label": "Hunt shots so they can play",
      "result": "The trumpet section leans forward every time you touch the ball.",
-     "lesson": "",
+     "lesson": "That urge to drive can cut into your appetite for threes, even with the band waiting.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -5627,7 +5627,7 @@
      "id": "c",
      "label": "Ask for a play of your own",
      "result": "He draws one up on a paper plate. It has four arrows and a question mark.",
-     "lesson": "",
+     "lesson": "Keep looking for your own basket first and your passing can get rusty.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -5949,7 +5949,7 @@
      "id": "b",
      "label": "Say 'I'm shooting great' out loud",
      "result": "The room gasps. Somebody throws salt over your shoulder, and somebody else throws it at you.",
-     "lesson": "",
+     "lesson": "Talking about your hot streak can slow your next workout. It won't jinx your jumper.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -6219,7 +6219,7 @@
      "id": "b",
      "label": "Go shoot in the driveway",
      "result": "You shoot until the porch light comes on. Dad rebounds in his work shoes.",
-     "lesson": "",
+     "lesson": "Those driveway reps can help you hit a three without making you itch to take one.",
      "effects": {
       "points": 1,
       "ratings": {
@@ -6301,7 +6301,7 @@
      "id": "c",
      "label": "Shoot in the driveway in them",
      "result": "Your toes are warm and your touch comes back. The neighbors have questions.",
-     "lesson": "",
+     "lesson": "The boots get you fans in warmups. Only the driveway can help your jumper here.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -6337,7 +6337,7 @@
      "id": "a",
      "label": "Ask how he got over it",
      "result": "He says he didn't, he just got better at forgetting. Then he buys you fries.",
-     "lesson": "",
+     "lesson": "The fries can help your next workout. Facing the press is the direct way to work on your handle.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -6387,7 +6387,7 @@
      "id": "a",
      "label": "Dribble while the ferret attacks",
      "result": "It goes for your ankles like a tiny full court press. Your handle tightens up fast.",
-     "lesson": "",
+     "lesson": "Pick Handles to keep working on your dribble. The ferret's optional.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -6471,7 +6471,7 @@
      "id": "b",
      "label": "Ask for the green light instead",
      "result": "{coach} says fine, shoot when you're open. You only hear 'shoot'.",
-     "lesson": "",
+     "lesson": "That green light can stick with you even after you ease up on the threes.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -6524,7 +6524,7 @@
      "id": "a",
      "label": "Work a Saturday for him",
      "result": "You carry bricks for six hours. The old guys call you Rookie and mean it kindly.",
-     "lesson": "",
+     "lesson": "Hauling bricks pays the same as turning him down. Only the shift can make you stronger.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -6626,7 +6626,7 @@
      "id": "c",
      "label": "Bring them actual cheese pizza",
      "result": "You're a campus legend. {coach} asks whose meal money that was.",
-     "lesson": "",
+     "lesson": "A pretend slice still wins you fans without hurting your standing with Coach.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -6660,7 +6660,7 @@
      "id": "a",
      "label": "Drive past him every time",
      "result": "He stays glued to you all the way in. Your handle tightens up out of self defense.",
-     "lesson": "",
+     "lesson": "Going by him can build your touch inside, even when you're working on your handle.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -6958,7 +6958,7 @@
      "id": "b",
      "label": "Admit some were not",
      "result": "He nods and slides the sheet away. That is the whole meeting.",
-     "lesson": "",
+     "lesson": "Getting pickier about threes won't hurt your touch from deep.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -7232,7 +7232,7 @@
      "id": "b",
      "label": "Give it a name and a hat",
      "result": "Its name is Dennis. By Friday, Dennis is more popular than you are.",
-     "lesson": "",
+     "lesson": "Dennis can win you fans. Taking him everywhere can help you earn minutes.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -7299,7 +7299,7 @@
      "id": "b",
      "label": "Run with them after every miss",
      "result": "Nobody asked you to. The center gives you a tired fist bump.",
-     "lesson": "",
+     "lesson": "Running with them can help you earn minutes. Slowing down can help your free throws.",
      "effects": {
       "points": 1,
       "ratings": {},
@@ -7367,7 +7367,7 @@
      "id": "b",
      "label": "Go underhand, granny style",
      "result": "It looks like bowling. It goes in like bowling too.",
-     "lesson": "",
+     "lesson": "The plain routine gives you a crack at better free throws without losing fans.",
      "effects": {
       "points": 1,
       "ratings": {
@@ -7437,7 +7437,7 @@
      "id": "b",
      "label": "Guard all practice with one hand",
      "result": "You tuck the guilty hand in your waistband. Your feet finally learn to do the work.",
-     "lesson": "",
+     "lesson": "Playing physical can bring the whistles right back, even with that hand tucked away.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -7457,7 +7457,7 @@
      "id": "c",
      "label": "Make every foul count",
      "result": "If the whistle is coming anyway, you may as well be memorable. Politely.",
-     "lesson": "",
+     "lesson": "Playing physical can help you draw fouls as well as commit them.",
      "effects": {
       "points": 5,
       "ratings": {
@@ -7533,7 +7533,7 @@
      "id": "c",
      "label": "Promise to keep your hands home",
      "result": "{coach} takes one ball back. You keep the other in your bag, as a reminder.",
-     "lesson": "",
+     "lesson": "The tennis balls do more to curb your fouling than the promise alone.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -7589,7 +7589,7 @@
      "id": "b",
      "label": "Borrow a whistle",
      "result": "They lend you a spare. You call traveling on a man carrying nachos.",
-     "lesson": "",
+     "lesson": "Borrowing a whistle brings in more fans than promising a busy night, without the foul habit.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -7673,7 +7673,7 @@
      "id": "c",
      "label": "Do his extra credit",
      "result": "Fifty defensive slides with your hands behind your back. He grades them, in red pen.",
-     "lesson": "",
+     "lesson": "Hearing him out also helps with fouls and is easier on your mood.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -7727,7 +7727,7 @@
      "id": "b",
      "label": "Tell him to jump sooner",
      "result": "He does not laugh. You take the next one in practice too.",
-     "lesson": "",
+     "lesson": "Keep crashing the boards and your legs can wear down. Coach may give you less time to use them.",
      "effects": {
       "points": 4,
       "ratings": {
@@ -7781,7 +7781,7 @@
      "id": "a",
      "label": "Eat the whole stack",
      "result": "You finish it. You do not move for some time afterward.",
-     "lesson": "",
+     "lesson": "The pancakes only cost you stamina if they make you stronger.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -7868,7 +7868,7 @@
      "id": "b",
      "label": "Live up to the name",
      "result": "You chase every miss in practice like it owes you rent.",
-     "lesson": "",
+     "lesson": "Keep crashing the boards and you'll work on both ends of the glass.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -8060,7 +8060,7 @@
      "id": "a",
      "label": "Keep the flair",
      "result": "The ketchup goes behind your back. It reaches the right person, more or less.",
-     "lesson": "",
+     "lesson": "The Passing focus works on your handle too. You can keep the flair.",
      "effects": {
       "points": 5,
       "ratings": {
@@ -8131,7 +8131,7 @@
      "id": "a",
      "label": "Slide the fries back",
      "result": "You tell him to get open and you'll find him. {coach} hears and nods.",
-     "lesson": "",
+     "lesson": "Playing pass first can build your passing even when you spend practice on something else.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -8280,7 +8280,7 @@
      "id": "b",
      "label": "Tell him you want more",
      "result": "You jump every passing lane in practice. Sometimes there's even a pass in it.",
-     "lesson": "",
+     "lesson": "Perimeter D can help you get better at steals without picking up a fouling habit.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -8440,7 +8440,7 @@
      "id": "c",
      "label": "Start saying NO out loud",
      "result": "You say it on every stop at practice. Your teammates ask you, kindly, to say it less.",
-     "lesson": "",
+     "lesson": "A polite sign wins you more fans than yelling and doesn't make you any likelier to foul.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -8562,7 +8562,7 @@
      "id": "b",
      "label": "Write a number you haven't hit",
      "result": "It is a silly number. You see it every time you lace up.",
-     "lesson": "",
+     "lesson": "For another run at that number in your shoe, Shooting practice works on your jumper.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -8766,7 +8766,7 @@
      "id": "b",
      "label": "Do his extra conditioning",
      "result": "You run until 'again' stops looking like a word. {coach} is still writing it.",
-     "lesson": "",
+     "lesson": "Those extra laps can help you earn a longer run on the floor.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -8988,7 +8988,7 @@
      "id": "c",
      "label": "Go on, credit everyone else",
      "result": "You name every teammate, twice. His mom says you were raised right.",
-     "lesson": "",
+     "lesson": "Giving everyone else credit can make a case for your own minutes.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -9170,7 +9170,7 @@
      "id": "b",
      "label": "Sing it badly on purpose",
      "result": "A total disaster. Somebody films it and it becomes the team ringtone.",
-     "lesson": "",
+     "lesson": "Singing badly pays better. Singing well wins you more fans.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -9506,7 +9506,7 @@
      "id": "b",
      "label": "Erase the board yourself",
      "result": "You wipe it clean for tomorrow. {coach} watches from the door and says nothing.",
-     "lesson": "",
+     "lesson": "Erasing your name can help you get it back on the board.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -9556,7 +9556,7 @@
      "id": "a",
      "label": "Walk to the starters' end",
      "result": "You stand there like you own it. {coach} raises one eyebrow and lets it ride.",
-     "lesson": "",
+     "lesson": "You can feel more like a starter and hurt your chances of starting again.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -9824,7 +9824,7 @@
      "id": "a",
      "label": "Workshop one in the mirror",
      "result": "Three hours later you have a move. The mirror is not impressed, but it's yours.",
-     "lesson": "",
+     "lesson": "You can keep the plane signal, win a few fans and feel better heading into practice.",
      "effects": {
       "points": 5,
       "ratings": {},
@@ -10056,7 +10056,7 @@
      "id": "c",
      "label": "Make teammates dance behind you",
      "result": "They hate you for it. The video is better with them in it.",
-     "lesson": "",
+     "lesson": "Dance alone for the most fans. Bring backup for the biggest payday.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -10242,7 +10242,7 @@
      "id": "b",
      "label": "Run a free clinic there",
      "result": "Sixty kids show up. You lose your voice by noon and your legs by two.",
-     "lesson": "",
+     "lesson": "While you're feeling good about the clinic, Athleticism can help you get your legs back.",
      "effects": {
       "points": 5,
       "ratings": {
@@ -10426,7 +10426,7 @@
      "id": "a",
      "label": "Actually rest",
      "result": "You nap at four in the afternoon like a retired man. It's unsettling, and nice.",
-     "lesson": "",
+     "lesson": "That nap can help your next workout. It won't move up your return date.",
      "effects": {
       "points": 3,
       "ratings": {},
@@ -10458,7 +10458,7 @@
      "id": "c",
      "label": "Hold the clipboard for {coach}",
      "result": "You sit next to him all practice. Most of what he mutters is about spacing.",
-     "lesson": "",
+     "lesson": "A little time with the clipboard can help you earn time on the floor.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -10576,7 +10576,7 @@
      "id": "b",
      "label": "Race the big man for snacks",
      "result": "You edge him at the line. He pays in protein bars and {coach} confiscates one.",
-     "lesson": "",
+     "lesson": "Beating the big man for snacks can hurt your case for minutes. Running flat out can help it.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -10792,7 +10792,7 @@
      "id": "c",
      "label": "Fill it in with marker",
      "result": "From across the gym it looks great. Up close it smells like a classroom.",
-     "lesson": "",
+     "lesson": "That bare patch of yours beats the marker for fans. It just pays less.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -10842,7 +10842,7 @@
      "id": "b",
      "label": "Decide it's about rebounding",
      "result": "You chase every rebound in the gym for a week. It was about relaxing.",
-     "lesson": "",
+     "lesson": "Rebounding practice helps you at both ends of the floor, even if you came for the putbacks.",
      "effects": {
       "points": 3,
       "ratings": {
@@ -10981,7 +10981,7 @@
      "id": "b",
      "label": "Write a harder note",
      "result": "The new note is so ambitious the old one peels off the mirror in shame.",
-     "lesson": "",
+     "lesson": "The harder note pays on top of your challenge. You still get to pick the next one.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -11195,7 +11195,7 @@
      "id": "c",
      "label": "Go double or nothing",
      "result": "He agrees instantly, which worries you. The new bet covers a whole month of pudding.",
-     "lesson": "",
+     "lesson": "Double or nothing leaves your challenge winnings alone. You already earned those.",
      "effects": {
       "points": 8,
       "ratings": {},
@@ -11311,7 +11311,7 @@
      "id": "b",
      "label": "Write 'next week' under it",
      "result": "{coach} walks past, stops, and underlines it for you. Twice.",
-     "lesson": "",
+     "lesson": "You can miss your challenge and still make a case for minutes with Coach.",
      "effects": {
       "points": 1,
       "ratings": {},
@@ -11427,7 +11427,7 @@
      "id": "a",
      "label": "Argue the wording",
      "result": "You present your case to an assistant coach. He eats a whole banana and says no.",
-     "lesson": "",
+     "lesson": "The appeal pays even when your challenge doesn't. Coach's trust is the filing fee.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -11745,7 +11745,7 @@
      "id": "a",
      "label": "Tell him you coasted",
      "result": "He says thanks for not making something up. Then he hands you a practice plan.",
-     "lesson": "",
+     "lesson": "Skipping your focus can cost you trust even when last week's drill carries over.",
      "effects": {
       "points": 1,
       "ratings": {},
@@ -11777,7 +11777,7 @@
      "id": "c",
      "label": "Ask him to pick your focus",
      "result": "He picks defense. He always picks defense.",
-     "lesson": "",
+     "lesson": "If Coach asks for a focus, save it yourself. Letting last week's pick carry over won't count.",
      "effects": {
       "points": 0,
       "ratings": {
@@ -11897,7 +11897,7 @@
      "id": "b",
      "label": "Let him double the workload",
      "result": "He buys a second clipboard. You need a nap by Wednesday.",
-     "lesson": "",
+     "lesson": "The extra work can help you afford a new skill and slow your progress at practice.",
      "effects": {
       "points": 9,
       "ratings": {},
@@ -12177,7 +12177,7 @@
      "id": "c",
      "label": "Charge admission",
      "result": "You clear four dollars and a juice box. Three parents ask for receipts.",
-     "lesson": "",
+     "lesson": "Letting the kids in free can win you fans and help your next workout.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -12243,7 +12243,7 @@
      "id": "c",
      "label": "Print it on a headband",
      "result": "{coach} makes you take it off. The equipment guy asks if he can keep it.",
-     "lesson": "",
+     "lesson": "You can win fans with the nickname alone and spare yourself the trouble with Coach.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -12491,7 +12491,7 @@
      "id": "b",
      "label": "Skip practice for the shoot",
      "result": "Forty takes of 'Wow.' {coach} runs practice without you and says nothing, loudly.",
-     "lesson": "",
+     "lesson": "Filming after practice would still bring in fans and spare you the hit with Coach.",
      "effects": {
       "points": 7,
       "ratings": {},
@@ -12739,7 +12739,7 @@
      "id": "a",
      "label": "Fine, it's Soup Nation",
      "result": "People in the stands wave spoons now. One man brought a ladle and got an ovation.",
-     "lesson": "",
+     "lesson": "When sponsors check your fan count, the ones waving spoons count too.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -12836,7 +12836,7 @@
      "id": "c",
      "label": "Give him the one you're wearing",
      "result": "It is still sweaty. His mom is horrified and grateful, and {coach} gets the bill.",
-     "lesson": "",
+     "lesson": "Meeting him after the game feels just as good and saves you the trouble with Coach.",
      "effects": {
       "points": 0,
       "ratings": {},
@@ -13038,7 +13038,7 @@
      "id": "c",
      "label": "Do both, sleep never",
      "result": "Couch at dawn, tip-off at noon. You fall asleep standing up in the handshake line.",
-     "lesson": "",
+     "lesson": "Moving just the couch offers the same strength boost with a smaller hit to your mood.",
      "effects": {
       "points": 6,
       "ratings": {
@@ -13074,7 +13074,7 @@
      "id": "a",
      "label": "Wear them for a whole game",
      "result": "They pinch all night, and {coach} keeps staring at your feet. Your dad cannot stop smiling.",
-     "lesson": "",
+     "lesson": "Wearing them just for warmups can lift your mood without hurting your case for minutes.",
      "effects": {
       "points": 2,
       "ratings": {},
@@ -13408,7 +13408,7 @@
      "id": "a",
      "label": "Go all in on shooting",
      "result": "You tape 'SHOOTER' over your bed. Everyone who sees it has questions.",
-     "lesson": "",
+     "lesson": "You can still spend those savings on any path open to you. The sign isn't binding.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -13428,7 +13428,7 @@
      "id": "b",
      "label": "Go all in on the paint",
      "result": "You tape 'PAINT' over your bed. It reads like a reminder to redecorate.",
-     "lesson": "",
+     "lesson": "Going back to playing outside won't cost you the points you banked.",
      "effects": {
       "points": 4,
       "ratings": {},
@@ -13496,7 +13496,7 @@
      "id": "b",
      "label": "Train straight through",
      "result": "No days off. Your legs file a formal complaint, in writing.",
-     "lesson": "",
+     "lesson": "The ice bath gives you a chance to build stamina. Pushing through can wear it down.",
      "effects": {
       "points": 8,
       "ratings": {
@@ -13683,7 +13683,7 @@
      "id": "a",
      "label": "Shoot every time you touch it",
      "result": "You let it fly from everywhere. The crowd loves it more than {coach} does.",
-     "lesson": "",
+     "lesson": "Hunting threes can cost you a little of the playing time you'd need to take them.",
      "effects": {
       "points": 6,
       "ratings": {},
@@ -13917,7 +13917,7 @@
      "id": "c",
      "label": "Try to do both",
      "result": "You are tired all the time and oddly happy about it.",
-     "lesson": "",
+     "lesson": "Splitting your time can build stamina. Staying late with the starters can help you earn minutes.",
      "effects": {
       "points": 2,
       "ratings": {
@@ -14035,7 +14035,7 @@
      "id": "b",
      "label": "Keep it and jump the crossover",
      "result": "Next time, you wait for the lick. He has no idea why you are smiling.",
-     "lesson": "",
+     "lesson": "Even with a good read on his crossover, gambling for steals can get you whistled.",
      "effects": {
       "points": 3,
       "ratings": {

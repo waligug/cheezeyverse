@@ -16,6 +16,13 @@ export const SOURCE_LABEL = Object.fromEntries(SOURCES);
 
 export const fullName = (p) => [p.first_name, p.last_name].filter(Boolean).join(' ');
 
+export function emptyLogHtml(fans) {
+  if ((Number(fans) || 0) > 0) {
+    return html`<section class="panel fan-empty"><h2>No fan history yet</h2><p>Fan history starts with the next sim.</p></section>`;
+  }
+  return html`<section class="panel fan-empty"><h2>No fans tracked yet</h2><p>Fans come from games played, wins and big nights. Go win a game or two.</p></section>`;
+}
+
 export function heroHtml(page, teams, others) {
   const p = page.player;
   const ms = nextMilestone(p.fans);

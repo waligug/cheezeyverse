@@ -5,13 +5,13 @@ import { kitFor, mountSprite, warmAvatars } from './lib/avatar-slot.js?v=ab74a8b
 import { lineChart } from './charts/line.js?v=889e4fb822';
 import { stackedBars } from './charts/bars.js?v=992c5e3ffe';
 import { SOURCES, crowdBoard, fanCount, momentText, friendsOnly, growthPoints, signedCount, sourceRows, thinPoints, topMarks } from './fans/model.js?v=da44c21b66';
-import { boardHtml, careerHtml, fullName, heroHtml, kindsHtml, legendHtml, momentsHtml, simDetail } from './fans/view.js?v=8f66eafdfe';
+import { boardHtml, careerHtml, emptyLogHtml, fullName, heroHtml, kindsHtml, legendHtml, momentsHtml, simDetail } from './fans/view.js?v=a00e7f1e03';
 import { manageHtml, wireManage } from './fans/manage.js?v=47d45da90b';
 import { dropDeal, live, loadBoard, loadMine, loadPage, pickDeal } from './fans/data.js?v=9a571152ce';
 
 // The static heading in fans.html paints first. Sign-in and the crowd board load beside the data, not before it.
 let showCrowd = null;
-const crowdCode = import('./fans/crowd.js?v=cd1b5fc3ea').then((m) => { showCrowd = m.showCrowd; });
+const crowdCode = import('./fans/crowd.js?v=26c441c200').then((m) => { showCrowd = m.showCrowd; });
 
 const app = document.getElementById('app');
 initShell('fans.html');
@@ -51,10 +51,6 @@ function sourcesHtml(log) {
     <div class="panel-title"><h2 id="h-sources">Where they came from</h2><span class="muted">Last ${Math.min(12, log.length)} sims</span></div>
     <div class="fs-grid"><div><div id="bars" class="fs-chart"></div>${legendHtml(SOURCES.map(([k]) => k).filter((k) => log.some((r) => r.sources?.[k])))}</div>
     <div class="fs-side"><div id="sim-detail" class="fs-detail" aria-live="polite"></div>${careerHtml(log)}</div></div></section>`;
-}
-
-function emptyLog() {
-  return html`<section class="panel fan-empty"><h2>No fans tracked yet</h2><p>Fans come from games played, wins and big nights. Go win a game or two.</p></section>`;
 }
 
 function paintCharts(log) {
@@ -118,7 +114,7 @@ function paint() {
   mount(app, html`${heroHtml(page, state.teams, state.mine)}
     <div id="manage">${manageHtml(page)}</div>
     ${!page.enabled && !page.owner ? html`<p class="fan-note">Fan counts are warming up. Sponsors and milestones switch on soon.</p>` : ''}
-    ${log.length ? html`${growthHtml(log)}<div class="grid two">${sourcesHtml(log)}${kindsHtml(page, state.teams)}</div>${momentsHtml(log, state.gameLogs.get(page.player.public_id), state.teams, { boxes: state.boxes, pid: page.player.public_id })}` : html`${emptyLog()}${kindsHtml(page, state.teams)}`}
+    ${log.length ? html`${growthHtml(log)}<div class="grid two">${sourcesHtml(log)}${kindsHtml(page, state.teams)}</div>${momentsHtml(log, state.gameLogs.get(page.player.public_id), state.teams, { boxes: state.boxes, pid: page.player.public_id })}` : html`${emptyLogHtml(page.player.fans)}${kindsHtml(page, state.teams)}`}
     ${board}`);
   paintAvatar();
   paintCharts(log);

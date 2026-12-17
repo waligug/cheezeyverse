@@ -199,7 +199,7 @@ function performers(home, teams) {
     <div class="panel-title"><h2 id="h-perf">Top performers</h2><span class="muted">${mixed ? 'Best lines' : 'Best lines, Day ' + ([...days][0] ?? home.day)}</span></div>
     <ol class="h-perf-grid">${list.map((e, i) => html`<li><a class="h-pcard lv-${e.league}" href="player.html?id=${encodeURIComponent(e.player_id)}">
       ${rankMark(i + 1, 'h-rank')}<span data-avatar="${e.player_id}"></span>
-      <span class="grow"><b class="name">${e.name}</b><span class="stat-line"><i class="h-lv">${LEVELS[e.league]}</i> ${nick(teams, e.team)} · ${restOf(e.line)}${dayOf(e)}</span></span>
+      <span class="grow"><b class="name">${e.name}</b><span class="stat-line"><i class="h-lv">${LEVELS[e.league]}</i> ${nick(teams, e.team)} · <span class="h-pstats">${restOf(e.line)}${dayOf(e)}</span></span></span>
       <span class="h-big"><b class="num">${ptsOf(e.line)}</b><small>pts</small></span></a></li>`)}</ol>
   </section>`;
 }
