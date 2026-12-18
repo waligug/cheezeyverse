@@ -67,7 +67,7 @@
   "PostDefense": 49,
   "PerimeterDefense": 34,
   "Stealing": 25,
-  "Blocking": 45,
+  "Blocking": 46,
   "OReb": 49,
   "DReb": 52,
   "Jumping": 41,
@@ -78,7 +78,7 @@
  "grades": {},
  "tendencies": {
   "3pUsage": 0,
-  "Fouling": 41
+  "Fouling": 38
  },
  "potentials": {
   "PotInside": 55,
@@ -89,7 +89,7 @@
   "PotPassing": 37,
   "PotOReb": 63,
   "PotDReb": 69,
-  "PotPostDefense": 60,
+  "PotPostDefense": 63,
   "PotPerimeterDefense": 39,
   "PotStealing": 32,
   "PotBlocking": 61
@@ -299,6 +299,31 @@
     "Strength": 53,
     "Stamina": 37
    }
+  },
+  {
+   "season": 2026,
+   "day": 123,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 48,
+    "JumpShot": 28,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 49,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 45,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 41,
+    "Strength": 53,
+    "Stamina": 37
+   }
   }
  ],
  "path": [
@@ -347,55 +372,50 @@
   "spot": "No. 12 in minutes",
   "gs": 0,
   "gp": 7,
-  "team_games": 18,
+  "team_games": 20,
   "mpg": 1.7,
   "minutes_rank": 12
  },
  "recent_games": [
   {
    "result": "L",
-   "opp": "QUA",
-   "day": 112,
+   "opp": "PIE",
+   "day": 123,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "W",
-   "opp": "LOU",
-   "day": 106,
-   "line": "0 pts, 0 reb, 0 ast"
-  },
-  {
-   "result": "L",
-   "opp": "LIT",
-   "day": 101,
+   "opp": "MTL",
+   "day": 118,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 50,
+  "trust": 48,
   "label": "Proving it",
   "lean": 0,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-regular-8",
+   "sim_id": "s2026-regular-9",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-7",
+   "sim_id": "s2026-regular-8",
    "from": 50,
    "rows": [
     {
-     "reason": "form",
-     "amount": 0,
-     "text": "You played about like others getting your minutes (game score -0.5 to their 0.2)."
+     "reason": "ask",
+     "amount": -2,
+     "text": "Put your training focus on Finishing this sim. You did not.",
+     "passed": false
     }
    ],
-   "trust": 50
+   "trust": 48
   },
   "card_room": {
    "season": 2026,

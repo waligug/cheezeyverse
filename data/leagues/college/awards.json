@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-02-17",
+     "pos": "SF",
+     "name": "Carter Walker",
+     "ppg": 28.0,
+     "rpg": 7.0,
+     "apg": 0.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_a826548b",
+     "team": "CAN"
+    },
+    {
+     "date": "2027-02-10",
+     "pos": "SG",
+     "name": "Caleb Perkins",
+     "ppg": 25.0,
+     "rpg": 5.0,
+     "apg": 7.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_50a674f7",
+     "team": "WAH"
+    },
+    {
      "date": "2027-02-03",
      "pos": "PG",
      "name": "Jamal Graham",
