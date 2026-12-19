@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-03-03",
+     "pos": "SF",
+     "name": "Emmett Ellis",
+     "ppg": 25.0,
+     "rpg": 6.0,
+     "apg": 0.0,
+     "spg": 4.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_fadfcd6e",
+     "team": "SAS"
+    },
+    {
+     "date": "2027-02-24",
+     "pos": "SG",
+     "name": "Bryce Graham",
+     "ppg": 20.0,
+     "rpg": 5.0,
+     "apg": 1.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_7b6b2b53",
+     "team": "WET"
+    },
+    {
      "date": "2027-02-17",
      "pos": "SG",
      "name": "Jarrett Roberts",

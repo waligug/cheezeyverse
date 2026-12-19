@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-03-03",
+     "pos": "PF",
+     "name": "Justin Hamilton",
+     "ppg": 31.0,
+     "rpg": 13.0,
+     "apg": 1.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_f7da91af",
+     "team": "OSH"
+    },
+    {
+     "date": "2027-02-24",
+     "pos": "SF",
+     "name": "Avery Hamilton",
+     "ppg": 25.0,
+     "rpg": 9.0,
+     "apg": 4.0,
+     "spg": 3.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_3ca80b9f",
+     "team": "HEL"
+    },
+    {
      "date": "2027-02-17",
      "pos": "SF",
      "name": "Carter Walker",

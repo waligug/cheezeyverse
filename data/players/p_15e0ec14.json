@@ -71,7 +71,7 @@
   "OReb": 49,
   "DReb": 52,
   "Jumping": 41,
-  "Strength": 53,
+  "Strength": 54,
   "Stamina": 37
  },
  "ratings_kind": "numbers",
@@ -324,6 +324,31 @@
     "Strength": 53,
     "Stamina": 37
    }
+  },
+  {
+   "season": 2026,
+   "day": 135,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 48,
+    "JumpShot": 28,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 49,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 46,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 41,
+    "Strength": 53,
+    "Stamina": 37
+   }
   }
  ],
  "path": [
@@ -372,41 +397,41 @@
   "spot": "No. 12 in minutes",
   "gs": 0,
   "gp": 7,
-  "team_games": 20,
+  "team_games": 22,
   "mpg": 1.7,
   "minutes_rank": 12
  },
  "recent_games": [
   {
    "result": "L",
-   "opp": "PIE",
-   "day": 123,
+   "opp": "JER",
+   "day": 135,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "W",
-   "opp": "MTL",
-   "day": 118,
+   "opp": "FLE",
+   "day": 129,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 48,
+  "trust": 46,
   "label": "Proving it",
   "lean": 0,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-regular-9",
+   "sim_id": "s2026-regular-10",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-8",
-   "from": 50,
+   "sim_id": "s2026-regular-9",
+   "from": 48,
    "rows": [
     {
      "reason": "ask",
@@ -415,7 +440,7 @@
      "passed": false
     }
    ],
-   "trust": 48
+   "trust": 46
   },
   "card_room": {
    "season": 2026,
