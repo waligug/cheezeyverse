@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-03-17",
+     "pos": "SG",
+     "name": "Goran Novak",
+     "ppg": 26.0,
+     "rpg": 2.0,
+     "apg": 5.0,
+     "spg": 2.0,
+     "bpg": 3.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_2e508fe8",
+     "team": "WWA"
+    },
+    {
+     "date": "2027-03-10",
+     "pos": "SG",
+     "name": "Goran Novak",
+     "ppg": 22.0,
+     "rpg": 6.0,
+     "apg": 1.5,
+     "spg": 1.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_2e508fe8",
+     "team": "WWA"
+    },
+    {
      "date": "2027-03-03",
      "pos": "PF",
      "name": "Justin Hamilton",

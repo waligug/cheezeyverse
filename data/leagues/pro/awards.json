@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-03-17",
+     "pos": "SF",
+     "name": "Chuma Okonkwo",
+     "ppg": 34.0,
+     "rpg": 13.0,
+     "apg": 4.5,
+     "spg": 1.5,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b8ceb68e",
+     "team": "PLY"
+    },
+    {
+     "date": "2027-03-10",
+     "pos": "PF",
+     "name": "Parker Cooper",
+     "ppg": 23.7,
+     "rpg": 12.0,
+     "apg": 8.3,
+     "spg": 2.0,
+     "bpg": 1.7,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_bcb59a4d",
+     "team": "SON"
+    },
+    {
      "date": "2027-03-03",
      "pos": "PG",
      "name": "Cody Hudson",

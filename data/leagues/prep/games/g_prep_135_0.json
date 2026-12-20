@@ -441,7 +441,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_5ad14b85",
     "name": "Owen Coleman",
     "friend": false,
     "pos": "PF",
@@ -491,7 +491,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_1e2d02ff",
     "name": "Elijah Payne",
     "friend": false,
     "pos": "C",

@@ -64,7 +64,7 @@
   "Handling": 23,
   "Passing": 30,
   "Quickness": 25,
-  "PostDefense": 49,
+  "PostDefense": 50,
   "PerimeterDefense": 34,
   "Stealing": 25,
   "Blocking": 46,
@@ -99,11 +99,11 @@
   "season": 2026,
   "level": "prep",
   "team": "ALB",
-  "gp": 7,
+  "gp": 8,
   "gs": 0,
-  "mpg": 1.7,
-  "pts": 0.6,
-  "reb": 0.6,
+  "mpg": 1.6,
+  "pts": 0.5,
+  "reb": 0.5,
   "oreb": 0.3,
   "dreb": 0.3,
   "ast": 0.0,
@@ -112,28 +112,28 @@
   "tov": 0.1,
   "pf": 0.1,
   "fgm": 0.3,
-  "fga": 0.3,
-  "fg_pct": 1.0,
+  "fga": 0.4,
+  "fg_pct": 0.667,
   "tpm": 0.0,
   "tpa": 0.0,
   "tp_pct": 0.0,
   "ftm": 0.0,
   "fta": 0.0,
   "ft_pct": 0.0,
-  "ts": 1.0
+  "ts": 0.667
  },
  "career": {
-  "gp": 7,
+  "gp": 8,
   "gs": 0,
   "pts_total": 4,
   "reb_total": 4,
   "ast_total": 0,
   "stl_total": 0,
   "blk_total": 0,
-  "pts": 0.6,
-  "reb": 0.6,
+  "pts": 0.5,
+  "reb": 0.5,
   "ast": 0.0,
-  "fg_pct": 1.0,
+  "fg_pct": 0.667,
   "tp_pct": 0.0,
   "ft_pct": 0.0,
   "totals_are_estimates": true
@@ -143,11 +143,11 @@
    "season": 2026,
    "level": "prep",
    "team": "ALB",
-   "gp": 7,
+   "gp": 8,
    "gs": 0,
-   "mpg": 1.7,
-   "pts": 0.6,
-   "reb": 0.6,
+   "mpg": 1.6,
+   "pts": 0.5,
+   "reb": 0.5,
    "oreb": 0.3,
    "dreb": 0.3,
    "ast": 0.0,
@@ -156,15 +156,15 @@
    "tov": 0.1,
    "pf": 0.1,
    "fgm": 0.3,
-   "fga": 0.3,
-   "fg_pct": 1.0,
+   "fga": 0.4,
+   "fg_pct": 0.667,
    "tpm": 0.0,
    "tpa": 0.0,
    "tp_pct": 0.0,
    "ftm": 0.0,
    "fta": 0.0,
    "ft_pct": 0.0,
-   "ts": 1.0
+   "ts": 0.667
   }
  ],
  "awards": [],
@@ -349,6 +349,31 @@
     "Strength": 53,
     "Stamina": 37
    }
+  },
+  {
+   "season": 2026,
+   "day": 152,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 48,
+    "JumpShot": 28,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 49,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 46,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 41,
+    "Strength": 54,
+    "Stamina": 37
+   }
   }
  ],
  "path": [
@@ -370,7 +395,8 @@
    ["g_prep_78_1", 78, "2026-12-31", "r", "LIN", 0, 52, 59, 1, 2, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 161, 50, 11, 8],
    ["g_prep_95_4", 95, "2027-01-17", "r", "DAL", 0, 76, 54, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 54, 12, 9],
    ["g_prep_101_5", 101, "2027-01-23", "r", "LIT", 0, 49, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 50, 8, 10],
-   ["g_prep_106_6", 106, "2027-01-28", "r", "LOU", 0, 72, 47, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 161, 47, 6, 10]
+   ["g_prep_106_6", 106, "2027-01-28", "r", "LOU", 0, 72, 47, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 161, 47, 6, 10],
+   ["g_prep_146_2", 146, "2027-03-09", "r", "MEM", 0, 65, 57, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 160, 56, 8, 8]
   ]
  },
  "game_highs": {
@@ -396,51 +422,62 @@
   "tier_name": "Deep bench",
   "spot": "No. 12 in minutes",
   "gs": 0,
-  "gp": 7,
-  "team_games": 22,
-  "mpg": 1.7,
+  "gp": 8,
+  "team_games": 25,
+  "mpg": 1.6,
   "minutes_rank": 12
  },
  "recent_games": [
   {
-   "result": "L",
-   "opp": "JER",
-   "day": 135,
+   "result": "W",
+   "opp": "REN",
+   "day": 152,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "W",
-   "opp": "FLE",
-   "day": 129,
+   "opp": "MEM",
+   "day": 146,
+   "line": "0 pts, 0 reb, 0 ast"
+  },
+  {
+   "result": "L",
+   "opp": "JAC",
+   "day": 141,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 46,
-  "label": "Proving it",
-  "lean": 0,
+  "trust": 44,
+  "label": "On thin ice",
+  "lean": -1,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-regular-10",
+   "sim_id": "s2026-regular-11",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-9",
-   "from": 48,
+   "sim_id": "s2026-regular-10",
+   "from": 46,
    "rows": [
     {
      "reason": "ask",
      "amount": -2,
      "text": "Put your training focus on Finishing this sim. You did not.",
      "passed": false
+    },
+    {
+     "reason": "form",
+     "amount": 0,
+     "text": "Last sim your game score was -0.7. The middle score was 0.3 for other Prep games within 5 minutes of your average."
     }
    ],
-   "trust": 46
+   "trust": 44
   },
   "card_room": {
    "season": 2026,
@@ -657,7 +694,7 @@
     "does": "Misses fewer games when he gets hurt.",
     "what": "minutes played",
     "noun": ["minute", "minutes"],
-    "count": 12,
+    "count": 13,
     "season": 680,
     "tier": 0,
     "label": "",
@@ -667,7 +704,7 @@
     "from_se": 0,
     "next_se": 2,
     "pct": 0,
-    "left": 1348,
+    "left": 1347,
     "next_label": "Bronze"
    },
    {
