@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-03-31",
+     "pos": "PF",
+     "name": "Trey Wilson",
+     "ppg": 23.0,
+     "rpg": 13.0,
+     "apg": 1.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_0edd20d0",
+     "team": "WET"
+    },
+    {
+     "date": "2027-03-24",
+     "pos": "PF",
+     "name": "Ricky Tucker",
+     "ppg": 33.0,
+     "rpg": 10.0,
+     "apg": 2.0,
+     "spg": 0.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_436daeb6",
+     "team": "PIE"
+    },
+    {
      "date": "2027-03-17",
      "pos": "PF",
      "name": "Jermaine Dixon",

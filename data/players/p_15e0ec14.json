@@ -57,8 +57,8 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 48,
-  "JumpShot": 28,
+  "InsideScoring": 50,
+  "JumpShot": 29,
   "FtShot": 28,
   "3pShot": 20,
   "Handling": 23,
@@ -72,7 +72,7 @@
   "DReb": 52,
   "Jumping": 41,
   "Strength": 54,
-  "Stamina": 37
+  "Stamina": 39
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -374,6 +374,31 @@
     "Strength": 54,
     "Stamina": 37
    }
+  },
+  {
+   "season": 2026,
+   "day": 164,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 48,
+    "JumpShot": 28,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 50,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 46,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 41,
+    "Strength": 54,
+    "Stamina": 37
+   }
   }
  ],
  "path": [
@@ -423,67 +448,62 @@
   "spot": "No. 12 in minutes",
   "gs": 0,
   "gp": 8,
-  "team_games": 25,
+  "team_games": 27,
   "mpg": 1.6,
   "minutes_rank": 12
  },
  "recent_games": [
   {
    "result": "W",
-   "opp": "REN",
-   "day": 152,
-   "line": "0 pts, 0 reb, 0 ast"
-  },
-  {
-   "result": "W",
-   "opp": "MEM",
-   "day": 146,
+   "opp": "LIN",
+   "day": 164,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
    "result": "L",
-   "opp": "JAC",
-   "day": 141,
+   "opp": "SAS",
+   "day": 158,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 44,
-  "label": "On thin ice",
-  "lean": -1,
+  "trust": 47,
+  "label": "Proving it",
+  "lean": 0,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-regular-11",
+   "sim_id": "s2026-regular-12",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-10",
-   "from": 46,
+   "sim_id": "s2026-regular-11",
+   "from": 44,
    "rows": [
     {
      "reason": "ask",
-     "amount": -2,
-     "text": "Put your training focus on Finishing this sim. You did not.",
-     "passed": false
+     "amount": 2,
+     "text": "Put your training focus on Finishing this sim. You did.",
+     "passed": true
     },
     {
-     "reason": "form",
-     "amount": 0,
-     "text": "Last sim your game score was -0.7. The middle score was 0.3 for other Prep games within 5 minutes of your average."
+     "reason": "card",
+     "amount": 1,
+     "text": "Choice card: Snoring In Film",
+     "card": "cc_002"
     }
    ],
-   "trust": 44
+   "trust": 47
   },
   "card_room": {
    "season": 2026,
    "max": 3,
-   "used": 0.0,
-   "points": 0,
+   "used": 2.0,
+   "points": 2,
    "room": {
     "3pShot": true,
     "Blocking": true,
@@ -508,8 +528,8 @@
  "card_room": {
   "season": 2026,
   "max": 3,
-  "used": 0.0,
-  "points": 0,
+  "used": 2.0,
+  "points": 2,
   "room": {
    "3pShot": true,
    "Blocking": true,
