@@ -70,7 +70,7 @@
   "Blocking": 46,
   "OReb": 49,
   "DReb": 52,
-  "Jumping": 41,
+  "Jumping": 42,
   "Strength": 54,
   "Stamina": 39
  },
@@ -81,8 +81,8 @@
   "Fouling": 38
  },
  "potentials": {
-  "PotInside": 55,
-  "PotJumpShot": 33,
+  "PotInside": 57,
+  "PotJumpShot": 35,
   "PotFtShot": 35,
   "Pot3pShot": 29,
   "PotHandling": 32,
@@ -92,7 +92,7 @@
   "PotPostDefense": 63,
   "PotPerimeterDefense": 39,
   "PotStealing": 32,
-  "PotBlocking": 61
+  "PotBlocking": 63
  },
  "contract": [],
  "current": {
@@ -399,6 +399,31 @@
     "Strength": 54,
     "Stamina": 37
    }
+  },
+  {
+   "season": 2026,
+   "day": 181,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 50,
+    "JumpShot": 29,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 50,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 46,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 41,
+    "Strength": 54,
+    "Stamina": 39
+   }
   }
  ],
  "path": [
@@ -448,56 +473,56 @@
   "spot": "No. 12 in minutes",
   "gs": 0,
   "gp": 8,
-  "team_games": 27,
+  "team_games": 30,
   "mpg": 1.6,
   "minutes_rank": 12
  },
  "recent_games": [
   {
    "result": "W",
-   "opp": "LIN",
-   "day": 164,
+   "opp": "DAL",
+   "day": 181,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
-   "result": "L",
-   "opp": "SAS",
-   "day": 158,
+   "result": "W",
+   "opp": "ARI",
+   "day": 175,
+   "line": "0 pts, 0 reb, 0 ast"
+  },
+  {
+   "result": "W",
+   "opp": "WET",
+   "day": 169,
    "line": "0 pts, 0 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 47,
+  "trust": 45,
   "label": "Proving it",
   "lean": 0,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-regular-12",
+   "sim_id": "s2026-playoffs-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-11",
-   "from": 44,
+   "sim_id": "s2026-regular-12",
+   "from": 47,
    "rows": [
     {
      "reason": "ask",
-     "amount": 2,
-     "text": "Put your training focus on Finishing this sim. You did.",
-     "passed": true
-    },
-    {
-     "reason": "card",
-     "amount": 1,
-     "text": "Choice card: Snoring In Film",
-     "card": "cc_002"
+     "amount": -2,
+     "text": "Put your training focus on Finishing this sim. You did not.",
+     "passed": false
     }
    ],
-   "trust": 47
+   "trust": 45
   },
   "card_room": {
    "season": 2026,

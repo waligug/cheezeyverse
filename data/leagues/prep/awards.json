@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-04-14",
+     "pos": "PF",
+     "name": "Julian Hall",
+     "ppg": 15.0,
+     "rpg": 13.0,
+     "apg": 0.0,
+     "spg": 1.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_4ddcbd1a",
+     "team": "ALB"
+    },
+    {
+     "date": "2027-04-07",
+     "pos": "PF",
+     "name": "Julian Hall",
+     "ppg": 15.5,
+     "rpg": 8.0,
+     "apg": 0.5,
+     "spg": 0.5,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_4ddcbd1a",
+     "team": "ALB"
+    },
+    {
      "date": "2027-03-31",
      "pos": "PF",
      "name": "Trey Wilson",
