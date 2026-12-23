@@ -1,7 +1,7 @@
 {
  "league": "prep",
  "season": 2026,
- "day": 181,
+ "day": 202,
  "teams": [
   {
    "team": "QUA",
@@ -244,5 +244,46 @@
    "last10": "3-7"
   }
  ],
- "playoff_teams": []
+ "playoff_teams": [
+  {
+   "team": "QUA",
+   "w": 5,
+   "l": 3
+  },
+  {
+   "team": "LIN",
+   "w": 6,
+   "l": 1
+  },
+  {
+   "team": "SAS",
+   "w": 2,
+   "l": 2
+  },
+  {
+   "team": "JAC",
+   "w": 3,
+   "l": 2
+  },
+  {
+   "team": "LOU",
+   "w": 0,
+   "l": 2
+  },
+  {
+   "team": "JER",
+   "w": 0,
+   "l": 2
+  },
+  {
+   "team": "ALB",
+   "w": 0,
+   "l": 2
+  },
+  {
+   "team": "PIE",
+   "w": 0,
+   "l": 2
+  }
+ ]
 }

@@ -181,7 +181,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_d91dae40",
     "name": "Aiden Warren",
     "friend": false,
     "pos": "SF",
@@ -472,7 +472,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_66dac4aa",
     "name": "Josiah Bishop",
     "friend": false,
     "pos": "PF",

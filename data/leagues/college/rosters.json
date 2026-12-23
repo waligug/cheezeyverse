@@ -648,7 +648,7 @@
      "has_page": true
     },
     {
-     "player_id": null,
+     "player_id": "p_4eb107a8",
      "name": "Josiah Freeman",
      "pos": "PF",
      "number": 8,
@@ -660,7 +660,7 @@
      "gs": 6,
      "line": "4.8 pts, 4.4 reb, 0.7 ast",
      "eff": 6.7,
-     "has_page": false
+     "has_page": true
     },
     {
      "player_id": null,
@@ -1227,7 +1227,7 @@
      "has_page": false
     },
     {
-     "player_id": null,
+     "player_id": "p_57a126b8",
      "name": "Justin Adams",
      "pos": "C",
      "number": 11,
@@ -1239,7 +1239,7 @@
      "gs": 0,
      "line": "4.5 pts, 3.5 reb, 0.3 ast",
      "eff": 6.0,
-     "has_page": false
+     "has_page": true
     },
     {
      "player_id": null,
@@ -2370,7 +2370,7 @@
      "has_page": false
     },
     {
-     "player_id": null,
+     "player_id": "p_66dac4aa",
      "name": "Josiah Bishop",
      "pos": "PF",
      "number": 50,
@@ -2382,7 +2382,7 @@
      "gs": 0,
      "line": "5.0 pts, 3.0 reb, 0.5 ast",
      "eff": 5.7,
-     "has_page": false
+     "has_page": true
     },
     {
      "player_id": null,
@@ -2731,7 +2731,7 @@
      "has_page": false
     },
     {
-     "player_id": null,
+     "player_id": "p_d91dae40",
      "name": "Aiden Warren",
      "pos": "SF",
      "number": 34,
@@ -2743,7 +2743,7 @@
      "gs": 0,
      "line": "5.1 pts, 2.9 reb, 0.6 ast",
      "eff": 6.6,
-     "has_page": false
+     "has_page": true
     },
     {
      "player_id": null,

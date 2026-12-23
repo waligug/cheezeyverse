@@ -57,10 +57,10 @@
   "facial_hair_color": "black"
  },
  "ratings": {
-  "InsideScoring": 32,
+  "InsideScoring": 31,
   "JumpShot": 56,
   "FtShot": 42,
-  "3pShot": 47,
+  "3pShot": 48,
   "Handling": 42,
   "Passing": 37,
   "Quickness": 40,
@@ -70,8 +70,8 @@
   "Blocking": 30,
   "OReb": 32,
   "DReb": 36,
-  "Jumping": 35,
-  "Strength": 25,
+  "Jumping": 36,
+  "Strength": 26,
   "Stamina": 43
  },
  "ratings_kind": "numbers",
@@ -89,8 +89,8 @@
   "PotPassing": 47,
   "PotOReb": 40,
   "PotDReb": 41,
-  "PotPostDefense": 38,
-  "PotPerimeterDefense": 46,
+  "PotPostDefense": 40,
+  "PotPerimeterDefense": 48,
   "PotStealing": 44,
   "PotBlocking": 37
  },
@@ -167,8 +167,13 @@
    "ts": 0.464
   }
  ],
- "awards": [],
- "reasons": ["friend", "starter", "returning"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "All-Rookie 1st Team"
+  }
+ ],
+ "reasons": ["friend", "starter", "award", "returning"],
  "ref": {
   "league": "prep",
   "fbpb_id": "50204"
@@ -424,6 +429,31 @@
     "Strength": 24,
     "Stamina": 44
    }
+  },
+  {
+   "season": 2026,
+   "day": 202,
+   "level": "prep",
+   "height": 79,
+   "weight": 193,
+   "ratings": {
+    "InsideScoring": 32,
+    "JumpShot": 56,
+    "FtShot": 42,
+    "3pShot": 47,
+    "Handling": 42,
+    "Passing": 37,
+    "Quickness": 40,
+    "PostDefense": 29,
+    "PerimeterDefense": 38,
+    "Stealing": 36,
+    "Blocking": 30,
+    "OReb": 32,
+    "DReb": 36,
+    "Jumping": 35,
+    "Strength": 25,
+    "Stamina": 43
+   }
   }
  ],
  "path": [
@@ -527,26 +557,7 @@
   "mpg": 22.0,
   "minutes_rank": 4
  },
- "recent_games": [
-  {
-   "result": "L",
-   "opp": "PIE",
-   "day": 181,
-   "line": "3 pts, 5 reb, 1 ast"
-  },
-  {
-   "result": "W",
-   "opp": "MTL",
-   "day": 175,
-   "line": "5 pts, 4 reb, 0 ast"
-  },
-  {
-   "result": "L",
-   "opp": "QUA",
-   "day": 169,
-   "line": "6 pts, 2 reb, 1 ast"
-  }
- ],
+ "recent_games": [],
  "coach": {
   "trust": 32,
   "label": "On thin ice",
@@ -555,26 +566,21 @@
    "kind": "practice",
    "focus": "perimeter_d",
    "text": "Put your training focus on Perimeter D this sim",
-   "sim_id": "s2026-playoffs-1",
+   "sim_id": "s2026-offseason-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-12",
-   "from": 36,
+   "sim_id": "s2026-playoffs-1",
+   "from": 32,
    "rows": [
     {
      "reason": "ask",
-     "amount": -3,
-     "text": "Hand out at least 5 assists across your next 3 games. You had 2 in 3 games.",
+     "amount": -2,
+     "text": "Put your training focus on Perimeter D this sim. You did not.",
      "passed": false
-    },
-    {
-     "reason": "form",
-     "amount": -3,
-     "text": "Last sim your game score averaged 1.1 over 3 games. The middle score was 6.4 for other Prep games within 5 minutes of your average."
     },
     {
      "reason": "drift",
@@ -587,25 +593,25 @@
   "card_room": {
    "season": 2026,
    "max": 3,
-   "used": 2.0,
-   "points": 2,
+   "used": 3.0,
+   "points": 3,
    "room": {
-    "3pShot": true,
-    "Blocking": true,
-    "DReb": true,
-    "FtShot": true,
-    "Handling": true,
-    "InsideScoring": true,
-    "JumpShot": true,
-    "Jumping": true,
-    "OReb": true,
-    "Passing": true,
-    "PerimeterDefense": true,
-    "PostDefense": true,
-    "Quickness": true,
-    "Stamina": true,
-    "Stealing": true,
-    "Strength": true
+    "3pShot": false,
+    "Blocking": false,
+    "DReb": false,
+    "FtShot": false,
+    "Handling": false,
+    "InsideScoring": false,
+    "JumpShot": false,
+    "Jumping": false,
+    "OReb": false,
+    "Passing": false,
+    "PerimeterDefense": false,
+    "PostDefense": false,
+    "Quickness": false,
+    "Stamina": false,
+    "Stealing": false,
+    "Strength": false
    }
   },
   "name": "Coach Pruitt"
@@ -613,25 +619,25 @@
  "card_room": {
   "season": 2026,
   "max": 3,
-  "used": 2.0,
-  "points": 2,
+  "used": 3.0,
+  "points": 3,
   "room": {
-   "3pShot": true,
-   "Blocking": true,
-   "DReb": true,
-   "FtShot": true,
-   "Handling": true,
-   "InsideScoring": true,
-   "JumpShot": true,
-   "Jumping": true,
-   "OReb": true,
-   "Passing": true,
-   "PerimeterDefense": true,
-   "PostDefense": true,
-   "Quickness": true,
-   "Stamina": true,
-   "Stealing": true,
-   "Strength": true
+   "3pShot": false,
+   "Blocking": false,
+   "DReb": false,
+   "FtShot": false,
+   "Handling": false,
+   "InsideScoring": false,
+   "JumpShot": false,
+   "Jumping": false,
+   "OReb": false,
+   "Passing": false,
+   "PerimeterDefense": false,
+   "PostDefense": false,
+   "Quickness": false,
+   "Stamina": false,
+   "Stealing": false,
+   "Strength": false
   }
  },
  "summer_band": "prep",

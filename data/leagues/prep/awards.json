@@ -3,6 +3,357 @@
  "season": 2026,
  "season_awards": [
   {
+   "award": "Most Valuable Player",
+   "group": "major",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Zion Bailey",
+   "player_id": "p_22365cb6",
+   "team": "QUA"
+  },
+  {
+   "award": "Rookie of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "C",
+   "name": "Kai Moss",
+   "player_id": "p_37918914",
+   "team": "MEM"
+  },
+  {
+   "award": "Defender of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Zion Bailey",
+   "player_id": "p_22365cb6",
+   "team": "QUA"
+  },
+  {
+   "award": "6th Man of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Kameron White",
+   "player_id": "p_48f636e3",
+   "team": "QUA"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Zion Bailey",
+   "player_id": "p_22365cb6",
+   "team": "QUA"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Jermaine Dixon",
+   "player_id": "p_c8e7ebfb",
+   "team": "SAS"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Emmett Ellis",
+   "player_id": "p_fadfcd6e",
+   "team": "SAS"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Jackson Patterson",
+   "player_id": "p_9119e4b7",
+   "team": "LIN"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Kai Tanaka",
+   "player_id": "p_fe565054",
+   "team": "LIT"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Julian Hall",
+   "player_id": "p_4ddcbd1a",
+   "team": "ALB"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "SG",
+   "name": "Matisse Anderson",
+   "player_id": "p_58fcc0a9",
+   "team": "LOU"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Aaron Payne",
+   "player_id": "p_7a3b5a93",
+   "team": "ARI"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PG",
+   "name": "Damian Foster",
+   "player_id": "p_fb78b8ac",
+   "team": "JER"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "C",
+   "name": "Terrance Grant",
+   "player_id": "p_f33fe820",
+   "team": "JAC"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PG",
+   "name": "Blake Hughes",
+   "player_id": "p_6d67b8f4",
+   "team": "SAS"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PF",
+   "name": "Jordan Wright",
+   "player_id": "p_c8172587",
+   "team": "LIN"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "SF",
+   "name": "Brandon Rhodes",
+   "player_id": "p_9ed3e47a",
+   "team": "LOU"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "SG",
+   "name": "Gavin Anderson",
+   "player_id": "p_e65d538c",
+   "team": "ARI"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PF",
+   "name": "Jayden Reed",
+   "player_id": "p_07a319d1",
+   "team": "REN"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Zion Bailey",
+   "player_id": "p_22365cb6",
+   "team": "QUA"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Jermaine Dixon",
+   "player_id": "p_c8e7ebfb",
+   "team": "SAS"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Kai Tanaka",
+   "player_id": "p_fe565054",
+   "team": "LIT"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Jayden Reed",
+   "player_id": "p_07a319d1",
+   "team": "REN"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Jackson Patterson",
+   "player_id": "p_9119e4b7",
+   "team": "LIN"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "C",
+   "name": "Kai Moss",
+   "player_id": "p_37918914",
+   "team": "MEM"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Jun Zhao",
+   "player_id": "p_e2187d80",
+   "team": "REN"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Corey Henderson",
+   "player_id": "p_5e3334b2",
+   "team": "ALB"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "SG",
+   "name": "Tom Goldman",
+   "player_id": "p_8f472e49",
+   "team": "FLE"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "SG",
+   "name": "Damon Wilson",
+   "player_id": "p_7c888ea1",
+   "team": "ARI"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Emmett Ellis",
+   "player_id": "p_fadfcd6e",
+   "team": "SAS"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "C",
+   "name": "Luol Wright",
+   "player_id": "p_c275a920",
+   "team": "PIE"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Aaron Payne",
+   "player_id": "p_7a3b5a93",
+   "team": "ARI"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Julian Hall",
+   "player_id": "p_4ddcbd1a",
+   "team": "ALB"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "C",
+   "name": "Terrance Grant",
+   "player_id": "p_f33fe820",
+   "team": "JAC"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Connor Sullivan",
+   "player_id": "p_99eb4472",
+   "team": "ALB"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Jamison Fisher",
+   "player_id": "p_2450c785",
+   "team": "MTL"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PG",
+   "name": "Marcus Wells",
+   "player_id": "p_9817d7ba",
+   "team": "JAC"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PG",
+   "name": "Kyle Russell",
+   "player_id": "p_895c915b",
+   "team": "SAS"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Gravy Jones",
+   "player_id": "p_62a87fe6",
+   "team": "ARI"
+  },
+  {
    "award": "Three-Point Contest Winner",
    "group": "contest",
    "tier": 0,

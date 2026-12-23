@@ -126,8 +126,17 @@
    "ts": 0.541
   }
  ],
- "awards": [],
- "reasons": ["leader", "returning"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "6th Man of the Year"
+  },
+  {
+   "season": 2026,
+   "name": "All-Rookie 1st Team"
+  }
+ ],
+ "reasons": ["leader", "award", "returning"],
  "ref": {
   "league": "college",
   "fbpb_id": "100048"

@@ -126,8 +126,13 @@
    "ts": 0.503
   }
  ],
- "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "All-League 3rd Team"
+  }
+ ],
+ "reasons": ["starter", "top_rated", "leader", "all_league", "returning", "record"],
  "ref": {
   "league": "prep",
   "fbpb_id": "100023"

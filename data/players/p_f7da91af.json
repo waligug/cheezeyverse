@@ -129,11 +129,15 @@
  "awards": [
   {
    "season": 2026,
+   "name": "All-Defense 2nd Team"
+  },
+  {
+   "season": 2026,
    "name": "Player of the Week",
    "date": "2027-03-03"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["starter", "top_rated", "leader", "award", "returning", "record"],
  "ref": {
   "league": "college",
   "fbpb_id": "100107"

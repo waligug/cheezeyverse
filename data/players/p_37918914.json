@@ -126,8 +126,17 @@
    "ts": 0.525
   }
  ],
- "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "Rookie of the Year"
+  },
+  {
+   "season": 2026,
+   "name": "All-Rookie 1st Team"
+  }
+ ],
+ "reasons": ["starter", "top_rated", "leader", "award", "returning", "record"],
  "ref": {
   "league": "prep",
   "fbpb_id": "100109"

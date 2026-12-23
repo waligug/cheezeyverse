@@ -57,11 +57,11 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 50,
+  "InsideScoring": 52,
   "JumpShot": 29,
   "FtShot": 28,
   "3pShot": 20,
-  "Handling": 23,
+  "Handling": 24,
   "Passing": 30,
   "Quickness": 25,
   "PostDefense": 50,
@@ -424,6 +424,31 @@
     "Strength": 54,
     "Stamina": 39
    }
+  },
+  {
+   "season": 2026,
+   "day": 202,
+   "level": "prep",
+   "height": 81,
+   "weight": 250,
+   "ratings": {
+    "InsideScoring": 50,
+    "JumpShot": 29,
+    "FtShot": 28,
+    "3pShot": 20,
+    "Handling": 23,
+    "Passing": 30,
+    "Quickness": 25,
+    "PostDefense": 50,
+    "PerimeterDefense": 34,
+    "Stealing": 25,
+    "Blocking": 46,
+    "OReb": 49,
+    "DReb": 52,
+    "Jumping": 42,
+    "Strength": 54,
+    "Stamina": 39
+   }
   }
  ],
  "path": [
@@ -446,7 +471,9 @@
    ["g_prep_95_4", 95, "2027-01-17", "r", "DAL", 0, 76, 54, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 54, 12, 9],
    ["g_prep_101_5", 101, "2027-01-23", "r", "LIT", 0, 49, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 50, 8, 10],
    ["g_prep_106_6", 106, "2027-01-28", "r", "LOU", 0, 72, 47, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 161, 47, 6, 10],
-   ["g_prep_146_2", 146, "2027-03-09", "r", "MEM", 0, 65, 57, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 160, 56, 8, 8]
+   ["g_prep_146_2", 146, "2027-03-09", "r", "MEM", 0, 65, 57, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 160, 56, 8, 8],
+   ["g_prep_188_2", 188, "2027-04-20", "p", "LIN", 0, 44, 68, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 162, 49, 4, 21],
+   ["g_prep_190_2", 190, "2027-04-22", "p", "LIN", 0, 44, 67, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 58, 4, 5]
   ]
  },
  "game_highs": {
@@ -479,50 +506,49 @@
  },
  "recent_games": [
   {
-   "result": "W",
-   "opp": "DAL",
-   "day": 181,
+   "result": "L",
+   "opp": "LIN",
+   "day": 190,
    "line": "0 pts, 0 reb, 0 ast"
   },
   {
-   "result": "W",
-   "opp": "ARI",
-   "day": 175,
-   "line": "0 pts, 0 reb, 0 ast"
-  },
-  {
-   "result": "W",
-   "opp": "WET",
-   "day": 169,
-   "line": "0 pts, 0 reb, 0 ast"
+   "result": "L",
+   "opp": "LIN",
+   "day": 188,
+   "line": "0 pts, 1 reb, 0 ast"
   }
  ],
  "coach": {
-  "trust": 45,
+  "trust": 47,
   "label": "Proving it",
   "lean": 0,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-playoffs-1",
+   "sim_id": "s2026-offseason-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-12",
-   "from": 47,
+   "sim_id": "s2026-playoffs-1",
+   "from": 45,
    "rows": [
     {
      "reason": "ask",
-     "amount": -2,
-     "text": "Put your training focus on Finishing this sim. You did not.",
-     "passed": false
+     "amount": 2,
+     "text": "Put your training focus on Finishing this sim. You did.",
+     "passed": true
+    },
+    {
+     "reason": "form",
+     "amount": 0,
+     "text": "Last sim your game score averaged 0.0 over 2 games. The middle score was 0.0 for other Prep games within 5 minutes of your average."
     }
    ],
-   "trust": 45
+   "trust": 47
   },
   "card_room": {
    "season": 2026,
@@ -625,17 +651,17 @@
     "does": "Wins more rebounds.",
     "what": "rebounds",
     "noun": ["rebound", "rebounds"],
-    "count": 4,
+    "count": 5,
     "season": 180,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.02,
+    "se": 0.03,
     "from_se": 0,
     "next_se": 2,
     "pct": 1,
-    "left": 356,
+    "left": 355,
     "next_label": "Bronze"
    },
    {
@@ -644,17 +670,17 @@
     "does": "Crashes the glass harder and finishes more shots at the rim.",
     "what": "offensive rebounds",
     "noun": ["offensive board", "offensive boards"],
-    "count": 2,
+    "count": 3,
     "season": 50,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.04,
+    "se": 0.06,
     "from_se": 0,
     "next_se": 2,
-    "pct": 2,
-    "left": 98,
+    "pct": 3,
+    "left": 97,
     "next_label": "Bronze"
    },
    {
@@ -739,17 +765,17 @@
     "does": "Misses fewer games when he gets hurt.",
     "what": "minutes played",
     "noun": ["minute", "minutes"],
-    "count": 13,
+    "count": 17,
     "season": 680,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.02,
+    "se": 0.03,
     "from_se": 0,
     "next_se": 2,
-    "pct": 0,
-    "left": 1347,
+    "pct": 1,
+    "left": 1343,
     "next_label": "Bronze"
    },
    {

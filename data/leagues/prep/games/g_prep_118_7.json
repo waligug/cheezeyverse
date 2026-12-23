@@ -138,7 +138,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_2450c785",
     "name": "Jamison Fisher",
     "friend": false,
     "pos": "SF",
@@ -491,7 +491,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_99eb4472",
     "name": "Connor Sullivan",
     "friend": false,
     "pos": "PF",

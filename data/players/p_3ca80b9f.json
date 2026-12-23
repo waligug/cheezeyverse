@@ -129,6 +129,10 @@
  "awards": [
   {
    "season": 2026,
+   "name": "All-League 3rd Team"
+  },
+  {
+   "season": 2026,
    "name": "Player of the Week",
    "date": "2027-03-31"
   },
@@ -138,7 +142,7 @@
    "date": "2027-02-24"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "returning"],
+ "reasons": ["starter", "top_rated", "leader", "all_league", "returning"],
  "ref": {
   "league": "college",
   "fbpb_id": "100031"

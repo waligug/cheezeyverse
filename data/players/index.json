@@ -1,6 +1,17 @@
 {
  "players": [
   {
+   "id": "p_99eb4472",
+   "name": "Connor Sullivan",
+   "team": "ALB",
+   "level": "prep",
+   "pos": "PF",
+   "number": 14,
+   "friend": false,
+   "avatar": null,
+   "line": "5.5 pts, 1.9 reb, 0.6 ast"
+  },
+  {
    "id": "p_5e3334b2",
    "name": "Corey Henderson",
    "team": "ALB",
@@ -65,6 +76,17 @@
    "friend": false,
    "avatar": null,
    "line": "10.0 pts, 7.5 reb, 0.9 ast"
+  },
+  {
+   "id": "p_7c888ea1",
+   "name": "Damon Wilson",
+   "team": "ARI",
+   "level": "prep",
+   "pos": "SG",
+   "number": 50,
+   "friend": false,
+   "avatar": null,
+   "line": "5.0 pts, 1.3 reb, 3.0 ast"
   },
   {
    "id": "p_4853d1e4",
@@ -692,6 +714,17 @@
    "friend": false,
    "avatar": null,
    "line": "1.8 pts, 2.8 reb, 0.4 ast"
+  },
+  {
+   "id": "p_2450c785",
+   "name": "Jamison Fisher",
+   "team": "MTL",
+   "level": "prep",
+   "pos": "SF",
+   "number": 35,
+   "friend": false,
+   "avatar": null,
+   "line": "5.8 pts, 2.1 reb, 1.1 ast"
   },
   {
    "id": "p_bfe46492",
@@ -1559,6 +1592,17 @@
    "line": "11.6 pts, 3.2 reb, 2.2 ast"
   },
   {
+   "id": "p_57a126b8",
+   "name": "Justin Adams",
+   "team": "KZO",
+   "level": "college",
+   "pos": "C",
+   "number": 11,
+   "friend": false,
+   "avatar": null,
+   "line": "4.5 pts, 3.5 reb, 0.3 ast"
+  },
+  {
    "id": "p_eb773812",
    "name": "Kyle Cook",
    "team": "KZO",
@@ -1966,6 +2010,17 @@
    "line": "17.8 pts, 8.9 reb, 1.0 ast"
   },
   {
+   "id": "p_d91dae40",
+   "name": "Aiden Warren",
+   "team": "POC",
+   "level": "college",
+   "pos": "SF",
+   "number": 34,
+   "friend": false,
+   "avatar": null,
+   "line": "5.1 pts, 2.9 reb, 0.6 ast"
+  },
+  {
    "id": "p_a9911177",
    "name": "Omari Williams",
    "team": "POC",
@@ -2021,6 +2076,17 @@
    "line": "8.4 pts, 3.5 reb, 3.9 ast"
   },
   {
+   "id": "p_4eb107a8",
+   "name": "Josiah Freeman",
+   "team": "SHB",
+   "level": "college",
+   "pos": "PF",
+   "number": 8,
+   "friend": false,
+   "avatar": null,
+   "line": "4.8 pts, 4.4 reb, 0.7 ast"
+  },
+  {
    "id": "p_243ff2f0",
    "name": "Dwayne Fleming",
    "team": "SHB",
@@ -2074,6 +2140,17 @@
    "friend": false,
    "avatar": null,
    "line": "8.1 pts, 2.2 reb, 4.8 ast"
+  },
+  {
+   "id": "p_66dac4aa",
+   "name": "Josiah Bishop",
+   "team": "WAH",
+   "level": "college",
+   "pos": "PF",
+   "number": 50,
+   "friend": false,
+   "avatar": null,
+   "line": "5.0 pts, 3.0 reb, 0.5 ast"
   },
   {
    "id": "p_7c21c56a",
@@ -2404,6 +2481,17 @@
    "friend": false,
    "avatar": null,
    "line": "7.9 pts, 1.5 reb, 2.8 ast"
+  },
+  {
+   "id": "p_94d6f0f8",
+   "name": "Buddy Knowles",
+   "team": "ASI",
+   "level": "pro",
+   "pos": "PF",
+   "number": 3,
+   "friend": false,
+   "avatar": null,
+   "line": "4.4 pts, 2.2 reb, 0.5 ast"
   },
   {
    "id": "p_96d22f27",

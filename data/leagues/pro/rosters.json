@@ -1257,7 +1257,7 @@
      "has_page": false
     },
     {
-     "player_id": null,
+     "player_id": "p_94d6f0f8",
      "name": "Buddy Knowles",
      "pos": "PF",
      "number": 3,
@@ -1269,7 +1269,7 @@
      "gs": 0,
      "line": "4.4 pts, 2.2 reb, 0.5 ast",
      "eff": 4.0,
-     "has_page": false
+     "has_page": true
     },
     {
      "player_id": null,

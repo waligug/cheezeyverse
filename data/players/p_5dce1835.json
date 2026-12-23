@@ -143,8 +143,13 @@
    "ts": 0.657
   }
  ],
- "awards": [],
- "reasons": ["leader", "returning", "record"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "6th Man of the Year"
+  }
+ ],
+ "reasons": ["leader", "award", "returning", "record"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100082"

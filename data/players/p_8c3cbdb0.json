@@ -57,7 +57,7 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 47,
+  "InsideScoring": 48,
   "JumpShot": 35,
   "FtShot": 39,
   "3pShot": 30,
@@ -70,7 +70,7 @@
   "Blocking": 36,
   "OReb": 38,
   "DReb": 43,
-  "Jumping": 44,
+  "Jumping": 45,
   "Strength": 45,
   "Stamina": 37
  },
@@ -451,62 +451,38 @@
   "mpg": 8.3,
   "minutes_rank": 8
  },
- "recent_games": [
-  {
-   "result": "L",
-   "opp": "ALB",
-   "day": 181,
-   "line": "5 pts, 4 reb, 1 ast"
-  },
-  {
-   "result": "W",
-   "opp": "REN",
-   "day": 175,
-   "line": "2 pts, 3 reb, 1 ast"
-  },
-  {
-   "result": "W",
-   "opp": "MEM",
-   "day": 169,
-   "line": "4 pts, 2 reb, 1 ast"
-  }
- ],
+ "recent_games": [],
  "coach": {
-  "trust": 45,
-  "label": "Proving it",
-  "lean": 0,
+  "trust": 44,
+  "label": "On thin ice",
+  "lean": -1,
   "ask": {
    "kind": "practice",
    "focus": "post_d",
    "text": "Put your training focus on Post D this sim",
-   "sim_id": "s2026-playoffs-1",
+   "sim_id": "s2026-offseason-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-12",
-   "from": 42,
+   "sim_id": "s2026-playoffs-1",
+   "from": 45,
    "rows": [
     {
      "reason": "ask",
-     "amount": 5,
-     "text": "Grab at least 3 rebounds across your next 3 games. You had 9 in 3 games.",
-     "passed": true
+     "amount": -2,
+     "text": "Put your training focus on Post D this sim. You did not.",
+     "passed": false
     },
     {
-     "reason": "form",
-     "amount": -1,
-     "text": "Last sim your game score averaged 1.3 over 3 games. The middle score was 2.0 for other Prep games within 5 minutes of your average."
-    },
-    {
-     "reason": "practice",
-     "amount": -1,
-     "text": "You did not set a training focus."
+     "reason": "drift",
+     "amount": 1,
+     "text": "Trust fades toward the middle unless you keep earning it."
     }
    ],
-   "trust": 45
+   "trust": 44
   },
   "card_room": {
    "season": 2026,

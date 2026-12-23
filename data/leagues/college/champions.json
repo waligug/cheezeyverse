@@ -1,8 +1,118 @@
 {
  "league": "college",
- "champions": [],
+ "champions": [
+  {
+   "season": 2026,
+   "champion": "CAN",
+   "champion_wins": 1,
+   "opponent": "WAH",
+   "opponent_wins": 0,
+   "mvp": "Carter Walker",
+   "mvp_pos": "SF"
+  }
+ ],
  "playoffs": {
   "season": 2026,
-  "rounds": []
+  "rounds": [
+   {
+    "name": "Quarterfinals",
+    "series": [
+     {
+      "a": {
+       "team": "CAN",
+       "seed": 1,
+       "wins": 1
+      },
+      "b": {
+       "team": "YPS",
+       "seed": 8,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "YAZ",
+       "seed": 4,
+       "wins": 1
+      },
+      "b": {
+       "team": "WKW",
+       "seed": 5,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "OKE",
+       "seed": 2,
+       "wins": 1
+      },
+      "b": {
+       "team": "WWA",
+       "seed": 7,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "WAH",
+       "seed": 3,
+       "wins": 1
+      },
+      "b": {
+       "team": "OPK",
+       "seed": 6,
+       "wins": 0
+      }
+     }
+    ]
+   },
+   {
+    "name": "Semifinals",
+    "series": [
+     {
+      "a": {
+       "team": "CAN",
+       "seed": 1,
+       "wins": 1
+      },
+      "b": {
+       "team": "YAZ",
+       "seed": 4,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "OKE",
+       "seed": 2,
+       "wins": 0
+      },
+      "b": {
+       "team": "WAH",
+       "seed": 3,
+       "wins": 1
+      }
+     }
+    ]
+   },
+   {
+    "name": "Finals",
+    "series": [
+     {
+      "a": {
+       "team": "CAN",
+       "seed": 1,
+       "wins": 1
+      },
+      "b": {
+       "team": "WAH",
+       "seed": 3,
+       "wins": 0
+      }
+     }
+    ]
+   }
+  ]
  }
 }

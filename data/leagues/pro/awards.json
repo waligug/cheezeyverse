@@ -3,6 +3,348 @@
  "season": 2026,
  "season_awards": [
   {
+   "award": "Most Valuable Player",
+   "group": "major",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Parker Cooper",
+   "player_id": "p_bcb59a4d",
+   "team": "SON"
+  },
+  {
+   "award": "Rookie of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "C",
+   "name": "Ryan Graves",
+   "player_id": "p_7425f827",
+   "team": "EDM"
+  },
+  {
+   "award": "Defender of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "C",
+   "name": "Antoine Mack",
+   "player_id": "p_1cc51c45",
+   "team": "MNR"
+  },
+  {
+   "award": "6th Man of the Year",
+   "group": "major",
+   "tier": 0,
+   "pos": "SG",
+   "name": "Spencer Collins",
+   "player_id": "p_5dce1835",
+   "team": "GOR"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Parker Cooper",
+   "player_id": "p_bcb59a4d",
+   "team": "SON"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Zachary Martin",
+   "player_id": "p_b7c72442",
+   "team": "ASI"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "C",
+   "name": "Antoine Mack",
+   "player_id": "p_1cc51c45",
+   "team": "MNR"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Chuma Okonkwo",
+   "player_id": "p_b8ceb68e",
+   "team": "PLY"
+  },
+  {
+   "award": "All-League 1st Team",
+   "group": "all_league",
+   "tier": 1,
+   "pos": "C",
+   "name": "Trey Jordan",
+   "player_id": "p_08768d4d",
+   "team": "THP"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PG",
+   "name": "Cody Hudson",
+   "player_id": "p_0172d501",
+   "team": "EDM"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Matisse Brown",
+   "player_id": "p_ac41797d",
+   "team": "LCH"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "C",
+   "name": "Ryan Graves",
+   "player_id": "p_7425f827",
+   "team": "EDM"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Omari Graham",
+   "player_id": "p_c9438792",
+   "team": "MNS"
+  },
+  {
+   "award": "All-League 2nd Team",
+   "group": "all_league",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Kameron Reynolds",
+   "player_id": "p_c0f5776f",
+   "team": "FER"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PF",
+   "name": "Drew Ford",
+   "player_id": "p_ceac9371",
+   "team": "TIL"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "SG",
+   "name": "Francisco Lopez",
+   "player_id": "p_373e4857",
+   "team": "PET"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PF",
+   "name": "Nolan Jenkins",
+   "player_id": "p_45c0b1fe",
+   "team": "THP"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PF",
+   "name": "Kosuke Watanabe",
+   "player_id": "p_ffeb32dd",
+   "team": "COL"
+  },
+  {
+   "award": "All-League 3rd Team",
+   "group": "all_league",
+   "tier": 3,
+   "pos": "PG",
+   "name": "Ryan Payne",
+   "player_id": "p_3313bfc7",
+   "team": "COL"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "C",
+   "name": "Antoine Mack",
+   "player_id": "p_1cc51c45",
+   "team": "MNR"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Kosuke Watanabe",
+   "player_id": "p_ffeb32dd",
+   "team": "COL"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Parker Cooper",
+   "player_id": "p_bcb59a4d",
+   "team": "SON"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Matisse Brown",
+   "player_id": "p_ac41797d",
+   "team": "LCH"
+  },
+  {
+   "award": "All-Defense 1st Team",
+   "group": "all_defense",
+   "tier": 1,
+   "pos": "PF",
+   "name": "Nolan Jenkins",
+   "player_id": "p_45c0b1fe",
+   "team": "THP"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "C",
+   "name": "Ryan Graves",
+   "player_id": "p_7425f827",
+   "team": "EDM"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Cedric Crawford",
+   "player_id": "p_c9193943",
+   "team": "CHD"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "SF",
+   "name": "Andres Batista",
+   "player_id": "p_72284488",
+   "team": "CHD"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "SG",
+   "name": "Bryce Jenkins",
+   "player_id": "p_1e936faa",
+   "team": "THP"
+  },
+  {
+   "award": "All-Rookie 1st Team",
+   "group": "all_rookie",
+   "tier": 1,
+   "pos": "C",
+   "name": "Davion Sanders",
+   "player_id": "p_75fef634",
+   "team": "CHD"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Kameron Reynolds",
+   "player_id": "p_c0f5776f",
+   "team": "FER"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Zachary Martin",
+   "player_id": "p_b7c72442",
+   "team": "ASI"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Omari Graham",
+   "player_id": "p_c9438792",
+   "team": "MNS"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Chuma Okonkwo",
+   "player_id": "p_b8ceb68e",
+   "team": "PLY"
+  },
+  {
+   "award": "All-Defense 2nd Team",
+   "group": "all_defense",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Drew Ford",
+   "player_id": "p_ceac9371",
+   "team": "TIL"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PG",
+   "name": "Derrick Gaines",
+   "player_id": "p_a0f0034f",
+   "team": "LCH"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "SF",
+   "name": "Rudy Martin",
+   "player_id": "p_9ed05a42",
+   "team": "COL"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "SG",
+   "name": "Brice Harper",
+   "player_id": "p_96d22f27",
+   "team": "ASI"
+  },
+  {
+   "award": "All-Rookie 2nd Team",
+   "group": "all_rookie",
+   "tier": 2,
+   "pos": "PF",
+   "name": "Buddy Knowles",
+   "player_id": "p_94d6f0f8",
+   "team": "ASI"
+  },
+  {
    "award": "Three-Point Contest Winner",
    "group": "contest",
    "tier": 0,

@@ -131,8 +131,13 @@
    "ts": 0.536
   }
  ],
- "awards": [],
- "reasons": ["starter", "returning"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "All-Rookie 2nd Team"
+  }
+ ],
+ "reasons": ["starter", "award", "returning"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100002"

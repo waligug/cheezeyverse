@@ -126,8 +126,17 @@
    "ts": 0.556
   }
  ],
- "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "All-League 2nd Team"
+  },
+  {
+   "season": 2026,
+   "name": "All-Defense 1st Team"
+  }
+ ],
+ "reasons": ["starter", "top_rated", "leader", "all_league", "award", "returning", "record"],
  "ref": {
   "league": "college",
   "fbpb_id": "100068"

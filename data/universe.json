@@ -1,8 +1,8 @@
 {
  "season": 2026,
- "day": 183,
- "phase": "playoffs",
- "next_sim_at": "2026-12-23T00:00:00+00:00",
+ "day": 202,
+ "phase": "offseason",
+ "next_sim_at": "2026-12-24T00:00:00+00:00",
  "leagues": [
   {
    "key": "prep",

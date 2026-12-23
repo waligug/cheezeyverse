@@ -134,6 +134,18 @@
  "awards": [
   {
    "season": 2026,
+   "name": "Most Valuable Player"
+  },
+  {
+   "season": 2026,
+   "name": "All-League 1st Team"
+  },
+  {
+   "season": 2026,
+   "name": "All-Defense 1st Team"
+  },
+  {
+   "season": 2026,
    "name": "Player of the Week",
    "date": "2027-03-10"
   },
@@ -168,7 +180,7 @@
    "date": "2026-11-04"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["starter", "top_rated", "leader", "award", "all_league", "returning", "record"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100203"

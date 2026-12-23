@@ -1,7 +1,7 @@
 {
  "league": "college",
  "season": 2026,
- "day": 181,
+ "day": 194,
  "teams": [
   {
    "team": "CAN",
@@ -244,5 +244,46 @@
    "last10": "1-9"
   }
  ],
- "playoff_teams": []
+ "playoff_teams": [
+  {
+   "team": "CAN",
+   "w": 3,
+   "l": 0
+  },
+  {
+   "team": "OKE",
+   "w": 1,
+   "l": 1
+  },
+  {
+   "team": "WAH",
+   "w": 2,
+   "l": 1
+  },
+  {
+   "team": "YAZ",
+   "w": 1,
+   "l": 1
+  },
+  {
+   "team": "WKW",
+   "w": 0,
+   "l": 1
+  },
+  {
+   "team": "OPK",
+   "w": 0,
+   "l": 1
+  },
+  {
+   "team": "WWA",
+   "w": 0,
+   "l": 1
+  },
+  {
+   "team": "YPS",
+   "w": 0,
+   "l": 1
+  }
+ ]
 }

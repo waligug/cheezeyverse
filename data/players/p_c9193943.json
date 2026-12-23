@@ -139,8 +139,13 @@
    "ts": 0.568
   }
  ],
- "awards": [],
- "reasons": ["starter", "returning"],
+ "awards": [
+  {
+   "season": 2026,
+   "name": "All-Rookie 1st Team"
+  }
+ ],
+ "reasons": ["starter", "award", "returning"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100021"

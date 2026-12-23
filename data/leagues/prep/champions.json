@@ -1,8 +1,118 @@
 {
  "league": "prep",
- "champions": [],
+ "champions": [
+  {
+   "season": 2026,
+   "champion": "LIN",
+   "champion_wins": 2,
+   "opponent": "QUA",
+   "opponent_wins": 1,
+   "mvp": "Jordan Wright",
+   "mvp_pos": "PF"
+  }
+ ],
  "playoffs": {
   "season": 2026,
-  "rounds": []
+  "rounds": [
+   {
+    "name": "Quarterfinals",
+    "series": [
+     {
+      "a": {
+       "team": "QUA",
+       "seed": 1,
+       "wins": 2
+      },
+      "b": {
+       "team": "PIE",
+       "seed": 8,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "JAC",
+       "seed": 4,
+       "wins": 2
+      },
+      "b": {
+       "team": "LOU",
+       "seed": 5,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "LIN",
+       "seed": 2,
+       "wins": 2
+      },
+      "b": {
+       "team": "ALB",
+       "seed": 7,
+       "wins": 0
+      }
+     },
+     {
+      "a": {
+       "team": "SAS",
+       "seed": 3,
+       "wins": 2
+      },
+      "b": {
+       "team": "JER",
+       "seed": 6,
+       "wins": 0
+      }
+     }
+    ]
+   },
+   {
+    "name": "Semifinals",
+    "series": [
+     {
+      "a": {
+       "team": "QUA",
+       "seed": 1,
+       "wins": 2
+      },
+      "b": {
+       "team": "JAC",
+       "seed": 4,
+       "wins": 1
+      }
+     },
+     {
+      "a": {
+       "team": "LIN",
+       "seed": 2,
+       "wins": 2
+      },
+      "b": {
+       "team": "SAS",
+       "seed": 3,
+       "wins": 0
+      }
+     }
+    ]
+   },
+   {
+    "name": "Finals",
+    "series": [
+     {
+      "a": {
+       "team": "QUA",
+       "seed": 1,
+       "wins": 1
+      },
+      "b": {
+       "team": "LIN",
+       "seed": 2,
+       "wins": 2
+      }
+     }
+    ]
+   }
+  ]
  }
 }

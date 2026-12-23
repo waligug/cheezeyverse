@@ -63,14 +63,14 @@
   "3pShot": 47,
   "Handling": 43,
   "Passing": 44,
-  "Quickness": 44,
+  "Quickness": 46,
   "PostDefense": 25,
-  "PerimeterDefense": 36,
+  "PerimeterDefense": 37,
   "Stealing": 40,
   "Blocking": 24,
   "OReb": 25,
   "DReb": 30,
-  "Jumping": 37,
+  "Jumping": 38,
   "Strength": 28,
   "Stamina": 44
  },
@@ -86,7 +86,7 @@
   "PotFtShot": 53,
   "Pot3pShot": 58,
   "PotHandling": 57,
-  "PotPassing": 51,
+  "PotPassing": 53,
   "PotOReb": 33,
   "PotDReb": 34,
   "PotPostDefense": 33,
@@ -324,6 +324,31 @@
     "Strength": 28,
     "Stamina": 44
    }
+  },
+  {
+   "season": 2026,
+   "day": 202,
+   "level": "prep",
+   "height": 71,
+   "weight": 160,
+   "ratings": {
+    "InsideScoring": 29,
+    "JumpShot": 46,
+    "FtShot": 44,
+    "3pShot": 47,
+    "Handling": 43,
+    "Passing": 44,
+    "Quickness": 44,
+    "PostDefense": 25,
+    "PerimeterDefense": 36,
+    "Stealing": 40,
+    "Blocking": 24,
+    "OReb": 25,
+    "DReb": 30,
+    "Jumping": 37,
+    "Strength": 28,
+    "Stamina": 44
+   }
   }
  ],
  "path": [
@@ -407,57 +432,38 @@
   "mpg": 11.9,
   "minutes_rank": 7
  },
- "recent_games": [
-  {
-   "result": "L",
-   "opp": "SAS",
-   "day": 181,
-   "line": "5 pts, 0 reb, 1 ast"
-  },
-  {
-   "result": "L",
-   "opp": "LIN",
-   "day": 175,
-   "line": "0 pts, 3 reb, 0 ast"
-  },
-  {
-   "result": "L",
-   "opp": "ALB",
-   "day": 169,
-   "line": "2 pts, 0 reb, 0 ast"
-  }
- ],
+ "recent_games": [],
  "coach": {
-  "trust": 56,
+  "trust": 57,
   "label": "Proving it",
   "lean": 1,
   "ask": {
    "kind": "practice",
    "focus": "perimeter_d",
    "text": "Put your training focus on Perimeter D this sim",
-   "sim_id": "s2026-playoffs-1",
+   "sim_id": "s2026-offseason-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-regular-12",
-   "from": 53,
+   "sim_id": "s2026-playoffs-1",
+   "from": 56,
    "rows": [
     {
      "reason": "ask",
-     "amount": 5,
-     "text": "Grab at least 1 rebound across your next 3 games. You had 3 in 3 games.",
+     "amount": 2,
+     "text": "Put your training focus on Perimeter D this sim. You did.",
      "passed": true
     },
     {
-     "reason": "form",
-     "amount": -2,
-     "text": "Last sim your game score averaged 0.4 over 3 games. The middle score was 2.6 for other Prep games within 5 minutes of your average."
+     "reason": "drift",
+     "amount": -1,
+     "text": "Trust fades toward the middle unless you keep earning it."
     }
    ],
-   "trust": 56
+   "trust": 57
   },
   "card_room": {
    "season": 2026,
