@@ -1,16 +1,16 @@
 {
- "season": 2026,
- "status": "open",
+ "season": 2027,
+ "status": "projected",
  "big_board": [
   {
    "rank": 1,
    "player_id": null,
-   "name": "Evan Palmer",
-   "pos": "PG",
-   "height": 77,
-   "from": "YAZ",
+   "name": "Brice Armstrong",
+   "pos": "C",
+   "height": 84,
+   "from": "WKW",
    "grade": "A+",
-   "note": "Runs all day."
+   "note": "Swats everything."
   },
   {
    "rank": 2,
@@ -30,590 +30,590 @@
    "height": 80,
    "from": "MJW",
    "grade": "A+",
-   "note": "Swats everything."
+   "note": "Quick hands."
   },
   {
    "rank": 4,
    "player_id": null,
-   "name": "Lamar Butler",
-   "pos": "PG",
-   "height": 72,
-   "from": "OKE",
+   "name": "Omari Wright",
+   "pos": "PF",
+   "height": 82,
+   "from": "WAH",
    "grade": "A+",
-   "note": "Plays above the rim."
+   "note": "Swats everything."
   },
   {
    "rank": 5,
-   "player_id": null,
-   "name": "Jamal Graham",
-   "pos": "PG",
-   "height": 73,
-   "from": "OPK",
-   "grade": "A+",
-   "note": "Reads the floor well."
-  },
-  {
-   "rank": 6,
-   "player_id": null,
-   "name": "Caleb Perkins",
-   "pos": "SG",
-   "height": 78,
-   "from": "WAH",
-   "grade": "A+",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 7,
-   "player_id": null,
-   "name": "Justin Hamilton",
-   "pos": "PF",
-   "height": 80,
-   "from": "OSH",
-   "grade": "A",
-   "note": "Big body."
-  },
-  {
-   "rank": 8,
-   "player_id": null,
-   "name": "Carter Walker",
-   "pos": "SF",
-   "height": 80,
-   "from": "CAN",
-   "grade": "A",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 9,
-   "player_id": null,
-   "name": "Goran Novak",
-   "pos": "SG",
-   "height": 76,
-   "from": "WWA",
-   "grade": "A",
-   "note": "Money at the line."
-  },
-  {
-   "rank": 10,
-   "player_id": null,
-   "name": "Isaac Davis",
-   "pos": "PG",
-   "height": 72,
-   "from": "MUN",
-   "grade": "A",
-   "note": "Reads the floor well."
-  },
-  {
-   "rank": 11,
    "player_id": null,
    "name": "Lamar Walker",
    "pos": "PF",
    "height": 80,
    "from": "WWA",
+   "grade": "A+",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 6,
+   "player_id": null,
+   "name": "Logan Reed",
+   "pos": "PG",
+   "height": 74,
+   "from": "SHB",
+   "grade": "A+",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 7,
+   "player_id": null,
+   "name": "Lawrence Spencer",
+   "pos": "PF",
+   "height": 79,
+   "from": "OKE",
+   "grade": "A",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 8,
+   "player_id": null,
+   "name": "Ognjen Savic",
+   "pos": "SF",
+   "height": 78,
+   "from": "OKE",
+   "grade": "A",
+   "note": "Big body."
+  },
+  {
+   "rank": 9,
+   "player_id": null,
+   "name": "Mason Walker",
+   "pos": "PF",
+   "height": 82,
+   "from": "WWA",
+   "grade": "A",
+   "note": "Big body."
+  },
+  {
+   "rank": 10,
+   "player_id": null,
+   "name": "Simone Marino",
+   "pos": "SF",
+   "height": 76,
+   "from": "CAN",
+   "grade": "A",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 11,
+   "player_id": null,
+   "name": "Daniel Okoye",
+   "pos": "PF",
+   "height": 78,
+   "from": "KZO",
    "grade": "A",
    "note": "Finishes through contact."
   },
   {
    "rank": 12,
    "player_id": null,
-   "name": "Sergio Sanchez",
-   "pos": "PF",
-   "height": 81,
-   "from": "CAN",
-   "grade": "A",
-   "note": "Cleans the glass."
-  },
-  {
-   "rank": 13,
-   "player_id": null,
-   "name": "Austin Wheeler",
-   "pos": "PF",
-   "height": 82,
-   "from": "YPS",
-   "grade": "A-",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 14,
-   "player_id": null,
-   "name": "Darnell Ford",
-   "pos": "SF",
-   "height": 80,
-   "from": "OKE",
-   "grade": "A-",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 15,
-   "player_id": null,
-   "name": "Nathan Adams",
-   "pos": "PG",
-   "height": 76,
-   "from": "POC",
-   "grade": "A-",
-   "note": "Pure shooter."
-  },
-  {
-   "rank": 16,
-   "player_id": null,
-   "name": "Chase Cunningham",
-   "pos": "PF",
-   "height": 80,
-   "from": "WKW",
-   "grade": "A-",
-   "note": "Finishes through contact."
-  },
-  {
-   "rank": 17,
-   "player_id": null,
-   "name": "AJ Santos",
-   "pos": "PF",
-   "height": 82,
-   "from": "WWA",
-   "grade": "A-",
-   "note": "Lives on the offensive glass."
-  },
-  {
-   "rank": 18,
-   "player_id": null,
-   "name": "Logan Reed",
-   "pos": "PG",
-   "height": 74,
-   "from": "SHB",
-   "grade": "A-",
-   "note": "Reads the floor well."
-  },
-  {
-   "rank": 19,
-   "player_id": null,
    "name": "Trent Rhodes",
    "pos": "C",
    "height": 82,
    "from": "MJW",
-   "grade": "B+",
-   "note": "Swats everything."
-  },
-  {
-   "rank": 20,
-   "player_id": null,
-   "name": "Lawrence Spencer",
-   "pos": "PF",
-   "height": 79,
-   "from": "OKE",
-   "grade": "B+",
-   "note": "Cleans the glass."
-  },
-  {
-   "rank": 21,
-   "player_id": null,
-   "name": "Ognjen Savic",
-   "pos": "SF",
-   "height": 78,
-   "from": "OKE",
-   "grade": "B+",
+   "grade": "A",
    "note": "Big body."
   },
   {
-   "rank": 22,
-   "player_id": null,
-   "name": "Damon Edwards",
-   "pos": "SF",
-   "height": 78,
-   "from": "FLN",
-   "grade": "B+",
-   "note": "Plays above the rim."
-  },
-  {
-   "rank": 23,
-   "player_id": null,
-   "name": "Simone Marino",
-   "pos": "SF",
-   "height": 76,
-   "from": "CAN",
-   "grade": "B+",
-   "note": "Quick hands."
-  },
-  {
-   "rank": 24,
-   "player_id": null,
-   "name": "Mason Walker",
-   "pos": "PF",
-   "height": 82,
-   "from": "WWA",
-   "grade": "B+",
-   "note": "Big body."
-  },
-  {
-   "rank": 25,
-   "player_id": null,
-   "name": "Shane Nelson",
-   "pos": "SF",
-   "height": 79,
-   "from": "YAZ",
-   "grade": "B",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 26,
-   "player_id": null,
-   "name": "Daniel Okoye",
-   "pos": "PF",
-   "height": 78,
-   "from": "KZO",
-   "grade": "B",
-   "note": "Finishes through contact."
-  },
-  {
-   "rank": 27,
-   "player_id": null,
-   "name": "Rashawn Campbell",
-   "pos": "SF",
-   "height": 79,
-   "from": "CAN",
-   "grade": "B",
-   "note": "Cleans the glass."
-  },
-  {
-   "rank": 28,
+   "rank": 13,
    "player_id": null,
    "name": "Antoine Webb",
    "pos": "PF",
    "height": 81,
    "from": "YAZ",
-   "grade": "B",
+   "grade": "A-",
    "note": "Lives on the offensive glass."
   },
   {
-   "rank": 29,
+   "rank": 14,
+   "player_id": null,
+   "name": "Heissler Perez",
+   "pos": "PF",
+   "height": 80,
+   "from": "YPS",
+   "grade": "A-",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 15,
+   "player_id": null,
+   "name": "Shane Nelson",
+   "pos": "SF",
+   "height": 79,
+   "from": "YAZ",
+   "grade": "A-",
+   "note": "Holds his ground inside."
+  },
+  {
+   "rank": 16,
    "player_id": null,
    "name": "Luc Atangana",
    "pos": "SG",
    "height": 77,
    "from": "OKE",
-   "grade": "B",
+   "grade": "A-",
    "note": "Locks up on the wing."
   },
   {
-   "rank": 30,
+   "rank": 17,
    "player_id": null,
    "name": "Terrance Graves",
    "pos": "C",
    "height": 83,
    "from": "MJW",
-   "grade": "B",
+   "grade": "A-",
    "note": "Swats everything."
   },
   {
-   "rank": 31,
-   "player_id": null,
-   "name": "Santi Alvarez",
-   "pos": "PF",
-   "height": 84,
-   "from": "HEL",
-   "grade": "B-",
-   "note": "Swats everything."
-  },
-  {
-   "rank": 32,
-   "player_id": null,
-   "name": "Avery Hamilton",
-   "pos": "SF",
-   "height": 82,
-   "from": "HEL",
-   "grade": "B-",
-   "note": "Plays above the rim."
-  },
-  {
-   "rank": 33,
+   "rank": 18,
    "player_id": null,
    "name": "Shane Aydin",
    "pos": "PG",
    "height": 73,
    "from": "HEL",
-   "grade": "B-",
+   "grade": "A-",
    "note": "Runs all day."
   },
   {
-   "rank": 34,
+   "rank": 19,
    "player_id": null,
    "name": "Javon Pierce",
    "pos": "PG",
    "height": 75,
    "from": "MJW",
-   "grade": "B-",
+   "grade": "B+",
    "note": "Ball on a string."
   },
   {
-   "rank": 35,
-   "player_id": null,
-   "name": "Omari Williams",
-   "pos": "PG",
-   "height": 75,
-   "from": "POC",
-   "grade": "B-",
-   "note": "Quick hands."
-  },
-  {
-   "rank": 36,
-   "player_id": null,
-   "name": "Tyson Holmes",
-   "pos": "SF",
-   "height": 78,
-   "from": "HEL",
-   "grade": "B-",
-   "note": "Reads the floor well."
-  },
-  {
-   "rank": 37,
-   "player_id": null,
-   "name": "Gabe Wood",
-   "pos": "SF",
-   "height": 80,
-   "from": "WWA",
-   "grade": "C+",
-   "note": "Plays above the rim."
-  },
-  {
-   "rank": 38,
+   "rank": 20,
    "player_id": null,
    "name": "Josh Onyeka",
    "pos": "PF",
    "height": 79,
    "from": "POC",
-   "grade": "C+",
+   "grade": "B+",
    "note": "Locks up on the wing."
   },
   {
-   "rank": 39,
+   "rank": 21,
+   "player_id": null,
+   "name": "Omari Williams",
+   "pos": "PG",
+   "height": 75,
+   "from": "POC",
+   "grade": "B+",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 22,
+   "player_id": null,
+   "name": "Tyson Holmes",
+   "pos": "SF",
+   "height": 78,
+   "from": "HEL",
+   "grade": "B+",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 23,
+   "player_id": null,
+   "name": "Avery Hamilton",
+   "pos": "SF",
+   "height": 82,
+   "from": "HEL",
+   "grade": "B+",
+   "note": "Plays above the rim."
+  },
+  {
+   "rank": 24,
    "player_id": null,
    "name": "Wei Wang",
    "pos": "SG",
    "height": 77,
    "from": "POC",
-   "grade": "C+",
+   "grade": "B+",
    "note": "Pure shooter."
   },
   {
-   "rank": 40,
-   "player_id": null,
-   "name": "Mathis Laurent",
-   "pos": "SF",
-   "height": 80,
-   "from": "YPS",
-   "grade": "C+",
-   "note": "Locks up on the wing."
-  },
-  {
-   "rank": 41,
-   "player_id": null,
-   "name": "Anthony Pierce",
-   "pos": "C",
-   "height": 83,
-   "from": "OKE",
-   "grade": "C+",
-   "note": "Big body."
-  },
-  {
-   "rank": 42,
-   "player_id": null,
-   "name": "Julian Parker",
-   "pos": "PG",
-   "height": 77,
-   "from": "CAN",
-   "grade": "C+",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 43,
+   "rank": 25,
    "player_id": null,
    "name": "Dwayne Fleming",
    "pos": "C",
    "height": 85,
    "from": "SHB",
+   "grade": "B",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 26,
+   "player_id": null,
+   "name": "Bryce Washington",
+   "pos": "SF",
+   "height": 79,
+   "from": "OKE",
+   "grade": "B",
+   "note": "Money at the line."
+  },
+  {
+   "rank": 27,
+   "player_id": null,
+   "name": "Terrance Woods",
+   "pos": "PG",
+   "height": 71,
+   "from": "WKW",
+   "grade": "B",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 28,
+   "player_id": null,
+   "name": "Elijah Reynolds",
+   "pos": "C",
+   "height": 84,
+   "from": "CAN",
+   "grade": "B",
+   "note": "Finishes through contact."
+  },
+  {
+   "rank": 29,
+   "player_id": null,
+   "name": "Julian Parker",
+   "pos": "PG",
+   "height": 77,
+   "from": "CAN",
+   "grade": "B",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 30,
+   "player_id": null,
+   "name": "Fabricio Romero",
+   "pos": "SF",
+   "height": 77,
+   "from": "YAZ",
+   "grade": "B",
+   "note": "Ball on a string."
+  },
+  {
+   "rank": 31,
+   "player_id": null,
+   "name": "Nikos Makris",
+   "pos": "C",
+   "height": 81,
+   "from": "YAZ",
+   "grade": "B-",
+   "note": "Big body."
+  },
+  {
+   "rank": 32,
+   "player_id": null,
+   "name": "Davion Ellis",
+   "pos": "PG",
+   "height": 74,
+   "from": "OSH",
+   "grade": "B-",
+   "note": "Ball on a string."
+  },
+  {
+   "rank": 33,
+   "player_id": null,
+   "name": "Derrick Knight",
+   "pos": "PF",
+   "height": 83,
+   "from": "WAH",
+   "grade": "B-",
+   "note": "Lives on the offensive glass."
+  },
+  {
+   "rank": 34,
+   "player_id": null,
+   "name": "Maodo Neumann",
+   "pos": "PG",
+   "height": 73,
+   "from": "OSH",
+   "grade": "B-",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 35,
+   "player_id": null,
+   "name": "Reggie Ross",
+   "pos": "PF",
+   "height": 82,
+   "from": "WKW",
+   "grade": "B-",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 36,
+   "player_id": null,
+   "name": "Riley Martin",
+   "pos": "SG",
+   "height": 75,
+   "from": "MUN",
+   "grade": "B-",
+   "note": "Money at the line."
+  },
+  {
+   "rank": 37,
+   "player_id": null,
+   "name": "Dante Price",
+   "pos": "C",
+   "height": 81,
+   "from": "CAN",
+   "grade": "C+",
+   "note": "Swats everything."
+  },
+  {
+   "rank": 38,
+   "player_id": null,
+   "name": "Dawson Burke",
+   "pos": "PG",
+   "height": 74,
+   "from": "MUN",
+   "grade": "C+",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 39,
+   "player_id": null,
+   "name": "Tyler Green",
+   "pos": "SG",
+   "height": 75,
+   "from": "YPS",
+   "grade": "C+",
+   "note": "Smooth jumper."
+  },
+  {
+   "rank": 40,
+   "player_id": null,
+   "name": "Sean Graham",
+   "pos": "PG",
+   "height": 76,
+   "from": "FLN",
+   "grade": "C+",
+   "note": "Plays above the rim."
+  },
+  {
+   "rank": 41,
+   "player_id": null,
+   "name": "Evan Payne",
+   "pos": "PG",
+   "height": 74,
+   "from": "WAH",
+   "grade": "C+",
+   "note": "Ball on a string."
+  },
+  {
+   "rank": 42,
+   "player_id": null,
+   "name": "Toumani Jacobs",
+   "pos": "SG",
+   "height": 76,
+   "from": "YPS",
+   "grade": "C+",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 43,
+   "player_id": null,
+   "name": "Caleb Caldwell",
+   "pos": "C",
+   "height": 81,
+   "from": "WWA",
    "grade": "C",
    "note": "Cleans the glass."
   },
   {
    "rank": 44,
    "player_id": null,
-   "name": "Davion Ellis",
-   "pos": "PG",
-   "height": 74,
-   "from": "OSH",
-   "grade": "C",
-   "note": "Ball on a string."
-  },
-  {
-   "rank": 45,
-   "player_id": null,
-   "name": "Fabricio Romero",
-   "pos": "SF",
-   "height": 77,
-   "from": "YAZ",
-   "grade": "C",
-   "note": "Ball on a string."
-  },
-  {
-   "rank": 46,
-   "player_id": null,
-   "name": "Kosuke Tanaka",
+   "name": "Miles Bell",
    "pos": "PF",
-   "height": 80,
-   "from": "OPK",
-   "grade": "C",
-   "note": "Smooth jumper."
-  },
-  {
-   "rank": 47,
-   "player_id": null,
-   "name": "Dominic Coleman",
-   "pos": "C",
-   "height": 83,
-   "from": "WAH",
-   "grade": "C",
-   "note": "Big body."
-  },
-  {
-   "rank": 48,
-   "player_id": null,
-   "name": "Sean Graham",
-   "pos": "PG",
-   "height": 76,
-   "from": "FLN",
+   "height": 81,
+   "from": "CAN",
    "grade": "C",
    "note": "Plays above the rim."
   },
   {
+   "rank": 45,
+   "player_id": null,
+   "name": "Jean Tchoupo",
+   "pos": "C",
+   "height": 87,
+   "from": "MUN",
+   "grade": "C",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 46,
+   "player_id": null,
+   "name": "Raymond Fisher",
+   "pos": "SF",
+   "height": 83,
+   "from": "OPK",
+   "grade": "C",
+   "note": "Quick hands."
+  },
+  {
+   "rank": 47,
+   "player_id": null,
+   "name": "Nolan Hughes",
+   "pos": "PG",
+   "height": 74,
+   "from": "MJW",
+   "grade": "C",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 48,
+   "player_id": null,
+   "name": "Andre Moore",
+   "pos": "PF",
+   "height": 79,
+   "from": "MJW",
+   "grade": "C",
+   "note": "Smooth jumper."
+  },
+  {
    "rank": 49,
    "player_id": null,
-   "name": "Maodo Neumann",
-   "pos": "PG",
-   "height": 73,
-   "from": "OSH",
-   "grade": "C-",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 50,
-   "player_id": null,
-   "name": "Reggie Ross",
-   "pos": "PF",
-   "height": 82,
-   "from": "WKW",
-   "grade": "C-",
-   "note": "Runs all day."
-  },
-  {
-   "rank": 51,
-   "player_id": null,
-   "name": "Tyler Green",
-   "pos": "SG",
-   "height": 75,
+   "name": "Luis Gonzalez",
+   "pos": "SF",
+   "height": 79,
    "from": "YPS",
    "grade": "C-",
    "note": "Pure shooter."
   },
   {
+   "rank": 50,
+   "player_id": null,
+   "name": "Tyler Hill",
+   "pos": "PF",
+   "height": 79,
+   "from": "YAZ",
+   "grade": "C-",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 51,
+   "player_id": null,
+   "name": "Hunter Hall",
+   "pos": "PG",
+   "height": 72,
+   "from": "OKE",
+   "grade": "C-",
+   "note": "Locks up on the wing."
+  },
+  {
    "rank": 52,
    "player_id": null,
-   "name": "Derrick Knight",
-   "pos": "PF",
-   "height": 83,
-   "from": "WAH",
+   "name": "Armani Brooks",
+   "pos": "SG",
+   "height": 76,
+   "from": "WWA",
    "grade": "C-",
-   "note": "Lives on the offensive glass."
+   "note": "Locks up on the wing."
   },
   {
    "rank": 53,
    "player_id": null,
-   "name": "Jae Park",
-   "pos": "PF",
-   "height": 81,
-   "from": "OPK",
+   "name": "Aiden Warren",
+   "pos": "SF",
+   "height": 80,
+   "from": "POC",
    "grade": "C-",
-   "note": "Lives on the offensive glass."
+   "note": "Swats everything."
   },
   {
    "rank": 54,
    "player_id": null,
-   "name": "Evan Payne",
-   "pos": "PG",
-   "height": 74,
+   "name": "Josiah Bishop",
+   "pos": "PF",
+   "height": 81,
    "from": "WAH",
    "grade": "C-",
-   "note": "Ball on a string."
+   "note": "Money at the line."
   },
   {
    "rank": 55,
    "player_id": null,
-   "name": "Dawson Burke",
-   "pos": "PG",
-   "height": 74,
-   "from": "MUN",
+   "name": "Alonzo Chambers",
+   "pos": "PF",
+   "height": 81,
+   "from": "YAZ",
    "grade": "D",
-   "note": "Reads the floor well."
+   "note": "Cleans the glass."
   },
   {
    "rank": 56,
    "player_id": null,
-   "name": "Jun Wu",
+   "name": "Armani Douglas",
    "pos": "PG",
-   "height": 73,
-   "from": "YAZ",
+   "height": 75,
+   "from": "WWA",
    "grade": "D",
    "note": "Ball on a string."
   },
   {
    "rank": 57,
    "player_id": null,
-   "name": "Tristan Graham",
-   "pos": "SG",
-   "height": 79,
-   "from": "CAN",
+   "name": "Rodney Tucker",
+   "pos": "C",
+   "height": 84,
+   "from": "POC",
    "grade": "D",
-   "note": "Runs all day."
+   "note": "Swats everything."
   },
   {
    "rank": 58,
    "player_id": null,
-   "name": "Andre Moore",
-   "pos": "PF",
+   "name": "Mikael Heikkinen",
+   "pos": "SF",
    "height": 79,
+   "from": "WKW",
+   "grade": "D",
+   "note": "Runs all day."
+  },
+  {
+   "rank": 59,
+   "player_id": null,
+   "name": "Amari Price",
+   "pos": "SG",
+   "height": 75,
    "from": "MJW",
    "grade": "D",
    "note": "Smooth jumper."
   },
   {
-   "rank": 59,
-   "player_id": null,
-   "name": "Miles Bell",
-   "pos": "PF",
-   "height": 81,
-   "from": "CAN",
-   "grade": "D",
-   "note": "Plays above the rim."
-  },
-  {
    "rank": 60,
    "player_id": null,
-   "name": "Raymond Fisher",
-   "pos": "SF",
+   "name": "Zion Porter",
+   "pos": "C",
    "height": 83,
    "from": "OPK",
    "grade": "D",
-   "note": "Quick hands."
+   "note": "Runs all day."
   }
  ],
  "combine": [
   {
    "rank": 1,
    "player_id": null,
-   "name": "Evan Palmer",
-   "height": 77,
-   "wingspan": 77,
-   "vertical": 35,
-   "sprint": 3.07,
-   "lane_agility": 11.78,
-   "bench": 9
+   "name": "Brice Armstrong",
+   "height": 84,
+   "wingspan": 86,
+   "vertical": 32,
+   "sprint": 3.38,
+   "lane_agility": 12.32,
+   "bench": 15
   },
   {
    "rank": 2,
@@ -621,10 +621,10 @@
    "name": "Gabriel Flores",
    "height": 76,
    "wingspan": 77,
-   "vertical": 30,
-   "sprint": 3.19,
-   "lane_agility": 11.95,
-   "bench": 8
+   "vertical": 31,
+   "sprint": 3.14,
+   "lane_agility": 11.86,
+   "bench": 9
   },
   {
    "rank": 3,
@@ -632,299 +632,156 @@
    "name": "Alberto Diaz",
    "height": 80,
    "wingspan": 84,
-   "vertical": 31,
-   "sprint": 3.39,
-   "lane_agility": 12.34,
-   "bench": 14
+   "vertical": 32,
+   "sprint": 3.31,
+   "lane_agility": 12.22,
+   "bench": 15
   },
   {
    "rank": 4,
    "player_id": null,
-   "name": "Lamar Butler",
-   "height": 72,
-   "wingspan": 72,
-   "vertical": 37,
-   "sprint": 3.1,
-   "lane_agility": 11.95,
-   "bench": 11
+   "name": "Omari Wright",
+   "height": 82,
+   "wingspan": 83,
+   "vertical": 32,
+   "sprint": 3.32,
+   "lane_agility": 12.34,
+   "bench": 10
   },
   {
    "rank": 5,
    "player_id": null,
-   "name": "Jamal Graham",
-   "height": 73,
-   "wingspan": 74,
-   "vertical": 30,
-   "sprint": 3.19,
-   "lane_agility": 12.06,
-   "bench": 13
+   "name": "Lamar Walker",
+   "height": 80,
+   "wingspan": 82,
+   "vertical": 33,
+   "sprint": 3.37,
+   "lane_agility": 12.26,
+   "bench": 11
   },
   {
    "rank": 6,
    "player_id": null,
-   "name": "Caleb Perkins",
-   "height": 78,
-   "wingspan": 81,
-   "vertical": 30,
-   "sprint": 3.16,
-   "lane_agility": 12.04,
-   "bench": 10
-  },
-  {
-   "rank": 7,
-   "player_id": null,
-   "name": "Justin Hamilton",
-   "height": 80,
-   "wingspan": 83,
-   "vertical": 31,
-   "sprint": 3.17,
-   "lane_agility": 11.96,
-   "bench": 13
-  },
-  {
-   "rank": 8,
-   "player_id": null,
-   "name": "Carter Walker",
-   "height": 80,
-   "wingspan": 82,
-   "vertical": 33,
-   "sprint": 3.14,
-   "lane_agility": 11.9,
-   "bench": 13
-  },
-  {
-   "rank": 9,
-   "player_id": null,
-   "name": "Goran Novak",
-   "height": 76,
-   "wingspan": 76,
-   "vertical": 32,
-   "sprint": 3.17,
-   "lane_agility": 12.05,
-   "bench": 11
-  },
-  {
-   "rank": 10,
-   "player_id": null,
-   "name": "Isaac Davis",
-   "height": 72,
-   "wingspan": 75,
-   "vertical": 28,
-   "sprint": 3.23,
-   "lane_agility": 12.09,
-   "bench": 9
-  },
-  {
-   "rank": 11,
-   "player_id": null,
-   "name": "Lamar Walker",
-   "height": 80,
-   "wingspan": 82,
-   "vertical": 32,
-   "sprint": 3.39,
-   "lane_agility": 12.3,
-   "bench": 11
-  },
-  {
-   "rank": 12,
-   "player_id": null,
-   "name": "Sergio Sanchez",
-   "height": 81,
-   "wingspan": 84,
-   "vertical": 34,
-   "sprint": 3.25,
-   "lane_agility": 12.19,
-   "bench": 14
-  },
-  {
-   "rank": 13,
-   "player_id": null,
-   "name": "Austin Wheeler",
-   "height": 82,
-   "wingspan": 85,
-   "vertical": 31,
-   "sprint": 3.36,
-   "lane_agility": 12.24,
-   "bench": 14
-  },
-  {
-   "rank": 14,
-   "player_id": null,
-   "name": "Darnell Ford",
-   "height": 80,
-   "wingspan": 80,
-   "vertical": 33,
-   "sprint": 3.23,
-   "lane_agility": 12.18,
-   "bench": 14
-  },
-  {
-   "rank": 15,
-   "player_id": null,
-   "name": "Nathan Adams",
-   "height": 76,
-   "wingspan": 78,
-   "vertical": 34,
-   "sprint": 3.21,
-   "lane_agility": 12.04,
-   "bench": 11
-  },
-  {
-   "rank": 16,
-   "player_id": null,
-   "name": "Chase Cunningham",
-   "height": 80,
-   "wingspan": 83,
-   "vertical": 30,
-   "sprint": 3.39,
-   "lane_agility": 12.44,
-   "bench": 12
-  },
-  {
-   "rank": 17,
-   "player_id": null,
-   "name": "AJ Santos",
-   "height": 82,
-   "wingspan": 84,
-   "vertical": 30,
-   "sprint": 3.3,
-   "lane_agility": 12.23,
-   "bench": 12
-  },
-  {
-   "rank": 18,
-   "player_id": null,
    "name": "Logan Reed",
    "height": 74,
    "wingspan": 78,
-   "vertical": 32,
-   "sprint": 3.12,
-   "lane_agility": 12.05,
+   "vertical": 33,
+   "sprint": 3.1,
+   "lane_agility": 12.01,
    "bench": 9
   },
   {
-   "rank": 19,
-   "player_id": null,
-   "name": "Trent Rhodes",
-   "height": 82,
-   "wingspan": 85,
-   "vertical": 32,
-   "sprint": 3.39,
-   "lane_agility": 12.33,
-   "bench": 16
-  },
-  {
-   "rank": 20,
+   "rank": 7,
    "player_id": null,
    "name": "Lawrence Spencer",
    "height": 79,
    "wingspan": 80,
    "vertical": 32,
-   "sprint": 3.31,
-   "lane_agility": 12.31,
+   "sprint": 3.27,
+   "lane_agility": 12.24,
    "bench": 12
   },
   {
-   "rank": 21,
+   "rank": 8,
    "player_id": null,
    "name": "Ognjen Savic",
    "height": 78,
    "wingspan": 79,
-   "vertical": 31,
-   "sprint": 3.37,
-   "lane_agility": 12.33,
+   "vertical": 32,
+   "sprint": 3.34,
+   "lane_agility": 12.27,
    "bench": 12
   },
   {
-   "rank": 22,
-   "player_id": null,
-   "name": "Damon Edwards",
-   "height": 78,
-   "wingspan": 79,
-   "vertical": 35,
-   "sprint": 3.35,
-   "lane_agility": 12.29,
-   "bench": 10
-  },
-  {
-   "rank": 23,
-   "player_id": null,
-   "name": "Simone Marino",
-   "height": 76,
-   "wingspan": 76,
-   "vertical": 34,
-   "sprint": 3.3,
-   "lane_agility": 12.19,
-   "bench": 11
-  },
-  {
-   "rank": 24,
+   "rank": 9,
    "player_id": null,
    "name": "Mason Walker",
    "height": 82,
    "wingspan": 86,
-   "vertical": 28,
-   "sprint": 3.5,
-   "lane_agility": 12.51,
-   "bench": 13
+   "vertical": 29,
+   "sprint": 3.45,
+   "lane_agility": 12.44,
+   "bench": 14
   },
   {
-   "rank": 25,
+   "rank": 10,
+   "player_id": null,
+   "name": "Simone Marino",
+   "height": 76,
+   "wingspan": 76,
+   "vertical": 35,
+   "sprint": 3.26,
+   "lane_agility": 12.12,
+   "bench": 11
+  },
+  {
+   "rank": 11,
+   "player_id": null,
+   "name": "Daniel Okoye",
+   "height": 78,
+   "wingspan": 79,
+   "vertical": 31,
+   "sprint": 3.27,
+   "lane_agility": 12.16,
+   "bench": 12
+  },
+  {
+   "rank": 12,
+   "player_id": null,
+   "name": "Trent Rhodes",
+   "height": 82,
+   "wingspan": 85,
+   "vertical": 32,
+   "sprint": 3.37,
+   "lane_agility": 12.3,
+   "bench": 16
+  },
+  {
+   "rank": 13,
+   "player_id": null,
+   "name": "Antoine Webb",
+   "height": 81,
+   "wingspan": 83,
+   "vertical": 32,
+   "sprint": 3.42,
+   "lane_agility": 12.52,
+   "bench": 10
+  },
+  {
+   "rank": 14,
+   "player_id": null,
+   "name": "Heissler Perez",
+   "height": 80,
+   "wingspan": 83,
+   "vertical": 32,
+   "sprint": 3.42,
+   "lane_agility": 12.41,
+   "bench": 14
+  },
+  {
+   "rank": 15,
    "player_id": null,
    "name": "Shane Nelson",
    "height": 79,
    "wingspan": 81,
    "vertical": 33,
-   "sprint": 3.2,
-   "lane_agility": 12.18,
+   "sprint": 3.18,
+   "lane_agility": 12.14,
    "bench": 11
   },
   {
-   "rank": 26,
-   "player_id": null,
-   "name": "Daniel Okoye",
-   "height": 78,
-   "wingspan": 79,
-   "vertical": 30,
-   "sprint": 3.31,
-   "lane_agility": 12.23,
-   "bench": 11
-  },
-  {
-   "rank": 27,
-   "player_id": null,
-   "name": "Rashawn Campbell",
-   "height": 79,
-   "wingspan": 81,
-   "vertical": 34,
-   "sprint": 3.27,
-   "lane_agility": 12.21,
-   "bench": 12
-  },
-  {
-   "rank": 28,
-   "player_id": null,
-   "name": "Antoine Webb",
-   "height": 81,
-   "wingspan": 83,
-   "vertical": 31,
-   "sprint": 3.48,
-   "lane_agility": 12.61,
-   "bench": 10
-  },
-  {
-   "rank": 29,
+   "rank": 16,
    "player_id": null,
    "name": "Luc Atangana",
    "height": 77,
    "wingspan": 81,
    "vertical": 32,
-   "sprint": 3.35,
-   "lane_agility": 12.29,
-   "bench": 8
+   "sprint": 3.34,
+   "lane_agility": 12.27,
+   "bench": 9
   },
   {
-   "rank": 30,
+   "rank": 17,
    "player_id": null,
    "name": "Terrance Graves",
    "height": 83,
@@ -933,137 +790,665 @@
    "sprint": 3.45,
    "lane_agility": 12.42,
    "bench": 12
+  },
+  {
+   "rank": 18,
+   "player_id": null,
+   "name": "Shane Aydin",
+   "height": 73,
+   "wingspan": 73,
+   "vertical": 28,
+   "sprint": 3.1,
+   "lane_agility": 11.88,
+   "bench": 10
+  },
+  {
+   "rank": 19,
+   "player_id": null,
+   "name": "Javon Pierce",
+   "height": 75,
+   "wingspan": 79,
+   "vertical": 34,
+   "sprint": 3.24,
+   "lane_agility": 12.06,
+   "bench": 10
+  },
+  {
+   "rank": 20,
+   "player_id": null,
+   "name": "Josh Onyeka",
+   "height": 79,
+   "wingspan": 83,
+   "vertical": 31,
+   "sprint": 3.42,
+   "lane_agility": 12.4,
+   "bench": 12
+  },
+  {
+   "rank": 21,
+   "player_id": null,
+   "name": "Omari Williams",
+   "height": 75,
+   "wingspan": 78,
+   "vertical": 30,
+   "sprint": 3.32,
+   "lane_agility": 12.29,
+   "bench": 9
+  },
+  {
+   "rank": 22,
+   "player_id": null,
+   "name": "Tyson Holmes",
+   "height": 78,
+   "wingspan": 80,
+   "vertical": 34,
+   "sprint": 3.21,
+   "lane_agility": 12.09,
+   "bench": 10
+  },
+  {
+   "rank": 23,
+   "player_id": null,
+   "name": "Avery Hamilton",
+   "height": 82,
+   "wingspan": 83,
+   "vertical": 36,
+   "sprint": 3.41,
+   "lane_agility": 12.29,
+   "bench": 12
+  },
+  {
+   "rank": 24,
+   "player_id": null,
+   "name": "Wei Wang",
+   "height": 77,
+   "wingspan": 77,
+   "vertical": 31,
+   "sprint": 3.33,
+   "lane_agility": 12.22,
+   "bench": 11
+  },
+  {
+   "rank": 25,
+   "player_id": null,
+   "name": "Dwayne Fleming",
+   "height": 85,
+   "wingspan": 85,
+   "vertical": 28,
+   "sprint": 3.55,
+   "lane_agility": 12.55,
+   "bench": 10
+  },
+  {
+   "rank": 26,
+   "player_id": null,
+   "name": "Bryce Washington",
+   "height": 79,
+   "wingspan": 82,
+   "vertical": 31,
+   "sprint": 3.3,
+   "lane_agility": 12.1,
+   "bench": 10
+  },
+  {
+   "rank": 27,
+   "player_id": null,
+   "name": "Terrance Woods",
+   "height": 71,
+   "wingspan": 72,
+   "vertical": 31,
+   "sprint": 3.33,
+   "lane_agility": 12.2,
+   "bench": 9
+  },
+  {
+   "rank": 28,
+   "player_id": null,
+   "name": "Elijah Reynolds",
+   "height": 84,
+   "wingspan": 85,
+   "vertical": 29,
+   "sprint": 3.43,
+   "lane_agility": 12.52,
+   "bench": 10
+  },
+  {
+   "rank": 29,
+   "player_id": null,
+   "name": "Julian Parker",
+   "height": 77,
+   "wingspan": 78,
+   "vertical": 32,
+   "sprint": 3.19,
+   "lane_agility": 12.12,
+   "bench": 10
+  },
+  {
+   "rank": 30,
+   "player_id": null,
+   "name": "Fabricio Romero",
+   "height": 77,
+   "wingspan": 78,
+   "vertical": 30,
+   "sprint": 3.29,
+   "lane_agility": 12.25,
+   "bench": 9
   }
  ],
- "signing_day": [],
- "signing_season": null,
+ "signing_day": [
+  {
+   "name": "Jarrett Roberts",
+   "pos": "SG",
+   "from": "LIT",
+   "to": "POC",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Jermaine Dixon",
+   "pos": "PF",
+   "from": "SAS",
+   "to": "OSH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Aaron Payne",
+   "pos": "SF",
+   "from": "ARI",
+   "to": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Lamar Sullivan",
+   "pos": "PG",
+   "from": "JAC",
+   "to": "YAZ",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Jackson Patterson",
+   "pos": "SF",
+   "from": "LIN",
+   "to": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Calvin Young",
+   "pos": "SG",
+   "from": "SAS",
+   "to": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Garrett Wright",
+   "pos": "PG",
+   "from": "DAL",
+   "to": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Emmett Ellis",
+   "pos": "SF",
+   "from": "SAS",
+   "to": "WKW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Carl Torres",
+   "pos": "C",
+   "from": "LIT",
+   "to": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Calvin Sullivan",
+   "pos": "SF",
+   "from": "QUA",
+   "to": "FLN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Dennis Muller",
+   "pos": "SF",
+   "from": "MTL",
+   "to": "MJW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Ricky Tucker",
+   "pos": "PF",
+   "from": "PIE",
+   "to": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Trey Wilson",
+   "pos": "PF",
+   "from": "WET",
+   "to": "HEL",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Julian Hall",
+   "pos": "PF",
+   "from": "ALB",
+   "to": "FLN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Deandre Allen",
+   "pos": "PG",
+   "from": "PIE",
+   "to": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Zachary Morris",
+   "pos": "C",
+   "from": "JER",
+   "to": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Maurice Murphy",
+   "pos": "PG",
+   "from": "WET",
+   "to": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Deandre Graves",
+   "pos": "SF",
+   "from": "FLE",
+   "to": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Mouhamed Ba",
+   "pos": "SG",
+   "from": "MEM",
+   "to": "HEL",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Damian Foster",
+   "pos": "PG",
+   "from": "JER",
+   "to": "KZO",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Bryce Wells",
+   "pos": "SF",
+   "from": "JER",
+   "to": "MUN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Gavin Anderson",
+   "pos": "SG",
+   "from": "ARI",
+   "to": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Carter Allen",
+   "pos": "PG",
+   "from": "QUA",
+   "to": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Jordan James",
+   "pos": "SF",
+   "from": "ALB",
+   "to": "POC",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Jayden Reed",
+   "pos": "PF",
+   "from": "REN",
+   "to": "MJW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Emmanuel Leblanc",
+   "pos": "C",
+   "from": "LOU",
+   "to": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Darius Webb",
+   "pos": "SF",
+   "from": "JAC",
+   "to": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Deandre Cook",
+   "pos": "PG",
+   "from": "WET",
+   "to": "YAZ",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Elijah Payne",
+   "pos": "C",
+   "from": "MEM",
+   "to": "MJW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Colby Reynolds",
+   "pos": "PF",
+   "from": "LOU",
+   "to": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Mathis Kone",
+   "pos": "SG",
+   "from": "FLE",
+   "to": "FLN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Marcus Porter",
+   "pos": "C",
+   "from": "MTL",
+   "to": "MUN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Blake Grant",
+   "pos": "PG",
+   "from": "REN",
+   "to": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Darnell Rogers",
+   "pos": "SF",
+   "from": "PIE",
+   "to": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Maurice Banks",
+   "pos": "SF",
+   "from": "REN",
+   "to": "SHB",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Ethan Gibson",
+   "pos": "PF",
+   "from": "LIN",
+   "to": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Avery Richardson",
+   "pos": "SG",
+   "from": "ALB",
+   "to": "OSH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Eric Patterson",
+   "pos": "PG",
+   "from": "DAL",
+   "to": "KZO",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Myles Hughes",
+   "pos": "SF",
+   "from": "LOU",
+   "to": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Ricky Brooks",
+   "pos": "C",
+   "from": "LIN",
+   "to": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Nnamdi Uche",
+   "pos": "PG",
+   "from": "ARI",
+   "to": "MUN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Maurice Bradley",
+   "pos": "PF",
+   "from": "JAC",
+   "to": "WKW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Jalen Butler",
+   "pos": "PF",
+   "from": "MTL",
+   "to": "MUN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Kobe Carter",
+   "pos": "SF",
+   "from": "DAL",
+   "to": "WKW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Lawrence Robinson",
+   "pos": "PG",
+   "from": "FLE",
+   "to": "SHB",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Owen Coleman",
+   "pos": "PF",
+   "from": "MEM",
+   "to": "OSH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Rodney Wells",
+   "pos": "SF",
+   "from": "QUA",
+   "to": "KZO",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "name": "Grayson Wells",
+   "pos": "SG",
+   "from": "LIT",
+   "to": "YAZ",
+   "player_id": null,
+   "avatar": null
+  }
+ ],
+ "signing_season": 2026,
  "signing_projection": [
   {
    "rank": 1,
    "player_id": null,
-   "name": "Jarrett Roberts",
+   "name": "Luol Ajak",
    "pos": "SG",
-   "height": 76,
-   "from": "LIT",
+   "height": 74,
+   "from": "DAL",
    "grade": "A+",
-   "note": "Pure shooter."
+   "note": "Locks up on the wing."
   },
   {
    "rank": 2,
    "player_id": null,
-   "name": "Jermaine Dixon",
+   "name": "Cory Paquette",
    "pos": "PF",
-   "height": 81,
-   "from": "SAS",
+   "height": 78,
+   "from": "PIE",
    "grade": "A+",
-   "note": "Quick hands."
+   "note": "Lives on the offensive glass."
   },
   {
    "rank": 3,
    "player_id": null,
-   "name": "Aaron Payne",
+   "name": "Miles Cunningham",
    "pos": "SF",
-   "height": 78,
-   "from": "ARI",
+   "height": 76,
+   "from": "LIN",
    "grade": "A+",
-   "note": "Plays above the rim."
+   "note": "First step is gone."
   },
   {
    "rank": 4,
    "player_id": null,
-   "name": "Calvin Young",
-   "pos": "SG",
-   "height": 73,
-   "from": "SAS",
+   "name": "Brandon Rhodes",
+   "pos": "SF",
+   "height": 77,
+   "from": "LOU",
    "grade": "A+",
-   "note": "First step is gone."
+   "note": "Runs all day."
   },
   {
    "rank": 5,
    "player_id": null,
-   "name": "Lamar Sullivan",
-   "pos": "PG",
-   "height": 75,
-   "from": "JAC",
+   "name": "Zion Bailey",
+   "pos": "PF",
+   "height": 81,
+   "from": "QUA",
    "grade": "A+",
-   "note": "Ball on a string."
+   "note": "Plays above the rim."
   },
   {
    "rank": 6,
    "player_id": null,
-   "name": "Emmett Ellis",
-   "pos": "SF",
-   "height": 80,
-   "from": "SAS",
+   "name": "Kai Tanaka",
+   "pos": "PF",
+   "height": 81,
+   "from": "LIT",
    "grade": "A+",
-   "note": "Finishes through contact."
+   "note": "Cleans the glass."
   },
   {
    "rank": 7,
    "player_id": null,
-   "name": "Jackson Patterson",
+   "name": "Quentin Gaines",
    "pos": "SF",
-   "height": 81,
-   "from": "LIN",
+   "height": 76,
+   "from": "SAS",
    "grade": "A",
-   "note": "Ball on a string."
+   "note": "Big body."
   },
   {
    "rank": 8,
    "player_id": null,
-   "name": "Garrett Wright",
-   "pos": "PG",
-   "height": 73,
-   "from": "DAL",
+   "name": "Derrick Banks",
+   "pos": "SF",
+   "height": 77,
+   "from": "JAC",
    "grade": "A",
-   "note": "First step is gone."
+   "note": "Cleans the glass."
   },
   {
    "rank": 9,
    "player_id": null,
-   "name": "Dennis Muller",
-   "pos": "SF",
+   "name": "Elijah Perkins",
+   "pos": "PF",
    "height": 78,
-   "from": "MTL",
+   "from": "MEM",
    "grade": "A",
-   "note": "Quick hands."
+   "note": "Holds his ground inside."
   },
   {
    "rank": 10,
    "player_id": null,
-   "name": "Calvin Sullivan",
-   "pos": "SF",
-   "height": 78,
-   "from": "QUA",
+   "name": "Logan Bennett",
+   "pos": "PF",
+   "height": 79,
+   "from": "LIT",
    "grade": "A",
-   "note": "Runs all day."
+   "note": "Big body."
   },
   {
    "rank": 11,
    "player_id": null,
-   "name": "Ricky Tucker",
-   "pos": "PF",
-   "height": 79,
-   "from": "PIE",
+   "name": "Matisse Anderson",
+   "pos": "SG",
+   "height": 73,
+   "from": "LOU",
    "grade": "A",
    "note": "Runs all day."
   },
   {
    "rank": 12,
    "player_id": null,
-   "name": "Carl Torres",
-   "pos": "C",
-   "height": 80,
-   "from": "LIT",
+   "name": "Calvin Price",
+   "pos": "SF",
+   "height": 78,
+   "from": "ALB",
    "grade": "A",
-   "note": "Big body."
+   "note": "Locks up on the wing."
   },
   {
    "rank": 13,
    "player_id": null,
-   "name": "Trey Wilson",
-   "pos": "PF",
-   "height": 80,
+   "name": "Guerschon Petit",
+   "pos": "SF",
+   "height": 79,
    "from": "WET",
    "grade": "A-",
    "note": "Runs all day."
@@ -1071,354 +1456,663 @@
   {
    "rank": 14,
    "player_id": null,
-   "name": "Julian Hall",
+   "name": "Jackson Griffin",
    "pos": "PF",
-   "height": 79,
-   "from": "ALB",
+   "height": 81,
+   "from": "LOU",
    "grade": "A-",
-   "note": "Lives on the offensive glass."
+   "note": "Holds his ground inside."
   },
   {
    "rank": 15,
    "player_id": null,
-   "name": "Deandre Allen",
+   "name": "Riley Caldwell",
    "pos": "PG",
-   "height": 75,
-   "from": "PIE",
+   "height": 73,
+   "from": "REN",
    "grade": "A-",
-   "note": "Runs all day."
+   "note": "Reads the floor well."
   },
   {
    "rank": 16,
    "player_id": null,
-   "name": "Zachary Morris",
-   "pos": "C",
-   "height": 82,
-   "from": "JER",
+   "name": "Kameron White",
+   "pos": "PF",
+   "height": 79,
+   "from": "QUA",
    "grade": "A-",
-   "note": "Plays above the rim."
+   "note": "Lives on the offensive glass."
   },
   {
    "rank": 17,
    "player_id": null,
-   "name": "Damian Foster",
+   "name": "Blake Hughes",
    "pos": "PG",
-   "height": 74,
-   "from": "JER",
+   "height": 70,
+   "from": "SAS",
    "grade": "A-",
    "note": "Reads the floor well."
   },
   {
    "rank": 18,
    "player_id": null,
-   "name": "Deandre Graves",
-   "pos": "SF",
-   "height": 77,
-   "from": "FLE",
+   "name": "Desmond Barnes",
+   "pos": "C",
+   "height": 81,
+   "from": "QUA",
    "grade": "A-",
-   "note": "Runs all day."
+   "note": "Cleans the glass."
   },
   {
    "rank": 19,
    "player_id": null,
-   "name": "Mouhamed Ba",
+   "name": "Bryce Graham",
    "pos": "SG",
-   "height": 75,
-   "from": "MEM",
-   "grade": "B+",
-   "note": "Ball on a string."
-  },
-  {
-   "rank": 20,
-   "player_id": null,
-   "name": "Maurice Murphy",
-   "pos": "PG",
-   "height": 75,
+   "height": 76,
    "from": "WET",
-   "grade": "B+",
-   "note": "Ball on a string."
-  },
-  {
-   "rank": 21,
-   "player_id": null,
-   "name": "Gavin Anderson",
-   "pos": "SG",
-   "height": 77,
-   "from": "ARI",
    "grade": "B+",
    "note": "Smooth jumper."
   },
   {
-   "rank": 22,
+   "rank": 20,
    "player_id": null,
-   "name": "Bryce Wells",
-   "pos": "SF",
-   "height": 77,
+   "name": "Amadou Sidibe",
+   "pos": "SG",
+   "height": 72,
    "from": "JER",
    "grade": "B+",
-   "note": "Runs all day."
+   "note": "Smooth jumper."
+  },
+  {
+   "rank": 21,
+   "player_id": null,
+   "name": "Eric Caldwell",
+   "pos": "PF",
+   "height": 78,
+   "from": "ARI",
+   "grade": "B+",
+   "note": "Cleans the glass."
+  },
+  {
+   "rank": 22,
+   "player_id": null,
+   "name": "Jordan Wright",
+   "pos": "PF",
+   "height": 81,
+   "from": "LIN",
+   "grade": "B+",
+   "note": "Lives on the offensive glass."
   },
   {
    "rank": 23,
    "player_id": null,
-   "name": "Carter Allen",
-   "pos": "PG",
-   "height": 71,
-   "from": "QUA",
+   "name": "Brayden Porter",
+   "pos": "PF",
+   "height": 80,
+   "from": "MTL",
    "grade": "B+",
-   "note": "Runs all day."
+   "note": "Big body."
   },
   {
    "rank": 24,
    "player_id": null,
-   "name": "Jordan James",
+   "name": "Jamal Simmons",
    "pos": "SF",
-   "height": 75,
-   "from": "ALB",
+   "height": 76,
+   "from": "SAS",
    "grade": "B+",
-   "note": "Reads the floor well."
+   "note": "Runs all day."
   },
   {
    "rank": 25,
    "player_id": null,
-   "name": "Jayden Reed",
-   "pos": "PF",
-   "height": 83,
+   "name": "Antoine Knight",
+   "pos": "SG",
+   "height": 74,
    "from": "REN",
    "grade": "B",
-   "note": "Finishes through contact."
+   "note": "Smooth jumper."
   },
   {
    "rank": 26,
    "player_id": null,
-   "name": "Darius Webb",
-   "pos": "SF",
-   "height": 81,
-   "from": "JAC",
+   "name": "Wenyen Deng",
+   "pos": "PG",
+   "height": 71,
+   "from": "ALB",
    "grade": "B",
    "note": "Runs all day."
   },
   {
    "rank": 27,
    "player_id": null,
-   "name": "Deandre Cook",
-   "pos": "PG",
-   "height": 73,
-   "from": "WET",
+   "name": "Jordan Walker",
+   "pos": "PF",
+   "height": 81,
+   "from": "JAC",
    "grade": "B",
-   "note": "Ball on a string."
+   "note": "Lives on the offensive glass."
   },
   {
    "rank": 28,
    "player_id": null,
-   "name": "Emmanuel Leblanc",
-   "pos": "C",
-   "height": 82,
-   "from": "LOU",
+   "name": "Diego Martinez",
+   "pos": "SG",
+   "height": 76,
+   "from": "MEM",
    "grade": "B",
-   "note": "Lives on the offensive glass."
+   "note": "Pure shooter."
   },
   {
    "rank": 29,
    "player_id": null,
-   "name": "Colby Reynolds",
-   "pos": "PF",
+   "name": "Kobe Wright",
+   "pos": "C",
    "height": 79,
-   "from": "LOU",
+   "from": "WET",
    "grade": "B",
-   "note": "Big body."
+   "note": "Holds his ground inside."
   },
   {
    "rank": 30,
    "player_id": null,
-   "name": "Marcus Porter",
-   "pos": "C",
+   "name": "Alonzo Grant",
+   "pos": "SF",
    "height": 78,
-   "from": "MTL",
+   "from": "JER",
    "grade": "B",
-   "note": "Runs all day."
+   "note": "Big body."
   },
   {
    "rank": 31,
    "player_id": null,
-   "name": "Elijah Payne",
-   "pos": "C",
-   "height": 80,
-   "from": "MEM",
-   "grade": "B-",
-   "note": "Swats everything."
-  },
-  {
-   "rank": 32,
-   "player_id": null,
-   "name": "Blake Grant",
+   "name": "Aaron Martin",
    "pos": "PG",
-   "height": 72,
-   "from": "REN",
+   "height": 73,
+   "from": "MEM",
    "grade": "B-",
    "note": "Ball on a string."
   },
   {
-   "rank": 33,
+   "rank": 32,
    "player_id": null,
-   "name": "Darnell Rogers",
-   "pos": "SF",
-   "height": 79,
+   "name": "Luol Wright",
+   "pos": "C",
+   "height": 81,
    "from": "PIE",
    "grade": "B-",
-   "note": "Locks up on the wing."
+   "note": "Big body."
+  },
+  {
+   "rank": 33,
+   "player_id": null,
+   "name": "Terrance Grant",
+   "pos": "C",
+   "height": 81,
+   "from": "JAC",
+   "grade": "B-",
+   "note": "Cleans the glass."
   },
   {
    "rank": 34,
    "player_id": null,
-   "name": "Mathis Kone",
-   "pos": "SG",
-   "height": 78,
-   "from": "FLE",
+   "name": "Emmett James",
+   "pos": "PF",
+   "height": 76,
+   "from": "ARI",
    "grade": "B-",
-   "note": "Locks up on the wing."
+   "note": "Money at the line."
   },
   {
    "rank": 35,
    "player_id": null,
-   "name": "Avery Richardson",
-   "pos": "SG",
-   "height": 75,
-   "from": "ALB",
+   "name": "DaQuan Griffin",
+   "pos": "PG",
+   "height": 72,
+   "from": "LIN",
    "grade": "B-",
-   "note": "Runs all day."
+   "note": "Locks up on the wing."
   },
   {
    "rank": 36,
    "player_id": null,
-   "name": "Ethan Gibson",
-   "pos": "PF",
+   "name": "Aaron Peterson",
+   "pos": "C",
    "height": 81,
-   "from": "LIN",
+   "from": "ALB",
    "grade": "B-",
-   "note": "Lives on the offensive glass."
+   "note": "Holds his ground inside."
   },
   {
    "rank": 37,
    "player_id": null,
-   "name": "Eric Patterson",
+   "name": "Jace Kennedy",
    "pos": "PG",
    "height": 74,
+   "from": "LIT",
+   "grade": "C+",
+   "note": "Reads the floor well."
+  },
+  {
+   "rank": 38,
+   "player_id": null,
+   "name": "Jalen White",
+   "pos": "SF",
+   "height": 79,
    "from": "DAL",
    "grade": "C+",
    "note": "Runs all day."
   },
   {
-   "rank": 38,
-   "player_id": null,
-   "name": "Maurice Banks",
-   "pos": "SF",
-   "height": 74,
-   "from": "REN",
-   "grade": "C+",
-   "note": "Plays above the rim."
-  },
-  {
    "rank": 39,
    "player_id": null,
-   "name": "Ricky Brooks",
-   "pos": "C",
-   "height": 86,
-   "from": "LIN",
+   "name": "Dalton Parker",
+   "pos": "SG",
+   "height": 76,
+   "from": "MTL",
    "grade": "C+",
-   "note": "Cleans the glass."
+   "note": "Pure shooter."
   },
   {
    "rank": 40,
    "player_id": null,
-   "name": "Myles Hughes",
-   "pos": "SF",
-   "height": 79,
-   "from": "LOU",
+   "name": "Ovie Harris",
+   "pos": "SG",
+   "height": 75,
+   "from": "JER",
    "grade": "C+",
-   "note": "Runs all day."
+   "note": "Smooth jumper."
   },
   {
    "rank": 41,
    "player_id": null,
-   "name": "Nnamdi Uche",
-   "pos": "PG",
-   "height": 75,
-   "from": "ARI",
+   "name": "Isaiah Holmes",
+   "pos": "C",
+   "height": 83,
+   "from": "DAL",
    "grade": "C+",
-   "note": "Ball on a string."
+   "note": "Runs all day."
   },
   {
    "rank": 42,
    "player_id": null,
-   "name": "Maurice Bradley",
+   "name": "Amari Ward",
    "pos": "PF",
-   "height": 81,
-   "from": "JAC",
+   "height": 79,
+   "from": "FLE",
    "grade": "C+",
-   "note": "Finishes through contact."
+   "note": "Holds his ground inside."
   },
   {
    "rank": 43,
    "player_id": null,
-   "name": "Jalen Butler",
-   "pos": "PF",
-   "height": 83,
-   "from": "MTL",
+   "name": "Tyrese King",
+   "pos": "C",
+   "height": 82,
+   "from": "FLE",
    "grade": "C",
    "note": "Cleans the glass."
   },
   {
    "rank": 44,
    "player_id": null,
-   "name": "Kobe Carter",
-   "pos": "SF",
-   "height": 77,
-   "from": "DAL",
+   "name": "Anthony Grant",
+   "pos": "C",
+   "height": 78,
+   "from": "ARI",
    "grade": "C",
-   "note": "Locks up on the wing."
+   "note": "Swats everything."
   },
   {
    "rank": 45,
    "player_id": null,
-   "name": "Owen Coleman",
+   "name": "Cameron Bailey",
    "pos": "PF",
-   "height": 79,
-   "from": "MEM",
+   "height": 81,
+   "from": "REN",
    "grade": "C",
-   "note": "Lives on the offensive glass."
+   "note": "Cleans the glass."
   },
   {
    "rank": 46,
    "player_id": null,
-   "name": "Lawrence Robinson",
+   "name": "Raymond Jenkins",
    "pos": "PG",
-   "height": 72,
+   "height": 70,
    "from": "FLE",
    "grade": "C",
-   "note": "Ball on a string."
+   "note": "Runs all day."
   },
   {
    "rank": 47,
    "player_id": null,
-   "name": "Rodney Wells",
-   "pos": "SF",
-   "height": 79,
-   "from": "QUA",
+   "name": "Cedric Cunningham",
+   "pos": "PG",
+   "height": 73,
+   "from": "MTL",
    "grade": "C",
-   "note": "First step is gone."
+   "note": "Reads the floor well."
   },
   {
    "rank": 48,
    "player_id": null,
-   "name": "Grayson Wells",
-   "pos": "SG",
-   "height": 75,
-   "from": "LIT",
+   "name": "Donatas Vasiliauskas",
+   "pos": "SF",
+   "height": 74,
+   "from": "PIE",
    "grade": "C",
-   "note": "Pure shooter."
+   "note": "Runs all day."
   }
  ],
- "results": [],
- "results_season": null
+ "results": [
+  {
+   "round": 1,
+   "pick": 1,
+   "overall": 1,
+   "team": "GOU",
+   "name": "Carter Walker",
+   "pos": "SF",
+   "from": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 2,
+   "overall": 2,
+   "team": "ROQ",
+   "name": "Lamar Butler",
+   "pos": "PG",
+   "from": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 3,
+   "overall": 3,
+   "team": "CHD",
+   "name": "Austin Wheeler",
+   "pos": "PF",
+   "from": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 4,
+   "overall": 4,
+   "team": "ASI",
+   "name": "Evan Palmer",
+   "pos": "PG",
+   "from": "YAZ",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 5,
+   "overall": 5,
+   "team": "SON",
+   "name": "Nathan Adams",
+   "pos": "PG",
+   "from": "POC",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 6,
+   "overall": 6,
+   "team": "MTY",
+   "name": "Goran Novak",
+   "pos": "SG",
+   "from": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 7,
+   "overall": 7,
+   "team": "CHE",
+   "name": "Jamal Graham",
+   "pos": "PG",
+   "from": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 8,
+   "overall": 8,
+   "team": "COL",
+   "name": "Caleb Perkins",
+   "pos": "SG",
+   "from": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 9,
+   "overall": 9,
+   "team": "STL",
+   "name": "Isaac Davis",
+   "pos": "PG",
+   "from": "MUN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 10,
+   "overall": 10,
+   "team": "GOR",
+   "name": "Sergio Sanchez",
+   "pos": "PF",
+   "from": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 11,
+   "overall": 11,
+   "team": "PET",
+   "name": "Chase Cunningham",
+   "pos": "PF",
+   "from": "WKW",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 12,
+   "overall": 12,
+   "team": "LCH",
+   "name": "Darnell Ford",
+   "pos": "SF",
+   "from": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 13,
+   "overall": 13,
+   "team": "PLY",
+   "name": "Damon Edwards",
+   "pos": "SF",
+   "from": "FLN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 14,
+   "overall": 14,
+   "team": "TIL",
+   "name": "Santi Alvarez",
+   "pos": "PF",
+   "from": "HEL",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 15,
+   "overall": 15,
+   "team": "MNR",
+   "name": "Jae Park",
+   "pos": "PF",
+   "from": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 16,
+   "overall": 16,
+   "team": "PAR",
+   "name": "AJ Santos",
+   "pos": "PF",
+   "from": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 17,
+   "overall": 17,
+   "team": "MNS",
+   "name": "Kosuke Tanaka",
+   "pos": "PF",
+   "from": "OPK",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 18,
+   "overall": 18,
+   "team": "THP",
+   "name": "Rashawn Campbell",
+   "pos": "SF",
+   "from": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 19,
+   "overall": 19,
+   "team": "FER",
+   "name": "Gabe Wood",
+   "pos": "SF",
+   "from": "WWA",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 1,
+   "pick": 20,
+   "overall": 20,
+   "team": "EDM",
+   "name": "Keegan Powell",
+   "pos": "C",
+   "from": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 1,
+   "overall": 21,
+   "team": "GOU",
+   "name": "Justin Hamilton",
+   "pos": "PF",
+   "from": "OSH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 2,
+   "overall": 22,
+   "team": "ROQ",
+   "name": "Dominic Coleman",
+   "pos": "C",
+   "from": "WAH",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 3,
+   "overall": 23,
+   "team": "CHD",
+   "name": "Mathis Laurent",
+   "pos": "SF",
+   "from": "YPS",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 4,
+   "overall": 24,
+   "team": "ASI",
+   "name": "Anthony Pierce",
+   "pos": "C",
+   "from": "OKE",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 5,
+   "overall": 25,
+   "team": "SON",
+   "name": "Arvydas Vasiliauskas",
+   "pos": "SF",
+   "from": "POC",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 8,
+   "overall": 28,
+   "team": "COL",
+   "name": "Jun Wu",
+   "pos": "PG",
+   "from": "YAZ",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 13,
+   "overall": 33,
+   "team": "PLY",
+   "name": "Tristan Graham",
+   "pos": "SG",
+   "from": "CAN",
+   "player_id": null,
+   "avatar": null
+  },
+  {
+   "round": 2,
+   "pick": 20,
+   "overall": 40,
+   "team": "EDM",
+   "name": "Ante Tomic",
+   "pos": "PF",
+   "from": "FLN",
+   "player_id": null,
+   "avatar": null
+  }
+ ],
+ "results_season": 2026
 }

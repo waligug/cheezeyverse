@@ -8,7 +8,7 @@
  "number": 40,
  "height": 75,
  "weight": 197,
- "age": 14,
+ "age": 15,
  "exp": 0,
  "college": "",
  "hometown": null,
@@ -57,21 +57,21 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 48,
+  "InsideScoring": 49,
   "JumpShot": 35,
   "FtShot": 39,
   "3pShot": 30,
   "Handling": 29,
   "Passing": 33,
-  "Quickness": 32,
+  "Quickness": 30,
   "PostDefense": 38,
-  "PerimeterDefense": 34,
+  "PerimeterDefense": 33,
   "Stealing": 31,
-  "Blocking": 36,
-  "OReb": 38,
-  "DReb": 43,
-  "Jumping": 45,
-  "Strength": 45,
+  "Blocking": 37,
+  "OReb": 40,
+  "DReb": 44,
+  "Jumping": 47,
+  "Strength": 46,
   "Stamina": 37
  },
  "ratings_kind": "numbers",
@@ -96,31 +96,30 @@
  },
  "contract": [],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "prep",
   "team": "DAL",
-  "gp": 29,
-  "gs": 2,
-  "mpg": 8.3,
-  "pts": 2.2,
-  "reb": 1.4,
-  "oreb": 0.4,
-  "dreb": 1.0,
-  "ast": 0.3,
-  "stl": 0.1,
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
   "blk": 0.0,
-  "tov": 0.8,
-  "pf": 0.9,
-  "fgm": 1.0,
-  "fga": 2.0,
-  "fg_pct": 0.475,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
   "tpm": 0.0,
-  "tpa": 0.2,
-  "tp_pct": 0.167,
-  "ftm": 0.2,
-  "fta": 0.3,
-  "ft_pct": 0.6,
-  "ts": 0.497
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 29,
@@ -440,35 +439,35 @@
   }
  },
  "depth": {
-  "role": "bench",
-  "role_name": "Bench",
-  "tier": "bench",
-  "tier_name": "Bench",
-  "spot": "No. 8 in minutes",
-  "gs": 2,
-  "gp": 29,
-  "team_games": 30,
-  "mpg": 8.3,
-  "minutes_rank": 8
+  "role": null,
+  "role_name": null,
+  "tier": null,
+  "tier_name": "Not set yet",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": null,
+  "season": 2027,
+  "team": "DAL"
  },
  "recent_games": [],
  "coach": {
-  "trust": 44,
+  "trust": 42,
   "label": "On thin ice",
   "lean": -1,
   "ask": {
-   "kind": "practice",
-   "focus": "post_d",
-   "text": "Put your training focus on Post D this sim",
-   "sim_id": "s2026-offseason-1",
-   "hit": 2,
-   "miss": -2,
-   "points": 1,
-   "cap": 62
+   "kind": "game",
+   "text": "Miss no more than 3 shots across your next 2 games",
+   "sim_id": "s2027-preseason-1",
+   "hit": 5,
+   "miss": -3,
+   "points": 3
   },
   "last": {
-   "sim_id": "s2026-playoffs-1",
-   "from": 45,
+   "sim_id": "s2026-offseason-1",
+   "from": 44,
    "rows": [
     {
      "reason": "ask",
@@ -480,12 +479,17 @@
      "reason": "drift",
      "amount": 1,
      "text": "Trust fades toward the middle unless you keep earning it."
+    },
+    {
+     "reason": "summer",
+     "amount": -1,
+     "text": "Pool With Your Friends"
     }
    ],
-   "trust": 44
+   "trust": 42
   },
   "card_room": {
-   "season": 2026,
+   "season": 2027,
    "max": 3,
    "used": 0.0,
    "points": 0,
@@ -511,7 +515,7 @@
   "name": "Coach Okoye"
  },
  "card_room": {
-  "season": 2026,
+  "season": 2027,
   "max": 3,
   "used": 0.0,
   "points": 0,
@@ -535,7 +539,7 @@
   }
  },
  "summer_band": "prep",
- "summer_age": 14,
+ "summer_age": 15,
  "traits": {
   "slots": 2,
   "level": "prep",
@@ -772,5 +776,131 @@
   ],
   "new": [],
   "estimate": false
+ },
+ "summer": {
+  "season": 2026,
+  "band": "prep",
+  "planned": false,
+  "crew": "family",
+  "crew_name": "Your Family",
+  "energy": 5,
+  "totals": {
+   "morale": -2,
+   "trust": -1
+  },
+  "weeks": [
+   {
+    "week": 1,
+    "activity": "p_camp",
+    "name": "Basketball Camp",
+    "kind": "work",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 4,
+    "text": "On the calendar it says you did this. You did not. It shows.",
+    "effects": {
+     "morale": -1
+    },
+    "before": 3,
+    "energy": 3,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 2,
+     "text": "At lunch the director announces a camper dunk contest. Your knees already ache from defensive slides, and the whole camp is sitting on the gym floor waiting for a volunteer.",
+     "pick": "b",
+     "label": "Clap from the gym floor",
+     "effects": {},
+     "energy": 1
+    }
+   },
+   {
+    "week": 2,
+    "activity": "p_family",
+    "name": "Family Road Trip",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 1,
+    "text": "Your family signed you up and you never followed through. Nothing came of it.",
+    "effects": {},
+    "before": 3,
+    "energy": 4,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 2,
+     "text": "Your grandpa offers you cash to carry every bag from the van to the third floor. The motel only has stairs, and they smell like chlorine. Your cousins are already in the pool.",
+     "pick": "b",
+     "label": "Run straight for the pool",
+     "effects": {},
+     "energy": 0
+    }
+   },
+   {
+    "week": 3,
+    "activity": "p_friends",
+    "name": "Pool With Your Friends",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 3,
+    "text": "You were somewhere else all week. The week noticed. It gave you nothing.",
+    "effects": {
+     "trust": -1
+    },
+    "before": 4,
+    "energy": 5,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 0,
+     "text": "Your Family had one plan for the pool: the tallest chicken fight tower it has ever seen. They need somebody big on the bottom. The new lifeguard has not blown his whistle once yet.",
+     "pick": "b",
+     "label": "Guard the snacks in the shade",
+     "effects": {},
+     "energy": 1
+    }
+   },
+   {
+    "week": 4,
+    "activity": "p_driveway",
+    "name": "Driveway With Dad",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 2,
+    "text": "You skipped most of it. Nobody paid you and nobody missed you much.",
+    "effects": {
+     "morale": -1
+    },
+    "before": 5,
+    "energy": 5,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 2,
+     "text": "Your uncle shows up to the cookout with opinions about your shot. He played one year of junior college and wants to go one on one in front of the whole family.",
+     "pick": "b",
+     "label": "Eat a burger and nod a lot",
+     "effects": {},
+     "energy": 1
+    }
+   }
+  ],
+  "finale": null,
+  "end": [
+   {
+    "id": "unplanned",
+    "text": "You forgot to plan your summer. The summer went ahead anyway, the way summers do.",
+    "effects": {}
+   }
+  ],
+  "version": 2,
+  "content_changed": false
  }
 }

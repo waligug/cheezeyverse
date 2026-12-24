@@ -8,7 +8,7 @@
  "number": 24,
  "height": 81,
  "weight": 250,
- "age": 14,
+ "age": 15,
  "exp": 0,
  "college": "",
  "hometown": null,
@@ -57,21 +57,21 @@
   "facial_hair_color": "match"
  },
  "ratings": {
-  "InsideScoring": 52,
+  "InsideScoring": 54,
   "JumpShot": 29,
   "FtShot": 28,
   "3pShot": 20,
-  "Handling": 24,
+  "Handling": 23,
   "Passing": 30,
-  "Quickness": 25,
-  "PostDefense": 50,
+  "Quickness": 23,
+  "PostDefense": 52,
   "PerimeterDefense": 34,
   "Stealing": 25,
-  "Blocking": 46,
-  "OReb": 49,
-  "DReb": 52,
-  "Jumping": 42,
-  "Strength": 54,
+  "Blocking": 50,
+  "OReb": 52,
+  "DReb": 55,
+  "Jumping": 44,
+  "Strength": 56,
   "Stamina": 39
  },
  "ratings_kind": "numbers",
@@ -96,31 +96,30 @@
  },
  "contract": [],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "prep",
   "team": "ALB",
-  "gp": 8,
+  "gp": 0,
   "gs": 0,
-  "mpg": 1.6,
-  "pts": 0.5,
-  "reb": 0.5,
-  "oreb": 0.3,
-  "dreb": 0.3,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
   "ast": 0.0,
   "stl": 0.0,
   "blk": 0.0,
-  "tov": 0.1,
-  "pf": 0.1,
-  "fgm": 0.3,
-  "fga": 0.4,
-  "fg_pct": 0.667,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
   "tpm": 0.0,
   "tpa": 0.0,
   "tp_pct": 0.0,
   "ftm": 0.0,
   "fta": 0.0,
-  "ft_pct": 0.0,
-  "ts": 0.667
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 8,
@@ -493,16 +492,18 @@
   }
  },
  "depth": {
-  "role": "bench",
-  "role_name": "Bench",
-  "tier": "deep_bench",
-  "tier_name": "Deep bench",
-  "spot": "No. 12 in minutes",
+  "role": null,
+  "role_name": null,
+  "tier": null,
+  "tier_name": "Not set yet",
+  "spot": null,
   "gs": 0,
-  "gp": 8,
-  "team_games": 30,
-  "mpg": 1.6,
-  "minutes_rank": 12
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": null,
+  "season": 2027,
+  "team": "ALB"
  },
  "recent_games": [
   {
@@ -519,42 +520,42 @@
   }
  ],
  "coach": {
-  "trust": 47,
-  "label": "Proving it",
-  "lean": 0,
+  "trust": 44,
+  "label": "On thin ice",
+  "lean": -1,
   "ask": {
    "kind": "practice",
    "focus": "finishing",
    "text": "Put your training focus on Finishing this sim",
-   "sim_id": "s2026-offseason-1",
+   "sim_id": "s2027-preseason-1",
    "hit": 2,
    "miss": -2,
    "points": 1,
    "cap": 62
   },
   "last": {
-   "sim_id": "s2026-playoffs-1",
-   "from": 45,
+   "sim_id": "s2026-offseason-1",
+   "from": 47,
    "rows": [
     {
      "reason": "ask",
-     "amount": 2,
-     "text": "Put your training focus on Finishing this sim. You did.",
-     "passed": true
+     "amount": -2,
+     "text": "Put your training focus on Finishing this sim. You did not.",
+     "passed": false
     },
     {
-     "reason": "form",
-     "amount": 0,
-     "text": "Last sim your game score averaged 0.0 over 2 games. The middle score was 0.0 for other Prep games within 5 minutes of your average."
+     "reason": "summer",
+     "amount": -1,
+     "text": "Pool With Your Friends"
     }
    ],
-   "trust": 47
+   "trust": 44
   },
   "card_room": {
-   "season": 2026,
+   "season": 2027,
    "max": 3,
-   "used": 2.0,
-   "points": 2,
+   "used": 0.0,
+   "points": 0,
    "room": {
     "3pShot": true,
     "Blocking": true,
@@ -577,10 +578,10 @@
   "name": "Coach Okoye"
  },
  "card_room": {
-  "season": 2026,
+  "season": 2027,
   "max": 3,
-  "used": 2.0,
-  "points": 2,
+  "used": 0.0,
+  "points": 0,
   "room": {
    "3pShot": true,
    "Blocking": true,
@@ -601,7 +602,7 @@
   }
  },
  "summer_band": "prep",
- "summer_age": 14,
+ "summer_age": 15,
  "traits": {
   "slots": 2,
   "level": "prep",
@@ -838,5 +839,135 @@
   ],
   "new": [],
   "estimate": false
+ },
+ "summer": {
+  "season": 2026,
+  "band": "prep",
+  "planned": false,
+  "crew": "family",
+  "crew_name": "Your Family",
+  "energy": 5,
+  "totals": {
+   "morale": -4,
+   "trust": -1
+  },
+  "weeks": [
+   {
+    "week": 1,
+    "activity": "p_camp",
+    "name": "Basketball Camp",
+    "kind": "work",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 3,
+    "text": "You were somewhere else all week. The week noticed. It gave you nothing.",
+    "effects": {
+     "morale": -2
+    },
+    "before": 3,
+    "energy": 1,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 0,
+     "text": "Attendance for the dawn agility session is a counselor yelling names at the door. Your bunkmate says he can yell 'here' for you while you sleep. The director knows Coach Okoye.",
+     "pick": "b",
+     "label": "Drag yourself to agility",
+     "effects": {
+      "morale": -1
+     },
+     "energy": -1
+    }
+   },
+   {
+    "week": 2,
+    "activity": "p_family",
+    "name": "Family Road Trip",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 0,
+    "text": "You were not really there this week. It went on without you and left nothing behind.",
+    "effects": {},
+    "before": 1,
+    "energy": 2,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 1,
+     "text": "The motel has a hoop in the parking lot with no net. Some local kids are playing, and one dares you to dunk in your flip-flops while the rest get their phones out.",
+     "pick": "b",
+     "label": "Sit by the ice machine with Grandma",
+     "effects": {},
+     "energy": 0
+    }
+   },
+   {
+    "week": 3,
+    "activity": "p_friends",
+    "name": "Pool With Your Friends",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 4,
+    "text": "On the calendar it says you did this. You did not. It shows.",
+    "effects": {
+     "trust": -1
+    },
+    "before": 2,
+    "energy": 4,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 3,
+     "text": "The pool is holding a cannonball contest and Your Family signed you up without asking. The judges are three lifeguards and a toddler who is very hard to impress.",
+     "pick": "b",
+     "label": "Judge from the shade",
+     "effects": {},
+     "energy": 1
+    }
+   },
+   {
+    "week": 4,
+    "activity": "p_driveway",
+    "name": "Driveway With Dad",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 1,
+    "text": "Your family signed you up and you never followed through. Nothing came of it.",
+    "effects": {
+     "morale": -2
+    },
+    "before": 4,
+    "energy": 5,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 3,
+     "text": "Dad bought a rebounding net off a guy from church. It came with no instructions and a bag of extra bolts. He wants you to hold the pole while he figures it out.",
+     "pick": "b",
+     "label": "Shoot on the old hoop",
+     "effects": {
+      "morale": -1
+     },
+     "energy": 1
+    }
+   }
+  ],
+  "finale": null,
+  "end": [
+   {
+    "id": "unplanned",
+    "text": "No plan from you, so your family filled in the calendar. You went where the van went.",
+    "effects": {}
+   }
+  ],
+  "version": 2,
+  "content_changed": false
  }
 }

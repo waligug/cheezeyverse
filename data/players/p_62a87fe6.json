@@ -8,7 +8,7 @@
  "number": 23,
  "height": 76,
  "weight": 210,
- "age": 14,
+ "age": 15,
  "exp": 0,
  "college": "",
  "hometown": null,
@@ -57,21 +57,21 @@
   "facial_hair_color": "jet"
  },
  "ratings": {
-  "InsideScoring": 44,
+  "InsideScoring": 46,
   "JumpShot": 43,
   "FtShot": 34,
   "3pShot": 31,
   "Handling": 31,
   "Passing": 32,
-  "Quickness": 32,
-  "PostDefense": 42,
+  "Quickness": 31,
+  "PostDefense": 46,
   "PerimeterDefense": 37,
   "Stealing": 27,
-  "Blocking": 39,
-  "OReb": 42,
-  "DReb": 48,
-  "Jumping": 43,
-  "Strength": 49,
+  "Blocking": 44,
+  "OReb": 44,
+  "DReb": 50,
+  "Jumping": 44,
+  "Strength": 52,
   "Stamina": 40
  },
  "ratings_kind": "numbers",
@@ -96,31 +96,30 @@
  },
  "contract": [],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "prep",
   "team": "ARI",
-  "gp": 30,
-  "gs": 8,
-  "mpg": 11.9,
-  "pts": 3.9,
-  "reb": 2.6,
-  "oreb": 0.6,
-  "dreb": 1.9,
-  "ast": 0.4,
-  "stl": 0.3,
-  "blk": 0.1,
-  "tov": 0.8,
-  "pf": 1.2,
-  "fgm": 1.8,
-  "fga": 4.1,
-  "fg_pct": 0.435,
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
   "tpm": 0.0,
-  "tpa": 0.1,
+  "tpa": 0.0,
   "tp_pct": 0.0,
-  "ftm": 0.3,
-  "fta": 0.4,
-  "ft_pct": 0.833,
-  "ts": 0.456
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -564,35 +563,35 @@
   }
  },
  "depth": {
-  "role": "bench",
-  "role_name": "Bench",
-  "tier": "bench",
-  "tier_name": "Bench",
-  "spot": "No. 7 in minutes",
-  "gs": 8,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 11.9,
-  "minutes_rank": 7
+  "role": null,
+  "role_name": null,
+  "tier": null,
+  "tier_name": "Not set yet",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": null,
+  "season": 2027,
+  "team": "ARI"
  },
  "recent_games": [],
  "coach": {
-  "trust": 63,
+  "trust": 64,
   "label": "Proving it",
   "lean": 1,
   "ask": {
-   "kind": "practice",
-   "focus": "post_d",
-   "text": "Put your training focus on Post D this sim",
-   "sim_id": "s2026-offseason-1",
-   "hit": 2,
-   "miss": -2,
-   "points": 1,
-   "cap": 62
+   "kind": "game",
+   "text": "Make at least 4 shots across your next 2 games",
+   "sim_id": "s2027-preseason-1",
+   "hit": 5,
+   "miss": -3,
+   "points": 3
   },
   "last": {
-   "sim_id": "s2026-playoffs-1",
-   "from": 64,
+   "sim_id": "s2026-offseason-1",
+   "from": 63,
    "rows": [
     {
      "reason": "ask",
@@ -604,15 +603,35 @@
      "reason": "drift",
      "amount": -1,
      "text": "Trust fades toward the middle unless you keep earning it."
+    },
+    {
+     "reason": "summer",
+     "amount": 1,
+     "text": "Travel Ball"
+    },
+    {
+     "reason": "summer",
+     "amount": -1,
+     "text": "Do Nothing"
+    },
+    {
+     "reason": "summer",
+     "amount": 1,
+     "text": "Pool With Your Friends"
+    },
+    {
+     "reason": "summer",
+     "amount": 1,
+     "text": "Use the weight room key"
     }
    ],
-   "trust": 63
+   "trust": 64
   },
   "card_room": {
-   "season": 2026,
+   "season": 2027,
    "max": 3,
-   "used": 2.0,
-   "points": 2,
+   "used": 0.0,
+   "points": 0,
    "room": {
     "3pShot": true,
     "Blocking": true,
@@ -635,10 +654,10 @@
   "name": "Coach Adeyemi"
  },
  "card_room": {
-  "season": 2026,
+  "season": 2027,
   "max": 3,
-  "used": 2.0,
-  "points": 2,
+  "used": 0.0,
+  "points": 0,
   "room": {
    "3pShot": true,
    "Blocking": true,
@@ -659,7 +678,7 @@
   }
  },
  "summer_band": "prep",
- "summer_age": 14,
+ "summer_age": 15,
  "traits": {
   "slots": 2,
   "level": "prep",
@@ -896,5 +915,179 @@
   ],
   "new": [],
   "estimate": false
+ },
+ "summer": {
+  "season": 2026,
+  "band": "prep",
+  "planned": true,
+  "crew": "grinders",
+  "crew_name": "The Gym Rats",
+  "energy": 1,
+  "totals": {
+   "fans": 30,
+   "trust": 2,
+   "morale": 1,
+   "ratings": {
+    "Blocking": 1,
+    "PostDefense": 1,
+    "Strength": 1,
+    "InsideScoring": 1,
+    "Quickness": 1
+   },
+   "points": 6
+  },
+  "weeks": [
+   {
+    "week": 1,
+    "activity": "p_travel",
+    "name": "Travel Ball",
+    "kind": "work",
+    "grade": "great",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 5,
+    "text": "Your legs held up through a whole weekend of gyms with no air. What you had been working on finally showed up with people watching.",
+    "effects": {
+     "fans": 30,
+     "trust": 1,
+     "morale": -1,
+     "ratings": {
+      "Blocking": 1,
+      "PostDefense": 1,
+      "Strength": 1
+     }
+    },
+    "before": 3,
+    "energy": 1,
+    "odds": [55, 25, 20],
+    "twist": {
+     "index": 3,
+     "text": "A pack of little kids from the next bracket corner you in the hotel lobby. They swear a ref robbed them and want a replay review on somebody's tablet. The team bus leaves in five minutes.",
+     "pick": "b",
+     "label": "Catch the team bus",
+     "effects": {
+      "morale": -1
+     },
+     "energy": 0
+    }
+   },
+   {
+    "week": 2,
+    "activity": "p_nothing",
+    "name": "Do Nothing",
+    "kind": "nothing",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 3,
+    "text": "You stayed in so long you felt worse, not better. Coach Adeyemi mailed out a summer workout sheet and yours is still in the envelope.",
+    "effects": {
+     "morale": 0,
+     "trust": -1
+    },
+    "before": 1,
+    "energy": 4,
+    "odds": [30, 35, 35],
+    "twist": {
+     "index": 2,
+     "text": "Half of Wheel City is going to the fireworks at the park tonight and your friends keep texting. The couch has never been this comfortable and the fan is on the perfect setting.",
+     "pick": "b",
+     "label": "Stay glued to the couch",
+     "effects": {
+      "morale": 1
+     },
+     "energy": 1
+    }
+   },
+   {
+    "week": 3,
+    "activity": "p_park",
+    "name": "Runs At The Park",
+    "kind": "work",
+    "grade": "great",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 2,
+    "text": "The regulars stopped giving you the baseline, so you got quicker and took it. One asked how old you were and didn't like the answer.",
+    "effects": {
+     "morale": -1,
+     "ratings": {
+      "InsideScoring": 1,
+      "Quickness": 1
+     }
+    },
+    "before": 4,
+    "energy": 2,
+    "odds": [65, 15, 20],
+    "twist": {
+     "index": 3,
+     "text": "A college player home for the summer walks onto the court and the whole park gets quiet. He wants to run with whoever is next. Your mom needs the car back in twenty minutes.",
+     "pick": "a",
+     "label": "Run with the college guy",
+     "effects": {
+      "morale": -1
+     },
+     "energy": -1
+    }
+   },
+   {
+    "week": 4,
+    "activity": "p_friends",
+    "name": "Pool With Your Friends",
+    "kind": "people",
+    "grade": "fine",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 5,
+    "text": "You only got out of the water when the whistle blew for adult swim, then sat on the hot concrete complaining with everyone else.",
+    "effects": {
+     "morale": 3,
+     "trust": 1
+    },
+    "before": 2,
+    "energy": 2,
+    "odds": [35, 55, 10],
+    "twist": {
+     "index": 1,
+     "text": "Coach Adeyemi texts that the gym is open tonight for anyone who wants shots. The pool is staying open late for movie night and somebody is bringing a cooler of popsicles.",
+     "pick": "a",
+     "label": "Leave early for open gym",
+     "effects": {
+      "trust": 1
+     },
+     "energy": -1
+    }
+   }
+  ],
+  "finale": {
+   "index": 1,
+   "text": "Sunday before the first day of school. The Gym Rats set up one last game at the park, your mom booked you a haircut, and Coach Adeyemi left you the weight room key for the afternoon.",
+   "pick": "key",
+   "label": "Use the weight room key",
+   "line_index": 2,
+   "line": "You lifted alone all afternoon and put every plate back. Coach Adeyemi found the room cleaner than he left it.",
+   "effects": {
+    "trust": 1
+   },
+   "energy": -1,
+   "capped": {
+    "Strength": 1
+   }
+  },
+  "end": [
+   {
+    "id": "variety",
+    "text": "You worked, and you did not only work. Four different weeks. That is a whole summer, and it paid a little.",
+    "effects": {
+     "points": 6
+    }
+   }
+  ],
+  "version": 2,
+  "content_changed": false
  }
 }

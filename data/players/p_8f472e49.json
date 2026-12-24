@@ -8,7 +8,7 @@
  "number": 34,
  "height": 79,
  "weight": 193,
- "age": 14,
+ "age": 15,
  "exp": 0,
  "college": "",
  "hometown": null,
@@ -58,20 +58,20 @@
  },
  "ratings": {
   "InsideScoring": 31,
-  "JumpShot": 56,
-  "FtShot": 42,
-  "3pShot": 48,
+  "JumpShot": 58,
+  "FtShot": 44,
+  "3pShot": 50,
   "Handling": 42,
   "Passing": 37,
-  "Quickness": 40,
-  "PostDefense": 29,
+  "Quickness": 38,
+  "PostDefense": 30,
   "PerimeterDefense": 38,
   "Stealing": 36,
-  "Blocking": 30,
-  "OReb": 32,
-  "DReb": 36,
+  "Blocking": 33,
+  "OReb": 34,
+  "DReb": 38,
   "Jumping": 36,
-  "Strength": 26,
+  "Strength": 27,
   "Stamina": 43
  },
  "ratings_kind": "numbers",
@@ -96,31 +96,30 @@
  },
  "contract": [],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "prep",
   "team": "FLE",
-  "gp": 30,
-  "gs": 27,
-  "mpg": 22.0,
-  "pts": 7.1,
-  "reb": 3.2,
-  "oreb": 0.7,
-  "dreb": 2.5,
-  "ast": 1.2,
-  "stl": 0.8,
-  "blk": 0.2,
-  "tov": 1.0,
-  "pf": 2.0,
-  "fgm": 2.8,
-  "fga": 7.3,
-  "fg_pct": 0.388,
-  "tpm": 1.0,
-  "tpa": 3.6,
-  "tp_pct": 0.287,
-  "ftm": 0.4,
-  "fta": 0.7,
-  "ft_pct": 0.524,
-  "ts": 0.464
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -546,34 +545,34 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 27,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 22.0,
-  "minutes_rank": 4
+  "role": null,
+  "role_name": null,
+  "tier": null,
+  "tier_name": "Not set yet",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": null,
+  "season": 2027,
+  "team": "FLE"
  },
  "recent_games": [],
  "coach": {
-  "trust": 32,
+  "trust": 31,
   "label": "On thin ice",
   "lean": -1,
   "ask": {
-   "kind": "practice",
-   "focus": "perimeter_d",
-   "text": "Put your training focus on Perimeter D this sim",
-   "sim_id": "s2026-offseason-1",
-   "hit": 2,
-   "miss": -2,
-   "points": 1,
-   "cap": 62
+   "kind": "game",
+   "text": "Keep it to 2 turnovers or fewer across your next 2 games",
+   "sim_id": "s2027-preseason-1",
+   "hit": 5,
+   "miss": -3,
+   "points": 3
   },
   "last": {
-   "sim_id": "s2026-playoffs-1",
+   "sim_id": "s2026-offseason-1",
    "from": 32,
    "rows": [
     {
@@ -586,62 +585,67 @@
      "reason": "drift",
      "amount": 2,
      "text": "Trust fades toward the middle unless you keep earning it."
+    },
+    {
+     "reason": "summer",
+     "amount": -1,
+     "text": "Pool With Your Friends"
     }
    ],
-   "trust": 32
+   "trust": 31
   },
   "card_room": {
-   "season": 2026,
+   "season": 2027,
    "max": 3,
-   "used": 3.0,
-   "points": 3,
+   "used": 0.0,
+   "points": 0,
    "room": {
-    "3pShot": false,
-    "Blocking": false,
-    "DReb": false,
-    "FtShot": false,
-    "Handling": false,
-    "InsideScoring": false,
-    "JumpShot": false,
-    "Jumping": false,
-    "OReb": false,
-    "Passing": false,
-    "PerimeterDefense": false,
-    "PostDefense": false,
-    "Quickness": false,
-    "Stamina": false,
-    "Stealing": false,
-    "Strength": false
+    "3pShot": true,
+    "Blocking": true,
+    "DReb": true,
+    "FtShot": true,
+    "Handling": true,
+    "InsideScoring": true,
+    "JumpShot": true,
+    "Jumping": true,
+    "OReb": true,
+    "Passing": true,
+    "PerimeterDefense": true,
+    "PostDefense": true,
+    "Quickness": true,
+    "Stamina": true,
+    "Stealing": true,
+    "Strength": true
    }
   },
   "name": "Coach Pruitt"
  },
  "card_room": {
-  "season": 2026,
+  "season": 2027,
   "max": 3,
-  "used": 3.0,
-  "points": 3,
+  "used": 0.0,
+  "points": 0,
   "room": {
-   "3pShot": false,
-   "Blocking": false,
-   "DReb": false,
-   "FtShot": false,
-   "Handling": false,
-   "InsideScoring": false,
-   "JumpShot": false,
-   "Jumping": false,
-   "OReb": false,
-   "Passing": false,
-   "PerimeterDefense": false,
-   "PostDefense": false,
-   "Quickness": false,
-   "Stamina": false,
-   "Stealing": false,
-   "Strength": false
+   "3pShot": true,
+   "Blocking": true,
+   "DReb": true,
+   "FtShot": true,
+   "Handling": true,
+   "InsideScoring": true,
+   "JumpShot": true,
+   "Jumping": true,
+   "OReb": true,
+   "Passing": true,
+   "PerimeterDefense": true,
+   "PostDefense": true,
+   "Quickness": true,
+   "Stamina": true,
+   "Stealing": true,
+   "Strength": true
   }
  },
  "summer_band": "prep",
- "summer_age": 14,
+ "summer_age": 15,
  "traits": {
   "slots": 2,
   "level": "prep",
@@ -878,5 +882,133 @@
   ],
   "new": [],
   "estimate": false
+ },
+ "summer": {
+  "season": 2026,
+  "band": "prep",
+  "planned": false,
+  "crew": "family",
+  "crew_name": "Your Family",
+  "energy": 5,
+  "totals": {
+   "morale": -3,
+   "trust": -1
+  },
+  "weeks": [
+   {
+    "week": 1,
+    "activity": "p_camp",
+    "name": "Basketball Camp",
+    "kind": "work",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 0,
+    "text": "You were not really there this week. It went on without you and left nothing behind.",
+    "effects": {
+     "morale": -1
+    },
+    "before": 3,
+    "energy": 1,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 1,
+     "text": "Your cabin is doing a skit about the camp director for the last night show and they need somebody tall to play him. The director is also begging for help with folding chairs.",
+     "pick": "b",
+     "label": "Set up the folding chairs",
+     "effects": {},
+     "energy": -1
+    }
+   },
+   {
+    "week": 2,
+    "activity": "p_family",
+    "name": "Family Road Trip",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 3,
+    "text": "You were somewhere else all week. The week noticed. It gave you nothing.",
+    "effects": {},
+    "before": 1,
+    "energy": 2,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 3,
+     "text": "Dad takes a wrong turn and the van ends up at a county fair. There is a hoop booth with a giant stuffed banana for a prize. Mom wants to keep driving.",
+     "pick": "b",
+     "label": "Keep driving with Mom",
+     "effects": {},
+     "energy": 0
+    }
+   },
+   {
+    "week": 3,
+    "activity": "p_friends",
+    "name": "Pool With Your Friends",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 4,
+    "text": "On the calendar it says you did this. You did not. It shows.",
+    "effects": {
+     "trust": -1
+    },
+    "before": 2,
+    "energy": 4,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 0,
+     "text": "Your Family had one plan for the pool: the tallest chicken fight tower it has ever seen. They need somebody big on the bottom. The new lifeguard has not blown his whistle once yet.",
+     "pick": "b",
+     "label": "Guard the snacks in the shade",
+     "effects": {},
+     "energy": 1
+    }
+   },
+   {
+    "week": 4,
+    "activity": "p_driveway",
+    "name": "Driveway With Dad",
+    "kind": "people",
+    "grade": "bust",
+    "tired": false,
+    "repeat": false,
+    "away": true,
+    "line_index": 1,
+    "text": "Your family signed you up and you never followed through. Nothing came of it.",
+    "effects": {
+     "morale": -2
+    },
+    "before": 4,
+    "energy": 5,
+    "odds": [0, 0, 100],
+    "twist": {
+     "index": 3,
+     "text": "Dad bought a rebounding net off a guy from church. It came with no instructions and a bag of extra bolts. He wants you to hold the pole while he figures it out.",
+     "pick": "b",
+     "label": "Shoot on the old hoop",
+     "effects": {
+      "morale": -1
+     },
+     "energy": 1
+    }
+   }
+  ],
+  "finale": null,
+  "end": [
+   {
+    "id": "unplanned",
+    "text": "You never made a plan, so the summer made one for you. It was fine. It was not yours.",
+    "effects": {}
+   }
+  ],
+  "version": 2,
+  "content_changed": false
  }
 }
