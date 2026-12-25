@@ -2,36 +2,36 @@
  "id": "p_a826548b",
  "name": "Carter Walker",
  "friend": false,
- "level": "college",
- "team": "CAN",
+ "level": "pro",
+ "team": "GOU",
  "pos": "SF",
  "number": 16,
  "height": 80,
  "weight": 214,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Syracuse, NY",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 57,
+  "InsideScoring": 58,
   "JumpShot": 68,
-  "FtShot": 67,
-  "3pShot": 64,
-  "Handling": 65,
-  "Passing": 67,
+  "FtShot": 66,
+  "3pShot": 66,
+  "Handling": 63,
+  "Passing": 68,
   "Quickness": 76,
-  "PostDefense": 57,
-  "PerimeterDefense": 65,
+  "PostDefense": 59,
+  "PerimeterDefense": 68,
   "Stealing": 57,
-  "Blocking": 57,
-  "OReb": 68,
+  "Blocking": 56,
+  "OReb": 69,
   "DReb": 53,
-  "Jumping": 69,
-  "Strength": 64,
-  "Stamina": 80
+  "Jumping": 71,
+  "Strength": 62,
+  "Stamina": 81
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 64,
   "PotBlocking": 63
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 11000000
+  },
+  {
+   "year": 2028,
+   "salary": 11000000
+  },
+  {
+   "year": 2029,
+   "salary": 11000000
+  },
+  {
+   "year": 2030,
+   "salary": 11000000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "CAN",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 29.5,
-  "pts": 16.7,
-  "reb": 5.4,
-  "oreb": 1.1,
-  "dreb": 4.3,
-  "ast": 2.5,
-  "stl": 1.2,
-  "blk": 0.9,
-  "tov": 1.2,
-  "pf": 2.0,
-  "fgm": 5.7,
-  "fga": 11.5,
-  "fg_pct": 0.491,
-  "tpm": 2.1,
-  "tpa": 5.0,
-  "tp_pct": 0.417,
-  "ftm": 3.2,
-  "fta": 3.8,
-  "ft_pct": 0.858,
-  "ts": 0.632
+  "season": 2027,
+  "level": "pro",
+  "team": "GOU",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 500,
+  "pts_total": 501,
   "reb_total": 162,
   "ast_total": 75,
   "stl_total": 36,
@@ -92,9 +108,9 @@
   "pts": 16.7,
   "reb": 5.4,
   "ast": 2.5,
-  "fg_pct": 0.491,
-  "tp_pct": 0.417,
-  "ft_pct": 0.858,
+  "fg_pct": 0.496,
+  "tp_pct": 0.42,
+  "ft_pct": 0.842,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -155,10 +171,10 @@
    "date": "2027-01-13"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "award", "all_league", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100011"
+  "league": "pro",
+  "fbpb_id": "100244"
  },
  "dob": "2/7/2005",
  "rating_history": [
@@ -185,6 +201,31 @@
     "Jumping": 69,
     "Strength": 64,
     "Stamina": 80
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 80,
+   "weight": 214,
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 68,
+    "FtShot": 66,
+    "3pShot": 66,
+    "Handling": 63,
+    "Passing": 68,
+    "Quickness": 76,
+    "PostDefense": 59,
+    "PerimeterDefense": 68,
+    "Stealing": 57,
+    "Blocking": 56,
+    "OReb": 69,
+    "DReb": 53,
+    "Jumping": 71,
+    "Strength": 62,
+    "Stamina": 81
    }
   }
  ],
@@ -281,16 +322,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 29.5,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 11
  },
  "recent_games": []
 }

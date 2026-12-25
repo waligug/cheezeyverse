@@ -2,34 +2,34 @@
  "id": "p_e453364e",
  "name": "AJ Santos",
  "friend": false,
- "level": "college",
- "team": "WWA",
+ "level": "pro",
+ "team": "PAR",
  "pos": "PF",
  "number": 40,
  "height": 82,
  "weight": 244,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Manila, Philippines",
  "nationality": "PH",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 66,
-  "JumpShot": 56,
-  "FtShot": 60,
-  "3pShot": 59,
+  "InsideScoring": 67,
+  "JumpShot": 59,
+  "FtShot": 63,
+  "3pShot": 60,
   "Handling": 48,
   "Passing": 56,
-  "Quickness": 56,
+  "Quickness": 58,
   "PostDefense": 67,
-  "PerimeterDefense": 51,
-  "Stealing": 65,
-  "Blocking": 61,
-  "OReb": 70,
-  "DReb": 67,
-  "Jumping": 52,
+  "PerimeterDefense": 53,
+  "Stealing": 64,
+  "Blocking": 63,
+  "OReb": 74,
+  "DReb": 69,
+  "Jumping": 54,
   "Strength": 66,
   "Stamina": 60
  },
@@ -53,38 +53,54 @@
   "PotStealing": 65,
   "PotBlocking": 68
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 3600000
+  },
+  {
+   "year": 2028,
+   "salary": 3600000
+  },
+  {
+   "year": 2029,
+   "salary": 3600000
+  },
+  {
+   "year": 2030,
+   "salary": 3600000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "WWA",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 29.4,
-  "pts": 11.1,
-  "reb": 7.5,
-  "oreb": 2.0,
-  "dreb": 5.5,
-  "ast": 2.4,
-  "stl": 1.2,
-  "blk": 0.9,
-  "tov": 2.3,
-  "pf": 1.9,
-  "fgm": 4.0,
-  "fga": 10.4,
-  "fg_pct": 0.383,
-  "tpm": 1.1,
-  "tpa": 3.6,
-  "tp_pct": 0.318,
-  "ftm": 1.9,
-  "fta": 2.6,
-  "ft_pct": 0.753,
-  "ts": 0.479
+  "season": 2027,
+  "level": "pro",
+  "team": "PAR",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 332,
+  "pts_total": 333,
   "reb_total": 225,
   "ast_total": 72,
   "stl_total": 36,
@@ -92,9 +108,9 @@
   "pts": 11.1,
   "reb": 7.5,
   "ast": 2.4,
-  "fg_pct": 0.383,
-  "tp_pct": 0.318,
-  "ft_pct": 0.753,
+  "fg_pct": 0.385,
+  "tp_pct": 0.306,
+  "ft_pct": 0.731,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -132,10 +148,10 @@
    "name": "All-Defense 2nd Team"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "award", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100165"
+  "league": "pro",
+  "fbpb_id": "100245"
  },
  "dob": "8/18/2005",
  "rating_history": [
@@ -160,6 +176,31 @@
     "OReb": 70,
     "DReb": 67,
     "Jumping": 52,
+    "Strength": 66,
+    "Stamina": 60
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 82,
+   "weight": 244,
+   "ratings": {
+    "InsideScoring": 67,
+    "JumpShot": 59,
+    "FtShot": 63,
+    "3pShot": 60,
+    "Handling": 48,
+    "Passing": 56,
+    "Quickness": 58,
+    "PostDefense": 67,
+    "PerimeterDefense": 53,
+    "Stealing": 64,
+    "Blocking": 63,
+    "OReb": 74,
+    "DReb": 69,
+    "Jumping": 54,
     "Strength": 66,
     "Stamina": 60
    }
@@ -256,16 +297,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 3 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 29.4,
-  "minutes_rank": 3
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

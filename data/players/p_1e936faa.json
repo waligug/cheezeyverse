@@ -3,35 +3,35 @@
  "name": "Bryce Jenkins",
  "friend": false,
  "level": "pro",
- "team": "THP",
+ "team": "GOR",
  "pos": "SG",
  "number": 11,
  "height": 76,
  "weight": 210,
- "age": 22,
- "exp": 0,
+ "age": 23,
+ "exp": 1,
  "college": "",
  "hometown": "Las Vegas, NV",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 63,
-  "JumpShot": 74,
+  "InsideScoring": 65,
+  "JumpShot": 75,
   "FtShot": 65,
   "3pShot": 83,
   "Handling": 76,
   "Passing": 64,
-  "Quickness": 67,
-  "PostDefense": 55,
-  "PerimeterDefense": 83,
+  "Quickness": 69,
+  "PostDefense": 56,
+  "PerimeterDefense": 84,
   "Stealing": 67,
-  "Blocking": 63,
-  "OReb": 52,
-  "DReb": 64,
+  "Blocking": 64,
+  "OReb": 53,
+  "DReb": 66,
   "Jumping": 60,
-  "Strength": 59,
-  "Stamina": 74
+  "Strength": 60,
+  "Stamina": 75
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -55,36 +55,47 @@
  },
  "contract": [
   {
-   "year": 2026,
+   "year": 2027,
+   "salary": 14850000
+  },
+  {
+   "year": 2028,
+   "salary": 14850000
+  },
+  {
+   "year": 2029,
+   "salary": 14850000
+  },
+  {
+   "year": 2030,
    "salary": 14850000
   }
  ],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "pro",
-  "team": "THP",
-  "gp": 56,
-  "gs": 56,
-  "mpg": 30.0,
-  "pts": 16.4,
-  "reb": 3.1,
-  "oreb": 0.7,
-  "dreb": 2.4,
-  "ast": 3.0,
-  "stl": 0.7,
-  "blk": 0.3,
-  "tov": 1.6,
-  "pf": 2.4,
-  "fgm": 5.1,
-  "fga": 13.0,
-  "fg_pct": 0.395,
-  "tpm": 5.1,
-  "tpa": 13.0,
-  "tp_pct": 0.395,
-  "ftm": 1.1,
-  "fta": 1.2,
-  "ft_pct": 0.908,
-  "ts": 0.61
+  "team": "GOR",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 56,
@@ -137,7 +148,7 @@
    "name": "All-Rookie 1st Team"
   }
  ],
- "reasons": ["starter", "award", "returning", "record"],
+ "reasons": ["returning", "record"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100218"
@@ -167,6 +178,31 @@
     "Jumping": 60,
     "Strength": 59,
     "Stamina": 74
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 76,
+   "weight": 210,
+   "ratings": {
+    "InsideScoring": 65,
+    "JumpShot": 75,
+    "FtShot": 65,
+    "3pShot": 83,
+    "Handling": 76,
+    "Passing": 64,
+    "Quickness": 69,
+    "PostDefense": 56,
+    "PerimeterDefense": 84,
+    "Stealing": 67,
+    "Blocking": 64,
+    "OReb": 53,
+    "DReb": 66,
+    "Jumping": 60,
+    "Strength": 60,
+    "Stamina": 75
    }
   }
  ],
@@ -296,16 +332,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 56,
-  "gp": 56,
-  "team_games": 57,
-  "mpg": 30.0,
-  "minutes_rank": 4
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 10
  },
  "recent_games": []
 }

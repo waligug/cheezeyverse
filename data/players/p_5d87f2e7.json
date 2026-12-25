@@ -2,36 +2,36 @@
  "id": "p_5d87f2e7",
  "name": "Sergio Sanchez",
  "friend": false,
- "level": "college",
- "team": "CAN",
+ "level": "pro",
+ "team": "GOR",
  "pos": "PF",
  "number": 48,
  "height": 81,
  "weight": 244,
- "age": 20,
- "exp": 2,
+ "age": 21,
+ "exp": 0,
  "college": "",
  "hometown": "Madrid, Spain",
  "nationality": "ES",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 62,
-  "JumpShot": 55,
-  "FtShot": 53,
-  "3pShot": 56,
-  "Handling": 59,
-  "Passing": 57,
-  "Quickness": 62,
-  "PostDefense": 68,
-  "PerimeterDefense": 60,
-  "Stealing": 62,
-  "Blocking": 64,
-  "OReb": 51,
-  "DReb": 77,
-  "Jumping": 68,
-  "Strength": 66,
-  "Stamina": 67
+  "InsideScoring": 63,
+  "JumpShot": 57,
+  "FtShot": 55,
+  "3pShot": 58,
+  "Handling": 63,
+  "Passing": 61,
+  "Quickness": 63,
+  "PostDefense": 69,
+  "PerimeterDefense": 61,
+  "Stealing": 65,
+  "Blocking": 65,
+  "OReb": 53,
+  "DReb": 78,
+  "Jumping": 71,
+  "Strength": 67,
+  "Stamina": 68
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 67,
   "PotBlocking": 69
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 5950000
+  },
+  {
+   "year": 2028,
+   "salary": 5950000
+  },
+  {
+   "year": 2029,
+   "salary": 5950000
+  },
+  {
+   "year": 2030,
+   "salary": 5950000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "CAN",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 27.9,
-  "pts": 11.9,
-  "reb": 7.5,
-  "oreb": 2.2,
-  "dreb": 5.3,
-  "ast": 1.3,
-  "stl": 1.0,
-  "blk": 1.1,
-  "tov": 1.5,
-  "pf": 1.8,
-  "fgm": 4.2,
-  "fga": 9.2,
-  "fg_pct": 0.455,
-  "tpm": 1.3,
-  "tpa": 3.6,
-  "tp_pct": 0.349,
-  "ftm": 2.3,
-  "fta": 2.9,
-  "ft_pct": 0.773,
-  "ts": 0.567
+  "season": 2027,
+  "level": "pro",
+  "team": "GOR",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 356,
+  "pts_total": 357,
   "reb_total": 225,
   "ast_total": 39,
   "stl_total": 30,
@@ -92,9 +108,9 @@
   "pts": 11.9,
   "reb": 7.5,
   "ast": 1.3,
-  "fg_pct": 0.455,
-  "tp_pct": 0.349,
-  "ft_pct": 0.773,
+  "fg_pct": 0.457,
+  "tp_pct": 0.361,
+  "ft_pct": 0.793,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -141,10 +157,10 @@
    "date": "2027-03-24"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "award", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100006"
+  "league": "pro",
+  "fbpb_id": "100254"
  },
  "dob": "12/2/2006",
  "rating_history": [
@@ -171,6 +187,31 @@
     "Jumping": 68,
     "Strength": 66,
     "Stamina": 67
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 81,
+   "weight": 244,
+   "ratings": {
+    "InsideScoring": 63,
+    "JumpShot": 57,
+    "FtShot": 55,
+    "3pShot": 58,
+    "Handling": 63,
+    "Passing": 61,
+    "Quickness": 63,
+    "PostDefense": 69,
+    "PerimeterDefense": 61,
+    "Stealing": 65,
+    "Blocking": 65,
+    "OReb": 53,
+    "DReb": 78,
+    "Jumping": 71,
+    "Strength": 67,
+    "Stamina": 68
    }
   }
  ],
@@ -267,16 +308,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 2 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 27.9,
-  "minutes_rank": 2
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

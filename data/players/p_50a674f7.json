@@ -2,36 +2,36 @@
  "id": "p_50a674f7",
  "name": "Caleb Perkins",
  "friend": false,
- "level": "college",
- "team": "WAH",
+ "level": "pro",
+ "team": "COL",
  "pos": "SG",
  "number": 10,
  "height": 78,
  "weight": 211,
- "age": 20,
- "exp": 2,
+ "age": 21,
+ "exp": 0,
  "college": "",
  "hometown": "Houston, TX",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 62,
-  "JumpShot": 66,
-  "FtShot": 70,
-  "3pShot": 68,
-  "Handling": 72,
-  "Passing": 66,
-  "Quickness": 70,
-  "PostDefense": 52,
-  "PerimeterDefense": 68,
-  "Stealing": 62,
-  "Blocking": 57,
-  "OReb": 44,
-  "DReb": 59,
-  "Jumping": 54,
-  "Strength": 53,
-  "Stamina": 72
+  "InsideScoring": 66,
+  "JumpShot": 71,
+  "FtShot": 74,
+  "3pShot": 72,
+  "Handling": 76,
+  "Passing": 68,
+  "Quickness": 71,
+  "PostDefense": 55,
+  "PerimeterDefense": 70,
+  "Stealing": 66,
+  "Blocking": 61,
+  "OReb": 48,
+  "DReb": 62,
+  "Jumping": 55,
+  "Strength": 57,
+  "Stamina": 75
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,33 +53,49 @@
   "PotStealing": 72,
   "PotBlocking": 61
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 6900000
+  },
+  {
+   "year": 2028,
+   "salary": 6900000
+  },
+  {
+   "year": 2029,
+   "salary": 6900000
+  },
+  {
+   "year": 2030,
+   "salary": 6900000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "WAH",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 30.9,
-  "pts": 14.2,
-  "reb": 3.9,
-  "oreb": 0.9,
-  "dreb": 3.1,
-  "ast": 5.5,
-  "stl": 1.7,
-  "blk": 0.2,
-  "tov": 2.0,
-  "pf": 1.2,
-  "fgm": 4.5,
-  "fga": 12.9,
-  "fg_pct": 0.347,
-  "tpm": 3.4,
-  "tpa": 10.1,
-  "tp_pct": 0.34,
-  "ftm": 1.8,
-  "fta": 2.0,
-  "ft_pct": 0.932,
-  "ts": 0.517
+  "season": 2027,
+  "level": "pro",
+  "team": "COL",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -92,9 +108,9 @@
   "pts": 14.2,
   "reb": 3.9,
   "ast": 5.5,
-  "fg_pct": 0.347,
-  "tp_pct": 0.34,
-  "ft_pct": 0.932,
+  "fg_pct": 0.349,
+  "tp_pct": 0.337,
+  "ft_pct": 0.9,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -142,10 +158,10 @@
    "date": "2026-12-23"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100139"
+  "league": "pro",
+  "fbpb_id": "100247"
  },
  "dob": "3/12/2006",
  "rating_history": [
@@ -172,6 +188,31 @@
     "Jumping": 54,
     "Strength": 53,
     "Stamina": 72
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 78,
+   "weight": 211,
+   "ratings": {
+    "InsideScoring": 66,
+    "JumpShot": 71,
+    "FtShot": 74,
+    "3pShot": 72,
+    "Handling": 76,
+    "Passing": 68,
+    "Quickness": 71,
+    "PostDefense": 55,
+    "PerimeterDefense": 70,
+    "Stealing": 66,
+    "Blocking": 61,
+    "OReb": 48,
+    "DReb": 62,
+    "Jumping": 55,
+    "Strength": 57,
+    "Stamina": 75
    }
   }
  ],
@@ -268,16 +309,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 30.9,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 11
  },
  "recent_games": []
 }

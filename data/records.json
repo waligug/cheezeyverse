@@ -1,16 +1,16 @@
 {
  "version": 2,
- "season": 2026,
+ "season": 2027,
  "leagues": [
   {
    "key": "prep",
    "name": "Prep League",
-   "season": 2026,
+   "season": 2027,
    "rules": {
     "season_games": 21,
     "length": 30,
-    "played": 30,
-    "final": true
+    "played": 0,
+    "final": false
    },
    "career": [
     {
@@ -3195,12 +3195,12 @@
   {
    "key": "college",
    "name": "College League",
-   "season": 2026,
+   "season": 2027,
    "rules": {
     "season_games": 21,
     "length": 30,
-    "played": 30,
-    "final": true
+    "played": 0,
+    "final": false
    },
    "career": [
     {
@@ -5782,12 +5782,12 @@
   {
    "key": "pro",
    "name": "Pro League",
-   "season": 2026,
+   "season": 2027,
    "rules": {
     "season_games": 40,
     "length": 57,
-    "played": 57,
-    "final": true
+    "played": 0,
+    "final": false
    },
    "career": [
     {

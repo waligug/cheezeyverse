@@ -2,36 +2,36 @@
  "id": "p_13041585",
  "name": "Rashawn Campbell",
  "friend": false,
- "level": "college",
- "team": "CAN",
+ "level": "pro",
+ "team": "THP",
  "pos": "SF",
  "number": 12,
  "height": 79,
  "weight": 211,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Kingston, Jamaica",
  "nationality": "JM",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 55,
-  "JumpShot": 50,
-  "FtShot": 62,
-  "3pShot": 61,
+  "InsideScoring": 54,
+  "JumpShot": 52,
+  "FtShot": 63,
+  "3pShot": 63,
   "Handling": 60,
-  "Passing": 57,
-  "Quickness": 61,
+  "Passing": 58,
+  "Quickness": 60,
   "PostDefense": 55,
-  "PerimeterDefense": 55,
-  "Stealing": 51,
-  "Blocking": 53,
-  "OReb": 50,
+  "PerimeterDefense": 57,
+  "Stealing": 52,
+  "Blocking": 55,
+  "OReb": 51,
   "DReb": 69,
-  "Jumping": 66,
-  "Strength": 63,
-  "Stamina": 67
+  "Jumping": 68,
+  "Strength": 62,
+  "Stamina": 71
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 59,
   "PotBlocking": 61
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 3100000
+  },
+  {
+   "year": 2028,
+   "salary": 3100000
+  },
+  {
+   "year": 2029,
+   "salary": 3100000
+  },
+  {
+   "year": 2030,
+   "salary": 3100000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "CAN",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 25.2,
-  "pts": 9.5,
-  "reb": 4.3,
-  "oreb": 1.0,
-  "dreb": 3.3,
-  "ast": 1.1,
-  "stl": 0.8,
-  "blk": 0.4,
-  "tov": 1.5,
-  "pf": 1.8,
-  "fgm": 3.5,
-  "fga": 7.9,
-  "fg_pct": 0.445,
-  "tpm": 1.5,
-  "tpa": 4.0,
-  "tp_pct": 0.375,
-  "ftm": 0.9,
-  "fta": 1.1,
-  "ft_pct": 0.794,
-  "ts": 0.561
+  "season": 2027,
+  "level": "pro",
+  "team": "THP",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 284,
+  "pts_total": 285,
   "reb_total": 129,
   "ast_total": 33,
   "stl_total": 24,
@@ -92,9 +108,9 @@
   "pts": 9.5,
   "reb": 4.3,
   "ast": 1.1,
-  "fg_pct": 0.445,
+  "fg_pct": 0.443,
   "tp_pct": 0.375,
-  "ft_pct": 0.794,
+  "ft_pct": 0.818,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +143,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100010"
+  "league": "pro",
+  "fbpb_id": "100252"
  },
  "dob": "3/17/2005",
  "rating_history": [
@@ -157,6 +173,31 @@
     "Jumping": 66,
     "Strength": 63,
     "Stamina": 67
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 79,
+   "weight": 211,
+   "ratings": {
+    "InsideScoring": 54,
+    "JumpShot": 52,
+    "FtShot": 63,
+    "3pShot": 63,
+    "Handling": 60,
+    "Passing": 58,
+    "Quickness": 60,
+    "PostDefense": 55,
+    "PerimeterDefense": 57,
+    "Stealing": 52,
+    "Blocking": 55,
+    "OReb": 51,
+    "DReb": 69,
+    "Jumping": 68,
+    "Strength": 62,
+    "Stamina": 71
    }
   }
  ],
@@ -253,16 +294,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 25.2,
-  "minutes_rank": 4
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

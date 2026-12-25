@@ -2,14 +2,14 @@
  "id": "p_e1dc0410",
  "name": "Nathan Adams",
  "friend": false,
- "level": "college",
- "team": "POC",
+ "level": "pro",
+ "team": "SON",
  "pos": "PG",
  "number": 7,
  "height": 76,
  "weight": 194,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Memphis, TN",
  "nationality": "US",
@@ -18,19 +18,19 @@
  "ratings": {
   "InsideScoring": 56,
   "JumpShot": 67,
-  "FtShot": 63,
-  "3pShot": 68,
+  "FtShot": 65,
+  "3pShot": 70,
   "Handling": 64,
   "Passing": 63,
-  "Quickness": 66,
-  "PostDefense": 53,
+  "Quickness": 69,
+  "PostDefense": 54,
   "PerimeterDefense": 66,
-  "Stealing": 65,
+  "Stealing": 67,
   "Blocking": 50,
   "OReb": 49,
-  "DReb": 57,
-  "Jumping": 68,
-  "Strength": 48,
+  "DReb": 59,
+  "Jumping": 69,
+  "Strength": 47,
   "Stamina": 67
  },
  "ratings_kind": "numbers",
@@ -53,33 +53,49 @@
   "PotStealing": 71,
   "PotBlocking": 59
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 8550000
+  },
+  {
+   "year": 2028,
+   "salary": 8550000
+  },
+  {
+   "year": 2029,
+   "salary": 8550000
+  },
+  {
+   "year": 2030,
+   "salary": 8550000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "POC",
-  "gp": 28,
-  "gs": 28,
-  "mpg": 30.4,
-  "pts": 15.9,
-  "reb": 4.5,
-  "oreb": 1.0,
-  "dreb": 3.6,
-  "ast": 3.8,
-  "stl": 1.3,
-  "blk": 0.7,
-  "tov": 1.8,
-  "pf": 1.3,
-  "fgm": 5.5,
-  "fga": 13.5,
-  "fg_pct": 0.41,
-  "tpm": 2.7,
-  "tpa": 7.4,
-  "tp_pct": 0.362,
-  "ftm": 2.1,
-  "fta": 2.6,
-  "ft_pct": 0.833,
-  "ts": 0.543
+  "season": 2027,
+  "level": "pro",
+  "team": "SON",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 28,
@@ -92,9 +108,9 @@
   "pts": 15.9,
   "reb": 4.5,
   "ast": 3.8,
-  "fg_pct": 0.41,
-  "tp_pct": 0.362,
-  "ft_pct": 0.833,
+  "fg_pct": 0.407,
+  "tp_pct": 0.367,
+  "ft_pct": 0.808,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -132,10 +148,10 @@
    "name": "All-League 3rd Team"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100118"
+  "league": "pro",
+  "fbpb_id": "100246"
  },
  "dob": "1/26/2005",
  "rating_history": [
@@ -161,6 +177,31 @@
     "DReb": 57,
     "Jumping": 68,
     "Strength": 48,
+    "Stamina": 67
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 76,
+   "weight": 194,
+   "ratings": {
+    "InsideScoring": 56,
+    "JumpShot": 67,
+    "FtShot": 65,
+    "3pShot": 70,
+    "Handling": 64,
+    "Passing": 63,
+    "Quickness": 69,
+    "PostDefense": 54,
+    "PerimeterDefense": 66,
+    "Stealing": 67,
+    "Blocking": 50,
+    "OReb": 49,
+    "DReb": 59,
+    "Jumping": 69,
+    "Strength": 47,
     "Stamina": 67
    }
   }
@@ -253,16 +294,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 28,
-  "gp": 28,
-  "team_games": 30,
-  "mpg": 30.4,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

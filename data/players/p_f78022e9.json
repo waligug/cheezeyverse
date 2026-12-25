@@ -6,10 +6,10 @@
  "team": "WET",
  "pos": "PG",
  "number": 95,
- "height": 71,
+ "height": 73,
  "weight": 160,
  "age": 15,
- "exp": 0,
+ "exp": 1,
  "college": "",
  "hometown": null,
  "nationality": "CN",
@@ -58,14 +58,14 @@
  },
  "ratings": {
   "InsideScoring": 29,
-  "JumpShot": 46,
+  "JumpShot": 48,
   "FtShot": 44,
-  "3pShot": 48,
+  "3pShot": 49,
   "Handling": 43,
   "Passing": 44,
   "Quickness": 45,
   "PostDefense": 25,
-  "PerimeterDefense": 40,
+  "PerimeterDefense": 41,
   "Stealing": 43,
   "Blocking": 25,
   "OReb": 26,
@@ -84,7 +84,7 @@
   "PotInside": 37,
   "PotJumpShot": 55,
   "PotFtShot": 53,
-  "Pot3pShot": 58,
+  "Pot3pShot": 60,
   "PotHandling": 57,
   "PotPassing": 53,
   "PotOReb": 33,
@@ -348,6 +348,31 @@
     "Strength": 28,
     "Stamina": 44
    }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "prep",
+   "height": 73,
+   "weight": 160,
+   "ratings": {
+    "InsideScoring": 29,
+    "JumpShot": 46,
+    "FtShot": 44,
+    "3pShot": 48,
+    "Handling": 43,
+    "Passing": 44,
+    "Quickness": 45,
+    "PostDefense": 25,
+    "PerimeterDefense": 40,
+    "Stealing": 43,
+    "Blocking": 25,
+    "OReb": 26,
+    "DReb": 31,
+    "Jumping": 38,
+    "Strength": 28,
+    "Stamina": 45
+   }
   }
  ],
  "path": [
@@ -420,54 +445,77 @@
   }
  },
  "depth": {
-  "role": null,
-  "role_name": null,
-  "tier": null,
-  "tier_name": "Not set yet",
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
   "spot": null,
   "gs": 0,
   "gp": 0,
   "team_games": 0,
   "mpg": 0.0,
-  "minutes_rank": null,
-  "season": 2027,
-  "team": "WET"
+  "minutes_rank": 1
  },
- "recent_games": [],
+ "recent_games": [
+  {
+   "result": "L",
+   "opp": "LOU",
+   "day": 10,
+   "line": "3 pts, 1 reb, 4 ast"
+  },
+  {
+   "result": "L",
+   "opp": "LIT",
+   "day": 7,
+   "line": "6 pts, 3 reb, 4 ast"
+  },
+  {
+   "result": "W",
+   "opp": "DAL",
+   "day": 4,
+   "line": "2 pts, 2 reb, 5 ast"
+  },
+  {
+   "result": "W",
+   "opp": "ARI",
+   "day": 1,
+   "line": "12 pts, 3 reb, 4 ast"
+  }
+ ],
  "coach": {
-  "trust": 59,
+  "trust": 65,
   "label": "Proving it",
   "lean": 1,
   "ask": {
    "kind": "game",
-   "text": "Grab at least 1 rebound across your next 2 games",
-   "sim_id": "s2027-preseason-1",
+   "text": "Miss no more than 6 shots across your next 3 games",
+   "sim_id": "s2027-regular-1",
    "hit": 5,
    "miss": -3,
    "points": 3
   },
   "last": {
-   "sim_id": "s2026-offseason-1",
-   "from": 57,
+   "sim_id": "s2027-preseason-1",
+   "from": 59,
    "rows": [
     {
      "reason": "ask",
-     "amount": 2,
-     "text": "Put your training focus on Perimeter D this sim. You did.",
+     "amount": 5,
+     "text": "Grab at least 1 rebound across your next 2 games. You had 5 in 2 games.",
      "passed": true
+    },
+    {
+     "reason": "form",
+     "amount": 2,
+     "text": "Last sim your game score averaged 8.0 over 4 games. The middle score was 5.2 for other Prep games within 5 minutes of your average."
     },
     {
      "reason": "drift",
      "amount": -1,
      "text": "Trust fades toward the middle unless you keep earning it."
-    },
-    {
-     "reason": "summer",
-     "amount": 1,
-     "text": "Travel Ball"
     }
    ],
-   "trust": 59
+   "trust": 65
   },
   "card_room": {
    "season": 2027,
@@ -518,6 +566,162 @@
    "Stealing": true,
    "Strength": true
   }
+ },
+ "summer": {
+  "season": 2026,
+  "band": "prep",
+  "planned": true,
+  "crew": "grinders",
+  "crew_name": "The Gym Rats",
+  "energy": 1,
+  "totals": {
+   "morale": 4,
+   "fans": 70,
+   "trust": 1,
+   "ratings": {
+    "PerimeterDefense": 2,
+    "Stealing": 1
+   }
+  },
+  "weeks": [
+   {
+    "week": 1,
+    "activity": "p_nothing",
+    "name": "Do Nothing",
+    "kind": "nothing",
+    "grade": "great",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 0,
+    "text": "You did not put on shoes for seven days. The couch has a dent shaped like you now and you have never felt better.",
+    "effects": {
+     "morale": 4,
+     "fans": 20
+    },
+    "before": 3,
+    "energy": 4,
+    "odds": [30, 35, 35],
+    "twist": {
+     "index": 2,
+     "text": "Half of Wheel City is going to the fireworks at the park tonight and your friends keep texting. The couch has never been this comfortable and the fan is on the perfect setting.",
+     "pick": "a",
+     "label": "Go see the fireworks",
+     "effects": {
+      "fans": 20
+     },
+     "energy": -1
+    }
+   },
+   {
+    "week": 2,
+    "activity": "p_travel",
+    "name": "Travel Ball",
+    "kind": "work",
+    "grade": "great",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 1,
+    "text": "Something clicked in a gym with one working fan. By Sunday the kids on the next court had stopped their own warmups to watch you.",
+    "effects": {
+     "fans": 30,
+     "trust": 1,
+     "morale": -1,
+     "ratings": {
+      "PerimeterDefense": 2,
+      "Stealing": 1
+     }
+    },
+    "before": 4,
+    "energy": 2,
+    "odds": [60, 20, 20],
+    "twist": {
+     "index": 3,
+     "text": "A pack of little kids from the next bracket corner you in the hotel lobby. They swear a ref robbed them and want a replay review on somebody's tablet. The team bus leaves in five minutes.",
+     "pick": "b",
+     "label": "Catch the team bus",
+     "effects": {
+      "morale": -1
+     },
+     "energy": 0
+    }
+   },
+   {
+    "week": 3,
+    "activity": "p_travel",
+    "name": "Travel Ball",
+    "kind": "work",
+    "grade": "bust",
+    "tired": false,
+    "repeat": true,
+    "away": false,
+    "line_index": 3,
+    "text": "You left your shoes at the hotel and played in a teammate's backup pair, two sizes up. It went how you'd think.",
+    "effects": {
+     "morale": -3
+    },
+    "before": 2,
+    "energy": 0,
+    "odds": [25, 40, 35],
+    "twist": {
+     "index": 0,
+     "text": "Saturday night the team sleeps at a motel off the highway. The older guys plan to sneak into the closed pool and film it. Your roommate wants to watch game film on his cracked phone.",
+     "pick": "a",
+     "label": "Watch film on his cracked phone",
+     "effects": {
+      "morale": -1
+     },
+     "energy": 0
+    }
+   },
+   {
+    "week": 4,
+    "activity": "p_driveway",
+    "name": "Driveway With Dad",
+    "kind": "people",
+    "grade": "fine",
+    "tired": false,
+    "repeat": false,
+    "away": false,
+    "line_index": 3,
+    "text": "The ball rolled under the car about forty times. Dad went and got it every time and groaned a little louder each trip.",
+    "effects": {
+     "morale": 3,
+     "fans": 10
+    },
+    "before": 0,
+    "energy": 0,
+    "odds": [35, 55, 10],
+    "twist": {
+     "index": 2,
+     "text": "Your uncle shows up to the cookout with opinions about your shot. He played one year of junior college and wants to go one on one in front of the whole family.",
+     "pick": "a",
+     "label": "Take your uncle one on one",
+     "effects": {
+      "fans": 10,
+      "morale": 1
+     },
+     "energy": -1
+    }
+   }
+  ],
+  "finale": {
+   "index": 0,
+   "text": "Last Saturday of summer. The team car wash runs all day in the school lot, the pool closes for the year tonight, and your dad just hung a new net on the driveway hoop.",
+   "pick": "pool",
+   "label": "Close down the pool",
+   "line_index": 0,
+   "line": "The lifeguards played music at closing and everybody did one last cannonball. You slept like a rock after.",
+   "effects": {
+    "morale": 1,
+    "fans": 10
+   },
+   "energy": 1
+  },
+  "end": [],
+  "version": 2,
+  "content_changed": false
  },
  "summer_band": "prep",
  "summer_age": 15,
@@ -757,161 +961,5 @@
   ],
   "new": [],
   "estimate": false
- },
- "summer": {
-  "season": 2026,
-  "band": "prep",
-  "planned": true,
-  "crew": "grinders",
-  "crew_name": "The Gym Rats",
-  "energy": 1,
-  "totals": {
-   "morale": 4,
-   "fans": 70,
-   "trust": 1,
-   "ratings": {
-    "PerimeterDefense": 2,
-    "Stealing": 1
-   }
-  },
-  "weeks": [
-   {
-    "week": 1,
-    "activity": "p_nothing",
-    "name": "Do Nothing",
-    "kind": "nothing",
-    "grade": "great",
-    "tired": false,
-    "repeat": false,
-    "away": false,
-    "line_index": 0,
-    "text": "You did not put on shoes for seven days. The couch has a dent shaped like you now and you have never felt better.",
-    "effects": {
-     "morale": 4,
-     "fans": 20
-    },
-    "before": 3,
-    "energy": 4,
-    "odds": [30, 35, 35],
-    "twist": {
-     "index": 2,
-     "text": "Half of Wheel City is going to the fireworks at the park tonight and your friends keep texting. The couch has never been this comfortable and the fan is on the perfect setting.",
-     "pick": "a",
-     "label": "Go see the fireworks",
-     "effects": {
-      "fans": 20
-     },
-     "energy": -1
-    }
-   },
-   {
-    "week": 2,
-    "activity": "p_travel",
-    "name": "Travel Ball",
-    "kind": "work",
-    "grade": "great",
-    "tired": false,
-    "repeat": false,
-    "away": false,
-    "line_index": 1,
-    "text": "Something clicked in a gym with one working fan. By Sunday the kids on the next court had stopped their own warmups to watch you.",
-    "effects": {
-     "fans": 30,
-     "trust": 1,
-     "morale": -1,
-     "ratings": {
-      "PerimeterDefense": 2,
-      "Stealing": 1
-     }
-    },
-    "before": 4,
-    "energy": 2,
-    "odds": [60, 20, 20],
-    "twist": {
-     "index": 3,
-     "text": "A pack of little kids from the next bracket corner you in the hotel lobby. They swear a ref robbed them and want a replay review on somebody's tablet. The team bus leaves in five minutes.",
-     "pick": "b",
-     "label": "Catch the team bus",
-     "effects": {
-      "morale": -1
-     },
-     "energy": 0
-    }
-   },
-   {
-    "week": 3,
-    "activity": "p_travel",
-    "name": "Travel Ball",
-    "kind": "work",
-    "grade": "bust",
-    "tired": false,
-    "repeat": true,
-    "away": false,
-    "line_index": 3,
-    "text": "You left your shoes at the hotel and played in a teammate's backup pair, two sizes up. It went how you'd think.",
-    "effects": {
-     "morale": -3
-    },
-    "before": 2,
-    "energy": 0,
-    "odds": [25, 40, 35],
-    "twist": {
-     "index": 0,
-     "text": "Saturday night the team sleeps at a motel off the highway. The older guys plan to sneak into the closed pool and film it. Your roommate wants to watch game film on his cracked phone.",
-     "pick": "a",
-     "label": "Watch film on his cracked phone",
-     "effects": {
-      "morale": -1
-     },
-     "energy": 0
-    }
-   },
-   {
-    "week": 4,
-    "activity": "p_driveway",
-    "name": "Driveway With Dad",
-    "kind": "people",
-    "grade": "fine",
-    "tired": false,
-    "repeat": false,
-    "away": false,
-    "line_index": 3,
-    "text": "The ball rolled under the car about forty times. Dad went and got it every time and groaned a little louder each trip.",
-    "effects": {
-     "morale": 3,
-     "fans": 10
-    },
-    "before": 0,
-    "energy": 0,
-    "odds": [35, 55, 10],
-    "twist": {
-     "index": 2,
-     "text": "Your uncle shows up to the cookout with opinions about your shot. He played one year of junior college and wants to go one on one in front of the whole family.",
-     "pick": "a",
-     "label": "Take your uncle one on one",
-     "effects": {
-      "fans": 10,
-      "morale": 1
-     },
-     "energy": -1
-    }
-   }
-  ],
-  "finale": {
-   "index": 0,
-   "text": "Last Saturday of summer. The team car wash runs all day in the school lot, the pool closes for the year tonight, and your dad just hung a new net on the driveway hoop.",
-   "pick": "pool",
-   "label": "Close down the pool",
-   "line_index": 0,
-   "line": "The lifeguards played music at closing and everybody did one last cannonball. You slept like a rock after.",
-   "effects": {
-    "morale": 1,
-    "fans": 10
-   },
-   "energy": 1
-  },
-  "end": [],
-  "version": 2,
-  "content_changed": false
  }
 }

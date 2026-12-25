@@ -2,14 +2,14 @@
  "id": "p_8cf05547",
  "name": "Gabe Wood",
  "friend": false,
- "level": "college",
- "team": "WWA",
+ "level": "pro",
+ "team": "FER",
  "pos": "SF",
  "number": 21,
  "height": 80,
  "weight": 235,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "London, United Kingdom",
  "nationality": "GB",
@@ -18,20 +18,20 @@
  "ratings": {
   "InsideScoring": 53,
   "JumpShot": 57,
-  "FtShot": 59,
-  "3pShot": 55,
-  "Handling": 42,
+  "FtShot": 60,
+  "3pShot": 54,
+  "Handling": 44,
   "Passing": 59,
-  "Quickness": 60,
+  "Quickness": 61,
   "PostDefense": 62,
-  "PerimeterDefense": 60,
-  "Stealing": 54,
-  "Blocking": 61,
+  "PerimeterDefense": 63,
+  "Stealing": 57,
+  "Blocking": 64,
   "OReb": 50,
-  "DReb": 53,
-  "Jumping": 73,
-  "Strength": 50,
-  "Stamina": 70
+  "DReb": 55,
+  "Jumping": 72,
+  "Strength": 51,
+  "Stamina": 71
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 58,
   "PotBlocking": 66
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 2900000
+  },
+  {
+   "year": 2028,
+   "salary": 2900000
+  },
+  {
+   "year": 2029,
+   "salary": 2900000
+  },
+  {
+   "year": 2030,
+   "salary": 2900000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "WWA",
-  "gp": 22,
-  "gs": 22,
-  "mpg": 26.4,
-  "pts": 8.1,
-  "reb": 4.6,
-  "oreb": 1.2,
-  "dreb": 3.4,
-  "ast": 2.4,
-  "stl": 0.8,
-  "blk": 1.4,
-  "tov": 1.9,
-  "pf": 1.4,
-  "fgm": 3.0,
-  "fga": 7.3,
-  "fg_pct": 0.412,
-  "tpm": 0.9,
-  "tpa": 2.7,
-  "tp_pct": 0.339,
-  "ftm": 1.2,
-  "fta": 1.8,
-  "ft_pct": 0.675,
-  "ts": 0.504
+  "season": 2027,
+  "level": "pro",
+  "team": "FER",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 22,
   "gs": 22,
-  "pts_total": 179,
+  "pts_total": 178,
   "reb_total": 101,
   "ast_total": 53,
   "stl_total": 18,
@@ -92,9 +108,9 @@
   "pts": 8.1,
   "reb": 4.6,
   "ast": 2.4,
-  "fg_pct": 0.412,
+  "fg_pct": 0.41,
   "tp_pct": 0.339,
-  "ft_pct": 0.675,
+  "ft_pct": 0.65,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +143,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100166"
+  "league": "pro",
+  "fbpb_id": "100258"
  },
  "dob": "12/9/2005",
  "rating_history": [
@@ -157,6 +173,31 @@
     "Jumping": 73,
     "Strength": 50,
     "Stamina": 70
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 80,
+   "weight": 235,
+   "ratings": {
+    "InsideScoring": 53,
+    "JumpShot": 57,
+    "FtShot": 60,
+    "3pShot": 54,
+    "Handling": 44,
+    "Passing": 59,
+    "Quickness": 61,
+    "PostDefense": 62,
+    "PerimeterDefense": 63,
+    "Stealing": 57,
+    "Blocking": 64,
+    "OReb": 50,
+    "DReb": 55,
+    "Jumping": 72,
+    "Strength": 51,
+    "Stamina": 71
    }
   }
  ],
@@ -243,16 +284,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 22,
-  "gp": 22,
-  "team_games": 30,
-  "mpg": 26.4,
-  "minutes_rank": 4
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

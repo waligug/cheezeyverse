@@ -2,36 +2,36 @@
  "id": "p_b2396216",
  "name": "Kosuke Tanaka",
  "friend": false,
- "level": "college",
- "team": "OPK",
+ "level": "pro",
+ "team": "MNS",
  "pos": "PF",
  "number": 24,
  "height": 80,
  "weight": 230,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Osaka, Japan",
  "nationality": "JP",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 53,
-  "JumpShot": 64,
-  "FtShot": 54,
-  "3pShot": 43,
-  "Handling": 47,
+  "InsideScoring": 55,
+  "JumpShot": 65,
+  "FtShot": 57,
+  "3pShot": 44,
+  "Handling": 50,
   "Passing": 46,
-  "Quickness": 44,
-  "PostDefense": 62,
-  "PerimeterDefense": 51,
-  "Stealing": 44,
-  "Blocking": 59,
-  "OReb": 62,
-  "DReb": 56,
-  "Jumping": 46,
-  "Strength": 60,
-  "Stamina": 57
+  "Quickness": 47,
+  "PostDefense": 61,
+  "PerimeterDefense": 55,
+  "Stealing": 46,
+  "Blocking": 61,
+  "OReb": 65,
+  "DReb": 58,
+  "Jumping": 47,
+  "Strength": 62,
+  "Stamina": 58
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 50,
   "PotBlocking": 69
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 3300000
+  },
+  {
+   "year": 2028,
+   "salary": 3300000
+  },
+  {
+   "year": 2029,
+   "salary": 3300000
+  },
+  {
+   "year": 2030,
+   "salary": 3300000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "OPK",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 27.7,
-  "pts": 10.2,
-  "reb": 5.7,
-  "oreb": 1.4,
-  "dreb": 4.3,
-  "ast": 1.2,
-  "stl": 0.8,
-  "blk": 0.2,
-  "tov": 1.6,
-  "pf": 1.9,
-  "fgm": 3.9,
-  "fga": 9.2,
-  "fg_pct": 0.428,
-  "tpm": 0.5,
-  "tpa": 1.3,
-  "tp_pct": 0.368,
-  "ftm": 1.9,
-  "fta": 2.5,
-  "ft_pct": 0.75,
-  "ts": 0.496
+  "season": 2027,
+  "level": "pro",
+  "team": "MNS",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 307,
+  "pts_total": 306,
   "reb_total": 171,
   "ast_total": 36,
   "stl_total": 24,
@@ -92,9 +108,9 @@
   "pts": 10.2,
   "reb": 5.7,
   "ast": 1.2,
-  "fg_pct": 0.428,
-  "tp_pct": 0.368,
-  "ft_pct": 0.75,
+  "fg_pct": 0.424,
+  "tp_pct": 0.385,
+  "ft_pct": 0.76,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +143,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100093"
+  "league": "pro",
+  "fbpb_id": "100249"
  },
  "dob": "1/23/2005",
  "rating_history": [
@@ -157,6 +173,31 @@
     "Jumping": 46,
     "Strength": 60,
     "Stamina": 57
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 80,
+   "weight": 230,
+   "ratings": {
+    "InsideScoring": 55,
+    "JumpShot": 65,
+    "FtShot": 57,
+    "3pShot": 44,
+    "Handling": 50,
+    "Passing": 46,
+    "Quickness": 47,
+    "PostDefense": 61,
+    "PerimeterDefense": 55,
+    "Stealing": 46,
+    "Blocking": 61,
+    "OReb": 65,
+    "DReb": 58,
+    "Jumping": 47,
+    "Strength": 62,
+    "Stamina": 58
    }
   }
  ],
@@ -251,16 +292,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 27.7,
-  "minutes_rank": 4
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

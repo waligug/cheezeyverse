@@ -2,36 +2,36 @@
  "id": "p_6dbc713b",
  "name": "Jae Park",
  "friend": false,
- "level": "college",
- "team": "OPK",
+ "level": "pro",
+ "team": "MNR",
  "pos": "PF",
  "number": 8,
  "height": 81,
  "weight": 267,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Seoul, South Korea",
  "nationality": "KR",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 59,
-  "JumpShot": 54,
-  "FtShot": 53,
+  "InsideScoring": 58,
+  "JumpShot": 55,
+  "FtShot": 54,
   "3pShot": 40,
   "Handling": 37,
-  "Passing": 45,
-  "Quickness": 56,
-  "PostDefense": 59,
-  "PerimeterDefense": 60,
+  "Passing": 44,
+  "Quickness": 57,
+  "PostDefense": 60,
+  "PerimeterDefense": 59,
   "Stealing": 56,
-  "Blocking": 57,
+  "Blocking": 59,
   "OReb": 64,
-  "DReb": 58,
-  "Jumping": 52,
-  "Strength": 59,
-  "Stamina": 64
+  "DReb": 61,
+  "Jumping": 51,
+  "Strength": 61,
+  "Stamina": 66
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,38 +53,54 @@
   "PotStealing": 62,
   "PotBlocking": 62
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 3900000
+  },
+  {
+   "year": 2028,
+   "salary": 3900000
+  },
+  {
+   "year": 2029,
+   "salary": 3900000
+  },
+  {
+   "year": 2030,
+   "salary": 3900000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "OPK",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 29.8,
-  "pts": 11.8,
-  "reb": 6.4,
-  "oreb": 1.6,
-  "dreb": 4.8,
-  "ast": 1.0,
-  "stl": 1.0,
-  "blk": 0.5,
-  "tov": 1.6,
-  "pf": 2.3,
-  "fgm": 4.6,
-  "fga": 9.4,
-  "fg_pct": 0.495,
-  "tpm": 0.4,
-  "tpa": 1.3,
-  "tp_pct": 0.333,
-  "ftm": 2.1,
-  "fta": 2.7,
-  "ft_pct": 0.79,
-  "ts": 0.561
+  "season": 2027,
+  "level": "pro",
+  "team": "MNR",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 355,
+  "pts_total": 354,
   "reb_total": 192,
   "ast_total": 30,
   "stl_total": 30,
@@ -92,9 +108,9 @@
   "pts": 11.8,
   "reb": 6.4,
   "ast": 1.0,
-  "fg_pct": 0.495,
-  "tp_pct": 0.333,
-  "ft_pct": 0.79,
+  "fg_pct": 0.489,
+  "tp_pct": 0.308,
+  "ft_pct": 0.778,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +143,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "returning"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100095"
+  "league": "pro",
+  "fbpb_id": "100265"
  },
  "dob": "11/19/2005",
  "rating_history": [
@@ -157,6 +173,31 @@
     "Jumping": 52,
     "Strength": 59,
     "Stamina": 64
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 81,
+   "weight": 267,
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 55,
+    "FtShot": 54,
+    "3pShot": 40,
+    "Handling": 37,
+    "Passing": 44,
+    "Quickness": 57,
+    "PostDefense": 60,
+    "PerimeterDefense": 59,
+    "Stealing": 56,
+    "Blocking": 59,
+    "OReb": 64,
+    "DReb": 61,
+    "Jumping": 51,
+    "Strength": 61,
+    "Stamina": 66
    }
   }
  ],
@@ -251,16 +292,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 2 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 29.8,
-  "minutes_rank": 2
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

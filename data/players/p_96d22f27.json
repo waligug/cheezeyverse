@@ -3,35 +3,35 @@
  "name": "Brice Harper",
  "friend": false,
  "level": "pro",
- "team": "ASI",
+ "team": "STL",
  "pos": "SG",
  "number": 15,
  "height": 77,
  "weight": 212,
- "age": 22,
- "exp": 0,
+ "age": 23,
+ "exp": 1,
  "college": "",
  "hometown": "Seattle, WA",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 60,
+  "InsideScoring": 62,
   "JumpShot": 70,
-  "FtShot": 62,
+  "FtShot": 64,
   "3pShot": 66,
-  "Handling": 66,
+  "Handling": 69,
   "Passing": 68,
   "Quickness": 54,
-  "PostDefense": 49,
-  "PerimeterDefense": 55,
-  "Stealing": 69,
-  "Blocking": 55,
-  "OReb": 47,
+  "PostDefense": 50,
+  "PerimeterDefense": 54,
+  "Stealing": 70,
+  "Blocking": 58,
+  "OReb": 51,
   "DReb": 55,
-  "Jumping": 50,
-  "Strength": 59,
-  "Stamina": 75
+  "Jumping": 49,
+  "Strength": 60,
+  "Stamina": 74
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -55,36 +55,47 @@
  },
  "contract": [
   {
-   "year": 2026,
+   "year": 2027,
+   "salary": 6000000
+  },
+  {
+   "year": 2028,
+   "salary": 6000000
+  },
+  {
+   "year": 2029,
+   "salary": 6000000
+  },
+  {
+   "year": 2030,
    "salary": 6000000
   }
  ],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "pro",
-  "team": "ASI",
-  "gp": 57,
-  "gs": 57,
-  "mpg": 27.6,
-  "pts": 10.1,
-  "reb": 2.6,
-  "oreb": 0.2,
-  "dreb": 2.4,
-  "ast": 2.6,
-  "stl": 0.4,
-  "blk": 0.2,
-  "tov": 1.9,
-  "pf": 3.7,
-  "fgm": 3.7,
-  "fga": 8.6,
-  "fg_pct": 0.424,
-  "tpm": 1.2,
-  "tpa": 3.9,
-  "tp_pct": 0.318,
-  "ftm": 1.6,
-  "fta": 1.9,
-  "ft_pct": 0.849,
-  "ts": 0.536
+  "team": "STL",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 57,
@@ -137,7 +148,7 @@
    "name": "All-Rookie 2nd Team"
   }
  ],
- "reasons": ["starter", "award", "returning"],
+ "reasons": ["returning"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100002"
@@ -167,6 +178,31 @@
     "Jumping": 50,
     "Strength": 59,
     "Stamina": 75
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 77,
+   "weight": 212,
+   "ratings": {
+    "InsideScoring": 62,
+    "JumpShot": 70,
+    "FtShot": 64,
+    "3pShot": 66,
+    "Handling": 69,
+    "Passing": 68,
+    "Quickness": 54,
+    "PostDefense": 50,
+    "PerimeterDefense": 54,
+    "Stealing": 70,
+    "Blocking": 58,
+    "OReb": 51,
+    "DReb": 55,
+    "Jumping": 49,
+    "Strength": 60,
+    "Stamina": 74
    }
   }
  ],
@@ -287,16 +323,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 5 in minutes",
-  "gs": 57,
-  "gp": 57,
-  "team_games": 57,
-  "mpg": 27.6,
-  "minutes_rank": 5
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 1
  },
  "recent_games": []
 }

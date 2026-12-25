@@ -2,36 +2,36 @@
  "id": "p_f564c476",
  "name": "Isaac Davis",
  "friend": false,
- "level": "college",
- "team": "MUN",
+ "level": "pro",
+ "team": "STL",
  "pos": "PG",
  "number": 17,
  "height": 72,
  "weight": 187,
- "age": 20,
- "exp": 2,
+ "age": 21,
+ "exp": 0,
  "college": "",
  "hometown": "Chicago, IL",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 56,
-  "JumpShot": 68,
-  "FtShot": 60,
-  "3pShot": 64,
-  "Handling": 74,
+  "InsideScoring": 59,
+  "JumpShot": 70,
+  "FtShot": 63,
+  "3pShot": 68,
+  "Handling": 75,
   "Passing": 81,
-  "Quickness": 65,
-  "PostDefense": 42,
-  "PerimeterDefense": 73,
-  "Stealing": 55,
-  "Blocking": 38,
-  "OReb": 44,
-  "DReb": 56,
-  "Jumping": 47,
-  "Strength": 52,
-  "Stamina": 64
+  "Quickness": 68,
+  "PostDefense": 47,
+  "PerimeterDefense": 75,
+  "Stealing": 57,
+  "Blocking": 40,
+  "OReb": 46,
+  "DReb": 58,
+  "Jumping": 49,
+  "Strength": 56,
+  "Stamina": 69
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,33 +53,49 @@
   "PotStealing": 62,
   "PotBlocking": 51
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 6400000
+  },
+  {
+   "year": 2028,
+   "salary": 6400000
+  },
+  {
+   "year": 2029,
+   "salary": 6400000
+  },
+  {
+   "year": 2030,
+   "salary": 6400000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "MUN",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 32.6,
-  "pts": 15.7,
-  "reb": 2.1,
-  "oreb": 0.2,
-  "dreb": 1.9,
-  "ast": 7.7,
-  "stl": 1.1,
+  "season": 2027,
+  "level": "pro",
+  "team": "STL",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
   "blk": 0.0,
-  "tov": 3.4,
-  "pf": 1.0,
-  "fgm": 5.2,
-  "fga": 14.3,
-  "fg_pct": 0.362,
-  "tpm": 3.0,
-  "tpa": 8.9,
-  "tp_pct": 0.337,
-  "ftm": 2.4,
-  "fta": 3.2,
-  "ft_pct": 0.747,
-  "ts": 0.501
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -92,9 +108,9 @@
   "pts": 15.7,
   "reb": 2.1,
   "ast": 7.7,
-  "fg_pct": 0.362,
+  "fg_pct": 0.364,
   "tp_pct": 0.337,
-  "ft_pct": 0.747,
+  "ft_pct": 0.75,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +143,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100067"
+  "league": "pro",
+  "fbpb_id": "100253"
  },
  "dob": "2/26/2006",
  "rating_history": [
@@ -157,6 +173,31 @@
     "Jumping": 47,
     "Strength": 52,
     "Stamina": 64
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 72,
+   "weight": 187,
+   "ratings": {
+    "InsideScoring": 59,
+    "JumpShot": 70,
+    "FtShot": 63,
+    "3pShot": 68,
+    "Handling": 75,
+    "Passing": 81,
+    "Quickness": 68,
+    "PostDefense": 47,
+    "PerimeterDefense": 75,
+    "Stealing": 57,
+    "Blocking": 40,
+    "OReb": 46,
+    "DReb": 58,
+    "Jumping": 49,
+    "Strength": 56,
+    "Stamina": 69
    }
   }
  ],
@@ -243,16 +284,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 32.6,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

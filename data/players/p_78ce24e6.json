@@ -8,8 +8,8 @@
  "number": 55,
  "height": 81,
  "weight": 246,
- "age": 28,
- "exp": 6,
+ "age": 29,
+ "exp": 7,
  "college": "",
  "hometown": "Dallas, TX",
  "nationality": "US",
@@ -17,21 +17,21 @@
  "avatar": null,
  "ratings": {
   "InsideScoring": 79,
-  "JumpShot": 61,
-  "FtShot": 59,
-  "3pShot": 63,
-  "Handling": 44,
+  "JumpShot": 60,
+  "FtShot": 60,
+  "3pShot": 61,
+  "Handling": 47,
   "Passing": 55,
-  "Quickness": 62,
+  "Quickness": 63,
   "PostDefense": 70,
   "PerimeterDefense": 59,
-  "Stealing": 63,
-  "Blocking": 73,
-  "OReb": 74,
+  "Stealing": 65,
+  "Blocking": 71,
+  "OReb": 75,
   "DReb": 70,
-  "Jumping": 69,
+  "Jumping": 71,
   "Strength": 74,
-  "Stamina": 62
+  "Stamina": 63
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -55,36 +55,47 @@
  },
  "contract": [
   {
-   "year": 2026,
+   "year": 2027,
+   "salary": 11800000
+  },
+  {
+   "year": 2028,
+   "salary": 11800000
+  },
+  {
+   "year": 2029,
+   "salary": 11800000
+  },
+  {
+   "year": 2030,
    "salary": 11800000
   }
  ],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "pro",
   "team": "SON",
-  "gp": 57,
-  "gs": 57,
-  "mpg": 31.1,
-  "pts": 15.2,
-  "reb": 6.4,
-  "oreb": 1.5,
-  "dreb": 4.9,
-  "ast": 1.2,
-  "stl": 0.9,
-  "blk": 1.3,
-  "tov": 2.3,
-  "pf": 2.1,
-  "fgm": 5.3,
-  "fga": 11.7,
-  "fg_pct": 0.453,
-  "tpm": 1.0,
-  "tpa": 3.3,
-  "tp_pct": 0.31,
-  "ftm": 3.5,
-  "fta": 4.3,
-  "ft_pct": 0.818,
-  "ts": 0.557
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 57,
@@ -132,7 +143,7 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "returning"],
+ "reasons": ["returning"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100197"
@@ -162,6 +173,31 @@
     "Jumping": 69,
     "Strength": 74,
     "Stamina": 62
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 81,
+   "weight": 246,
+   "ratings": {
+    "InsideScoring": 79,
+    "JumpShot": 60,
+    "FtShot": 60,
+    "3pShot": 61,
+    "Handling": 47,
+    "Passing": 55,
+    "Quickness": 63,
+    "PostDefense": 70,
+    "PerimeterDefense": 59,
+    "Stealing": 65,
+    "Blocking": 71,
+    "OReb": 75,
+    "DReb": 70,
+    "Jumping": 71,
+    "Strength": 74,
+    "Stamina": 63
    }
   }
  ],
@@ -282,15 +318,15 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 4 in minutes",
-  "gs": 57,
-  "gp": 57,
-  "team_games": 57,
-  "mpg": 31.1,
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
   "minutes_rank": 4
  },
  "recent_games": []

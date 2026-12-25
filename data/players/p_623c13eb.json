@@ -2,36 +2,36 @@
  "id": "p_623c13eb",
  "name": "Evan Palmer",
  "friend": false,
- "level": "college",
- "team": "YAZ",
+ "level": "pro",
+ "team": "ASI",
  "pos": "PG",
  "number": 32,
  "height": 77,
  "weight": 180,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "New Orleans, LA",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 57,
-  "JumpShot": 69,
-  "FtShot": 72,
-  "3pShot": 81,
+  "InsideScoring": 58,
+  "JumpShot": 70,
+  "FtShot": 71,
+  "3pShot": 83,
   "Handling": 74,
   "Passing": 80,
   "Quickness": 82,
-  "PostDefense": 56,
+  "PostDefense": 57,
   "PerimeterDefense": 69,
-  "Stealing": 69,
-  "Blocking": 44,
-  "OReb": 60,
-  "DReb": 59,
-  "Jumping": 71,
-  "Strength": 54,
-  "Stamina": 87
+  "Stealing": 70,
+  "Blocking": 45,
+  "OReb": 63,
+  "DReb": 60,
+  "Jumping": 72,
+  "Strength": 53,
+  "Stamina": 88
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,33 +53,49 @@
   "PotStealing": 80,
   "PotBlocking": 48
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 9150000
+  },
+  {
+   "year": 2028,
+   "salary": 9150000
+  },
+  {
+   "year": 2029,
+   "salary": 9150000
+  },
+  {
+   "year": 2030,
+   "salary": 9150000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "YAZ",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 35.7,
-  "pts": 15.8,
-  "reb": 4.5,
-  "oreb": 1.0,
-  "dreb": 3.5,
-  "ast": 7.6,
-  "stl": 1.6,
-  "blk": 0.7,
-  "tov": 1.8,
-  "pf": 0.7,
-  "fgm": 4.9,
-  "fga": 14.1,
-  "fg_pct": 0.35,
-  "tpm": 4.3,
-  "tpa": 12.7,
-  "tp_pct": 0.336,
-  "ftm": 1.7,
-  "fta": 2.0,
-  "ft_pct": 0.847,
-  "ts": 0.528
+  "season": 2027,
+  "level": "pro",
+  "team": "ASI",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -92,9 +108,9 @@
   "pts": 15.8,
   "reb": 4.5,
   "ast": 7.6,
-  "fg_pct": 0.35,
-  "tp_pct": 0.336,
-  "ft_pct": 0.847,
+  "fg_pct": 0.348,
+  "tp_pct": 0.339,
+  "ft_pct": 0.85,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -136,10 +152,10 @@
    "name": "All-Defense 2nd Team"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "award", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100179"
+  "league": "pro",
+  "fbpb_id": "100243"
  },
  "dob": "5/14/2005",
  "rating_history": [
@@ -166,6 +182,31 @@
     "Jumping": 71,
     "Strength": 54,
     "Stamina": 87
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 77,
+   "weight": 180,
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 70,
+    "FtShot": 71,
+    "3pShot": 83,
+    "Handling": 74,
+    "Passing": 80,
+    "Quickness": 82,
+    "PostDefense": 57,
+    "PerimeterDefense": 69,
+    "Stealing": 70,
+    "Blocking": 45,
+    "OReb": 63,
+    "DReb": 60,
+    "Jumping": 72,
+    "Strength": 53,
+    "Stamina": 88
    }
   }
  ],
@@ -261,16 +302,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 35.7,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

@@ -2,36 +2,36 @@
  "id": "p_71947850",
  "name": "Austin Wheeler",
  "friend": false,
- "level": "college",
- "team": "YPS",
+ "level": "pro",
+ "team": "CHD",
  "pos": "PF",
  "number": 36,
  "height": 82,
  "weight": 228,
- "age": 20,
- "exp": 2,
+ "age": 21,
+ "exp": 0,
  "college": "",
  "hometown": "New York, NY",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 64,
-  "JumpShot": 58,
-  "FtShot": 46,
-  "3pShot": 48,
-  "Handling": 49,
-  "Passing": 42,
-  "Quickness": 55,
-  "PostDefense": 67,
-  "PerimeterDefense": 64,
-  "Stealing": 57,
-  "Blocking": 60,
-  "OReb": 60,
-  "DReb": 64,
-  "Jumping": 58,
-  "Strength": 65,
-  "Stamina": 75
+  "InsideScoring": 67,
+  "JumpShot": 61,
+  "FtShot": 50,
+  "3pShot": 54,
+  "Handling": 54,
+  "Passing": 47,
+  "Quickness": 58,
+  "PostDefense": 70,
+  "PerimeterDefense": 68,
+  "Stealing": 63,
+  "Blocking": 63,
+  "OReb": 65,
+  "DReb": 70,
+  "Jumping": 62,
+  "Strength": 68,
+  "Stamina": 80
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -53,33 +53,49 @@
   "PotStealing": 72,
   "PotBlocking": 74
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 9750000
+  },
+  {
+   "year": 2028,
+   "salary": 9750000
+  },
+  {
+   "year": 2029,
+   "salary": 9750000
+  },
+  {
+   "year": 2030,
+   "salary": 9750000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "YPS",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 32.1,
-  "pts": 10.9,
-  "reb": 8.4,
-  "oreb": 2.4,
-  "dreb": 6.0,
-  "ast": 0.8,
-  "stl": 1.2,
-  "blk": 1.4,
-  "tov": 1.7,
-  "pf": 2.0,
-  "fgm": 4.1,
-  "fga": 10.7,
-  "fg_pct": 0.379,
-  "tpm": 0.7,
-  "tpa": 2.7,
-  "tp_pct": 0.259,
-  "ftm": 2.1,
-  "fta": 2.9,
-  "ft_pct": 0.721,
-  "ts": 0.454
+  "season": 2027,
+  "level": "pro",
+  "team": "CHD",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -92,9 +108,9 @@
   "pts": 10.9,
   "reb": 8.4,
   "ast": 0.8,
-  "fg_pct": 0.379,
+  "fg_pct": 0.383,
   "tp_pct": 0.259,
-  "ft_pct": 0.721,
+  "ft_pct": 0.724,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -137,10 +153,10 @@
    "date": "2026-12-02"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "award", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100187"
+  "league": "pro",
+  "fbpb_id": "100262"
  },
  "dob": "4/17/2006",
  "rating_history": [
@@ -167,6 +183,31 @@
     "Jumping": 58,
     "Strength": 65,
     "Stamina": 75
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 82,
+   "weight": 228,
+   "ratings": {
+    "InsideScoring": 67,
+    "JumpShot": 61,
+    "FtShot": 50,
+    "3pShot": 54,
+    "Handling": 54,
+    "Passing": 47,
+    "Quickness": 58,
+    "PostDefense": 70,
+    "PerimeterDefense": 68,
+    "Stealing": 63,
+    "Blocking": 63,
+    "OReb": 65,
+    "DReb": 70,
+    "Jumping": 62,
+    "Strength": 68,
+    "Stamina": 80
    }
   }
  ],
@@ -261,16 +302,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 32.1,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 11
  },
  "recent_games": []
 }

@@ -2,14 +2,14 @@
  "id": "p_6a3f8ebe",
  "name": "Ante Tomic",
  "friend": false,
- "level": "college",
- "team": "FLN",
+ "level": "pro",
+ "team": "EDM",
  "pos": "PF",
  "number": 31,
  "height": 82,
  "weight": 241,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Split, Croatia",
  "nationality": "HR",
@@ -17,20 +17,20 @@
  "avatar": null,
  "ratings": {
   "InsideScoring": 58,
-  "JumpShot": 66,
-  "FtShot": 50,
-  "3pShot": 35,
-  "Handling": 39,
-  "Passing": 40,
-  "Quickness": 44,
+  "JumpShot": 69,
+  "FtShot": 49,
+  "3pShot": 36,
+  "Handling": 40,
+  "Passing": 38,
+  "Quickness": 42,
   "PostDefense": 65,
-  "PerimeterDefense": 53,
-  "Stealing": 48,
+  "PerimeterDefense": 52,
+  "Stealing": 51,
   "Blocking": 51,
-  "OReb": 55,
+  "OReb": 54,
   "DReb": 51,
   "Jumping": 47,
-  "Strength": 66,
+  "Strength": 67,
   "Stamina": 60
  },
  "ratings_kind": "numbers",
@@ -53,33 +53,41 @@
   "PotStealing": 48,
   "PotBlocking": 56
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 1400000
+  },
+  {
+   "year": 2028,
+   "salary": 1400000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "FLN",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 29.2,
-  "pts": 11.9,
-  "reb": 6.9,
-  "oreb": 1.8,
-  "dreb": 5.1,
-  "ast": 0.7,
-  "stl": 0.8,
-  "blk": 0.8,
-  "tov": 2.3,
-  "pf": 1.8,
-  "fgm": 4.7,
-  "fga": 9.4,
-  "fg_pct": 0.502,
+  "season": 2027,
+  "level": "pro",
+  "team": "EDM",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
   "tpm": 0.0,
-  "tpa": 0.3,
+  "tpa": 0.0,
   "tp_pct": 0.0,
-  "ftm": 2.5,
-  "fta": 3.3,
-  "ft_pct": 0.75,
-  "ts": 0.549
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -92,9 +100,9 @@
   "pts": 11.9,
   "reb": 6.9,
   "ast": 0.7,
-  "fg_pct": 0.502,
+  "fg_pct": 0.5,
   "tp_pct": 0.0,
-  "ft_pct": 0.75,
+  "ft_pct": 0.758,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -127,10 +135,10 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100023"
+  "league": "pro",
+  "fbpb_id": "100256"
  },
  "dob": "5/25/2005",
  "rating_history": [
@@ -156,6 +164,31 @@
     "DReb": 51,
     "Jumping": 47,
     "Strength": 66,
+    "Stamina": 60
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 82,
+   "weight": 241,
+   "ratings": {
+    "InsideScoring": 58,
+    "JumpShot": 69,
+    "FtShot": 49,
+    "3pShot": 36,
+    "Handling": 40,
+    "Passing": 38,
+    "Quickness": 42,
+    "PostDefense": 65,
+    "PerimeterDefense": 52,
+    "Stealing": 51,
+    "Blocking": 51,
+    "OReb": 54,
+    "DReb": 51,
+    "Jumping": 47,
+    "Strength": 67,
     "Stamina": 60
    }
   }
@@ -243,16 +276,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 3 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 29.2,
-  "minutes_rank": 3
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 11
  },
  "recent_games": []
 }

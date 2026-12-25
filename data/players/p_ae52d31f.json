@@ -2,35 +2,35 @@
  "id": "p_ae52d31f",
  "name": "Lamar Butler",
  "friend": false,
- "level": "college",
- "team": "OKE",
+ "level": "pro",
+ "team": "ROQ",
  "pos": "PG",
  "number": 12,
  "height": 72,
  "weight": 195,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Miami, FL",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 57,
-  "JumpShot": 68,
-  "FtShot": 66,
-  "3pShot": 63,
-  "Handling": 64,
-  "Passing": 68,
-  "Quickness": 77,
-  "PostDefense": 61,
-  "PerimeterDefense": 77,
-  "Stealing": 63,
-  "Blocking": 54,
-  "OReb": 58,
-  "DReb": 58,
-  "Jumping": 80,
-  "Strength": 50,
+  "InsideScoring": 59,
+  "JumpShot": 69,
+  "FtShot": 68,
+  "3pShot": 65,
+  "Handling": 67,
+  "Passing": 71,
+  "Quickness": 80,
+  "PostDefense": 62,
+  "PerimeterDefense": 78,
+  "Stealing": 65,
+  "Blocking": 59,
+  "OReb": 60,
+  "DReb": 60,
+  "Jumping": 82,
+  "Strength": 52,
   "Stamina": 63
  },
  "ratings_kind": "numbers",
@@ -53,33 +53,49 @@
   "PotStealing": 73,
   "PotBlocking": 63
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 10350000
+  },
+  {
+   "year": 2028,
+   "salary": 10350000
+  },
+  {
+   "year": 2029,
+   "salary": 10350000
+  },
+  {
+   "year": 2030,
+   "salary": 10350000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "OKE",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 30.9,
-  "pts": 14.0,
-  "reb": 3.1,
-  "oreb": 0.7,
-  "dreb": 2.4,
-  "ast": 4.9,
-  "stl": 1.6,
-  "blk": 0.2,
-  "tov": 1.4,
-  "pf": 0.7,
-  "fgm": 4.8,
-  "fga": 11.0,
-  "fg_pct": 0.436,
-  "tpm": 1.5,
-  "tpa": 4.3,
-  "tp_pct": 0.346,
-  "ftm": 2.9,
-  "fta": 3.3,
-  "ft_pct": 0.87,
-  "ts": 0.561
+  "season": 2027,
+  "level": "pro",
+  "team": "ROQ",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
@@ -93,8 +109,8 @@
   "reb": 3.1,
   "ast": 4.9,
   "fg_pct": 0.436,
-  "tp_pct": 0.346,
-  "ft_pct": 0.87,
+  "tp_pct": 0.349,
+  "ft_pct": 0.879,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -137,10 +153,10 @@
    "date": "2027-01-20"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100081"
+  "league": "pro",
+  "fbpb_id": "100264"
  },
  "dob": "3/20/2005",
  "rating_history": [
@@ -166,6 +182,31 @@
     "DReb": 58,
     "Jumping": 80,
     "Strength": 50,
+    "Stamina": 63
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 72,
+   "weight": 195,
+   "ratings": {
+    "InsideScoring": 59,
+    "JumpShot": 69,
+    "FtShot": 68,
+    "3pShot": 65,
+    "Handling": 67,
+    "Passing": 71,
+    "Quickness": 80,
+    "PostDefense": 62,
+    "PerimeterDefense": 78,
+    "Stealing": 65,
+    "Blocking": 59,
+    "OReb": 60,
+    "DReb": 60,
+    "Jumping": 82,
+    "Strength": 52,
     "Stamina": 63
    }
   }
@@ -262,16 +303,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 30.9,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

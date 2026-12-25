@@ -2,14 +2,14 @@
  "id": "p_d5d6fa83",
  "name": "Chase Cunningham",
  "friend": false,
- "level": "college",
- "team": "WKW",
+ "level": "pro",
+ "team": "PET",
  "pos": "PF",
  "number": 50,
  "height": 80,
  "weight": 223,
- "age": 21,
- "exp": 3,
+ "age": 22,
+ "exp": 0,
  "college": "",
  "hometown": "Birmingham, AL",
  "nationality": "US",
@@ -17,20 +17,20 @@
  "avatar": null,
  "ratings": {
   "InsideScoring": 76,
-  "JumpShot": 53,
-  "FtShot": 54,
-  "3pShot": 59,
-  "Handling": 53,
-  "Passing": 50,
+  "JumpShot": 54,
+  "FtShot": 55,
+  "3pShot": 62,
+  "Handling": 55,
+  "Passing": 53,
   "Quickness": 48,
-  "PostDefense": 57,
-  "PerimeterDefense": 60,
-  "Stealing": 57,
-  "Blocking": 70,
-  "OReb": 59,
-  "DReb": 67,
-  "Jumping": 54,
-  "Strength": 69,
+  "PostDefense": 58,
+  "PerimeterDefense": 59,
+  "Stealing": 59,
+  "Blocking": 71,
+  "OReb": 60,
+  "DReb": 69,
+  "Jumping": 55,
+  "Strength": 71,
   "Stamina": 69
  },
  "ratings_kind": "numbers",
@@ -53,38 +53,54 @@
   "PotStealing": 69,
   "PotBlocking": 76
  },
- "contract": [],
+ "contract": [
+  {
+   "year": 2027,
+   "salary": 5450000
+  },
+  {
+   "year": 2028,
+   "salary": 5450000
+  },
+  {
+   "year": 2029,
+   "salary": 5450000
+  },
+  {
+   "year": 2030,
+   "salary": 5450000
+  }
+ ],
  "current": {
-  "season": 2026,
-  "level": "college",
-  "team": "WKW",
-  "gp": 30,
-  "gs": 30,
-  "mpg": 30.0,
-  "pts": 15.2,
-  "reb": 6.9,
-  "oreb": 1.9,
-  "dreb": 5.0,
-  "ast": 1.9,
-  "stl": 1.2,
-  "blk": 0.3,
-  "tov": 2.1,
-  "pf": 2.6,
-  "fgm": 5.3,
-  "fga": 12.8,
-  "fg_pct": 0.417,
-  "tpm": 1.9,
-  "tpa": 4.9,
-  "tp_pct": 0.378,
-  "ftm": 2.6,
-  "fta": 3.9,
-  "ft_pct": 0.675,
-  "ts": 0.522
+  "season": 2027,
+  "level": "pro",
+  "team": "PET",
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 30,
   "gs": 30,
-  "pts_total": 455,
+  "pts_total": 456,
   "reb_total": 207,
   "ast_total": 57,
   "stl_total": 36,
@@ -92,9 +108,9 @@
   "pts": 15.2,
   "reb": 6.9,
   "ast": 1.9,
-  "fg_pct": 0.417,
-  "tp_pct": 0.378,
-  "ft_pct": 0.675,
+  "fg_pct": 0.414,
+  "tp_pct": 0.388,
+  "ft_pct": 0.667,
   "totals_are_estimates": true
  },
  "seasons": [
@@ -137,10 +153,10 @@
    "date": "2026-11-04"
   }
  ],
- "reasons": ["starter", "top_rated", "leader", "all_league", "returning", "record"],
+ "reasons": ["returning"],
  "ref": {
-  "league": "college",
-  "fbpb_id": "100153"
+  "league": "pro",
+  "fbpb_id": "100261"
  },
  "dob": "9/20/2005",
  "rating_history": [
@@ -166,6 +182,31 @@
     "DReb": 67,
     "Jumping": 54,
     "Strength": 69,
+    "Stamina": 69
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 80,
+   "weight": 223,
+   "ratings": {
+    "InsideScoring": 76,
+    "JumpShot": 54,
+    "FtShot": 55,
+    "3pShot": 62,
+    "Handling": 55,
+    "Passing": 53,
+    "Quickness": 48,
+    "PostDefense": 58,
+    "PerimeterDefense": 59,
+    "Stealing": 59,
+    "Blocking": 71,
+    "OReb": 60,
+    "DReb": 69,
+    "Jumping": 55,
+    "Strength": 71,
     "Stamina": 69
    }
   }
@@ -261,16 +302,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 3 in minutes",
-  "gs": 30,
-  "gp": 30,
-  "team_games": 30,
-  "mpg": 30.0,
-  "minutes_rank": 3
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 12
  },
  "recent_games": []
 }

@@ -8,30 +8,30 @@
  "number": 10,
  "height": 82,
  "weight": 232,
- "age": 27,
- "exp": 5,
+ "age": 28,
+ "exp": 6,
  "college": "",
  "hometown": "Seattle, WA",
  "nationality": "US",
  "bio": null,
  "avatar": null,
  "ratings": {
-  "InsideScoring": 69,
-  "JumpShot": 70,
-  "FtShot": 79,
+  "InsideScoring": 68,
+  "JumpShot": 71,
+  "FtShot": 78,
   "3pShot": 75,
   "Handling": 67,
-  "Passing": 71,
-  "Quickness": 66,
-  "PostDefense": 74,
-  "PerimeterDefense": 79,
-  "Stealing": 71,
-  "Blocking": 62,
-  "OReb": 80,
+  "Passing": 72,
+  "Quickness": 67,
+  "PostDefense": 76,
+  "PerimeterDefense": 78,
+  "Stealing": 69,
+  "Blocking": 61,
+  "OReb": 78,
   "DReb": 75,
-  "Jumping": 76,
-  "Strength": 69,
-  "Stamina": 77
+  "Jumping": 77,
+  "Strength": 68,
+  "Stamina": 79
  },
  "ratings_kind": "numbers",
  "grades": {},
@@ -55,36 +55,43 @@
  },
  "contract": [
   {
-   "year": 2026,
+   "year": 2027,
+   "salary": 25800000
+  },
+  {
+   "year": 2028,
+   "salary": 25800000
+  },
+  {
+   "year": 2029,
    "salary": 25800000
   }
  ],
  "current": {
-  "season": 2026,
+  "season": 2027,
   "level": "pro",
   "team": "CHE",
-  "gp": 57,
-  "gs": 57,
-  "mpg": 35.4,
-  "pts": 20.9,
-  "reb": 9.5,
-  "oreb": 2.9,
-  "dreb": 6.7,
-  "ast": 2.1,
-  "stl": 1.1,
-  "blk": 1.8,
-  "tov": 2.0,
-  "pf": 2.9,
-  "fgm": 6.7,
-  "fga": 16.2,
-  "fg_pct": 0.415,
-  "tpm": 5.0,
-  "tpa": 13.0,
-  "tp_pct": 0.387,
-  "ftm": 2.5,
-  "fta": 2.7,
-  "ft_pct": 0.909,
-  "ts": 0.602
+  "gp": 0,
+  "gs": 0,
+  "mpg": 0.0,
+  "pts": 0.0,
+  "reb": 0.0,
+  "oreb": 0.0,
+  "dreb": 0.0,
+  "ast": 0.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 0.0,
+  "pf": 0.0,
+  "fgm": 0.0,
+  "fga": 0.0,
+  "fg_pct": 0.0,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0
  },
  "career": {
   "gp": 57,
@@ -132,7 +139,7 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning", "record"],
+ "reasons": ["returning", "record"],
  "ref": {
   "league": "pro",
   "fbpb_id": "100027"
@@ -162,6 +169,31 @@
     "Jumping": 76,
     "Strength": 69,
     "Stamina": 77
+   }
+  },
+  {
+   "season": 2027,
+   "day": 10,
+   "level": "pro",
+   "height": 82,
+   "weight": 232,
+   "ratings": {
+    "InsideScoring": 68,
+    "JumpShot": 71,
+    "FtShot": 78,
+    "3pShot": 75,
+    "Handling": 67,
+    "Passing": 72,
+    "Quickness": 67,
+    "PostDefense": 76,
+    "PerimeterDefense": 78,
+    "Stealing": 69,
+    "Blocking": 61,
+    "OReb": 78,
+    "DReb": 75,
+    "Jumping": 77,
+    "Strength": 68,
+    "Stamina": 79
    }
   }
  ],
@@ -282,16 +314,16 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
-  "spot": "No. 1 in minutes",
-  "gs": 57,
-  "gp": 57,
-  "team_games": 57,
-  "mpg": 35.4,
-  "minutes_rank": 1
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "deep_bench",
+  "tier_name": "Deep bench",
+  "spot": null,
+  "gs": 0,
+  "gp": 0,
+  "team_games": 0,
+  "mpg": 0.0,
+  "minutes_rank": 3
  },
  "recent_games": []
 }

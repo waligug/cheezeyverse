@@ -1,8 +1,8 @@
 {
  "season": 2027,
- "day": 202,
+ "day": 10,
  "phase": "preseason",
- "next_sim_at": "2026-12-25T00:00:00+00:00",
+ "next_sim_at": "2026-12-26T00:00:00+00:00",
  "leagues": [
   {
    "key": "prep",
