@@ -1,0 +1,224 @@
+{
+ "id": "p_82c33548",
+ "name": "Isaiah Holmes",
+ "friend": false,
+ "level": "prep",
+ "team": "DAL",
+ "pos": "C",
+ "number": 35,
+ "height": 83,
+ "weight": 232,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Richmond, VA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 45,
+  "JumpShot": 20,
+  "FtShot": 38,
+  "3pShot": 22,
+  "Handling": 25,
+  "Passing": 34,
+  "Quickness": 27,
+  "PostDefense": 47,
+  "PerimeterDefense": 31,
+  "Stealing": 44,
+  "Blocking": 44,
+  "OReb": 38,
+  "DReb": 41,
+  "Jumping": 31,
+  "Strength": 33,
+  "Stamina": 51
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 2,
+  "Fouling": 23
+ },
+ "potentials": {
+  "PotInside": 67,
+  "PotJumpShot": 41,
+  "PotFtShot": 58,
+  "Pot3pShot": 38,
+  "PotHandling": 41,
+  "PotPassing": 46,
+  "PotOReb": 60,
+  "PotDReb": 57,
+  "PotPostDefense": 67,
+  "PotPerimeterDefense": 59,
+  "PotStealing": 59,
+  "PotBlocking": 64
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "DAL",
+  "gp": 3,
+  "gs": 0,
+  "mpg": 11.0,
+  "pts": 7.3,
+  "reb": 5.3,
+  "oreb": 1.3,
+  "dreb": 4.0,
+  "ast": 0.3,
+  "stl": 0.3,
+  "blk": 0.0,
+  "tov": 0.7,
+  "pf": 0.7,
+  "fgm": 3.7,
+  "fga": 5.3,
+  "fg_pct": 0.688,
+  "tpm": 0.0,
+  "tpa": 0.3,
+  "tp_pct": 0.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.688
+ },
+ "career": {
+  "gp": 30,
+  "gs": 0,
+  "pts_total": 63,
+  "reb_total": 48,
+  "ast_total": 6,
+  "stl_total": 3,
+  "blk_total": 3,
+  "pts": 2.1,
+  "reb": 1.6,
+  "ast": 0.2,
+  "fg_pct": 0.6,
+  "tp_pct": 0.0,
+  "ft_pct": 0.6,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "DAL",
+   "gp": 3,
+   "gs": 0,
+   "mpg": 11.0,
+   "pts": 7.3,
+   "reb": 5.3,
+   "oreb": 1.3,
+   "dreb": 4.0,
+   "ast": 0.3,
+   "stl": 0.3,
+   "blk": 0.0,
+   "tov": 0.7,
+   "pf": 0.7,
+   "fgm": 3.7,
+   "fga": 5.3,
+   "fg_pct": 0.688,
+   "tpm": 0.0,
+   "tpa": 0.3,
+   "tp_pct": 0.0,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.688
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated", "leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100032"
+ },
+ "dob": "9/14/2010",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 83,
+   "weight": 232,
+   "ratings": {
+    "InsideScoring": 45,
+    "JumpShot": 20,
+    "FtShot": 38,
+    "3pShot": 22,
+    "Handling": 25,
+    "Passing": 34,
+    "Quickness": 27,
+    "PostDefense": 47,
+    "PerimeterDefense": 31,
+    "Stealing": 44,
+    "Blocking": 44,
+    "OReb": 38,
+    "DReb": 41,
+    "Jumping": 31,
+    "Strength": 33,
+    "Stamina": 51
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "DAL",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_3", 15, "2027-10-29", "r", "LIN", 0, 46, 50, 13, 6, 9, 4, 0, 0, 0, 0, 0, 3, 4, 0, 0, 0, 0, 161, 55, 7, 13],
+   ["g_prep_20_2", 20, "2027-11-03", "r", "WET", 0, 64, 69, 13, 10, 1, 0, 1, 1, 0, 0, 2, 5, 7, 0, 0, 0, 0, 160, 53, 5, 15],
+   ["g_prep_26_1", 26, "2027-11-09", "r", "ARI", 0, 57, 61, 7, 6, 6, 0, 0, 0, 0, 2, 0, 3, 5, 0, 1, 0, 0, 159, 54, 6, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  },
+  "reb": {
+   "v": 9,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_3",
+   "opp": "LIN"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  }
+ },
+ "depth": {
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "bench",
+  "tier_name": "Bench",
+  "spot": "No. 9 in minutes",
+  "gs": 0,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 11.0,
+  "minutes_rank": 9
+ },
+ "recent_games": []
+}

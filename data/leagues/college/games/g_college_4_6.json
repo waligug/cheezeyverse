@@ -113,7 +113,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_5a293738",
     "name": "Toumani Jacobs",
     "friend": false,
     "pos": "SG",
@@ -366,7 +366,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ec66bd70",
     "name": "Fabricio Romero",
     "friend": false,
     "pos": "SF",
@@ -391,7 +391,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_4e26f937",
     "name": "Alonzo Chambers",
     "friend": false,
     "pos": "PF",

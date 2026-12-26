@@ -1,0 +1,257 @@
+{
+ "id": "p_45362584",
+ "name": "Keon Armstrong",
+ "friend": false,
+ "level": "pro",
+ "team": "PET",
+ "pos": "PF",
+ "number": 25,
+ "height": 82,
+ "weight": 246,
+ "age": 24,
+ "exp": 2,
+ "college": "",
+ "hometown": "Dallas, TX",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 62,
+  "JumpShot": 64,
+  "FtShot": 64,
+  "3pShot": 53,
+  "Handling": 51,
+  "Passing": 57,
+  "Quickness": 59,
+  "PostDefense": 66,
+  "PerimeterDefense": 63,
+  "Stealing": 73,
+  "Blocking": 70,
+  "OReb": 75,
+  "DReb": 81,
+  "Jumping": 60,
+  "Strength": 67,
+  "Stamina": 76
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 13,
+  "Fouling": 44
+ },
+ "potentials": {
+  "PotInside": 67,
+  "PotJumpShot": 65,
+  "PotFtShot": 64,
+  "Pot3pShot": 56,
+  "PotHandling": 57,
+  "PotPassing": 61,
+  "PotOReb": 81,
+  "PotDReb": 80,
+  "PotPostDefense": 72,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 75,
+  "PotBlocking": 71
+ },
+ "contract": [
+  {
+   "year": 2026,
+   "salary": 11650000
+  },
+  {
+   "year": 2027,
+   "salary": 11650000
+  },
+  {
+   "year": 2028,
+   "salary": 11650000
+  },
+  {
+   "year": 2029,
+   "salary": 11650000
+  }
+ ],
+ "current": {
+  "season": 2027,
+  "level": "pro",
+  "team": "PET",
+  "gp": 5,
+  "gs": 5,
+  "mpg": 27.6,
+  "pts": 12.0,
+  "reb": 7.8,
+  "oreb": 2.8,
+  "dreb": 5.0,
+  "ast": 0.6,
+  "stl": 0.4,
+  "blk": 1.0,
+  "tov": 0.8,
+  "pf": 3.8,
+  "fgm": 4.2,
+  "fga": 8.8,
+  "fg_pct": 0.477,
+  "tpm": 0.2,
+  "tpa": 1.0,
+  "tp_pct": 0.2,
+  "ftm": 3.4,
+  "fta": 4.4,
+  "ft_pct": 0.773,
+  "ts": 0.559
+ },
+ "career": {
+  "gp": 62,
+  "gs": 5,
+  "pts_total": 572,
+  "reb_total": 360,
+  "ast_total": 68,
+  "stl_total": 50,
+  "blk_total": 50,
+  "pts": 9.2,
+  "reb": 5.8,
+  "ast": 1.1,
+  "fg_pct": 0.52,
+  "tp_pct": 0.352,
+  "ft_pct": 0.789,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "pro",
+   "team": "PET",
+   "gp": 5,
+   "gs": 5,
+   "mpg": 27.6,
+   "pts": 12.0,
+   "reb": 7.8,
+   "oreb": 2.8,
+   "dreb": 5.0,
+   "ast": 0.6,
+   "stl": 0.4,
+   "blk": 1.0,
+   "tov": 0.8,
+   "pf": 3.8,
+   "fgm": 4.2,
+   "fga": 8.8,
+   "fg_pct": 0.477,
+   "tpm": 0.2,
+   "tpa": 1.0,
+   "tp_pct": 0.2,
+   "ftm": 3.4,
+   "fta": 4.4,
+   "ft_pct": 0.773,
+   "ts": 0.559
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "pro",
+  "fbpb_id": "100163"
+ },
+ "dob": "3/4/2003",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 27,
+   "level": "pro",
+   "height": 82,
+   "weight": 246,
+   "ratings": {
+    "InsideScoring": 62,
+    "JumpShot": 64,
+    "FtShot": 64,
+    "3pShot": 53,
+    "Handling": 51,
+    "Passing": 57,
+    "Quickness": 59,
+    "PostDefense": 66,
+    "PerimeterDefense": 63,
+    "Stealing": 73,
+    "Blocking": 70,
+    "OReb": 75,
+    "DReb": 81,
+    "Jumping": 60,
+    "Strength": 67,
+    "Stamina": 76
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "pro",
+   "team": "PET",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "pro",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_pro_15_2", 15, "2027-10-29", "r", "CHD", 1, 110, 113, 24, 15, 7, 4, 1, 1, 2, 1, 2, 5, 11, 0, 1, 5, 7, 240, 98, 19, 16],
+   ["g_pro_18_1", 18, "2027-11-01", "r", "SON", 1, 111, 115, 30, 15, 8, 2, 1, 0, 0, 1, 6, 6, 11, 0, 1, 3, 5, 242, 93, 22, 20],
+   ["g_pro_21_0", 21, "2027-11-04", "r", "GOU", 1, 105, 113, 27, 6, 8, 3, 0, 0, 0, 0, 3, 2, 6, 0, 1, 2, 2, 240, 90, 18, 7],
+   ["g_pro_24_1", 24, "2027-11-07", "r", "MTY", 0, 111, 118, 31, 12, 8, 2, 0, 0, 2, 1, 3, 3, 7, 0, 1, 6, 6, 241, 82, 26, 18],
+   ["g_pro_27_2", 27, "2027-11-10", "r", "LCH", 0, 107, 109, 26, 12, 8, 3, 1, 1, 1, 1, 5, 5, 9, 1, 1, 1, 2, 240, 98, 22, 8]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 15,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "reb": {
+   "v": 8,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_18_1",
+   "opp": "SON"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_15_2",
+   "opp": "CHD"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "pro",
+   "g": "g_pro_27_2",
+   "opp": "LCH"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 5,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 27.6,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

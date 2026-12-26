@@ -1,0 +1,231 @@
+{
+ "id": "p_6b38e367",
+ "name": "Josh Onyeka",
+ "friend": false,
+ "level": "college",
+ "team": "POC",
+ "pos": "PF",
+ "number": 25,
+ "height": 79,
+ "weight": 219,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Kano, Nigeria",
+ "nationality": "NG",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 52,
+  "JumpShot": 50,
+  "FtShot": 56,
+  "3pShot": 41,
+  "Handling": 39,
+  "Passing": 46,
+  "Quickness": 53,
+  "PostDefense": 58,
+  "PerimeterDefense": 72,
+  "Stealing": 61,
+  "Blocking": 51,
+  "OReb": 62,
+  "DReb": 60,
+  "Jumping": 50,
+  "Strength": 59,
+  "Stamina": 55
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 16,
+  "Fouling": 37
+ },
+ "potentials": {
+  "PotInside": 64,
+  "PotJumpShot": 64,
+  "PotFtShot": 65,
+  "Pot3pShot": 59,
+  "PotHandling": 52,
+  "PotPassing": 52,
+  "PotOReb": 79,
+  "PotDReb": 66,
+  "PotPostDefense": 66,
+  "PotPerimeterDefense": 86,
+  "PotStealing": 78,
+  "PotBlocking": 62
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "POC",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 25.3,
+  "pts": 9.3,
+  "reb": 5.3,
+  "oreb": 1.3,
+  "dreb": 4.0,
+  "ast": 0.3,
+  "stl": 0.7,
+  "blk": 0.0,
+  "tov": 2.3,
+  "pf": 2.0,
+  "fgm": 3.7,
+  "fga": 7.0,
+  "fg_pct": 0.524,
+  "tpm": 0.3,
+  "tpa": 1.7,
+  "tp_pct": 0.2,
+  "ftm": 1.7,
+  "fta": 1.7,
+  "ft_pct": 1.0,
+  "ts": 0.603
+ },
+ "career": {
+  "gp": 33,
+  "gs": 5,
+  "pts_total": 186,
+  "reb_total": 148,
+  "ast_total": 16,
+  "stl_total": 20,
+  "blk_total": 10,
+  "pts": 5.6,
+  "reb": 4.5,
+  "ast": 0.5,
+  "fg_pct": 0.442,
+  "tp_pct": 0.231,
+  "ft_pct": 0.796,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "POC",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 25.3,
+   "pts": 9.3,
+   "reb": 5.3,
+   "oreb": 1.3,
+   "dreb": 4.0,
+   "ast": 0.3,
+   "stl": 0.7,
+   "blk": 0.0,
+   "tov": 2.3,
+   "pf": 2.0,
+   "fgm": 3.7,
+   "fga": 7.0,
+   "fg_pct": 0.524,
+   "tpm": 0.3,
+   "tpa": 1.7,
+   "tp_pct": 0.2,
+   "ftm": 1.7,
+   "fta": 1.7,
+   "ft_pct": 1.0,
+   "ts": 0.603
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100112"
+ },
+ "dob": "4/21/2007",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 79,
+   "weight": 219,
+   "ratings": {
+    "InsideScoring": 52,
+    "JumpShot": 50,
+    "FtShot": 56,
+    "3pShot": 41,
+    "Handling": 39,
+    "Passing": 46,
+    "Quickness": 53,
+    "PostDefense": 58,
+    "PerimeterDefense": 72,
+    "Stealing": 61,
+    "Blocking": 51,
+    "OReb": 62,
+    "DReb": 60,
+    "Jumping": 50,
+    "Strength": 59,
+    "Stamina": 55
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "POC",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_1", 15, "2027-10-29", "r", "FLN", 0, 71, 69, 25, 11, 4, 1, 1, 1, 0, 2, 1, 4, 8, 1, 3, 2, 2, 199, 59, 17, 7],
+   ["g_college_20_0", 20, "2027-11-03", "r", "MJW", 0, 70, 95, 24, 10, 6, 1, 0, 0, 0, 4, 4, 4, 7, 0, 0, 2, 2, 199, 61, 17, 15],
+   ["g_college_26_1", 26, "2027-11-09", "r", "WAH", 1, 91, 76, 27, 7, 6, 2, 0, 1, 0, 1, 1, 3, 6, 0, 2, 1, 1, 200, 60, 20, 13]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 11,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "reb": {
+   "v": 6,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_0",
+   "opp": "MJW"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_1",
+   "opp": "FLN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 25.3,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

@@ -63,7 +63,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_f702b23a",
     "name": "Tai Clarke",
     "friend": false,
     "pos": "PF",
@@ -113,7 +113,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_79b1c21c",
     "name": "Jabari Richardson",
     "friend": false,
     "pos": "SF",
@@ -163,7 +163,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_811fbdcd",
     "name": "Cameron Stewart",
     "friend": false,
     "pos": "SF",
@@ -391,7 +391,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_9048e7a4",
     "name": "Hunter Hall",
     "friend": false,
     "pos": "PG",

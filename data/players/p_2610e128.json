@@ -1,0 +1,217 @@
+{
+ "id": "p_2610e128",
+ "name": "Cameron Gaines",
+ "friend": false,
+ "level": "prep",
+ "team": "PIE",
+ "pos": "PF",
+ "number": 44,
+ "height": 79,
+ "weight": 187,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Lexington, KY",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 53,
+  "JumpShot": 33,
+  "FtShot": 48,
+  "3pShot": 35,
+  "Handling": 21,
+  "Passing": 40,
+  "Quickness": 31,
+  "PostDefense": 42,
+  "PerimeterDefense": 31,
+  "Stealing": 40,
+  "Blocking": 34,
+  "OReb": 45,
+  "DReb": 53,
+  "Jumping": 19,
+  "Strength": 39,
+  "Stamina": 45
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 13,
+  "Fouling": 44
+ },
+ "potentials": {
+  "PotInside": 86,
+  "PotJumpShot": 58,
+  "PotFtShot": 69,
+  "Pot3pShot": 60,
+  "PotHandling": 47,
+  "PotPassing": 60,
+  "PotOReb": 65,
+  "PotDReb": 75,
+  "PotPostDefense": 66,
+  "PotPerimeterDefense": 51,
+  "PotStealing": 71,
+  "PotBlocking": 55
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "PIE",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 21.0,
+  "pts": 6.3,
+  "reb": 5.7,
+  "oreb": 1.7,
+  "dreb": 4.0,
+  "ast": 1.0,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 2.3,
+  "pf": 1.7,
+  "fgm": 2.7,
+  "fga": 7.7,
+  "fg_pct": 0.348,
+  "tpm": 0.0,
+  "tpa": 0.3,
+  "tp_pct": 0.0,
+  "ftm": 1.0,
+  "fta": 1.0,
+  "ft_pct": 1.0,
+  "ts": 0.391
+ },
+ "career": {
+  "gp": 32,
+  "gs": 3,
+  "pts_total": 84,
+  "reb_total": 64,
+  "ast_total": 6,
+  "stl_total": 3,
+  "blk_total": 0,
+  "pts": 2.6,
+  "reb": 2.0,
+  "ast": 0.2,
+  "fg_pct": 0.448,
+  "tp_pct": 0.0,
+  "ft_pct": 0.857,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "PIE",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 21.0,
+   "pts": 6.3,
+   "reb": 5.7,
+   "oreb": 1.7,
+   "dreb": 4.0,
+   "ast": 1.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 2.3,
+   "pf": 1.7,
+   "fgm": 2.7,
+   "fga": 7.7,
+   "fg_pct": 0.348,
+   "tpm": 0.0,
+   "tpa": 0.3,
+   "tp_pct": 0.0,
+   "ftm": 1.0,
+   "fta": 1.0,
+   "ft_pct": 1.0,
+   "ts": 0.391
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100135"
+ },
+ "dob": "6/14/2011",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 79,
+   "weight": 187,
+   "ratings": {
+    "InsideScoring": 53,
+    "JumpShot": 33,
+    "FtShot": 48,
+    "3pShot": 35,
+    "Handling": 21,
+    "Passing": 40,
+    "Quickness": 31,
+    "PostDefense": 42,
+    "PerimeterDefense": 31,
+    "Stealing": 40,
+    "Blocking": 34,
+    "OReb": 45,
+    "DReb": 53,
+    "Jumping": 19,
+    "Strength": 39,
+    "Stamina": 45
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "PIE",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_2", 15, "2027-10-29", "r", "JER", 0, 48, 62, 24, 14, 8, 1, 1, 0, 0, 3, 4, 6, 13, 0, 0, 2, 2, 159, 52, 6, 12],
+   ["g_prep_20_3", 20, "2027-11-03", "r", "JAC", 0, 37, 45, 17, 0, 3, 2, 0, 0, 0, 3, 1, 0, 4, 0, 1, 0, 0, 161, 56, 5, 10],
+   ["g_prep_26_4", 26, "2027-11-09", "r", "MEM", 0, 50, 67, 22, 5, 6, 2, 2, 0, 0, 1, 0, 2, 6, 0, 0, 1, 1, 160, 61, 10, 7]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 14,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "reb": {
+   "v": 8,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_4",
+   "opp": "MEM"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 21.0,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

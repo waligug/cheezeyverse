@@ -63,7 +63,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_976f29b5",
     "name": "Jamell Walker",
     "friend": false,
     "pos": "SF",
@@ -416,7 +416,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_4e001cf9",
     "name": "Amadou Coulibaly",
     "friend": false,
     "pos": "SF",

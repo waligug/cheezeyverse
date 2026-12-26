@@ -63,7 +63,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_f702b23a",
     "name": "Tai Clarke",
     "friend": false,
     "pos": "PF",
@@ -113,7 +113,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_79b1c21c",
     "name": "Jabari Richardson",
     "friend": false,
     "pos": "SF",
@@ -163,7 +163,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_811fbdcd",
     "name": "Cameron Stewart",
     "friend": false,
     "pos": "SF",
@@ -341,7 +341,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_ec66bd70",
     "name": "Fabricio Romero",
     "friend": false,
     "pos": "SF",
@@ -366,7 +366,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_4e26f937",
     "name": "Alonzo Chambers",
     "friend": false,
     "pos": "PF",

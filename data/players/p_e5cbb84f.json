@@ -1,0 +1,224 @@
+{
+ "id": "p_e5cbb84f",
+ "name": "Emmett Mack",
+ "friend": false,
+ "level": "college",
+ "team": "HEL",
+ "pos": "C",
+ "number": 1,
+ "height": 84,
+ "weight": 259,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Jackson, MS",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 54,
+  "JumpShot": 46,
+  "FtShot": 43,
+  "3pShot": 39,
+  "Handling": 29,
+  "Passing": 30,
+  "Quickness": 37,
+  "PostDefense": 67,
+  "PerimeterDefense": 35,
+  "Stealing": 37,
+  "Blocking": 58,
+  "OReb": 56,
+  "DReb": 52,
+  "Jumping": 30,
+  "Strength": 52,
+  "Stamina": 56
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 10,
+  "Fouling": 40
+ },
+ "potentials": {
+  "PotInside": 66,
+  "PotJumpShot": 63,
+  "PotFtShot": 56,
+  "Pot3pShot": 48,
+  "PotHandling": 36,
+  "PotPassing": 39,
+  "PotOReb": 68,
+  "PotDReb": 70,
+  "PotPostDefense": 77,
+  "PotPerimeterDefense": 48,
+  "PotStealing": 50,
+  "PotBlocking": 61
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "HEL",
+  "gp": 3,
+  "gs": 0,
+  "mpg": 18.3,
+  "pts": 6.3,
+  "reb": 7.3,
+  "oreb": 2.7,
+  "dreb": 4.7,
+  "ast": 0.7,
+  "stl": 0.0,
+  "blk": 1.7,
+  "tov": 1.0,
+  "pf": 2.0,
+  "fgm": 3.0,
+  "fga": 4.7,
+  "fg_pct": 0.643,
+  "tpm": 0.0,
+  "tpa": 0.3,
+  "tp_pct": 0.0,
+  "ftm": 0.3,
+  "fta": 0.3,
+  "ft_pct": 1.0,
+  "ts": 0.658
+ },
+ "career": {
+  "gp": 32,
+  "gs": 0,
+  "pts_total": 66,
+  "reb_total": 77,
+  "ast_total": 6,
+  "stl_total": 6,
+  "blk_total": 6,
+  "pts": 2.1,
+  "reb": 2.4,
+  "ast": 0.2,
+  "fg_pct": 0.444,
+  "tp_pct": 0.333,
+  "ft_pct": 0.529,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "HEL",
+   "gp": 3,
+   "gs": 0,
+   "mpg": 18.3,
+   "pts": 6.3,
+   "reb": 7.3,
+   "oreb": 2.7,
+   "dreb": 4.7,
+   "ast": 0.7,
+   "stl": 0.0,
+   "blk": 1.7,
+   "tov": 1.0,
+   "pf": 2.0,
+   "fgm": 3.0,
+   "fga": 4.7,
+   "fg_pct": 0.643,
+   "tpm": 0.0,
+   "tpa": 0.3,
+   "tp_pct": 0.0,
+   "ftm": 0.3,
+   "fta": 0.3,
+   "ft_pct": 1.0,
+   "ts": 0.658
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100025"
+ },
+ "dob": "6/15/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 84,
+   "weight": 259,
+   "ratings": {
+    "InsideScoring": 54,
+    "JumpShot": 46,
+    "FtShot": 43,
+    "3pShot": 39,
+    "Handling": 29,
+    "Passing": 30,
+    "Quickness": 37,
+    "PostDefense": 67,
+    "PerimeterDefense": 35,
+    "Stealing": 37,
+    "Blocking": 58,
+    "OReb": 56,
+    "DReb": 52,
+    "Jumping": 30,
+    "Strength": 52,
+    "Stamina": 56
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "HEL",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_4", 15, "2027-10-29", "r", "WKW", 0, 81, 75, 20, 13, 11, 4, 1, 0, 2, 1, 4, 6, 11, 0, 1, 1, 1, 200, 72, 19, 10],
+   ["g_college_20_5", 20, "2027-11-03", "r", "OPK", 0, 73, 83, 16, 4, 5, 2, 0, 0, 1, 0, 2, 2, 2, 0, 0, 0, 0, 201, 61, 10, 7],
+   ["g_college_26_6", 26, "2027-11-09", "r", "MUN", 0, 99, 91, 19, 2, 6, 2, 1, 0, 2, 2, 0, 1, 1, 0, 0, 0, 0, 225, 64, 25, 18]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  },
+  "reb": {
+   "v": 11,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "WKW"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 18.3,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

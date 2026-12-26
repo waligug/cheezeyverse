@@ -1,0 +1,231 @@
+{
+ "id": "p_e65c41bc",
+ "name": "Jalen White",
+ "friend": false,
+ "level": "prep",
+ "team": "DAL",
+ "pos": "SF",
+ "number": 0,
+ "height": 79,
+ "weight": 186,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Louisville, KY",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 30,
+  "JumpShot": 37,
+  "FtShot": 41,
+  "3pShot": 40,
+  "Handling": 44,
+  "Passing": 36,
+  "Quickness": 45,
+  "PostDefense": 31,
+  "PerimeterDefense": 46,
+  "Stealing": 37,
+  "Blocking": 44,
+  "OReb": 34,
+  "DReb": 33,
+  "Jumping": 44,
+  "Strength": 33,
+  "Stamina": 47
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 17,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 52,
+  "PotJumpShot": 55,
+  "PotFtShot": 59,
+  "Pot3pShot": 63,
+  "PotHandling": 64,
+  "PotPassing": 58,
+  "PotOReb": 56,
+  "PotDReb": 55,
+  "PotPostDefense": 46,
+  "PotPerimeterDefense": 66,
+  "PotStealing": 57,
+  "PotBlocking": 58
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "DAL",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 23.7,
+  "pts": 5.7,
+  "reb": 4.3,
+  "oreb": 1.7,
+  "dreb": 2.7,
+  "ast": 2.3,
+  "stl": 0.3,
+  "blk": 0.0,
+  "tov": 2.0,
+  "pf": 1.3,
+  "fgm": 2.7,
+  "fga": 5.0,
+  "fg_pct": 0.533,
+  "tpm": 0.3,
+  "tpa": 0.3,
+  "tp_pct": 1.0,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.567
+ },
+ "career": {
+  "gp": 33,
+  "gs": 3,
+  "pts_total": 130,
+  "reb_total": 102,
+  "ast_total": 26,
+  "stl_total": 20,
+  "blk_total": 7,
+  "pts": 3.9,
+  "reb": 3.1,
+  "ast": 0.8,
+  "fg_pct": 0.463,
+  "tp_pct": 0.5,
+  "ft_pct": 0.6,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "DAL",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 23.7,
+   "pts": 5.7,
+   "reb": 4.3,
+   "oreb": 1.7,
+   "dreb": 2.7,
+   "ast": 2.3,
+   "stl": 0.3,
+   "blk": 0.0,
+   "tov": 2.0,
+   "pf": 1.3,
+   "fgm": 2.7,
+   "fga": 5.0,
+   "fg_pct": 0.533,
+   "tpm": 0.3,
+   "tpa": 0.3,
+   "tp_pct": 1.0,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.567
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100031"
+ },
+ "dob": "7/27/2010",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 79,
+   "weight": 186,
+   "ratings": {
+    "InsideScoring": 30,
+    "JumpShot": 37,
+    "FtShot": 41,
+    "3pShot": 40,
+    "Handling": 44,
+    "Passing": 36,
+    "Quickness": 45,
+    "PostDefense": 31,
+    "PerimeterDefense": 46,
+    "Stealing": 37,
+    "Blocking": 44,
+    "OReb": 34,
+    "DReb": 33,
+    "Jumping": 44,
+    "Strength": 33,
+    "Stamina": 47
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "DAL",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_3", 15, "2027-10-29", "r", "LIN", 0, 46, 50, 23, 7, 5, 3, 0, 0, 0, 1, 3, 3, 7, 1, 1, 0, 0, 161, 55, 7, 13],
+   ["g_prep_20_2", 20, "2027-11-03", "r", "WET", 0, 64, 69, 24, 6, 6, 1, 4, 1, 0, 2, 1, 3, 6, 0, 0, 0, 0, 160, 53, 5, 15],
+   ["g_prep_26_1", 26, "2027-11-09", "r", "ARI", 0, 57, 61, 24, 4, 2, 1, 3, 0, 0, 3, 0, 2, 2, 0, 0, 0, 0, 159, 54, 6, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 7,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_3",
+   "opp": "LIN"
+  },
+  "reb": {
+   "v": 6,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_3",
+   "opp": "LIN"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_2",
+   "opp": "WET"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 2 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 23.7,
+  "minutes_rank": 2
+ },
+ "recent_games": []
+}

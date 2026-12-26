@@ -88,7 +88,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_ac135e7c",
     "name": "Calvin Wallace",
     "friend": false,
     "pos": "SG",
@@ -416,7 +416,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_e719990a",
     "name": "Gavin Young",
     "friend": false,
     "pos": "PF",

@@ -1,0 +1,238 @@
+{
+ "id": "p_4e001cf9",
+ "name": "Amadou Coulibaly",
+ "friend": false,
+ "level": "college",
+ "team": "OSH",
+ "pos": "SF",
+ "number": 30,
+ "height": 80,
+ "weight": 205,
+ "age": 21,
+ "exp": 3,
+ "college": "",
+ "hometown": "Sikasso, Mali",
+ "nationality": "ML",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 42,
+  "JumpShot": 37,
+  "FtShot": 51,
+  "3pShot": 45,
+  "Handling": 56,
+  "Passing": 52,
+  "Quickness": 40,
+  "PostDefense": 43,
+  "PerimeterDefense": 49,
+  "Stealing": 52,
+  "Blocking": 49,
+  "OReb": 44,
+  "DReb": 40,
+  "Jumping": 46,
+  "Strength": 47,
+  "Stamina": 50
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 21,
+  "Fouling": 34
+ },
+ "potentials": {
+  "PotInside": 49,
+  "PotJumpShot": 42,
+  "PotFtShot": 61,
+  "Pot3pShot": 50,
+  "PotHandling": 61,
+  "PotPassing": 63,
+  "PotOReb": 55,
+  "PotDReb": 47,
+  "PotPostDefense": 51,
+  "PotPerimeterDefense": 51,
+  "PotStealing": 59,
+  "PotBlocking": 55
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "OSH",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 29.7,
+  "pts": 10.7,
+  "reb": 5.0,
+  "oreb": 0.7,
+  "dreb": 4.3,
+  "ast": 2.7,
+  "stl": 0.7,
+  "blk": 1.0,
+  "tov": 1.0,
+  "pf": 1.7,
+  "fgm": 3.7,
+  "fga": 7.7,
+  "fg_pct": 0.478,
+  "tpm": 1.0,
+  "tpa": 3.0,
+  "tp_pct": 0.333,
+  "ftm": 2.3,
+  "fta": 2.7,
+  "ft_pct": 0.875,
+  "ts": 0.603
+ },
+ "career": {
+  "gp": 33,
+  "gs": 3,
+  "pts_total": 194,
+  "reb_total": 135,
+  "ast_total": 53,
+  "stl_total": 13,
+  "blk_total": 13,
+  "pts": 5.9,
+  "reb": 4.1,
+  "ast": 1.6,
+  "fg_pct": 0.46,
+  "tp_pct": 0.333,
+  "ft_pct": 0.793,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "OSH",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 29.7,
+   "pts": 10.7,
+   "reb": 5.0,
+   "oreb": 0.7,
+   "dreb": 4.3,
+   "ast": 2.7,
+   "stl": 0.7,
+   "blk": 1.0,
+   "tov": 1.0,
+   "pf": 1.7,
+   "fgm": 3.7,
+   "fga": 7.7,
+   "fg_pct": 0.478,
+   "tpm": 1.0,
+   "tpa": 3.0,
+   "tp_pct": 0.333,
+   "ftm": 2.3,
+   "fta": 2.7,
+   "ft_pct": 0.875,
+   "ts": 0.603
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100103"
+ },
+ "dob": "11/21/2006",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 80,
+   "weight": 205,
+   "ratings": {
+    "InsideScoring": 42,
+    "JumpShot": 37,
+    "FtShot": 51,
+    "3pShot": 45,
+    "Handling": 56,
+    "Passing": 52,
+    "Quickness": 40,
+    "PostDefense": 43,
+    "PerimeterDefense": 49,
+    "Stealing": 52,
+    "Blocking": 49,
+    "OReb": 44,
+    "DReb": 40,
+    "Jumping": 46,
+    "Strength": 47,
+    "Stamina": 50
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "OSH",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_2", 15, "2027-10-29", "r", "CAN", 0, 66, 82, 29, 9, 5, 1, 2, 1, 1, 3, 3, 3, 6, 2, 4, 1, 2, 200, 62, 16, 16],
+   ["g_college_20_3", 20, "2027-11-03", "r", "WKW", 0, 85, 87, 34, 10, 5, 0, 5, 0, 2, 0, 0, 3, 8, 0, 3, 4, 4, 224, 72, 25, 8],
+   ["g_college_26_4", 26, "2027-11-09", "r", "OPK", 0, 65, 68, 26, 13, 5, 1, 1, 1, 0, 0, 2, 5, 9, 1, 2, 2, 2, 200, 65, 11, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_4",
+   "opp": "OPK"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "CAN"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "WKW"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "CAN"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "WKW"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "CAN"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 29.7,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

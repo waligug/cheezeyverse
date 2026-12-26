@@ -1,0 +1,231 @@
+{
+ "id": "p_9048e7a4",
+ "name": "Hunter Hall",
+ "friend": false,
+ "level": "college",
+ "team": "OKE",
+ "pos": "PG",
+ "number": 24,
+ "height": 72,
+ "weight": 195,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Durham, NC",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 41,
+  "JumpShot": 51,
+  "FtShot": 54,
+  "3pShot": 46,
+  "Handling": 67,
+  "Passing": 64,
+  "Quickness": 63,
+  "PostDefense": 42,
+  "PerimeterDefense": 73,
+  "Stealing": 45,
+  "Blocking": 33,
+  "OReb": 35,
+  "DReb": 43,
+  "Jumping": 50,
+  "Strength": 40,
+  "Stamina": 61
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 39,
+  "Fouling": 33
+ },
+ "potentials": {
+  "PotInside": 49,
+  "PotJumpShot": 58,
+  "PotFtShot": 67,
+  "Pot3pShot": 61,
+  "PotHandling": 72,
+  "PotPassing": 76,
+  "PotOReb": 47,
+  "PotDReb": 46,
+  "PotPostDefense": 54,
+  "PotPerimeterDefense": 83,
+  "PotStealing": 59,
+  "PotBlocking": 45
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "OKE",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 30.7,
+  "pts": 7.7,
+  "reb": 1.0,
+  "oreb": 0.0,
+  "dreb": 1.0,
+  "ast": 4.7,
+  "stl": 0.3,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 1.0,
+  "fgm": 2.3,
+  "fga": 5.7,
+  "fg_pct": 0.412,
+  "tpm": 1.0,
+  "tpa": 1.7,
+  "tp_pct": 0.6,
+  "ftm": 2.0,
+  "fta": 3.0,
+  "ft_pct": 0.667,
+  "ts": 0.549
+ },
+ "career": {
+  "gp": 32,
+  "gs": 3,
+  "pts_total": 100,
+  "reb_total": 22,
+  "ast_total": 86,
+  "stl_total": 16,
+  "blk_total": 3,
+  "pts": 3.1,
+  "reb": 0.7,
+  "ast": 2.7,
+  "fg_pct": 0.418,
+  "tp_pct": 0.412,
+  "ft_pct": 0.773,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "OKE",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 30.7,
+   "pts": 7.7,
+   "reb": 1.0,
+   "oreb": 0.0,
+   "dreb": 1.0,
+   "ast": 4.7,
+   "stl": 0.3,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 1.0,
+   "fgm": 2.3,
+   "fga": 5.7,
+   "fg_pct": 0.412,
+   "tpm": 1.0,
+   "tpa": 1.7,
+   "tp_pct": 0.6,
+   "ftm": 2.0,
+   "fta": 3.0,
+   "ft_pct": 0.667,
+   "ts": 0.549
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100074"
+ },
+ "dob": "2/7/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 72,
+   "weight": 195,
+   "ratings": {
+    "InsideScoring": 41,
+    "JumpShot": 51,
+    "FtShot": 54,
+    "3pShot": 46,
+    "Handling": 67,
+    "Passing": 64,
+    "Quickness": 63,
+    "PostDefense": 42,
+    "PerimeterDefense": 73,
+    "Stealing": 45,
+    "Blocking": 33,
+    "OReb": 35,
+    "DReb": 43,
+    "Jumping": 50,
+    "Strength": 40,
+    "Stamina": 61
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "OKE",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_5", 15, "2027-10-29", "r", "YPS", 0, 64, 48, 32, 12, 1, 0, 3, 1, 0, 0, 1, 4, 9, 3, 4, 1, 2, 200, 59, 26, 8],
+   ["g_college_20_4", 20, "2027-11-03", "r", "SHB", 0, 72, 62, 29, 6, 0, 0, 3, 0, 0, 2, 2, 1, 3, 0, 0, 4, 4, 200, 59, 18, 12],
+   ["g_college_26_3", 26, "2027-11-09", "r", "FLN", 0, 84, 67, 31, 5, 2, 0, 8, 0, 0, 1, 0, 2, 5, 0, 1, 1, 3, 198, 61, 27, 11]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 12,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_5",
+   "opp": "YPS"
+  },
+  "reb": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_3",
+   "opp": "FLN"
+  },
+  "ast": {
+   "v": 8,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_3",
+   "opp": "FLN"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_5",
+   "opp": "YPS"
+  },
+  "tpm": {
+   "v": 3,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_5",
+   "opp": "YPS"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 30.7,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

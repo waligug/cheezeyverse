@@ -113,7 +113,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d6f822fc",
     "name": "Adrian Caldwell",
     "friend": false,
     "pos": "PF",
@@ -391,7 +391,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_43bf980f",
     "name": "Mason Bishop",
     "friend": false,
     "pos": "PF",
@@ -416,7 +416,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_3f08880c",
     "name": "Trent Harris",
     "friend": false,
     "pos": "C",

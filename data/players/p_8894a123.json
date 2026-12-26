@@ -1,0 +1,238 @@
+{
+ "id": "p_8894a123",
+ "name": "Trent Richardson",
+ "friend": false,
+ "level": "college",
+ "team": "WAH",
+ "pos": "SF",
+ "number": 22,
+ "height": 81,
+ "weight": 225,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Dallas, TX",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 33,
+  "JumpShot": 46,
+  "FtShot": 51,
+  "3pShot": 48,
+  "Handling": 48,
+  "Passing": 46,
+  "Quickness": 50,
+  "PostDefense": 42,
+  "PerimeterDefense": 50,
+  "Stealing": 40,
+  "Blocking": 47,
+  "OReb": 46,
+  "DReb": 50,
+  "Jumping": 49,
+  "Strength": 47,
+  "Stamina": 49
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 24,
+  "Fouling": 41
+ },
+ "potentials": {
+  "PotInside": 48,
+  "PotJumpShot": 59,
+  "PotFtShot": 66,
+  "Pot3pShot": 57,
+  "PotHandling": 53,
+  "PotPassing": 59,
+  "PotOReb": 55,
+  "PotDReb": 61,
+  "PotPostDefense": 53,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 52,
+  "PotBlocking": 55
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "WAH",
+  "gp": 3,
+  "gs": 0,
+  "mpg": 23.0,
+  "pts": 9.7,
+  "reb": 5.7,
+  "oreb": 1.0,
+  "dreb": 4.7,
+  "ast": 1.3,
+  "stl": 0.7,
+  "blk": 1.0,
+  "tov": 0.3,
+  "pf": 3.0,
+  "fgm": 3.7,
+  "fga": 7.3,
+  "fg_pct": 0.5,
+  "tpm": 1.0,
+  "tpa": 2.0,
+  "tp_pct": 0.5,
+  "ftm": 1.3,
+  "fta": 2.3,
+  "ft_pct": 0.571,
+  "ts": 0.578
+ },
+ "career": {
+  "gp": 13,
+  "gs": 0,
+  "pts_total": 33,
+  "reb_total": 20,
+  "ast_total": 6,
+  "stl_total": 3,
+  "blk_total": 3,
+  "pts": 2.5,
+  "reb": 1.5,
+  "ast": 0.5,
+  "fg_pct": 0.464,
+  "tp_pct": 0.3,
+  "ft_pct": 0.571,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "WAH",
+   "gp": 3,
+   "gs": 0,
+   "mpg": 23.0,
+   "pts": 9.7,
+   "reb": 5.7,
+   "oreb": 1.0,
+   "dreb": 4.7,
+   "ast": 1.3,
+   "stl": 0.7,
+   "blk": 1.0,
+   "tov": 0.3,
+   "pf": 3.0,
+   "fgm": 3.7,
+   "fga": 7.3,
+   "fg_pct": 0.5,
+   "tpm": 1.0,
+   "tpa": 2.0,
+   "tp_pct": 0.5,
+   "ftm": 1.3,
+   "fta": 2.3,
+   "ft_pct": 0.571,
+   "ts": 0.578
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100136"
+ },
+ "dob": "11/25/2007",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 81,
+   "weight": 225,
+   "ratings": {
+    "InsideScoring": 33,
+    "JumpShot": 46,
+    "FtShot": 51,
+    "3pShot": 48,
+    "Handling": 48,
+    "Passing": 46,
+    "Quickness": 50,
+    "PostDefense": 42,
+    "PerimeterDefense": 50,
+    "Stealing": 40,
+    "Blocking": 47,
+    "OReb": 46,
+    "DReb": 50,
+    "Jumping": 49,
+    "Strength": 47,
+    "Stamina": 49
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "WAH",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_3", 15, "2027-10-29", "r", "SHB", 0, 78, 58, 23, 13, 6, 1, 2, 0, 0, 0, 3, 5, 12, 2, 4, 1, 2, 200, 60, 17, 7],
+   ["g_college_20_2", 20, "2027-11-03", "r", "FLN", 0, 64, 56, 23, 8, 7, 0, 1, 1, 2, 0, 3, 3, 6, 0, 1, 2, 4, 201, 61, 17, 17],
+   ["g_college_26_1", 26, "2027-11-09", "r", "POC", 0, 76, 91, 23, 8, 4, 2, 1, 1, 1, 1, 3, 3, 4, 1, 1, 1, 1, 201, 66, 12, 10]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "SHB"
+  },
+  "reb": {
+   "v": 7,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "FLN"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "SHB"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_3",
+   "opp": "SHB"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "FLN"
+  },
+  "blk": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_2",
+   "opp": "FLN"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 23.0,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

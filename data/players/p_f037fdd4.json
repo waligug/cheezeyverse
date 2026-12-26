@@ -1,0 +1,224 @@
+{
+ "id": "p_f037fdd4",
+ "name": "Andre Green",
+ "friend": false,
+ "level": "prep",
+ "team": "ALB",
+ "pos": "SG",
+ "number": 25,
+ "height": 74,
+ "weight": 167,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "Tulsa, OK",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 40,
+  "JumpShot": 45,
+  "FtShot": 57,
+  "3pShot": 41,
+  "Handling": 53,
+  "Passing": 43,
+  "Quickness": 49,
+  "PostDefense": 37,
+  "PerimeterDefense": 47,
+  "Stealing": 45,
+  "Blocking": 37,
+  "OReb": 20,
+  "DReb": 34,
+  "Jumping": 44,
+  "Strength": 37,
+  "Stamina": 45
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 30,
+  "Fouling": 42
+ },
+ "potentials": {
+  "PotInside": 60,
+  "PotJumpShot": 61,
+  "PotFtShot": 84,
+  "Pot3pShot": 63,
+  "PotHandling": 73,
+  "PotPassing": 61,
+  "PotOReb": 46,
+  "PotDReb": 57,
+  "PotPostDefense": 58,
+  "PotPerimeterDefense": 73,
+  "PotStealing": 69,
+  "PotBlocking": 63
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "ALB",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 25.7,
+  "pts": 5.3,
+  "reb": 1.0,
+  "oreb": 0.7,
+  "dreb": 0.3,
+  "ast": 3.7,
+  "stl": 1.3,
+  "blk": 0.0,
+  "tov": 0.7,
+  "pf": 2.3,
+  "fgm": 2.3,
+  "fga": 6.0,
+  "fg_pct": 0.389,
+  "tpm": 0.0,
+  "tpa": 0.7,
+  "tp_pct": 0.0,
+  "ftm": 0.7,
+  "fta": 0.7,
+  "ft_pct": 1.0,
+  "ts": 0.424
+ },
+ "career": {
+  "gp": 33,
+  "gs": 3,
+  "pts_total": 149,
+  "reb_total": 36,
+  "ast_total": 69,
+  "stl_total": 16,
+  "blk_total": 0,
+  "pts": 4.5,
+  "reb": 1.1,
+  "ast": 2.1,
+  "fg_pct": 0.392,
+  "tp_pct": 0.13,
+  "ft_pct": 0.696,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "ALB",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 25.7,
+   "pts": 5.3,
+   "reb": 1.0,
+   "oreb": 0.7,
+   "dreb": 0.3,
+   "ast": 3.7,
+   "stl": 1.3,
+   "blk": 0.0,
+   "tov": 0.7,
+   "pf": 2.3,
+   "fgm": 2.3,
+   "fga": 6.0,
+   "fg_pct": 0.389,
+   "tpm": 0.0,
+   "tpa": 0.7,
+   "tp_pct": 0.0,
+   "ftm": 0.7,
+   "fta": 0.7,
+   "ft_pct": 1.0,
+   "ts": 0.424
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100005"
+ },
+ "dob": "10/2/2011",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 74,
+   "weight": 167,
+   "ratings": {
+    "InsideScoring": 40,
+    "JumpShot": 45,
+    "FtShot": 57,
+    "3pShot": 41,
+    "Handling": 53,
+    "Passing": 43,
+    "Quickness": 49,
+    "PostDefense": 37,
+    "PerimeterDefense": 47,
+    "Stealing": 45,
+    "Blocking": 37,
+    "OReb": 20,
+    "DReb": 34,
+    "Jumping": 44,
+    "Strength": 37,
+    "Stamina": 45
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "ALB",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_5", 15, "2027-10-29", "r", "LIT", 1, 65, 45, 23, 10, 2, 1, 4, 1, 0, 0, 3, 4, 6, 0, 0, 2, 2, 160, 51, 15, 9],
+   ["g_prep_20_6", 20, "2027-11-03", "r", "LOU", 1, 48, 45, 30, 4, 0, 0, 4, 3, 0, 1, 1, 2, 5, 0, 0, 0, 0, 186, 67, 5, 16],
+   ["g_prep_26_7", 26, "2027-11-09", "r", "QUA", 1, 50, 62, 24, 2, 1, 1, 3, 0, 0, 1, 3, 1, 7, 0, 2, 0, 0, 160, 52, 8, 14]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "reb": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "ast": {
+   "v": 4,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_5",
+   "opp": "LIT"
+  },
+  "stl": {
+   "v": 3,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "LOU"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 25.7,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

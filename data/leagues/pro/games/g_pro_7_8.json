@@ -113,7 +113,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_bd9bd0db",
     "name": "Dante Smith",
     "friend": false,
     "pos": "PF",
@@ -491,7 +491,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_bd89bfb1",
     "name": "Emeka Chukwu",
     "friend": false,
     "pos": "PG",

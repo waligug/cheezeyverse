@@ -1,0 +1,231 @@
+{
+ "id": "p_6d69ae69",
+ "name": "Elijah Reynolds",
+ "friend": false,
+ "level": "college",
+ "team": "CAN",
+ "pos": "C",
+ "number": 20,
+ "height": 84,
+ "weight": 243,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Birmingham, AL",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 71,
+  "JumpShot": 38,
+  "FtShot": 56,
+  "3pShot": 33,
+  "Handling": 37,
+  "Passing": 45,
+  "Quickness": 46,
+  "PostDefense": 67,
+  "PerimeterDefense": 46,
+  "Stealing": 46,
+  "Blocking": 60,
+  "OReb": 50,
+  "DReb": 68,
+  "Jumping": 45,
+  "Strength": 57,
+  "Stamina": 55
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 2,
+  "Fouling": 25
+ },
+ "potentials": {
+  "PotInside": 79,
+  "PotJumpShot": 50,
+  "PotFtShot": 72,
+  "Pot3pShot": 44,
+  "PotHandling": 51,
+  "PotPassing": 56,
+  "PotOReb": 72,
+  "PotDReb": 85,
+  "PotPostDefense": 77,
+  "PotPerimeterDefense": 63,
+  "PotStealing": 70,
+  "PotBlocking": 71
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "CAN",
+  "gp": 3,
+  "gs": 0,
+  "mpg": 20.7,
+  "pts": 7.0,
+  "reb": 7.0,
+  "oreb": 1.3,
+  "dreb": 5.7,
+  "ast": 0.3,
+  "stl": 0.7,
+  "blk": 1.7,
+  "tov": 2.0,
+  "pf": 1.7,
+  "fgm": 3.0,
+  "fga": 5.7,
+  "fg_pct": 0.529,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 1.0,
+  "fta": 1.7,
+  "ft_pct": 0.6,
+  "ts": 0.547
+ },
+ "career": {
+  "gp": 32,
+  "gs": 0,
+  "pts_total": 122,
+  "reb_total": 90,
+  "ast_total": 6,
+  "stl_total": 13,
+  "blk_total": 13,
+  "pts": 3.8,
+  "reb": 2.8,
+  "ast": 0.2,
+  "fg_pct": 0.553,
+  "tp_pct": 0.5,
+  "ft_pct": 0.773,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "CAN",
+   "gp": 3,
+   "gs": 0,
+   "mpg": 20.7,
+   "pts": 7.0,
+   "reb": 7.0,
+   "oreb": 1.3,
+   "dreb": 5.7,
+   "ast": 0.3,
+   "stl": 0.7,
+   "blk": 1.7,
+   "tov": 2.0,
+   "pf": 1.7,
+   "fgm": 3.0,
+   "fga": 5.7,
+   "fg_pct": 0.529,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 1.0,
+   "fta": 1.7,
+   "ft_pct": 0.6,
+   "ts": 0.547
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100002"
+ },
+ "dob": "2/15/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 84,
+   "weight": 243,
+   "ratings": {
+    "InsideScoring": 71,
+    "JumpShot": 38,
+    "FtShot": 56,
+    "3pShot": 33,
+    "Handling": 37,
+    "Passing": 45,
+    "Quickness": 46,
+    "PostDefense": 67,
+    "PerimeterDefense": 46,
+    "Stealing": 46,
+    "Blocking": 60,
+    "OReb": 50,
+    "DReb": 68,
+    "Jumping": 45,
+    "Strength": 57,
+    "Stamina": 55
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "CAN",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_2", 15, "2027-10-29", "r", "OSH", 1, 82, 66, 22, 7, 10, 2, 0, 1, 3, 2, 4, 2, 4, 0, 0, 3, 5, 199, 58, 23, 12],
+   ["g_college_20_1", 20, "2027-11-03", "r", "WWA", 1, 74, 69, 20, 6, 4, 0, 1, 1, 0, 2, 1, 3, 4, 0, 0, 0, 0, 200, 58, 28, 13],
+   ["g_college_26_0", 26, "2027-11-09", "r", "MJW", 1, 69, 50, 20, 8, 7, 2, 0, 0, 2, 2, 0, 4, 9, 0, 0, 0, 0, 200, 63, 18, 5]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 8,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_0",
+   "opp": "MJW"
+  },
+  "reb": {
+   "v": 10,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "OSH"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "OSH"
+  },
+  "blk": {
+   "v": 3,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_2",
+   "opp": "OSH"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "WWA"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 7 in minutes",
+  "gs": 0,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 20.7,
+  "minutes_rank": 7
+ },
+ "recent_games": []
+}

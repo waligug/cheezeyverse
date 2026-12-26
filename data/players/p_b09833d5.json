@@ -1,0 +1,224 @@
+{
+ "id": "p_b09833d5",
+ "name": "Serge Mulamba",
+ "friend": false,
+ "level": "college",
+ "team": "MUN",
+ "pos": "SG",
+ "number": 2,
+ "height": 78,
+ "weight": 221,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Goma, Congo, The Democratic Republic of the",
+ "nationality": "CD",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 51,
+  "JumpShot": 59,
+  "FtShot": 60,
+  "3pShot": 56,
+  "Handling": 56,
+  "Passing": 39,
+  "Quickness": 45,
+  "PostDefense": 43,
+  "PerimeterDefense": 49,
+  "Stealing": 34,
+  "Blocking": 26,
+  "OReb": 41,
+  "DReb": 42,
+  "Jumping": 47,
+  "Strength": 40,
+  "Stamina": 46
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 39,
+  "Fouling": 39
+ },
+ "potentials": {
+  "PotInside": 61,
+  "PotJumpShot": 70,
+  "PotFtShot": 72,
+  "Pot3pShot": 71,
+  "PotHandling": 73,
+  "PotPassing": 51,
+  "PotOReb": 52,
+  "PotDReb": 54,
+  "PotPostDefense": 52,
+  "PotPerimeterDefense": 61,
+  "PotStealing": 53,
+  "PotBlocking": 35
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "MUN",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 27.7,
+  "pts": 12.0,
+  "reb": 1.0,
+  "oreb": 0.0,
+  "dreb": 1.0,
+  "ast": 1.3,
+  "stl": 0.0,
+  "blk": 0.0,
+  "tov": 2.7,
+  "pf": 2.0,
+  "fgm": 5.3,
+  "fga": 11.0,
+  "fg_pct": 0.485,
+  "tpm": 1.0,
+  "tpa": 4.3,
+  "tp_pct": 0.231,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.531
+ },
+ "career": {
+  "gp": 13,
+  "gs": 3,
+  "pts_total": 65,
+  "reb_total": 9,
+  "ast_total": 5,
+  "stl_total": 3,
+  "blk_total": 0,
+  "pts": 5.0,
+  "reb": 0.7,
+  "ast": 0.4,
+  "fg_pct": 0.531,
+  "tp_pct": 0.391,
+  "ft_pct": 0.667,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "MUN",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 27.7,
+   "pts": 12.0,
+   "reb": 1.0,
+   "oreb": 0.0,
+   "dreb": 1.0,
+   "ast": 1.3,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 2.7,
+   "pf": 2.0,
+   "fgm": 5.3,
+   "fga": 11.0,
+   "fg_pct": 0.485,
+   "tpm": 1.0,
+   "tpa": 4.3,
+   "tp_pct": 0.231,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.531
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100061"
+ },
+ "dob": "6/25/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 78,
+   "weight": 221,
+   "ratings": {
+    "InsideScoring": 51,
+    "JumpShot": 59,
+    "FtShot": 60,
+    "3pShot": 56,
+    "Handling": 56,
+    "Passing": 39,
+    "Quickness": 45,
+    "PostDefense": 43,
+    "PerimeterDefense": 49,
+    "Stealing": 34,
+    "Blocking": 26,
+    "OReb": 41,
+    "DReb": 42,
+    "Jumping": 47,
+    "Strength": 40,
+    "Stamina": 46
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "MUN",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_7", 15, "2027-10-29", "r", "YAZ", 1, 52, 66, 24, 10, 0, 0, 1, 0, 0, 2, 1, 4, 8, 2, 4, 0, 0, 200, 62, 5, 13],
+   ["g_college_20_7", 20, "2027-11-03", "r", "KZO", 1, 79, 68, 31, 13, 2, 0, 2, 0, 0, 4, 3, 6, 13, 0, 3, 1, 2, 200, 57, 13, 20],
+   ["g_college_26_6", 26, "2027-11-09", "r", "HEL", 1, 91, 99, 28, 13, 1, 0, 1, 0, 0, 2, 2, 6, 12, 1, 6, 0, 0, 226, 78, 22, 15]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_7",
+   "opp": "KZO"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_7",
+   "opp": "KZO"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_7",
+   "opp": "YAZ"
+  },
+  "reb": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_7",
+   "opp": "KZO"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 5 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 27.7,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

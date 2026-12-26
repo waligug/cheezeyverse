@@ -63,7 +63,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_976f29b5",
     "name": "Jamell Walker",
     "friend": false,
     "pos": "SF",
@@ -416,7 +416,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_403a6dd8",
     "name": "Paul Ramirez",
     "friend": false,
     "pos": "SG",

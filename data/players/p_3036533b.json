@@ -1,0 +1,231 @@
+{
+ "id": "p_3036533b",
+ "name": "Terrance Woods",
+ "friend": false,
+ "level": "college",
+ "team": "WKW",
+ "pos": "PG",
+ "number": 23,
+ "height": 71,
+ "weight": 162,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Atlanta, GA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 40,
+  "JumpShot": 66,
+  "FtShot": 50,
+  "3pShot": 56,
+  "Handling": 59,
+  "Passing": 69,
+  "Quickness": 59,
+  "PostDefense": 43,
+  "PerimeterDefense": 57,
+  "Stealing": 61,
+  "Blocking": 32,
+  "OReb": 37,
+  "DReb": 45,
+  "Jumping": 55,
+  "Strength": 37,
+  "Stamina": 70
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 29,
+  "Fouling": 43
+ },
+ "potentials": {
+  "PotInside": 54,
+  "PotJumpShot": 83,
+  "PotFtShot": 59,
+  "Pot3pShot": 74,
+  "PotHandling": 79,
+  "PotPassing": 87,
+  "PotOReb": 49,
+  "PotDReb": 58,
+  "PotPostDefense": 56,
+  "PotPerimeterDefense": 66,
+  "PotStealing": 73,
+  "PotBlocking": 44
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "WKW",
+  "gp": 3,
+  "gs": 0,
+  "mpg": 23.3,
+  "pts": 8.3,
+  "reb": 2.0,
+  "oreb": 0.7,
+  "dreb": 1.3,
+  "ast": 4.3,
+  "stl": 0.3,
+  "blk": 0.0,
+  "tov": 2.7,
+  "pf": 1.0,
+  "fgm": 3.7,
+  "fga": 6.3,
+  "fg_pct": 0.579,
+  "tpm": 0.7,
+  "tpa": 2.0,
+  "tp_pct": 0.333,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.629
+ },
+ "career": {
+  "gp": 33,
+  "gs": 0,
+  "pts_total": 117,
+  "reb_total": 33,
+  "ast_total": 89,
+  "stl_total": 10,
+  "blk_total": 0,
+  "pts": 3.5,
+  "reb": 1.0,
+  "ast": 2.7,
+  "fg_pct": 0.371,
+  "tp_pct": 0.222,
+  "ft_pct": 0.625,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "WKW",
+   "gp": 3,
+   "gs": 0,
+   "mpg": 23.3,
+   "pts": 8.3,
+   "reb": 2.0,
+   "oreb": 0.7,
+   "dreb": 1.3,
+   "ast": 4.3,
+   "stl": 0.3,
+   "blk": 0.0,
+   "tov": 2.7,
+   "pf": 1.0,
+   "fgm": 3.7,
+   "fga": 6.3,
+   "fg_pct": 0.579,
+   "tpm": 0.7,
+   "tpa": 2.0,
+   "tp_pct": 0.333,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.629
+  }
+ ],
+ "awards": [],
+ "reasons": ["leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100144"
+ },
+ "dob": "7/3/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "college",
+   "height": 71,
+   "weight": 162,
+   "ratings": {
+    "InsideScoring": 40,
+    "JumpShot": 66,
+    "FtShot": 50,
+    "3pShot": 56,
+    "Handling": 59,
+    "Passing": 69,
+    "Quickness": 59,
+    "PostDefense": 43,
+    "PerimeterDefense": 57,
+    "Stealing": 61,
+    "Blocking": 32,
+    "OReb": 37,
+    "DReb": 45,
+    "Jumping": 55,
+    "Strength": 37,
+    "Stamina": 70
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "WKW",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_4", 15, "2027-10-29", "r", "HEL", 1, 75, 81, 19, 2, 2, 0, 5, 1, 0, 2, 2, 1, 2, 0, 0, 0, 0, 200, 61, 24, 12],
+   ["g_college_20_3", 20, "2027-11-03", "r", "OSH", 1, 87, 85, 31, 16, 2, 1, 4, 0, 0, 5, 1, 7, 13, 1, 4, 1, 1, 226, 68, 22, 12],
+   ["g_college_26_2", 26, "2027-11-09", "r", "WWA", 1, 76, 69, 20, 7, 2, 1, 4, 0, 0, 1, 0, 3, 4, 1, 2, 0, 1, 201, 61, 20, 11]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 16,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "OSH"
+  },
+  "reb": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "HEL"
+  },
+  "ast": {
+   "v": 5,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "HEL"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "HEL"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "OSH"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 23.3,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

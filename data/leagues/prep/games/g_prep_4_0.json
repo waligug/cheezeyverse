@@ -64,7 +64,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_308a7fd5",
     "name": "Jamal Simmons",
     "friend": false,
     "pos": "SF",
@@ -114,7 +114,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_b679b293",
     "name": "Jared Boyd",
     "friend": false,
     "pos": "SG",
@@ -164,7 +164,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_d45a1123",
     "name": "Lawrence Stewart",
     "friend": false,
     "pos": "PF",
@@ -316,7 +316,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_a3c2a39d",
     "name": "Shane Wheeler",
     "friend": false,
     "pos": "SG",

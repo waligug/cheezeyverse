@@ -316,7 +316,7 @@
   ],
   "away": [
    {
-    "player_id": null,
+    "player_id": "p_cf500a85",
     "name": "Devin McCoy",
     "friend": false,
     "pos": "SG",
@@ -416,7 +416,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_f2b34961",
     "name": "Jaylen Graham",
     "friend": false,
     "pos": "PF",

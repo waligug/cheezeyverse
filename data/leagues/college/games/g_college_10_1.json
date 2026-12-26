@@ -114,7 +114,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_94cb21c9",
     "name": "Sertac Kilic",
     "friend": false,
     "pos": "SG",
@@ -139,7 +139,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_3036533b",
     "name": "Terrance Woods",
     "friend": false,
     "pos": "PG",
@@ -416,7 +416,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_89352ab5",
     "name": "Dante Price",
     "friend": false,
     "pos": "C",
@@ -466,7 +466,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_6d69ae69",
     "name": "Elijah Reynolds",
     "friend": false,
     "pos": "C",

@@ -1,0 +1,231 @@
+{
+ "id": "p_9faa9c8a",
+ "name": "Keegan Palmer",
+ "friend": false,
+ "level": "prep",
+ "team": "PIE",
+ "pos": "SG",
+ "number": 14,
+ "height": 73,
+ "weight": 164,
+ "age": 15,
+ "exp": 1,
+ "college": "",
+ "hometown": "Rochester, NY",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 38,
+  "JumpShot": 56,
+  "FtShot": 41,
+  "3pShot": 42,
+  "Handling": 36,
+  "Passing": 46,
+  "Quickness": 43,
+  "PostDefense": 23,
+  "PerimeterDefense": 39,
+  "Stealing": 34,
+  "Blocking": 32,
+  "OReb": 34,
+  "DReb": 26,
+  "Jumping": 37,
+  "Strength": 21,
+  "Stamina": 41
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 32,
+  "Fouling": 35
+ },
+ "potentials": {
+  "PotInside": 68,
+  "PotJumpShot": 86,
+  "PotFtShot": 71,
+  "Pot3pShot": 76,
+  "PotHandling": 68,
+  "PotPassing": 73,
+  "PotOReb": 64,
+  "PotDReb": 53,
+  "PotPostDefense": 54,
+  "PotPerimeterDefense": 68,
+  "PotStealing": 67,
+  "PotBlocking": 64
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "PIE",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 23.0,
+  "pts": 6.0,
+  "reb": 1.3,
+  "oreb": 0.7,
+  "dreb": 0.7,
+  "ast": 1.3,
+  "stl": 0.7,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 1.7,
+  "fgm": 2.7,
+  "fga": 10.0,
+  "fg_pct": 0.267,
+  "tpm": 0.3,
+  "tpa": 2.7,
+  "tp_pct": 0.125,
+  "ftm": 0.3,
+  "fta": 0.7,
+  "ft_pct": 0.5,
+  "ts": 0.291
+ },
+ "career": {
+  "gp": 27,
+  "gs": 3,
+  "pts_total": 38,
+  "reb_total": 11,
+  "ast_total": 19,
+  "stl_total": 3,
+  "blk_total": 0,
+  "pts": 1.4,
+  "reb": 0.4,
+  "ast": 0.7,
+  "fg_pct": 0.304,
+  "tp_pct": 0.133,
+  "ft_pct": 0.5,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "PIE",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 23.0,
+   "pts": 6.0,
+   "reb": 1.3,
+   "oreb": 0.7,
+   "dreb": 0.7,
+   "ast": 1.3,
+   "stl": 0.7,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 1.7,
+   "fgm": 2.7,
+   "fga": 10.0,
+   "fg_pct": 0.267,
+   "tpm": 0.3,
+   "tpa": 2.7,
+   "tp_pct": 0.125,
+   "ftm": 0.3,
+   "fta": 0.7,
+   "ft_pct": 0.5,
+   "ts": 0.291
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100133"
+ },
+ "dob": "2/2/2012",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 73,
+   "weight": 164,
+   "ratings": {
+    "InsideScoring": 38,
+    "JumpShot": 56,
+    "FtShot": 41,
+    "3pShot": 42,
+    "Handling": 36,
+    "Passing": 46,
+    "Quickness": 43,
+    "PostDefense": 23,
+    "PerimeterDefense": 39,
+    "Stealing": 34,
+    "Blocking": 32,
+    "OReb": 34,
+    "DReb": 26,
+    "Jumping": 37,
+    "Strength": 21,
+    "Stamina": 41
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "PIE",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_2", 15, "2027-10-29", "r", "JER", 0, 48, 62, 21, 2, 1, 0, 3, 0, 0, 1, 3, 1, 6, 0, 0, 0, 0, 159, 52, 6, 12],
+   ["g_prep_20_3", 20, "2027-11-03", "r", "JAC", 0, 37, 45, 23, 10, 0, 0, 1, 2, 0, 1, 1, 4, 11, 1, 4, 1, 2, 161, 56, 5, 10],
+   ["g_prep_26_4", 26, "2027-11-09", "r", "MEM", 0, 50, 67, 25, 6, 3, 2, 0, 0, 0, 1, 1, 3, 13, 0, 4, 0, 0, 160, 61, 10, 7]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 10,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_4",
+   "opp": "MEM"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_2",
+   "opp": "JER"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_3",
+   "opp": "JAC"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 23.0,
+  "minutes_rank": 3
+ },
+ "recent_games": []
+}

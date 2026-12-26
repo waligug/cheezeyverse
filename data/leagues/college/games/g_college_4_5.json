@@ -63,7 +63,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_976f29b5",
     "name": "Jamell Walker",
     "friend": false,
     "pos": "SF",
@@ -416,7 +416,7 @@
     "grade": "B+"
    },
    {
-    "player_id": null,
+    "player_id": "p_7e30043d",
     "name": "Spencer Powell",
     "friend": false,
     "pos": "PG",
@@ -491,7 +491,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_e5cbb84f",
     "name": "Emmett Mack",
     "friend": false,
     "pos": "C",

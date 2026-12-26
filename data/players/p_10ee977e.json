@@ -1,0 +1,231 @@
+{
+ "id": "p_10ee977e",
+ "name": "Desmond Carter",
+ "friend": false,
+ "level": "prep",
+ "team": "LOU",
+ "pos": "C",
+ "number": 22,
+ "height": 78,
+ "weight": 194,
+ "age": 16,
+ "exp": 2,
+ "college": "",
+ "hometown": "San Diego, CA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 51,
+  "JumpShot": 45,
+  "FtShot": 44,
+  "3pShot": 29,
+  "Handling": 34,
+  "Passing": 45,
+  "Quickness": 41,
+  "PostDefense": 54,
+  "PerimeterDefense": 46,
+  "Stealing": 30,
+  "Blocking": 61,
+  "OReb": 54,
+  "DReb": 40,
+  "Jumping": 40,
+  "Strength": 49,
+  "Stamina": 48
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 2,
+  "Fouling": 18
+ },
+ "potentials": {
+  "PotInside": 74,
+  "PotJumpShot": 72,
+  "PotFtShot": 66,
+  "Pot3pShot": 55,
+  "PotHandling": 61,
+  "PotPassing": 68,
+  "PotOReb": 76,
+  "PotDReb": 66,
+  "PotPostDefense": 82,
+  "PotPerimeterDefense": 76,
+  "PotStealing": 57,
+  "PotBlocking": 86
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "LOU",
+  "gp": 3,
+  "gs": 3,
+  "mpg": 26.7,
+  "pts": 9.0,
+  "reb": 5.3,
+  "oreb": 1.7,
+  "dreb": 3.7,
+  "ast": 1.3,
+  "stl": 1.3,
+  "blk": 1.0,
+  "tov": 1.7,
+  "pf": 1.0,
+  "fgm": 3.3,
+  "fga": 8.7,
+  "fg_pct": 0.385,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 2.3,
+  "fta": 3.0,
+  "ft_pct": 0.778,
+  "ts": 0.451
+ },
+ "career": {
+  "gp": 33,
+  "gs": 3,
+  "pts_total": 151,
+  "reb_total": 82,
+  "ast_total": 30,
+  "stl_total": 20,
+  "blk_total": 3,
+  "pts": 4.6,
+  "reb": 2.5,
+  "ast": 0.9,
+  "fg_pct": 0.5,
+  "tp_pct": 0.75,
+  "ft_pct": 0.621,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "LOU",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 26.7,
+   "pts": 9.0,
+   "reb": 5.3,
+   "oreb": 1.7,
+   "dreb": 3.7,
+   "ast": 1.3,
+   "stl": 1.3,
+   "blk": 1.0,
+   "tov": 1.7,
+   "pf": 1.0,
+   "fgm": 3.3,
+   "fga": 8.7,
+   "fg_pct": 0.385,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 2.3,
+   "fta": 3.0,
+   "ft_pct": 0.778,
+   "ts": 0.451
+  }
+ ],
+ "awards": [],
+ "reasons": ["starter", "top_rated", "leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100101"
+ },
+ "dob": "1/27/2011",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 78,
+   "weight": 194,
+   "ratings": {
+    "InsideScoring": 51,
+    "JumpShot": 45,
+    "FtShot": 44,
+    "3pShot": 29,
+    "Handling": 34,
+    "Passing": 45,
+    "Quickness": 41,
+    "PostDefense": 54,
+    "PerimeterDefense": 46,
+    "Stealing": 30,
+    "Blocking": 61,
+    "OReb": 54,
+    "DReb": 40,
+    "Jumping": 40,
+    "Strength": 49,
+    "Stamina": 48
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LOU",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_7", 15, "2027-10-29", "r", "REN", 0, 56, 49, 27, 9, 5, 1, 0, 1, 1, 3, 2, 2, 10, 0, 0, 5, 5, 159, 48, 15, 7],
+   ["g_prep_20_6", 20, "2027-11-03", "r", "ALB", 0, 45, 48, 29, 4, 9, 4, 3, 1, 1, 2, 0, 2, 7, 0, 0, 0, 0, 183, 61, 8, 19],
+   ["g_prep_26_5", 26, "2027-11-09", "r", "LIN", 0, 70, 54, 24, 14, 2, 0, 1, 2, 1, 0, 1, 6, 9, 0, 0, 2, 4, 160, 57, 16, 6]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 14,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "reb": {
+   "v": 9,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "ALB"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_7",
+   "opp": "REN"
+  },
+  "ast": {
+   "v": 3,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "ALB"
+  }
+ },
+ "depth": {
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 4 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 26.7,
+  "minutes_rank": 4
+ },
+ "recent_games": []
+}

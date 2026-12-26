@@ -63,7 +63,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_308a7fd5",
     "name": "Jamal Simmons",
     "friend": false,
     "pos": "SF",
@@ -113,7 +113,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_b679b293",
     "name": "Jared Boyd",
     "friend": false,
     "pos": "SG",
@@ -163,7 +163,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_d45a1123",
     "name": "Lawrence Stewart",
     "friend": false,
     "pos": "PF",
@@ -366,7 +366,7 @@
     "grade": "C+"
    },
    {
-    "player_id": null,
+    "player_id": "p_e65c41bc",
     "name": "Jalen White",
     "friend": false,
     "pos": "SF",
@@ -391,7 +391,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_f816c09b",
     "name": "Jamison Bell",
     "friend": false,
     "pos": "SF",
@@ -416,7 +416,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_f8770b07",
     "name": "Nick Oikonomou",
     "friend": false,
     "pos": "SG",
@@ -466,7 +466,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_6b4327c9",
     "name": "Owen Ferguson",
     "friend": false,
     "pos": "PF",
@@ -516,7 +516,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_82c33548",
     "name": "Isaiah Holmes",
     "friend": false,
     "pos": "C",
@@ -541,7 +541,7 @@
     "grade": "C-"
    },
    {
-    "player_id": null,
+    "player_id": "p_058668fb",
     "name": "Jackson Moore",
     "friend": false,
     "pos": "C",

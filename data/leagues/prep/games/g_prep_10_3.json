@@ -88,7 +88,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_ac135e7c",
     "name": "Calvin Wallace",
     "friend": false,
     "pos": "SG",
@@ -366,7 +366,7 @@
     "grade": "C"
    },
    {
-    "player_id": null,
+    "player_id": "p_4422cf1a",
     "name": "Josiah Mack",
     "friend": false,
     "pos": "PF",
@@ -416,7 +416,7 @@
     "grade": "B-"
    },
    {
-    "player_id": null,
+    "player_id": "p_a29054a7",
     "name": "Parker Reed",
     "friend": false,
     "pos": "C",

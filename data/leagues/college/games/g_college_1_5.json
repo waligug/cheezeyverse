@@ -113,7 +113,7 @@
     "grade": "B"
    },
    {
-    "player_id": null,
+    "player_id": "p_5a293738",
     "name": "Toumani Jacobs",
     "friend": false,
     "pos": "SG",
@@ -416,7 +416,7 @@
     "grade": "A"
    },
    {
-    "player_id": null,
+    "player_id": "p_9048e7a4",
     "name": "Hunter Hall",
     "friend": false,
     "pos": "PG",

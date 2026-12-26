@@ -138,7 +138,7 @@
     "grade": "F"
    },
    {
-    "player_id": null,
+    "player_id": "p_ba29b8dc",
     "name": "Mitch Brown",
     "friend": false,
     "pos": "C",
@@ -416,7 +416,7 @@
     "grade": "D"
    },
    {
-    "player_id": null,
+    "player_id": "p_9048e7a4",
     "name": "Hunter Hall",
     "friend": false,
     "pos": "PG",

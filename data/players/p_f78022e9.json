@@ -60,7 +60,7 @@
   "InsideScoring": 29,
   "JumpShot": 48,
   "FtShot": 44,
-  "3pShot": 49,
+  "3pShot": 50,
   "Handling": 43,
   "Passing": 44,
   "Quickness": 45,
@@ -82,15 +82,15 @@
  },
  "potentials": {
   "PotInside": 37,
-  "PotJumpShot": 55,
+  "PotJumpShot": 57,
   "PotFtShot": 53,
-  "Pot3pShot": 60,
+  "Pot3pShot": 62,
   "PotHandling": 57,
   "PotPassing": 53,
   "PotOReb": 33,
   "PotDReb": 34,
   "PotPostDefense": 33,
-  "PotPerimeterDefense": 40,
+  "PotPerimeterDefense": 43,
   "PotStealing": 46,
   "PotBlocking": 34
  },
@@ -99,41 +99,42 @@
   "season": 2027,
   "level": "prep",
   "team": "WET",
-  "gp": 0,
-  "gs": 0,
-  "mpg": 0.0,
-  "pts": 0.0,
-  "reb": 0.0,
+  "gp": 3,
+  "gs": 3,
+  "mpg": 21.0,
+  "pts": 6.3,
+  "reb": 0.7,
   "oreb": 0.0,
-  "dreb": 0.0,
-  "ast": 0.0,
-  "stl": 0.0,
+  "dreb": 0.7,
+  "ast": 5.0,
+  "stl": 1.3,
   "blk": 0.0,
-  "tov": 0.0,
-  "pf": 0.0,
-  "fgm": 0.0,
-  "fga": 0.0,
-  "fg_pct": 0.0,
-  "tpm": 0.0,
-  "tpa": 0.0,
-  "tp_pct": 0.0,
+  "tov": 2.0,
+  "pf": 1.3,
+  "fgm": 2.7,
+  "fga": 5.3,
+  "fg_pct": 0.5,
+  "tpm": 1.0,
+  "tpa": 3.0,
+  "tp_pct": 0.333,
   "ftm": 0.0,
   "fta": 0.0,
-  "ft_pct": 0.0
+  "ft_pct": 0.0,
+  "ts": 0.594
  },
  "career": {
-  "gp": 17,
-  "gs": 0,
-  "pts_total": 78,
-  "reb_total": 10,
-  "ast_total": 24,
-  "stl_total": 8,
+  "gp": 20,
+  "gs": 3,
+  "pts_total": 97,
+  "reb_total": 12,
+  "ast_total": 38,
+  "stl_total": 12,
   "blk_total": 0,
-  "pts": 4.6,
+  "pts": 4.8,
   "reb": 0.6,
-  "ast": 1.4,
-  "fg_pct": 0.469,
-  "tp_pct": 0.444,
+  "ast": 1.9,
+  "fg_pct": 0.475,
+  "tp_pct": 0.422,
   "ft_pct": 1.0,
   "totals_are_estimates": true
  },
@@ -164,10 +165,37 @@
    "fta": 0.1,
    "ft_pct": 1.0,
    "ts": 0.601
+  },
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "WET",
+   "gp": 3,
+   "gs": 3,
+   "mpg": 21.0,
+   "pts": 6.3,
+   "reb": 0.7,
+   "oreb": 0.0,
+   "dreb": 0.7,
+   "ast": 5.0,
+   "stl": 1.3,
+   "blk": 0.0,
+   "tov": 2.0,
+   "pf": 1.3,
+   "fgm": 2.7,
+   "fga": 5.3,
+   "fg_pct": 0.5,
+   "tpm": 1.0,
+   "tpa": 3.0,
+   "tp_pct": 0.333,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.594
   }
  ],
  "awards": [],
- "reasons": ["friend", "returning"],
+ "reasons": ["friend", "starter", "top_rated", "leader", "returning"],
  "ref": {
   "league": "prep",
   "fbpb_id": "50148"
@@ -373,6 +401,31 @@
     "Strength": 28,
     "Stamina": 45
    }
+  },
+  {
+   "season": 2027,
+   "day": 26,
+   "level": "prep",
+   "height": 73,
+   "weight": 160,
+   "ratings": {
+    "InsideScoring": 29,
+    "JumpShot": 48,
+    "FtShot": 44,
+    "3pShot": 49,
+    "Handling": 43,
+    "Passing": 44,
+    "Quickness": 45,
+    "PostDefense": 25,
+    "PerimeterDefense": 41,
+    "Stealing": 43,
+    "Blocking": 25,
+    "OReb": 26,
+    "DReb": 31,
+    "Jumping": 38,
+    "Strength": 28,
+    "Stamina": 45
+   }
   }
  ],
  "path": [
@@ -380,31 +433,17 @@
    "level": "prep",
    "team": "WET",
    "from": 2026,
-   "to": 2026
+   "to": 2027
   }
  ],
  "game_log": {
-  "season": 2026,
+  "season": 2027,
   "level": "prep",
   "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
   "rows": [
-   ["g_prep_89_1", 89, "2027-01-11", "r", "LIN", 1, 68, 59, 14, 11, 2, 1, 2, 0, 0, 0, 0, 5, 9, 1, 3, 0, 0, 160, 61, 8, 7],
-   ["g_prep_95_0", 95, "2027-01-17", "r", "SAS", 1, 48, 67, 8, 3, 0, 0, 0, 2, 0, 0, 1, 1, 5, 1, 4, 0, 0, 159, 52, 8, 10],
-   ["g_prep_101_1", 101, "2027-01-23", "r", "ARI", 0, 54, 63, 15, 8, 0, 0, 0, 0, 0, 0, 1, 3, 6, 2, 4, 0, 0, 159, 54, 9, 8],
-   ["g_prep_106_2", 106, "2027-01-28", "r", "DAL", 0, 74, 67, 9, 5, 0, 0, 5, 0, 0, 2, 1, 2, 4, 1, 3, 0, 0, 160, 55, 9, 11],
-   ["g_prep_112_3", 112, "2027-02-03", "r", "LIT", 0, 60, 71, 10, 2, 1, 0, 2, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 160, 52, 3, 17],
-   ["g_prep_118_4", 118, "2027-02-09", "r", "LOU", 0, 53, 51, 12, 3, 0, 0, 1, 1, 0, 2, 0, 1, 4, 1, 2, 0, 0, 159, 54, 5, 10],
-   ["g_prep_123_5", 123, "2027-02-14", "r", "QUA", 0, 64, 77, 14, 6, 0, 0, 5, 0, 0, 3, 0, 2, 4, 2, 4, 0, 0, 160, 53, 10, 12],
-   ["g_prep_129_6", 129, "2027-02-20", "r", "MTL", 0, 53, 43, 15, 4, 1, 0, 1, 0, 0, 2, 1, 2, 3, 0, 1, 0, 0, 160, 49, 5, 11],
-   ["g_prep_135_7", 135, "2027-02-26", "r", "PIE", 0, 58, 68, 11, 9, 0, 0, 0, 1, 0, 0, 0, 3, 5, 3, 3, 0, 0, 158, 55, 12, 12],
-   ["g_prep_141_7", 141, "2027-03-04", "r", "FLE", 0, 51, 50, 11, 4, 0, 0, 1, 1, 0, 2, 1, 2, 2, 0, 0, 0, 0, 159, 51, 3, 16],
-   ["g_prep_146_6", 146, "2027-03-09", "r", "JER", 0, 53, 57, 16, 3, 3, 0, 2, 0, 0, 2, 3, 1, 4, 1, 2, 0, 0, 160, 55, 9, 14],
-   ["g_prep_152_5", 152, "2027-03-15", "r", "JAC", 0, 63, 59, 11, 6, 0, 0, 1, 0, 0, 0, 3, 2, 2, 2, 2, 0, 0, 160, 49, 15, 12],
-   ["g_prep_158_4", 158, "2027-03-21", "r", "MEM", 0, 55, 69, 9, 2, 0, 0, 0, 0, 0, 2, 0, 1, 2, 0, 1, 0, 0, 159, 56, 9, 9],
-   ["g_prep_164_3", 164, "2027-03-27", "r", "REN", 0, 62, 58, 10, 5, 0, 0, 2, 0, 0, 0, 2, 2, 2, 1, 1, 0, 0, 161, 48, 17, 14],
-   ["g_prep_169_2", 169, "2027-04-01", "r", "ALB", 0, 55, 70, 12, 2, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 2, 2, 159, 57, 8, 15],
-   ["g_prep_175_1", 175, "2027-04-07", "r", "LIN", 0, 42, 47, 9, 0, 3, 0, 0, 1, 0, 0, 0, 0, 4, 0, 3, 0, 0, 159, 59, 4, 5],
-   ["g_prep_181_0", 181, "2027-04-13", "r", "SAS", 0, 46, 70, 16, 5, 0, 0, 1, 0, 0, 1, 0, 2, 6, 1, 3, 0, 0, 160, 52, 7, 7]
+   ["g_prep_15_1", 15, "2027-10-29", "r", "ARI", 1, 51, 53, 18, 2, 0, 0, 6, 1, 0, 3, 0, 1, 3, 0, 2, 0, 0, 160, 59, 11, 7],
+   ["g_prep_20_2", 20, "2027-11-03", "r", "DAL", 1, 69, 64, 23, 8, 1, 0, 8, 3, 0, 1, 1, 3, 4, 2, 3, 0, 0, 161, 58, 8, 10],
+   ["g_prep_26_3", 26, "2027-11-09", "r", "LIT", 1, 45, 49, 22, 9, 1, 0, 1, 0, 0, 2, 3, 4, 9, 1, 4, 0, 0, 161, 50, 7, 14]
   ]
  },
  "game_highs": {
@@ -423,10 +462,10 @@
    "opp": "JER"
   },
   "ast": {
-   "v": 5,
-   "season": 2026,
+   "v": 8,
+   "season": 2027,
    "level": "prep",
-   "g": "g_prep_106_2",
+   "g": "g_prep_20_2",
    "opp": "DAL"
   },
   "tpm": {
@@ -437,77 +476,71 @@
    "opp": "PIE"
   },
   "stl": {
-   "v": 2,
-   "season": 2026,
+   "v": 3,
+   "season": 2027,
    "level": "prep",
-   "g": "g_prep_95_0",
-   "opp": "SAS"
+   "g": "g_prep_20_2",
+   "opp": "DAL"
   }
  },
  "depth": {
-  "role": "bench",
-  "role_name": "Bench",
-  "tier": "deep_bench",
-  "tier_name": "Deep bench",
-  "spot": null,
-  "gs": 0,
-  "gp": 0,
-  "team_games": 0,
-  "mpg": 0.0,
-  "minutes_rank": 1
+  "role": "starter",
+  "role_name": "Starter",
+  "tier": "starter",
+  "tier_name": "Starter",
+  "spot": "No. 3 in minutes",
+  "gs": 3,
+  "gp": 3,
+  "team_games": 3,
+  "mpg": 21.0,
+  "minutes_rank": 3
  },
  "recent_games": [
   {
    "result": "L",
-   "opp": "LOU",
-   "day": 10,
-   "line": "3 pts, 1 reb, 4 ast"
-  },
-  {
-   "result": "L",
    "opp": "LIT",
-   "day": 7,
-   "line": "6 pts, 3 reb, 4 ast"
+   "day": 26,
+   "line": "9 pts, 1 reb, 1 ast"
   },
   {
    "result": "W",
    "opp": "DAL",
-   "day": 4,
-   "line": "2 pts, 2 reb, 5 ast"
+   "day": 20,
+   "line": "8 pts, 1 reb, 8 ast"
   },
   {
-   "result": "W",
+   "result": "L",
    "opp": "ARI",
-   "day": 1,
-   "line": "12 pts, 3 reb, 4 ast"
+   "day": 15,
+   "line": "2 pts, 0 reb, 6 ast"
   }
  ],
  "coach": {
-  "trust": 65,
+  "trust": 62,
   "label": "Proving it",
   "lean": 1,
   "ask": {
    "kind": "game",
-   "text": "Miss no more than 6 shots across your next 3 games",
-   "sim_id": "s2027-regular-1",
+   "text": "Keep it to 3 fouls or fewer across your next 2 games",
+   "sim_id": "s2027-regular-2",
    "hit": 5,
    "miss": -3,
    "points": 3
   },
   "last": {
-   "sim_id": "s2027-preseason-1",
-   "from": 59,
+   "sim_id": "s2027-regular-1",
+   "from": 65,
    "rows": [
     {
      "reason": "ask",
-     "amount": 5,
-     "text": "Grab at least 1 rebound across your next 2 games. You had 5 in 2 games.",
-     "passed": true
+     "amount": -3,
+     "text": "Miss no more than 6 shots across your next 3 games. You had 8 in 3 games.",
+     "passed": false
     },
     {
      "reason": "form",
-     "amount": 2,
-     "text": "Last sim your game score averaged 8.0 over 4 games. The middle score was 5.2 for other Prep games within 5 minutes of your average."
+     "amount": 1,
+     "text": "Last sim your game score averaged 6.2 over 3 games. The middle score was 4.8 for other Prep games within 5 minutes of your average."
     },
     {
      "reason": "drift",
@@ -515,7 +548,7 @@
      "text": "Trust fades toward the middle unless you keep earning it."
     }
    ],
-   "trust": 65
+   "trust": 62
   },
   "card_room": {
    "season": 2027,
@@ -736,17 +769,17 @@
     "does": "Makes threes more often and takes more of them.",
     "what": "threes made",
     "noun": ["three", "threes"],
-    "count": 16,
+    "count": 19,
     "season": 34,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.47,
+    "se": 0.56,
     "from_se": 0,
     "next_se": 2,
-    "pct": 23,
-    "left": 52,
+    "pct": 27,
+    "left": 49,
     "next_label": "Bronze"
    },
    {
@@ -755,17 +788,17 @@
     "does": "Looks for his shot more and hits more jumpers.",
     "what": "points scored",
     "noun": ["point", "points"],
-    "count": 78,
+    "count": 97,
     "season": 310,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.25,
+    "se": 0.31,
     "from_se": 0,
     "next_se": 2,
-    "pct": 12,
-    "left": 542,
+    "pct": 15,
+    "left": 523,
     "next_label": "Bronze"
    },
    {
@@ -774,17 +807,17 @@
     "does": "Wins more rebounds.",
     "what": "rebounds",
     "noun": ["rebound", "rebounds"],
-    "count": 10,
+    "count": 12,
     "season": 180,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.06,
+    "se": 0.07,
     "from_se": 0,
     "next_se": 2,
-    "pct": 2,
-    "left": 350,
+    "pct": 3,
+    "left": 348,
     "next_label": "Bronze"
    },
    {
@@ -812,17 +845,17 @@
     "does": "Passes better, so more of his passes turn into buckets.",
     "what": "assists",
     "noun": ["assist", "assists"],
-    "count": 23,
+    "count": 38,
     "season": 115,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.2,
+    "se": 0.33,
     "from_se": 0,
     "next_se": 2,
-    "pct": 10,
-    "left": 207,
+    "pct": 16,
+    "left": 192,
     "next_label": "Bronze"
    },
    {
@@ -831,17 +864,17 @@
     "does": "Gets more steals.",
     "what": "steals",
     "noun": ["steal", "steals"],
-    "count": 8,
+    "count": 12,
     "season": 28,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.29,
+    "se": 0.43,
     "from_se": 0,
     "next_se": 2,
-    "pct": 14,
-    "left": 48,
+    "pct": 21,
+    "left": 44,
     "next_label": "Bronze"
    },
    {
@@ -888,17 +921,17 @@
     "does": "Misses fewer games when he gets hurt.",
     "what": "minutes played",
     "noun": ["minute", "minutes"],
-    "count": 202,
+    "count": 265,
     "season": 680,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.3,
+    "se": 0.39,
     "from_se": 0,
     "next_se": 2,
-    "pct": 14,
-    "left": 1158,
+    "pct": 19,
+    "left": 1095,
     "next_label": "Bronze"
    },
    {
@@ -926,17 +959,17 @@
     "does": "Defends better all over the floor and gets his hands on more balls.",
     "what": "games with 2 or more steals and blocks",
     "noun": ["stop game", "stop games"],
-    "count": 1,
+    "count": 2,
     "season": 11,
     "tier": 0,
     "label": "",
     "worn": false,
     "capped": false,
-    "se": 0.09,
+    "se": 0.18,
     "from_se": 0,
     "next_se": 2,
-    "pct": 4,
-    "left": 21,
+    "pct": 9,
+    "left": 20,
     "next_label": "Bronze"
    },
    {

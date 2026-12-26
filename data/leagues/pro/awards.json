@@ -2,5 +2,41 @@
  "league": "pro",
  "season": 2027,
  "season_awards": [],
- "weekly": []
+ "weekly": [
+  {
+   "award": "Player of the Week",
+   "rows": [
+    {
+     "date": "2027-11-11",
+     "pos": "SG",
+     "name": "Francisco Lopez",
+     "ppg": 30.5,
+     "rpg": 10.5,
+     "apg": 7.0,
+     "spg": 1.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_373e4857",
+     "team": "PET"
+    },
+    {
+     "date": "2027-11-04",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 40.0,
+     "rpg": 13.3,
+     "apg": 8.0,
+     "spg": 1.3,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    }
+   ]
+  }
+ ]
 }
