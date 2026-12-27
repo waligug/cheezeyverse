@@ -1,95 +1,95 @@
 {
  "season": 2027,
- "day": 27,
- "ran_at": "2026-12-26T00:01:50Z",
+ "day": 42,
+ "ran_at": "2026-12-27T00:01:26Z",
  "headlines": [
   {
-   "text": "Jackson Generals beat Fleming Spies 70-49 in the biggest win of the last day.",
+   "text": "Jackson Generals beat Saskatoon Berries 59-47 in the biggest win of the last day.",
    "league": "prep"
   },
   {
-   "text": "Jackson Generals lead the prep league at 3-0.",
+   "text": "Jackson Generals lead the prep league at 5-0.",
    "league": "prep"
   },
   {
-   "text": "Zion Bailey leads the prep league in scoring at 20.7 a game.",
+   "text": "Jackson Generals have won 5 straight.",
    "league": "prep"
   },
   {
-   "text": "Ypsilanti Towers beat Kalamazoo Kazoos 82-52 in the biggest win of the last day.",
+   "text": "Dallas Derricks have lost 5 in a row.",
+   "league": "prep"
+  },
+  {
+   "text": "Quentin Gaines leads the prep league in scoring at 19.8 a game.",
+   "league": "prep"
+  },
+  {
+   "text": "Ypsilanti Towers beat Oshkosh Overalls 92-56 in the biggest win of the last day.",
    "league": "college"
   },
   {
-   "text": "Okeechobee Gators lead the college league at 3-0.",
+   "text": "Ypsilanti Towers lead the college league at 4-1.",
    "league": "college"
   },
   {
-   "text": "Avery Hamilton leads the college league in scoring at 20.7 a game.",
+   "text": "Kalamazoo Kazoos have lost 5 in a row.",
    "league": "college"
-  },
-  {
-   "text": "Monterey Jacks beat Gouda Wheels 115-96 in the biggest win of the last day.",
-   "league": "pro"
-  },
-  {
-   "text": "Muenster Monks lead the pro league at 5-0.",
-   "league": "pro"
   }
  ],
  "top_performers": [
   {
-   "player_id": "p_22365cb6",
-   "name": "Zion Bailey",
-   "team": "QUA",
+   "player_id": "p_cf500a85",
+   "name": "Devin McCoy",
+   "team": "MTL",
    "league": "prep",
-   "line": "30 pts, 5 reb, 2 ast",
-   "day": 26,
-   "g": "g_prep_26_7"
+   "line": "25 pts, 4 reb, 1 ast",
+   "day": 37,
+   "g": "g_prep_37_7"
   },
   {
-   "player_id": "p_a3c2a39d",
-   "name": "Shane Wheeler",
-   "team": "ARI",
-   "league": "prep",
-   "line": "25 pts, 2 reb, 3 ast",
-   "day": 26,
-   "g": "g_prep_26_1"
-  },
-  {
-   "player_id": "p_f816c09b",
-   "name": "Jamison Bell",
+   "player_id": "p_e3b25868",
+   "name": "Luol Ajak",
    "team": "DAL",
    "league": "prep",
-   "line": "20 pts, 7 reb, 2 ast",
-   "day": 26,
-   "g": "g_prep_26_1"
+   "line": "21 pts, 8 reb, 9 ast",
+   "day": 37,
+   "g": "g_prep_37_1"
   },
   {
-   "player_id": "p_3ca80b9f",
-   "name": "Avery Hamilton",
+   "player_id": "p_1c858433",
+   "name": "Logan Bennett",
+   "team": "LIT",
+   "league": "prep",
+   "line": "19 pts, 8 reb, 1 ast",
+   "day": 37,
+   "g": "g_prep_37_1"
+  },
+  {
+   "player_id": "p_0edd20d0",
+   "name": "Trey Wilson",
    "team": "HEL",
    "league": "college",
-   "line": "28 pts, 5 reb, 5 ast",
-   "day": 26,
-   "g": "g_college_26_6"
+   "line": "28 pts, 4 reb, 1 ast",
+   "day": 37,
+   "g": "g_college_37_7"
   },
   {
-   "player_id": "p_e831c775",
-   "name": "Jarrett Roberts",
-   "team": "POC",
-   "league": "college",
-   "line": "26 pts, 8 reb, 9 ast",
-   "day": 26,
-   "g": "g_college_26_1"
-  },
-  {
-   "player_id": "p_e3111e27",
-   "name": "Evan Payne",
+   "player_id": "p_7c21c56a",
+   "name": "Omari Wright",
    "team": "WAH",
    "league": "college",
-   "line": "26 pts, 1 reb, 8 ast",
-   "day": 26,
-   "g": "g_college_26_1"
+   "line": "25 pts, 12 reb, 2 ast",
+   "day": 37,
+   "g": "g_college_37_1"
+  },
+  {
+   "player_id": "p_1072997a",
+   "name": "Gabriel Flores",
+   "team": "WKW",
+   "league": "college",
+   "line": "23 pts, 4 reb, 2 ast",
+   "day": 37,
+   "g": "g_college_37_0"
   }
  ],
  "friends": [
@@ -98,50 +98,50 @@
    "name": "Fulcrum Furguson",
    "team": "WET",
    "league": "prep",
-   "line": "9 pts, 1 reb, 1 ast",
+   "line": "2 pts, 3 reb, 4 ast",
    "window": "last_game",
-   "day": 26,
-   "g": "g_prep_26_3"
+   "day": 37,
+   "g": "g_prep_37_5"
   },
   {
    "player_id": "p_15e0ec14",
    "name": "Dodger Manson",
    "team": "ALB",
    "league": "prep",
-   "line": "2 pts, 4 reb, 0 ast",
+   "line": "7 pts, 9 reb, 0 ast",
    "window": "last_game",
-   "day": 26,
-   "g": "g_prep_26_7"
+   "day": 37,
+   "g": "g_prep_37_6"
   },
   {
    "player_id": "p_8c3cbdb0",
    "name": "Nikola Funko",
    "team": "DAL",
    "league": "prep",
-   "line": "6 pts, 5 reb, 1 ast",
+   "line": "4 pts, 1 reb, 1 ast",
    "window": "last_game",
-   "day": 26,
-   "g": "g_prep_26_1"
+   "day": 37,
+   "g": "g_prep_37_1"
   },
   {
    "player_id": "p_62a87fe6",
    "name": "Gravy Jones",
    "team": "ARI",
    "league": "prep",
-   "line": "2 pts, 2 reb, 0 ast",
+   "line": "8 pts, 4 reb, 0 ast",
    "window": "last_game",
-   "day": 26,
-   "g": "g_prep_26_1"
+   "day": 37,
+   "g": "g_prep_37_3"
   },
   {
    "player_id": "p_8f472e49",
    "name": "Tom Goldman",
    "team": "FLE",
    "league": "prep",
-   "line": "3 pts, 6 reb, 1 ast",
+   "line": "17 pts, 7 reb, 4 ast",
    "window": "last_game",
-   "day": 26,
-   "g": "g_prep_26_2"
+   "day": 37,
+   "g": "g_prep_37_4"
   }
  ]
 }

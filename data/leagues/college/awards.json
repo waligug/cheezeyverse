@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-11-25",
+     "pos": "PG",
+     "name": "Logan Reed",
+     "ppg": 18.0,
+     "rpg": 3.0,
+     "apg": 15.0,
+     "spg": 1.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_cc37b9b4",
+     "team": "SHB"
+    },
+    {
+     "date": "2027-11-18",
+     "pos": "PF",
+     "name": "Mason Walker",
+     "ppg": 20.0,
+     "rpg": 14.0,
+     "apg": 2.0,
+     "spg": 2.0,
+     "bpg": 4.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_c3fb648d",
+     "team": "WWA"
+    },
+    {
      "date": "2027-11-11",
      "pos": "SF",
      "name": "Avery Hamilton",

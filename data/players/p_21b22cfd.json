@@ -1,0 +1,233 @@
+{
+ "id": "p_21b22cfd",
+ "name": "Cooper Wright",
+ "friend": false,
+ "level": "college",
+ "team": "WKW",
+ "pos": "C",
+ "number": 11,
+ "height": 82,
+ "weight": 236,
+ "age": 20,
+ "exp": 2,
+ "college": "",
+ "hometown": "Portland, OR",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 60,
+  "JumpShot": 47,
+  "FtShot": 46,
+  "3pShot": 26,
+  "Handling": 32,
+  "Passing": 43,
+  "Quickness": 39,
+  "PostDefense": 56,
+  "PerimeterDefense": 45,
+  "Stealing": 48,
+  "Blocking": 60,
+  "OReb": 57,
+  "DReb": 66,
+  "Jumping": 48,
+  "Strength": 51,
+  "Stamina": 63
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 2,
+  "Fouling": 38
+ },
+ "potentials": {
+  "PotInside": 71,
+  "PotJumpShot": 49,
+  "PotFtShot": 54,
+  "Pot3pShot": 39,
+  "PotHandling": 36,
+  "PotPassing": 56,
+  "PotOReb": 65,
+  "PotDReb": 72,
+  "PotPostDefense": 68,
+  "PotPerimeterDefense": 57,
+  "PotStealing": 59,
+  "PotBlocking": 73
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "WKW",
+  "gp": 5,
+  "gs": 0,
+  "mpg": 12.4,
+  "pts": 2.6,
+  "reb": 4.2,
+  "oreb": 1.4,
+  "dreb": 2.8,
+  "ast": 0.6,
+  "stl": 0.4,
+  "blk": 1.2,
+  "tov": 0.0,
+  "pf": 1.6,
+  "fgm": 1.0,
+  "fga": 1.4,
+  "fg_pct": 0.714,
+  "tpm": 0.0,
+  "tpa": 0.0,
+  "tp_pct": 0.0,
+  "ftm": 0.6,
+  "fta": 0.8,
+  "ft_pct": 0.75,
+  "ts": 0.742
+ },
+ "career": {
+  "gp": 23,
+  "gs": 0,
+  "pts_total": 20,
+  "reb_total": 30,
+  "ast_total": 5,
+  "stl_total": 2,
+  "blk_total": 7,
+  "pts": 0.9,
+  "reb": 1.3,
+  "ast": 0.2,
+  "fg_pct": 0.571,
+  "tp_pct": 0.0,
+  "ft_pct": 0.667,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "WKW",
+   "gp": 5,
+   "gs": 0,
+   "mpg": 12.4,
+   "pts": 2.6,
+   "reb": 4.2,
+   "oreb": 1.4,
+   "dreb": 2.8,
+   "ast": 0.6,
+   "stl": 0.4,
+   "blk": 1.2,
+   "tov": 0.0,
+   "pf": 1.6,
+   "fgm": 1.0,
+   "fga": 1.4,
+   "fg_pct": 0.714,
+   "tpm": 0.0,
+   "tpa": 0.0,
+   "tp_pct": 0.0,
+   "ftm": 0.6,
+   "fta": 0.8,
+   "ft_pct": 0.75,
+   "ts": 0.742
+  }
+ ],
+ "awards": [],
+ "reasons": ["leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100149"
+ },
+ "dob": "2/13/2007",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 37,
+   "level": "college",
+   "height": 82,
+   "weight": 236,
+   "ratings": {
+    "InsideScoring": 60,
+    "JumpShot": 47,
+    "FtShot": 46,
+    "3pShot": 26,
+    "Handling": 32,
+    "Passing": 43,
+    "Quickness": 39,
+    "PostDefense": 56,
+    "PerimeterDefense": 45,
+    "Stealing": 48,
+    "Blocking": 60,
+    "OReb": 57,
+    "DReb": 66,
+    "Jumping": 48,
+    "Strength": 51,
+    "Stamina": 63
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "WKW",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_4", 15, "2027-10-29", "r", "HEL", 1, 75, 81, 7, 0, 4, 1, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 200, 61, 24, 12],
+   ["g_college_20_3", 20, "2027-11-03", "r", "OSH", 1, 87, 85, 16, 0, 6, 2, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 226, 68, 22, 12],
+   ["g_college_26_2", 26, "2027-11-09", "r", "WWA", 1, 76, 69, 10, 6, 6, 2, 0, 0, 0, 0, 3, 2, 2, 0, 0, 2, 3, 201, 61, 20, 11],
+   ["g_college_32_1", 32, "2027-11-15", "r", "CAN", 1, 74, 67, 12, 2, 1, 1, 1, 1, 0, 0, 1, 1, 2, 0, 0, 0, 0, 200, 53, 14, 14],
+   ["g_college_37_0", 37, "2027-11-20", "r", "MJW", 1, 83, 75, 17, 5, 4, 1, 1, 0, 3, 0, 3, 2, 2, 0, 0, 1, 1, 201, 65, 17, 6]
+  ]
+ },
+ "game_highs": {
+  "reb": {
+   "v": 6,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "OSH"
+  },
+  "ast": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_15_4",
+   "opp": "HEL"
+  },
+  "blk": {
+   "v": 3,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_37_0",
+   "opp": "MJW"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_3",
+   "opp": "OSH"
+  },
+  "pts": {
+   "v": 6,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WWA"
+  }
+ },
+ "depth": {
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "bench",
+  "tier_name": "Bench",
+  "spot": "No. 8 in minutes",
+  "gs": 0,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 12.4,
+  "minutes_rank": 8
+ },
+ "recent_games": []
+}

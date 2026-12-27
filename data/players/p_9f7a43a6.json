@@ -154,7 +154,7 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "returning", "record"],
+ "reasons": ["returning", "record"],
  "ref": {
   "league": "college",
   "fbpb_id": "100184"
@@ -274,14 +274,14 @@
   }
  },
  "depth": {
-  "role": "starter",
-  "role_name": "Starter",
-  "tier": "starter",
-  "tier_name": "Starter",
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "rotation",
+  "tier_name": "Rotation",
   "spot": "No. 7 in minutes",
   "gs": 2,
   "gp": 2,
-  "team_games": 3,
+  "team_games": 5,
   "mpg": 14.5,
   "minutes_rank": 7
  },

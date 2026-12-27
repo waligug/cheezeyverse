@@ -1,0 +1,240 @@
+{
+ "id": "p_cb8390ea",
+ "name": "Diego Martinez",
+ "friend": false,
+ "level": "prep",
+ "team": "MEM",
+ "pos": "SG",
+ "number": 3,
+ "height": 76,
+ "weight": 168,
+ "age": 17,
+ "exp": 3,
+ "college": "",
+ "hometown": "Tijuana, Mexico",
+ "nationality": "MX",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 35,
+  "JumpShot": 39,
+  "FtShot": 46,
+  "3pShot": 53,
+  "Handling": 50,
+  "Passing": 23,
+  "Quickness": 50,
+  "PostDefense": 29,
+  "PerimeterDefense": 47,
+  "Stealing": 52,
+  "Blocking": 32,
+  "OReb": 32,
+  "DReb": 41,
+  "Jumping": 35,
+  "Strength": 35,
+  "Stamina": 50
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 31,
+  "Fouling": 43
+ },
+ "potentials": {
+  "PotInside": 53,
+  "PotJumpShot": 60,
+  "PotFtShot": 72,
+  "Pot3pShot": 76,
+  "PotHandling": 77,
+  "PotPassing": 46,
+  "PotOReb": 56,
+  "PotDReb": 63,
+  "PotPostDefense": 50,
+  "PotPerimeterDefense": 69,
+  "PotStealing": 76,
+  "PotBlocking": 59
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "MEM",
+  "gp": 5,
+  "gs": 0,
+  "mpg": 19.4,
+  "pts": 7.6,
+  "reb": 2.8,
+  "oreb": 0.4,
+  "dreb": 2.4,
+  "ast": 0.8,
+  "stl": 0.4,
+  "blk": 0.2,
+  "tov": 0.0,
+  "pf": 0.4,
+  "fgm": 3.4,
+  "fga": 7.4,
+  "fg_pct": 0.459,
+  "tpm": 0.8,
+  "tpa": 2.0,
+  "tp_pct": 0.4,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.514
+ },
+ "career": {
+  "gp": 35,
+  "gs": 0,
+  "pts_total": 159,
+  "reb_total": 56,
+  "ast_total": 24,
+  "stl_total": 21,
+  "blk_total": 4,
+  "pts": 4.5,
+  "reb": 1.6,
+  "ast": 0.7,
+  "fg_pct": 0.392,
+  "tp_pct": 0.214,
+  "ft_pct": 0.714,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "MEM",
+   "gp": 5,
+   "gs": 0,
+   "mpg": 19.4,
+   "pts": 7.6,
+   "reb": 2.8,
+   "oreb": 0.4,
+   "dreb": 2.4,
+   "ast": 0.8,
+   "stl": 0.4,
+   "blk": 0.2,
+   "tov": 0.0,
+   "pf": 0.4,
+   "fgm": 3.4,
+   "fga": 7.4,
+   "fg_pct": 0.459,
+   "tpm": 0.8,
+   "tpa": 2.0,
+   "tp_pct": 0.4,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.514
+  }
+ ],
+ "awards": [],
+ "reasons": ["leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100114"
+ },
+ "dob": "4/18/2010",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 37,
+   "level": "prep",
+   "height": 76,
+   "weight": 168,
+   "ratings": {
+    "InsideScoring": 35,
+    "JumpShot": 39,
+    "FtShot": 46,
+    "3pShot": 53,
+    "Handling": 50,
+    "Passing": 23,
+    "Quickness": 50,
+    "PostDefense": 29,
+    "PerimeterDefense": 47,
+    "Stealing": 52,
+    "Blocking": 32,
+    "OReb": 32,
+    "DReb": 41,
+    "Jumping": 35,
+    "Strength": 35,
+    "Stamina": 50
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "MEM",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_6", 15, "2027-10-29", "r", "QUA", 1, 53, 63, 17, 13, 0, 0, 2, 1, 0, 0, 0, 6, 10, 1, 1, 0, 0, 159, 50, 7, 11],
+   ["g_prep_20_5", 20, "2027-11-03", "r", "MTL", 1, 65, 47, 21, 4, 4, 1, 0, 0, 0, 0, 0, 2, 5, 0, 2, 0, 0, 159, 51, 12, 7],
+   ["g_prep_26_4", 26, "2027-11-09", "r", "PIE", 1, 67, 50, 18, 7, 2, 0, 0, 0, 0, 0, 0, 3, 6, 1, 1, 0, 0, 159, 53, 6, 9],
+   ["g_prep_32_3", 32, "2027-11-15", "r", "FLE", 1, 54, 53, 21, 5, 5, 1, 1, 1, 0, 0, 1, 2, 8, 1, 3, 0, 0, 159, 57, 10, 11],
+   ["g_prep_37_2", 37, "2027-11-20", "r", "JER", 1, 58, 66, 20, 9, 3, 0, 1, 0, 1, 0, 1, 4, 8, 1, 3, 0, 0, 161, 53, 6, 12]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 13,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "QUA"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "QUA"
+  },
+  "stl": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "QUA"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_15_6",
+   "opp": "QUA"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_32_3",
+   "opp": "FLE"
+  },
+  "blk": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_37_2",
+   "opp": "JER"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 5 in minutes",
+  "gs": 0,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 19.4,
+  "minutes_rank": 5
+ },
+ "recent_games": []
+}

@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-11-25",
+     "pos": "C",
+     "name": "Ryan Graves",
+     "ppg": 29.3,
+     "rpg": 14.0,
+     "apg": 1.0,
+     "spg": 1.7,
+     "bpg": 1.7,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_7425f827",
+     "team": "EDM"
+    },
+    {
+     "date": "2027-11-18",
+     "pos": "C",
+     "name": "Antoine Mack",
+     "ppg": 25.5,
+     "rpg": 18.5,
+     "apg": 2.0,
+     "spg": 0.5,
+     "bpg": 3.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_1cc51c45",
+     "team": "MNR"
+    },
+    {
      "date": "2027-11-11",
      "pos": "SG",
      "name": "Francisco Lopez",

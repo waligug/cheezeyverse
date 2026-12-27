@@ -1,0 +1,233 @@
+{
+ "id": "p_adfd9065",
+ "name": "Jerome Kennedy",
+ "friend": false,
+ "level": "prep",
+ "team": "LOU",
+ "pos": "SG",
+ "number": 5,
+ "height": 74,
+ "weight": 151,
+ "age": 15,
+ "exp": 1,
+ "college": "",
+ "hometown": "Cincinnati, OH",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 41,
+  "JumpShot": 49,
+  "FtShot": 41,
+  "3pShot": 44,
+  "Handling": 34,
+  "Passing": 42,
+  "Quickness": 37,
+  "PostDefense": 40,
+  "PerimeterDefense": 43,
+  "Stealing": 43,
+  "Blocking": 30,
+  "OReb": 41,
+  "DReb": 40,
+  "Jumping": 37,
+  "Strength": 35,
+  "Stamina": 48
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 30,
+  "Fouling": 36
+ },
+ "potentials": {
+  "PotInside": 68,
+  "PotJumpShot": 82,
+  "PotFtShot": 69,
+  "Pot3pShot": 83,
+  "PotHandling": 62,
+  "PotPassing": 72,
+  "PotOReb": 73,
+  "PotDReb": 69,
+  "PotPostDefense": 68,
+  "PotPerimeterDefense": 70,
+  "PotStealing": 76,
+  "PotBlocking": 60
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "prep",
+  "team": "LOU",
+  "gp": 5,
+  "gs": 0,
+  "mpg": 13.4,
+  "pts": 6.2,
+  "reb": 1.2,
+  "oreb": 0.2,
+  "dreb": 1.0,
+  "ast": 0.8,
+  "stl": 0.8,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 0.6,
+  "fgm": 2.8,
+  "fga": 4.8,
+  "fg_pct": 0.583,
+  "tpm": 0.6,
+  "tpa": 1.0,
+  "tp_pct": 0.6,
+  "ftm": 0.0,
+  "fta": 0.0,
+  "ft_pct": 0.0,
+  "ts": 0.646
+ },
+ "career": {
+  "gp": 13,
+  "gs": 0,
+  "pts_total": 37,
+  "reb_total": 6,
+  "ast_total": 4,
+  "stl_total": 4,
+  "blk_total": 0,
+  "pts": 2.8,
+  "reb": 0.5,
+  "ast": 0.3,
+  "fg_pct": 0.593,
+  "tp_pct": 0.714,
+  "ft_pct": 0.0,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "prep",
+   "team": "LOU",
+   "gp": 5,
+   "gs": 0,
+   "mpg": 13.4,
+   "pts": 6.2,
+   "reb": 1.2,
+   "oreb": 0.2,
+   "dreb": 1.0,
+   "ast": 0.8,
+   "stl": 0.8,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 0.6,
+   "fgm": 2.8,
+   "fga": 4.8,
+   "fg_pct": 0.583,
+   "tpm": 0.6,
+   "tpa": 1.0,
+   "tp_pct": 0.6,
+   "ftm": 0.0,
+   "fta": 0.0,
+   "ft_pct": 0.0,
+   "ts": 0.646
+  }
+ ],
+ "awards": [],
+ "reasons": ["leader"],
+ "ref": {
+  "league": "prep",
+  "fbpb_id": "100096"
+ },
+ "dob": "11/26/2012",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 37,
+   "level": "prep",
+   "height": 74,
+   "weight": 151,
+   "ratings": {
+    "InsideScoring": 41,
+    "JumpShot": 49,
+    "FtShot": 41,
+    "3pShot": 44,
+    "Handling": 34,
+    "Passing": 42,
+    "Quickness": 37,
+    "PostDefense": 40,
+    "PerimeterDefense": 43,
+    "Stealing": 43,
+    "Blocking": 30,
+    "OReb": 41,
+    "DReb": 40,
+    "Jumping": 37,
+    "Strength": 35,
+    "Stamina": 48
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "prep",
+   "team": "LOU",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "prep",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_prep_15_7", 15, "2027-10-29", "r", "REN", 0, 56, 49, 12, 2, 1, 0, 1, 1, 0, 1, 1, 1, 5, 0, 1, 0, 0, 159, 48, 15, 7],
+   ["g_prep_20_6", 20, "2027-11-03", "r", "ALB", 0, 45, 48, 14, 5, 0, 0, 0, 0, 0, 2, 1, 2, 5, 1, 1, 0, 0, 183, 61, 8, 19],
+   ["g_prep_26_5", 26, "2027-11-09", "r", "LIN", 0, 70, 54, 13, 5, 0, 0, 2, 2, 0, 2, 1, 2, 3, 1, 2, 0, 0, 160, 57, 16, 6],
+   ["g_prep_32_4", 32, "2027-11-15", "r", "WET", 0, 62, 54, 12, 5, 3, 0, 1, 0, 0, 0, 0, 2, 3, 1, 1, 0, 0, 159, 49, 14, 14],
+   ["g_prep_37_3", 37, "2027-11-20", "r", "ARI", 0, 63, 51, 16, 14, 2, 1, 0, 1, 0, 0, 0, 7, 8, 0, 0, 0, 0, 161, 56, 13, 6]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 14,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_37_3",
+   "opp": "ARI"
+  },
+  "reb": {
+   "v": 3,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_32_4",
+   "opp": "WET"
+  },
+  "ast": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_26_5",
+   "opp": "LIN"
+  },
+  "tpm": {
+   "v": 1,
+   "season": 2027,
+   "level": "prep",
+   "g": "g_prep_20_6",
+   "opp": "ALB"
+  }
+ },
+ "depth": {
+  "role": "bench",
+  "role_name": "Bench",
+  "tier": "bench",
+  "tier_name": "Bench",
+  "spot": "No. 7 in minutes",
+  "gs": 0,
+  "gp": 5,
+  "team_games": 5,
+  "mpg": 13.4,
+  "minutes_rank": 7
+ },
+ "recent_games": []
+}

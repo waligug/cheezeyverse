@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-11-25",
+     "pos": "SG",
+     "name": "Luol Ajak",
+     "ppg": 21.0,
+     "rpg": 8.0,
+     "apg": 9.0,
+     "spg": 3.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_e3b25868",
+     "team": "DAL"
+    },
+    {
+     "date": "2027-11-18",
+     "pos": "PG",
+     "name": "Blake Hughes",
+     "ppg": 21.0,
+     "rpg": 3.0,
+     "apg": 7.0,
+     "spg": 1.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_6d67b8f4",
+     "team": "SAS"
+    },
+    {
      "date": "2027-11-11",
      "pos": "PF",
      "name": "Zion Bailey",
