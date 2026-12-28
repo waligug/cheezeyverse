@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-12-09",
+     "pos": "PF",
+     "name": "Eric Caldwell",
+     "ppg": 10.0,
+     "rpg": 12.0,
+     "apg": 1.0,
+     "spg": 1.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_c0377933",
+     "team": "ARI"
+    },
+    {
+     "date": "2027-12-02",
+     "pos": "PF",
+     "name": "Zion Bailey",
+     "ppg": 18.5,
+     "rpg": 12.5,
+     "apg": 3.5,
+     "spg": 1.0,
+     "bpg": 1.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_22365cb6",
+     "team": "QUA"
+    },
+    {
      "date": "2027-11-25",
      "pos": "SG",
      "name": "Luol Ajak",

@@ -1,0 +1,236 @@
+{
+ "id": "p_8c286518",
+ "name": "Connor McDaniel",
+ "friend": false,
+ "level": "college",
+ "team": "WWA",
+ "pos": "PG",
+ "number": 30,
+ "height": 73,
+ "weight": 159,
+ "age": 19,
+ "exp": 1,
+ "college": "",
+ "hometown": "Pittsburgh, PA",
+ "nationality": "US",
+ "bio": null,
+ "avatar": null,
+ "ratings": {
+  "InsideScoring": 35,
+  "JumpShot": 64,
+  "FtShot": 40,
+  "3pShot": 56,
+  "Handling": 64,
+  "Passing": 65,
+  "Quickness": 61,
+  "PostDefense": 39,
+  "PerimeterDefense": 48,
+  "Stealing": 51,
+  "Blocking": 23,
+  "OReb": 37,
+  "DReb": 43,
+  "Jumping": 51,
+  "Strength": 45,
+  "Stamina": 59
+ },
+ "ratings_kind": "numbers",
+ "grades": {},
+ "tendencies": {
+  "3pUsage": 32,
+  "Fouling": 48
+ },
+ "potentials": {
+  "PotInside": 46,
+  "PotJumpShot": 77,
+  "PotFtShot": 50,
+  "Pot3pShot": 66,
+  "PotHandling": 73,
+  "PotPassing": 74,
+  "PotOReb": 51,
+  "PotDReb": 59,
+  "PotPostDefense": 48,
+  "PotPerimeterDefense": 56,
+  "PotStealing": 59,
+  "PotBlocking": 35
+ },
+ "contract": [],
+ "current": {
+  "season": 2027,
+  "level": "college",
+  "team": "WWA",
+  "gp": 8,
+  "gs": 0,
+  "mpg": 19.0,
+  "pts": 8.0,
+  "reb": 2.4,
+  "oreb": 0.5,
+  "dreb": 1.9,
+  "ast": 3.8,
+  "stl": 0.5,
+  "blk": 0.0,
+  "tov": 1.0,
+  "pf": 1.5,
+  "fgm": 3.3,
+  "fga": 5.9,
+  "fg_pct": 0.553,
+  "tpm": 0.9,
+  "tpa": 1.6,
+  "tp_pct": 0.538,
+  "ftm": 0.6,
+  "fta": 0.8,
+  "ft_pct": 0.833,
+  "ts": 0.645
+ },
+ "career": {
+  "gp": 23,
+  "gs": 0,
+  "pts_total": 77,
+  "reb_total": 21,
+  "ast_total": 46,
+  "stl_total": 7,
+  "blk_total": 0,
+  "pts": 3.3,
+  "reb": 0.9,
+  "ast": 2.0,
+  "fg_pct": 0.534,
+  "tp_pct": 0.533,
+  "ft_pct": 0.875,
+  "totals_are_estimates": true
+ },
+ "seasons": [
+  {
+   "season": 2027,
+   "level": "college",
+   "team": "WWA",
+   "gp": 8,
+   "gs": 0,
+   "mpg": 19.0,
+   "pts": 8.0,
+   "reb": 2.4,
+   "oreb": 0.5,
+   "dreb": 1.9,
+   "ast": 3.8,
+   "stl": 0.5,
+   "blk": 0.0,
+   "tov": 1.0,
+   "pf": 1.5,
+   "fgm": 3.3,
+   "fga": 5.9,
+   "fg_pct": 0.553,
+   "tpm": 0.9,
+   "tpa": 1.6,
+   "tp_pct": 0.538,
+   "ftm": 0.6,
+   "fta": 0.8,
+   "ft_pct": 0.833,
+   "ts": 0.645
+  }
+ ],
+ "awards": [],
+ "reasons": ["top_rated", "leader"],
+ "ref": {
+  "league": "college",
+  "fbpb_id": "100156"
+ },
+ "dob": "7/2/2008",
+ "rating_history": [
+  {
+   "season": 2027,
+   "day": 55,
+   "level": "college",
+   "height": 73,
+   "weight": 159,
+   "ratings": {
+    "InsideScoring": 35,
+    "JumpShot": 64,
+    "FtShot": 40,
+    "3pShot": 56,
+    "Handling": 64,
+    "Passing": 65,
+    "Quickness": 61,
+    "PostDefense": 39,
+    "PerimeterDefense": 48,
+    "Stealing": 51,
+    "Blocking": 23,
+    "OReb": 37,
+    "DReb": 43,
+    "Jumping": 51,
+    "Strength": 45,
+    "Stamina": 59
+   }
+  }
+ ],
+ "path": [
+  {
+   "level": "college",
+   "team": "WWA",
+   "from": 2027,
+   "to": 2027
+  }
+ ],
+ "game_log": {
+  "season": 2027,
+  "level": "college",
+  "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
+  "rows": [
+   ["g_college_15_0", 15, "2027-10-29", "r", "MJW", 1, 56, 83, 22, 5, 4, 3, 3, 0, 0, 2, 2, 2, 6, 1, 1, 0, 0, 201, 63, 12, 8],
+   ["g_college_20_1", 20, "2027-11-03", "r", "CAN", 0, 69, 74, 21, 2, 3, 0, 7, 0, 0, 3, 1, 1, 7, 0, 2, 0, 0, 199, 65, 6, 17],
+   ["g_college_26_2", 26, "2027-11-09", "r", "WKW", 0, 69, 76, 17, 5, 5, 1, 2, 2, 0, 1, 2, 1, 4, 0, 1, 3, 3, 201, 66, 15, 8],
+   ["g_college_32_3", 32, "2027-11-15", "r", "OPK", 0, 81, 78, 16, 6, 0, 0, 2, 0, 0, 0, 2, 3, 4, 0, 0, 0, 1, 250, 80, 28, 8],
+   ["g_college_37_4", 37, "2027-11-20", "r", "MUN", 0, 83, 79, 16, 10, 2, 0, 3, 0, 0, 1, 1, 4, 5, 2, 3, 0, 0, 200, 63, 16, 7],
+   ["g_college_43_5", 43, "2027-11-26", "r", "YPS", 0, 87, 68, 18, 6, 0, 0, 5, 2, 0, 0, 1, 2, 3, 1, 2, 1, 1, 202, 62, 20, 10],
+   ["g_college_49_6", 49, "2027-12-02", "r", "SHB", 0, 89, 58, 24, 21, 3, 0, 4, 0, 0, 0, 3, 9, 12, 2, 3, 1, 1, 200, 67, 20, 5],
+   ["g_college_55_7", 55, "2027-12-08", "r", "FLN", 0, 70, 64, 18, 9, 2, 0, 4, 0, 0, 1, 0, 4, 6, 1, 1, 0, 0, 200, 62, 14, 16]
+  ]
+ },
+ "game_highs": {
+  "pts": {
+   "v": 21,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_49_6",
+   "opp": "SHB"
+  },
+  "reb": {
+   "v": 5,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  },
+  "ast": {
+   "v": 7,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_20_1",
+   "opp": "CAN"
+  },
+  "tpm": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_37_4",
+   "opp": "MUN"
+  },
+  "stl": {
+   "v": 2,
+   "season": 2027,
+   "level": "college",
+   "g": "g_college_26_2",
+   "opp": "WKW"
+  }
+ },
+ "depth": {
+  "role": "sixth_man",
+  "role_name": "6th man",
+  "tier": "sixth_man",
+  "tier_name": "6th man",
+  "spot": "No. 6 in minutes",
+  "gs": 0,
+  "gp": 8,
+  "team_games": 8,
+  "mpg": 19.0,
+  "minutes_rank": 6
+ },
+ "recent_games": []
+}

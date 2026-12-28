@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-12-09",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 34.5,
+     "rpg": 9.0,
+     "apg": 7.5,
+     "spg": 2.5,
+     "bpg": 2.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
+    {
+     "date": "2027-12-02",
+     "pos": "C",
+     "name": "Antoine Mack",
+     "ppg": 25.5,
+     "rpg": 19.5,
+     "apg": 3.5,
+     "spg": 2.5,
+     "bpg": 3.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_1cc51c45",
+     "team": "MNR"
+    },
+    {
      "date": "2027-11-25",
      "pos": "C",
      "name": "Ryan Graves",
