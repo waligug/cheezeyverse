@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2027-12-23",
+     "pos": "PF",
+     "name": "Cory Paquette",
+     "ppg": 27.0,
+     "rpg": 10.0,
+     "apg": 4.0,
+     "spg": 3.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_4b6fd1d8",
+     "team": "PIE"
+    },
+    {
+     "date": "2027-12-16",
+     "pos": "SG",
+     "name": "Luol Ajak",
+     "ppg": 22.0,
+     "rpg": 10.0,
+     "apg": 3.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_e3b25868",
+     "team": "DAL"
+    },
+    {
      "date": "2027-12-09",
      "pos": "PF",
      "name": "Eric Caldwell",

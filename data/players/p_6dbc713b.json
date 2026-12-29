@@ -302,12 +302,12 @@
   "role_name": "Bench",
   "tier": "deep_bench",
   "tier_name": "Deep bench",
-  "spot": "No. 12 in minutes",
+  "spot": "No. 11 in minutes",
   "gs": 0,
   "gp": 3,
-  "team_games": 14,
+  "team_games": 19,
   "mpg": 1.7,
-  "minutes_rank": 12
+  "minutes_rank": 11
  },
  "recent_games": []
 }
