@@ -127,7 +127,7 @@
   }
  ],
  "awards": [],
- "reasons": ["starter", "top_rated", "leader", "returning"],
+ "reasons": ["starter", "top_rated", "returning"],
  "ref": {
   "league": "college",
   "fbpb_id": "100175"
@@ -236,7 +236,7 @@
   "spot": "No. 5 in minutes",
   "gs": 9,
   "gp": 9,
-  "team_games": 10,
+  "team_games": 13,
   "mpg": 26.7,
   "minutes_rank": 5
  },

@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2028-01-06",
+     "pos": "PF",
+     "name": "Jordan Wright",
+     "ppg": 12.0,
+     "rpg": 12.5,
+     "apg": 1.5,
+     "spg": 1.5,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_c8172587",
+     "team": "LIN"
+    },
+    {
+     "date": "2027-12-30",
+     "pos": "PF",
+     "name": "Kai Tanaka",
+     "ppg": 16.0,
+     "rpg": 9.0,
+     "apg": 1.0,
+     "spg": 3.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_fe565054",
+     "team": "LIT"
+    },
+    {
      "date": "2027-12-23",
      "pos": "PF",
      "name": "Cory Paquette",
