@@ -1,95 +1,95 @@
 {
  "season": 2027,
- "day": 84,
- "ran_at": "2026-12-30T00:01:16Z",
+ "day": 96,
+ "ran_at": "2026-12-31T00:02:06Z",
  "headlines": [
   {
-   "text": "Lincoln Rails beat Saskatoon Berries 55-42 in the biggest win of the last day.",
+   "text": "Louisville Sluggers beat Memphis Kings 70-49 in the biggest win of the last day.",
    "league": "prep"
   },
   {
-   "text": "Lincoln Rails lead the prep league at 11-2.",
+   "text": "Quahog Clams lead the prep league at 12-3.",
    "league": "prep"
   },
   {
-   "text": "Lincoln Rails have won 10 straight.",
+   "text": "Quahog Clams have won 5 straight.",
    "league": "prep"
   },
   {
-   "text": "Memphis Kings have lost 5 in a row.",
+   "text": "Memphis Kings have lost 7 in a row.",
    "league": "prep"
   },
   {
-   "text": "Zion Bailey leads the prep league in scoring at 17.0 a game.",
+   "text": "Zion Bailey leads the prep league in scoring at 16.9 a game.",
    "league": "prep"
   },
   {
-   "text": "Weeki Wachee Mermaids beat Okeechobee Gators 91-65 in the biggest win of the last day.",
+   "text": "Weeki Wachee Mermaids beat Kalamazoo Kazoos 81-61 in the biggest win of the last day.",
    "league": "college"
   },
   {
-   "text": "Weeki Wachee Mermaids lead the college league at 11-2.",
+   "text": "Cando Cannons lead the college league at 12-3.",
    "league": "college"
   },
   {
-   "text": "Kalamazoo Kazoos have lost 6 in a row.",
+   "text": "Wahoo Wahoos have won 6 straight.",
    "league": "college"
   }
  ],
  "top_performers": [
   {
+   "player_id": "p_10ee977e",
+   "name": "Desmond Carter",
+   "team": "LOU",
+   "league": "prep",
+   "line": "23 pts, 6 reb, 3 ast",
+   "day": 95,
+   "g": "g_prep_95_7"
+  },
+  {
    "player_id": "p_22365cb6",
    "name": "Zion Bailey",
    "team": "QUA",
    "league": "prep",
-   "line": "21 pts, 6 reb, 3 ast",
-   "day": 83,
-   "g": "g_prep_83_3"
+   "line": "20 pts, 4 reb, 3 ast",
+   "day": 95,
+   "g": "g_prep_95_5"
   },
   {
-   "player_id": "p_ed54b189",
-   "name": "Derrick Banks",
-   "team": "JAC",
+   "player_id": "p_2125394b",
+   "name": "Miles Cunningham",
+   "team": "LIN",
    "league": "prep",
-   "line": "21 pts, 10 reb, 3 ast",
-   "day": 83,
-   "g": "g_prep_83_7"
+   "line": "17 pts, 4 reb, 2 ast",
+   "day": 95,
+   "g": "g_prep_95_2"
   },
   {
-   "player_id": "p_fe565054",
-   "name": "Kai Tanaka",
-   "team": "LIT",
-   "league": "prep",
-   "line": "20 pts, 11 reb, 5 ast",
-   "day": 83,
-   "g": "g_prep_83_7"
-  },
-  {
-   "player_id": "p_354c8aa1",
-   "name": "Shane Aydin",
-   "team": "HEL",
+   "player_id": "p_a25ba820",
+   "name": "Javon Pierce",
+   "team": "MJW",
    "league": "college",
-   "line": "27 pts, 2 reb, 0 ast",
-   "day": 83,
-   "g": "g_college_83_1"
+   "line": "28 pts, 3 reb, 2 ast",
+   "day": 95,
+   "g": "g_college_95_0"
   },
   {
-   "player_id": "p_77620cc0",
-   "name": "Daniel Okoye",
-   "team": "KZO",
+   "player_id": "p_3fb71f65",
+   "name": "Brice Armstrong",
+   "team": "WKW",
    "league": "college",
-   "line": "25 pts, 4 reb, 0 ast",
-   "day": 83,
-   "g": "g_college_83_3"
+   "line": "26 pts, 4 reb, 0 ast",
+   "day": 95,
+   "g": "g_college_95_5"
   },
   {
-   "player_id": "p_c3fb648d",
-   "name": "Mason Walker",
-   "team": "WWA",
+   "player_id": "p_2c32e219",
+   "name": "Zion Porter",
+   "team": "OPK",
    "league": "college",
-   "line": "25 pts, 9 reb, 1 ast",
-   "day": 83,
-   "g": "g_college_83_3"
+   "line": "26 pts, 10 reb, 1 ast",
+   "day": 95,
+   "g": "g_college_95_7"
   }
  ],
  "friends": [
@@ -98,50 +98,50 @@
    "name": "Fulcrum Furguson",
    "team": "WET",
    "league": "prep",
-   "line": "8 pts, 2 reb, 1 ast",
+   "line": "6 pts, 1 reb, 3 ast",
    "window": "last_game",
-   "day": 83,
-   "g": "g_prep_83_2"
+   "day": 95,
+   "g": "g_prep_95_0"
   },
   {
    "player_id": "p_15e0ec14",
    "name": "Dodger Manson",
    "team": "ALB",
    "league": "prep",
-   "line": "8 pts, 9 reb, 1 ast",
+   "line": "11 pts, 8 reb, 3 ast",
    "window": "last_game",
-   "day": 83,
-   "g": "g_prep_83_2"
+   "day": 95,
+   "g": "g_prep_95_4"
   },
   {
    "player_id": "p_8c3cbdb0",
    "name": "Nikola Funko",
    "team": "DAL",
    "league": "prep",
-   "line": "5 pts, 4 reb, 0 ast",
+   "line": "0 pts, 4 reb, 0 ast",
    "window": "last_game",
-   "day": 83,
-   "g": "g_prep_83_6"
+   "day": 95,
+   "g": "g_prep_95_4"
   },
   {
    "player_id": "p_62a87fe6",
    "name": "Gravy Jones",
    "team": "ARI",
    "league": "prep",
-   "line": "6 pts, 3 reb, 0 ast",
+   "line": "2 pts, 4 reb, 0 ast",
    "window": "last_game",
-   "day": 83,
-   "g": "g_prep_83_4"
+   "day": 95,
+   "g": "g_prep_95_2"
   },
   {
    "player_id": "p_8f472e49",
    "name": "Tom Goldman",
    "team": "FLE",
    "league": "prep",
-   "line": "0 pts, 7 reb, 6 ast",
+   "line": "6 pts, 5 reb, 3 ast",
    "window": "last_game",
-   "day": 83,
-   "g": "g_prep_83_3"
+   "day": 95,
+   "g": "g_prep_95_1"
   }
  ]
 }

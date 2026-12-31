@@ -7,6 +7,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2028-01-20",
+     "pos": "C",
+     "name": "Zion Porter",
+     "ppg": 26.0,
+     "rpg": 10.0,
+     "apg": 1.0,
+     "spg": 2.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_2c32e219",
+     "team": "OPK"
+    },
+    {
+     "date": "2028-01-13",
+     "pos": "PF",
+     "name": "Lamar Walker",
+     "ppg": 22.0,
+     "rpg": 14.0,
+     "apg": 2.0,
+     "spg": 1.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_62c75944",
+     "team": "WWA"
+    },
+    {
      "date": "2028-01-06",
      "pos": "PF",
      "name": "Omari Wright",
