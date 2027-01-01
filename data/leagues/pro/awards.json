@@ -1,11 +1,60 @@
 {
  "league": "pro",
  "season": 2027,
- "season_awards": [],
+ "season_awards": [
+  {
+   "award": "Three-Point Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "SG",
+   "name": "Georgios Oikonomou",
+   "player_id": "p_7b9a09e6",
+   "team": "LCH"
+  },
+  {
+   "award": "Slam Dunk Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "PF",
+   "name": "Pablo Martinez",
+   "player_id": "p_20860a10",
+   "team": "MTY"
+  }
+ ],
  "weekly": [
   {
    "award": "Player of the Week",
    "rows": [
+    {
+     "date": "2028-02-03",
+     "pos": "PG",
+     "name": "Desmond Allen",
+     "ppg": 35.5,
+     "rpg": 4.0,
+     "apg": 9.0,
+     "spg": 2.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_4327bdc8",
+     "team": "ROQ"
+    },
+    {
+     "date": "2028-01-27",
+     "pos": "SF",
+     "name": "Zachary Martin",
+     "ppg": 30.3,
+     "rpg": 9.0,
+     "apg": 10.0,
+     "spg": 1.7,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_b7c72442",
+     "team": "ASI"
+    },
     {
      "date": "2028-01-20",
      "pos": "PF",

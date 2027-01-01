@@ -1,11 +1,60 @@
 {
  "league": "college",
  "season": 2027,
- "season_awards": [],
+ "season_awards": [
+  {
+   "award": "Three-Point Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "SG",
+   "name": "Wei Wang",
+   "player_id": "p_b62ae117",
+   "team": "POC"
+  },
+  {
+   "award": "Slam Dunk Contest Winner",
+   "group": "contest",
+   "tier": 0,
+   "pos": "PG",
+   "name": "Sean Graham",
+   "player_id": "p_f39d8ad8",
+   "team": "FLN"
+  }
+ ],
  "weekly": [
   {
    "award": "Player of the Week",
    "rows": [
+    {
+     "date": "2028-02-03",
+     "pos": "C",
+     "name": "Dwayne Fleming",
+     "ppg": 24.5,
+     "rpg": 9.5,
+     "apg": 3.0,
+     "spg": 1.5,
+     "bpg": 1.5,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_243ff2f0",
+     "team": "SHB"
+    },
+    {
+     "date": "2028-01-27",
+     "pos": "SF",
+     "name": "Tyson Holmes",
+     "ppg": 20.0,
+     "rpg": 6.0,
+     "apg": 3.0,
+     "spg": 2.0,
+     "bpg": 1.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_dc8156e4",
+     "team": "HEL"
+    },
     {
      "date": "2028-01-20",
      "pos": "C",
