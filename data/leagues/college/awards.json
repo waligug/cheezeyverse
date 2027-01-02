@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2028-02-17",
+     "pos": "PG",
+     "name": "Shane Aydin",
+     "ppg": 23.0,
+     "rpg": 3.0,
+     "apg": 4.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_354c8aa1",
+     "team": "HEL"
+    },
+    {
+     "date": "2028-02-10",
+     "pos": "PG",
+     "name": "Gabriel Flores",
+     "ppg": 39.0,
+     "rpg": 7.0,
+     "apg": 6.0,
+     "spg": 2.0,
+     "bpg": 0.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_1072997a",
+     "team": "WKW"
+    },
+    {
      "date": "2028-02-03",
      "pos": "C",
      "name": "Dwayne Fleming",

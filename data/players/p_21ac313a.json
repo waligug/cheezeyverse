@@ -58,9 +58,9 @@
   "season": 2027,
   "level": "college",
   "team": "WWA",
-  "gp": 2,
+  "gp": 3,
   "gs": 0,
-  "mpg": 2.5,
+  "mpg": 1.7,
   "pts": 0.0,
   "reb": 0.0,
   "oreb": 0.0,
@@ -82,16 +82,16 @@
   "ts": 0.0
  },
  "career": {
-  "gp": 32,
+  "gp": 33,
   "gs": 30,
   "pts_total": 291,
   "reb_total": 114,
   "ast_total": 21,
   "stl_total": 30,
   "blk_total": 9,
-  "pts": 9.1,
-  "reb": 3.6,
-  "ast": 0.7,
+  "pts": 8.8,
+  "reb": 3.5,
+  "ast": 0.6,
   "fg_pct": 0.467,
   "tp_pct": 0.333,
   "ft_pct": 0.667,
@@ -129,9 +129,9 @@
    "season": 2027,
    "level": "college",
    "team": "WWA",
-   "gp": 2,
+   "gp": 3,
    "gs": 0,
-   "mpg": 2.5,
+   "mpg": 1.7,
    "pts": 0.0,
    "reb": 0.0,
    "oreb": 0.0,
@@ -232,7 +232,8 @@
   "cols": ["g", "day", "date", "ph", "opp", "home", "tm", "op", "min", "pts", "reb", "oreb", "ast", "stl", "blk", "tov", "pf", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "tm_min", "tm_fga", "tm_fta", "tm_tov"],
   "rows": [
    ["g_college_15_0", 15, "2027-10-29", "r", "MJW", 1, 56, 83, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 201, 63, 12, 8],
-   ["g_college_101_0", 101, "2028-01-23", "r", "MJW", 0, 84, 67, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 67, 6, 10]
+   ["g_college_101_0", 101, "2028-01-23", "r", "MJW", 0, 84, 67, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 67, 6, 10],
+   ["g_college_118_3", 118, "2028-02-09", "r", "OPK", 1, 73, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 201, 60, 21, 13]
   ]
  },
  "game_highs": {
@@ -286,9 +287,9 @@
   "tier_name": "Deep bench",
   "spot": "No. 12 in minutes",
   "gs": 0,
-  "gp": 2,
-  "team_games": 18,
-  "mpg": 2.5,
+  "gp": 3,
+  "team_games": 20,
+  "mpg": 1.7,
   "minutes_rank": 12
  },
  "recent_games": []

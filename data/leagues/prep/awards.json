@@ -26,6 +26,36 @@
    "award": "Player of the Week",
    "rows": [
     {
+     "date": "2028-02-17",
+     "pos": "SG",
+     "name": "Tom Goldman",
+     "ppg": 21.0,
+     "rpg": 6.0,
+     "apg": 5.0,
+     "spg": 0.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_8f472e49",
+     "team": "FLE"
+    },
+    {
+     "date": "2028-02-10",
+     "pos": "PF",
+     "name": "Kai Tanaka",
+     "ppg": 21.0,
+     "rpg": 9.0,
+     "apg": 0.0,
+     "spg": 1.0,
+     "bpg": 2.0,
+     "award": "Player of the Week",
+     "group": "weekly",
+     "tier": 0,
+     "player_id": "p_fe565054",
+     "team": "LIT"
+    },
+    {
      "date": "2028-02-03",
      "pos": "SG",
      "name": "Luol Ajak",

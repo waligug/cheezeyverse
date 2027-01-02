@@ -5,8 +5,8 @@
   {
    "team": "MJW",
    "name": "Moose Jaw Mandibles",
-   "w": 12,
-   "l": 6,
+   "w": 13,
+   "l": 7,
    "players": [
     {
      "player_id": "p_2cab36e6",
@@ -17,25 +17,10 @@
      "height": 80,
      "weight": 206,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "17.8 pts, 5.4 reb, 2.3 ast",
-     "eff": 18.1,
-     "has_page": true
-    },
-    {
-     "player_id": "p_a25ba820",
-     "name": "Javon Pierce",
-     "pos": "PG",
-     "number": 20,
-     "age": 21,
-     "height": 75,
-     "weight": 205,
-     "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "15.6 pts, 2.4 reb, 5.5 ast",
-     "eff": 16.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "17.9 pts, 5.6 reb, 2.3 ast",
+     "eff": 18.6,
      "has_page": true
     },
     {
@@ -47,10 +32,25 @@
      "height": 82,
      "weight": 236,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.2 pts, 7.3 reb, 0.8 ast",
-     "eff": 14.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.4 pts, 7.3 reb, 0.9 ast",
+     "eff": 14.6,
+     "has_page": true
+    },
+    {
+     "player_id": "p_a25ba820",
+     "name": "Javon Pierce",
+     "pos": "PG",
+     "number": 20,
+     "age": 21,
+     "height": 75,
+     "weight": 205,
+     "exp": 3,
+     "gp": 20,
+     "gs": 20,
+     "line": "15.4 pts, 2.5 reb, 5.5 ast",
+     "eff": 16.8,
      "has_page": true
     },
     {
@@ -62,10 +62,10 @@
      "height": 79,
      "weight": 238,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.9 pts, 4.2 reb, 1.9 ast",
-     "eff": 10.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.3 pts, 4.2 reb, 1.9 ast",
+     "eff": 9.6,
      "has_page": true
     },
     {
@@ -77,10 +77,10 @@
      "height": 78,
      "weight": 215,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "8.1 pts, 3.1 reb, 0.9 ast",
-     "eff": 7.4,
+     "line": "7.8 pts, 2.9 reb, 0.8 ast",
+     "eff": 6.9,
      "has_page": true
     },
     {
@@ -92,10 +92,10 @@
      "height": 74,
      "weight": 181,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 3,
-     "line": "6.2 pts, 1.9 reb, 4.3 ast",
-     "eff": 7.1,
+     "line": "6.3 pts, 1.8 reb, 4.3 ast",
+     "eff": 7.0,
      "has_page": true
     },
     {
@@ -107,10 +107,10 @@
      "height": 83,
      "weight": 251,
      "exp": 2,
-     "gp": 15,
-     "gs": 15,
-     "line": "9.3 pts, 8.1 reb, 0.4 ast",
-     "eff": 13.4,
+     "gp": 17,
+     "gs": 17,
+     "line": "9.7 pts, 7.9 reb, 0.5 ast",
+     "eff": 13.7,
      "has_page": true
     },
     {
@@ -122,10 +122,10 @@
      "height": 75,
      "weight": 216,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "4.0 pts, 1.5 reb, 1.1 ast",
-     "eff": 3.4,
+     "line": "4.1 pts, 1.4 reb, 1.1 ast",
+     "eff": 3.3,
      "has_page": false
     },
     {
@@ -137,10 +137,10 @@
      "height": 80,
      "weight": 238,
      "exp": 2,
-     "gp": 12,
+     "gp": 13,
      "gs": 0,
-     "line": "2.1 pts, 0.9 reb, 0.0 ast",
-     "eff": 2.9,
+     "line": "2.0 pts, 0.9 reb, 0.0 ast",
+     "eff": 2.6,
      "has_page": true
     },
     {
@@ -152,10 +152,10 @@
      "height": 83,
      "weight": 223,
      "exp": 0,
-     "gp": 8,
+     "gp": 9,
      "gs": 0,
-     "line": "0.4 pts, 1.0 reb, 0.3 ast",
-     "eff": 0.9,
+     "line": "0.3 pts, 0.9 reb, 0.2 ast",
+     "eff": 0.6,
      "has_page": true
     },
     {
@@ -193,8 +193,8 @@
   {
    "team": "FLN",
    "name": "Flin Flon Prospectors",
-   "w": 5,
-   "l": 13,
+   "w": 6,
+   "l": 14,
    "players": [
     {
      "player_id": "p_f39d8ad8",
@@ -205,10 +205,10 @@
      "height": 76,
      "weight": 179,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.7 pts, 3.3 reb, 6.8 ast",
-     "eff": 13.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.8 pts, 3.3 reb, 6.9 ast",
+     "eff": 13.7,
      "has_page": true
     },
     {
@@ -220,10 +220,10 @@
      "height": 76,
      "weight": 198,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.7 pts, 2.5 reb, 4.7 ast",
-     "eff": 10.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.3 pts, 2.4 reb, 4.8 ast",
+     "eff": 9.9,
      "has_page": true
     },
     {
@@ -235,10 +235,10 @@
      "height": 81,
      "weight": 224,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.9 pts, 4.8 reb, 0.4 ast",
-     "eff": 9.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.5 pts, 5.3 reb, 0.4 ast",
+     "eff": 10.1,
      "has_page": true
     },
     {
@@ -250,10 +250,10 @@
      "height": 78,
      "weight": 185,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.0 pts, 3.7 reb, 0.8 ast",
-     "eff": 10.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "12.3 pts, 3.5 reb, 0.8 ast",
+     "eff": 10.1,
      "has_page": true
     },
     {
@@ -265,10 +265,10 @@
      "height": 84,
      "weight": 247,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "8.5 pts, 6.1 reb, 0.7 ast",
-     "eff": 11.7,
+     "line": "8.3 pts, 6.0 reb, 0.7 ast",
+     "eff": 11.6,
      "has_page": true
     },
     {
@@ -280,10 +280,10 @@
      "height": 79,
      "weight": 227,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "5.3 pts, 3.8 reb, 0.8 ast",
-     "eff": 6.3,
+     "gp": 20,
+     "gs": 20,
+     "line": "5.5 pts, 3.8 reb, 0.7 ast",
+     "eff": 6.4,
      "has_page": true
     },
     {
@@ -295,10 +295,10 @@
      "height": 80,
      "weight": 230,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
      "line": "5.1 pts, 3.1 reb, 0.7 ast",
-     "eff": 5.2,
+     "eff": 5.3,
      "has_page": false
     },
     {
@@ -310,10 +310,10 @@
      "height": 83,
      "weight": 235,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "5.1 pts, 3.1 reb, 0.6 ast",
-     "eff": 5.9,
+     "line": "5.0 pts, 3.2 reb, 0.6 ast",
+     "eff": 5.8,
      "has_page": false
     },
     {
@@ -325,10 +325,10 @@
      "height": 77,
      "weight": 197,
      "exp": 1,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "1.6 pts, 0.6 reb, 0.2 ast",
-     "eff": 1.5,
+     "line": "1.7 pts, 0.5 reb, 0.2 ast",
+     "eff": 1.4,
      "has_page": false
     },
     {
@@ -340,10 +340,10 @@
      "height": 78,
      "weight": 210,
      "exp": 2,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "0.9 pts, 0.6 reb, 0.2 ast",
-     "eff": 1.0,
+     "line": "0.9 pts, 0.5 reb, 0.2 ast",
+     "eff": 0.8,
      "has_page": false
     },
     {
@@ -382,7 +382,7 @@
    "team": "OSH",
    "name": "Oshkosh Overalls",
    "w": 4,
-   "l": 14,
+   "l": 16,
    "players": [
     {
      "player_id": "p_496b3b7a",
@@ -393,10 +393,10 @@
      "height": 73,
      "weight": 173,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.5 pts, 1.9 reb, 6.9 ast",
-     "eff": 11.8,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.6 pts, 1.9 reb, 6.8 ast",
+     "eff": 12.1,
      "has_page": true
     },
     {
@@ -408,10 +408,10 @@
      "height": 74,
      "weight": 176,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "13.8 pts, 3.0 reb, 3.5 ast",
-     "eff": 11.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "13.3 pts, 2.9 reb, 3.6 ast",
+     "eff": 10.8,
      "has_page": true
     },
     {
@@ -423,10 +423,10 @@
      "height": 81,
      "weight": 230,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.7 pts, 9.1 reb, 1.1 ast",
-     "eff": 13.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.4 pts, 9.3 reb, 0.9 ast",
+     "eff": 14.3,
      "has_page": true
     },
     {
@@ -438,10 +438,10 @@
      "height": 79,
      "weight": 216,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.1 pts, 4.7 reb, 0.7 ast",
-     "eff": 8.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.7 pts, 4.6 reb, 0.7 ast",
+     "eff": 7.8,
      "has_page": true
     },
     {
@@ -453,10 +453,10 @@
      "height": 80,
      "weight": 205,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.8 pts, 4.9 reb, 1.7 ast",
-     "eff": 10.3,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.9 pts, 5.0 reb, 1.6 ast",
+     "eff": 10.4,
      "has_page": true
     },
     {
@@ -468,10 +468,10 @@
      "height": 77,
      "weight": 211,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.2 pts, 2.8 reb, 0.4 ast",
-     "eff": 4.5,
+     "line": "6.3 pts, 2.8 reb, 0.5 ast",
+     "eff": 5.0,
      "has_page": false
     },
     {
@@ -483,10 +483,10 @@
      "height": 74,
      "weight": 189,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.3 pts, 0.9 reb, 0.8 ast",
-     "eff": 2.9,
+     "line": "3.2 pts, 0.8 reb, 0.8 ast",
+     "eff": 2.7,
      "has_page": false
     },
     {
@@ -498,10 +498,10 @@
      "height": 75,
      "weight": 173,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "2.2 pts, 0.6 reb, 0.2 ast",
-     "eff": 1.1,
+     "line": "2.0 pts, 0.5 reb, 0.1 ast",
+     "eff": 0.7,
      "has_page": true
     },
     {
@@ -513,10 +513,10 @@
      "height": 81,
      "weight": 246,
      "exp": 2,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "1.7 pts, 1.8 reb, 0.2 ast",
-     "eff": 2.2,
+     "line": "1.8 pts, 1.7 reb, 0.2 ast",
+     "eff": 2.3,
      "has_page": false
     },
     {
@@ -528,10 +528,10 @@
      "height": 85,
      "weight": 246,
      "exp": 1,
-     "gp": 15,
+     "gp": 17,
      "gs": 0,
-     "line": "1.3 pts, 1.2 reb, 0.0 ast",
-     "eff": 2.3,
+     "line": "1.4 pts, 1.2 reb, 0.1 ast",
+     "eff": 2.4,
      "has_page": false
     },
     {
@@ -543,10 +543,10 @@
      "height": 80,
      "weight": 226,
      "exp": 2,
-     "gp": 9,
+     "gp": 10,
      "gs": 0,
-     "line": "1.1 pts, 1.0 reb, 0.1 ast",
-     "eff": 2.3,
+     "line": "1.0 pts, 0.9 reb, 0.1 ast",
+     "eff": 2.1,
      "has_page": false
     },
     {
@@ -569,8 +569,8 @@
   {
    "team": "SHB",
    "name": "Sheboygan Brats",
-   "w": 8,
-   "l": 10,
+   "w": 9,
+   "l": 11,
    "players": [
     {
      "player_id": "p_cc37b9b4",
@@ -581,10 +581,10 @@
      "height": 74,
      "weight": 199,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "15.6 pts, 2.5 reb, 8.2 ast",
-     "eff": 17.7,
+     "gp": 20,
+     "gs": 20,
+     "line": "15.4 pts, 2.3 reb, 8.1 ast",
+     "eff": 17.1,
      "has_page": true
     },
     {
@@ -596,10 +596,10 @@
      "height": 85,
      "weight": 272,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "17.4 pts, 9.9 reb, 1.9 ast",
-     "eff": 20.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "17.3 pts, 9.6 reb, 2.0 ast",
+     "eff": 20.1,
      "has_page": true
     },
     {
@@ -611,9 +611,9 @@
      "height": 80,
      "weight": 227,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.4 pts, 3.9 reb, 1.3 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "11.3 pts, 3.9 reb, 1.3 ast",
      "eff": 8.6,
      "has_page": true
     },
@@ -626,10 +626,10 @@
      "height": 80,
      "weight": 231,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "6.9 pts, 3.1 reb, 1.1 ast",
-     "eff": 7.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "6.8 pts, 3.1 reb, 1.1 ast",
+     "eff": 7.3,
      "has_page": true
     },
     {
@@ -641,10 +641,10 @@
      "height": 81,
      "weight": 230,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.9 pts, 4.4 reb, 1.3 ast",
-     "eff": 8.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.0 pts, 4.4 reb, 1.3 ast",
+     "eff": 8.7,
      "has_page": true
     },
     {
@@ -656,10 +656,10 @@
      "height": 80,
      "weight": 223,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.1 pts, 3.2 reb, 0.8 ast",
-     "eff": 6.9,
+     "line": "6.0 pts, 3.1 reb, 0.8 ast",
+     "eff": 6.8,
      "has_page": true
     },
     {
@@ -671,10 +671,10 @@
      "height": 84,
      "weight": 252,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.9 pts, 4.4 reb, 0.5 ast",
-     "eff": 5.5,
+     "line": "3.9 pts, 4.7 reb, 0.6 ast",
+     "eff": 6.1,
      "has_page": false
     },
     {
@@ -686,10 +686,10 @@
      "height": 75,
      "weight": 190,
      "exp": 1,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "0.8 pts, 0.3 reb, 0.4 ast",
-     "eff": 0.5,
+     "line": "0.9 pts, 0.3 reb, 0.4 ast",
+     "eff": 0.6,
      "has_page": false
     },
     {
@@ -701,10 +701,10 @@
      "height": 72,
      "weight": 179,
      "exp": 0,
-     "gp": 12,
+     "gp": 14,
      "gs": 0,
-     "line": "1.0 pts, 0.2 reb, 0.7 ast",
-     "eff": 0.7,
+     "line": "1.0 pts, 0.1 reb, 0.6 ast",
+     "eff": 0.5,
      "has_page": true
     },
     {
@@ -716,10 +716,10 @@
      "height": 80,
      "weight": 226,
      "exp": 1,
-     "gp": 9,
+     "gp": 11,
      "gs": 0,
-     "line": "0.2 pts, 0.7 reb, 0.0 ast",
-     "eff": 0.5,
+     "line": "0.9 pts, 0.5 reb, 0.0 ast",
+     "eff": 0.9,
      "has_page": false
     },
     {
@@ -731,10 +731,10 @@
      "height": 74,
      "weight": 165,
      "exp": 0,
-     "gp": 7,
+     "gp": 9,
      "gs": 0,
-     "line": "0.4 pts, 0.1 reb, 0.1 ast",
-     "eff": 0.3,
+     "line": "0.3 pts, 0.2 reb, 0.1 ast",
+     "eff": 0.4,
      "has_page": false
     }
    ]
@@ -742,7 +742,7 @@
   {
    "team": "HEL",
    "name": "Hell Hounds",
-   "w": 9,
+   "w": 11,
    "l": 9,
    "players": [
     {
@@ -754,10 +754,10 @@
      "height": 73,
      "weight": 175,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "13.8 pts, 2.7 reb, 3.8 ast",
-     "eff": 12.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.7 pts, 2.7 reb, 3.9 ast",
+     "eff": 13.6,
      "has_page": true
     },
     {
@@ -769,10 +769,10 @@
      "height": 82,
      "weight": 226,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "15.1 pts, 7.2 reb, 3.5 ast",
-     "eff": 19.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.6 pts, 7.0 reb, 3.4 ast",
+     "eff": 18.9,
      "has_page": true
     },
     {
@@ -784,10 +784,10 @@
      "height": 78,
      "weight": 219,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.1 pts, 5.7 reb, 4.3 ast",
-     "eff": 16.0,
+     "gp": 20,
+     "gs": 20,
+     "line": "12.0 pts, 5.4 reb, 4.3 ast",
+     "eff": 15.4,
      "has_page": true
     },
     {
@@ -799,9 +799,9 @@
      "height": 80,
      "weight": 218,
      "exp": 0,
-     "gp": 16,
-     "gs": 16,
-     "line": "11.5 pts, 6.2 reb, 0.4 ast",
+     "gp": 17,
+     "gs": 17,
+     "line": "11.5 pts, 6.0 reb, 0.5 ast",
      "eff": 11.4,
      "has_page": true
     },
@@ -814,10 +814,10 @@
      "height": 74,
      "weight": 202,
      "exp": 3,
-     "gp": 17,
-     "gs": 17,
-     "line": "7.3 pts, 1.2 reb, 2.2 ast",
-     "eff": 6.2,
+     "gp": 19,
+     "gs": 19,
+     "line": "7.1 pts, 1.1 reb, 2.4 ast",
+     "eff": 6.3,
      "has_page": true
     },
     {
@@ -829,10 +829,10 @@
      "height": 82,
      "weight": 213,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.6 pts, 2.8 reb, 0.4 ast",
-     "eff": 7.5,
+     "line": "6.8 pts, 3.3 reb, 0.5 ast",
+     "eff": 8.1,
      "has_page": false
     },
     {
@@ -844,10 +844,10 @@
      "height": 84,
      "weight": 259,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.2 pts, 4.3 reb, 0.4 ast",
-     "eff": 8.5,
+     "line": "6.3 pts, 4.5 reb, 0.4 ast",
+     "eff": 8.7,
      "has_page": true
     },
     {
@@ -859,10 +859,10 @@
      "height": 75,
      "weight": 192,
      "exp": 0,
-     "gp": 18,
-     "gs": 3,
-     "line": "3.7 pts, 1.9 reb, 1.4 ast",
-     "eff": 2.7,
+     "gp": 20,
+     "gs": 4,
+     "line": "4.0 pts, 1.9 reb, 1.6 ast",
+     "eff": 3.0,
      "has_page": true
     },
     {
@@ -874,10 +874,10 @@
      "height": 77,
      "weight": 222,
      "exp": 2,
-     "gp": 15,
+     "gp": 17,
      "gs": 0,
-     "line": "0.6 pts, 0.5 reb, 0.1 ast",
-     "eff": 0.4,
+     "line": "0.6 pts, 0.5 reb, 0.2 ast",
+     "eff": 0.5,
      "has_page": false
     },
     {
@@ -915,8 +915,8 @@
   {
    "team": "YPS",
    "name": "Ypsilanti Towers",
-   "w": 8,
-   "l": 10,
+   "w": 9,
+   "l": 11,
    "players": [
     {
      "player_id": "p_7a3b5a93",
@@ -927,10 +927,10 @@
      "height": 78,
      "weight": 199,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.0 pts, 4.5 reb, 1.3 ast",
-     "eff": 11.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.6 pts, 4.6 reb, 1.4 ast",
+     "eff": 11.0,
      "has_page": true
     },
     {
@@ -942,10 +942,10 @@
      "height": 80,
      "weight": 196,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.0 pts, 8.3 reb, 0.6 ast",
-     "eff": 14.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.8 pts, 8.4 reb, 0.6 ast",
+     "eff": 14.3,
      "has_page": true
     },
     {
@@ -957,10 +957,10 @@
      "height": 79,
      "weight": 201,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.9 pts, 5.6 reb, 0.9 ast",
-     "eff": 9.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.8 pts, 5.3 reb, 0.8 ast",
+     "eff": 9.0,
      "has_page": true
     },
     {
@@ -972,10 +972,10 @@
      "height": 76,
      "weight": 200,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.2 pts, 3.6 reb, 3.5 ast",
-     "eff": 10.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.3 pts, 3.6 reb, 3.4 ast",
+     "eff": 10.8,
      "has_page": true
     },
     {
@@ -987,10 +987,10 @@
      "height": 73,
      "weight": 184,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 10,
-     "line": "8.8 pts, 1.4 reb, 2.4 ast",
-     "eff": 7.3,
+     "line": "8.9 pts, 1.4 reb, 2.2 ast",
+     "eff": 7.5,
      "has_page": true
     },
     {
@@ -1002,10 +1002,25 @@
      "height": 75,
      "weight": 193,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "8.2 pts, 1.8 reb, 4.8 ast",
-     "eff": 9.9,
+     "line": "8.3 pts, 1.9 reb, 4.8 ast",
+     "eff": 10.0,
+     "has_page": true
+    },
+    {
+     "player_id": "p_9f7a43a6",
+     "name": "Tyler Green",
+     "pos": "SG",
+     "number": 20,
+     "age": 20,
+     "height": 75,
+     "weight": 203,
+     "exp": 2,
+     "gp": 10,
+     "gs": 10,
+     "line": "8.9 pts, 2.7 reb, 3.4 ast",
+     "eff": 9.6,
      "has_page": true
     },
     {
@@ -1017,26 +1032,11 @@
      "height": 80,
      "weight": 234,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.6 pts, 3.1 reb, 0.2 ast",
-     "eff": 4.8,
+     "line": "3.4 pts, 2.8 reb, 0.1 ast",
+     "eff": 4.1,
      "has_page": false
-    },
-    {
-     "player_id": "p_9f7a43a6",
-     "name": "Tyler Green",
-     "pos": "SG",
-     "number": 20,
-     "age": 20,
-     "height": 75,
-     "weight": 203,
-     "exp": 2,
-     "gp": 8,
-     "gs": 8,
-     "line": "8.3 pts, 2.5 reb, 3.3 ast",
-     "eff": 9.6,
-     "has_page": true
     },
     {
      "player_id": null,
@@ -1047,10 +1047,10 @@
      "height": 82,
      "weight": 223,
      "exp": 1,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "2.2 pts, 2.5 reb, 0.2 ast",
-     "eff": 3.8,
+     "line": "2.1 pts, 2.2 reb, 0.2 ast",
+     "eff": 3.4,
      "has_page": false
     },
     {
@@ -1104,7 +1104,7 @@
    "team": "KZO",
    "name": "Kalamazoo Kazoos",
    "w": 3,
-   "l": 15,
+   "l": 17,
    "players": [
     {
      "player_id": "p_77620cc0",
@@ -1115,10 +1115,10 @@
      "height": 78,
      "weight": 215,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.8 pts, 5.4 reb, 1.7 ast",
-     "eff": 12.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "15.1 pts, 5.1 reb, 1.6 ast",
+     "eff": 12.8,
      "has_page": true
     },
     {
@@ -1130,10 +1130,10 @@
      "height": 74,
      "weight": 183,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.1 pts, 2.7 reb, 5.8 ast",
-     "eff": 11.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.3 pts, 2.6 reb, 6.0 ast",
+     "eff": 10.4,
      "has_page": true
     },
     {
@@ -1145,10 +1145,10 @@
      "height": 83,
      "weight": 276,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.6 pts, 7.8 reb, 0.9 ast",
-     "eff": 9.9,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.3 pts, 8.0 reb, 0.8 ast",
+     "eff": 10.7,
      "has_page": true
     },
     {
@@ -1160,10 +1160,10 @@
      "height": 80,
      "weight": 220,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.1 pts, 3.9 reb, 1.9 ast",
-     "eff": 7.7,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.7 pts, 4.1 reb, 1.9 ast",
+     "eff": 7.5,
      "has_page": true
     },
     {
@@ -1175,10 +1175,10 @@
      "height": 77,
      "weight": 229,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.2 pts, 1.8 reb, 1.2 ast",
-     "eff": 5.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.0 pts, 1.7 reb, 1.1 ast",
+     "eff": 5.1,
      "has_page": true
     },
     {
@@ -1190,10 +1190,10 @@
      "height": 82,
      "weight": 224,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "5.2 pts, 4.7 reb, 0.2 ast",
-     "eff": 6.9,
+     "line": "5.7 pts, 4.9 reb, 0.3 ast",
+     "eff": 7.6,
      "has_page": true
     },
     {
@@ -1205,10 +1205,10 @@
      "height": 79,
      "weight": 213,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "4.9 pts, 2.9 reb, 0.6 ast",
-     "eff": 5.1,
+     "line": "5.5 pts, 2.9 reb, 0.6 ast",
+     "eff": 5.6,
      "has_page": false
     },
     {
@@ -1220,10 +1220,10 @@
      "height": 74,
      "weight": 195,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.1 pts, 0.8 reb, 1.3 ast",
-     "eff": 2.8,
+     "line": "2.9 pts, 0.8 reb, 1.4 ast",
+     "eff": 2.7,
      "has_page": true
     },
     {
@@ -1235,10 +1235,10 @@
      "height": 80,
      "weight": 211,
      "exp": 1,
-     "gp": 13,
+     "gp": 15,
      "gs": 0,
-     "line": "1.2 pts, 0.5 reb, 0.1 ast",
-     "eff": 1.6,
+     "line": "1.0 pts, 0.5 reb, 0.1 ast",
+     "eff": 1.5,
      "has_page": false
     },
     {
@@ -1291,8 +1291,8 @@
   {
    "team": "MUN",
    "name": "Muncie Munchers",
-   "w": 6,
-   "l": 12,
+   "w": 7,
+   "l": 13,
    "players": [
     {
      "player_id": "p_ed414723",
@@ -1303,10 +1303,10 @@
      "height": 74,
      "weight": 184,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.8 pts, 1.8 reb, 8.2 ast",
-     "eff": 11.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.2 pts, 1.8 reb, 8.5 ast",
+     "eff": 11.8,
      "has_page": true
     },
     {
@@ -1318,9 +1318,9 @@
      "height": 87,
      "weight": 266,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "13.7 pts, 9.7 reb, 0.7 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "14.2 pts, 9.3 reb, 0.7 ast",
      "eff": 18.1,
      "has_page": true
     },
@@ -1333,10 +1333,10 @@
      "height": 83,
      "weight": 219,
      "exp": 3,
-     "gp": 17,
-     "gs": 17,
-     "line": "11.6 pts, 6.5 reb, 1.3 ast",
-     "eff": 13.4,
+     "gp": 19,
+     "gs": 19,
+     "line": "11.3 pts, 6.5 reb, 1.2 ast",
+     "eff": 13.2,
      "has_page": true
     },
     {
@@ -1348,9 +1348,9 @@
      "height": 81,
      "weight": 240,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.3 pts, 5.8 reb, 0.7 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "9.2 pts, 6.0 reb, 0.8 ast",
      "eff": 10.3,
      "has_page": true
     },
@@ -1363,10 +1363,10 @@
      "height": 78,
      "weight": 221,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.7 pts, 2.3 reb, 1.3 ast",
-     "eff": 9.0,
+     "gp": 20,
+     "gs": 20,
+     "line": "12.1 pts, 2.3 reb, 1.2 ast",
+     "eff": 9.4,
      "has_page": true
     },
     {
@@ -1378,10 +1378,10 @@
      "height": 82,
      "weight": 224,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.3 pts, 3.7 reb, 0.7 ast",
-     "eff": 6.1,
+     "line": "6.7 pts, 3.6 reb, 0.8 ast",
+     "eff": 6.7,
      "has_page": false
     },
     {
@@ -1393,10 +1393,10 @@
      "height": 75,
      "weight": 193,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 1,
-     "line": "5.8 pts, 1.8 reb, 1.9 ast",
-     "eff": 4.1,
+     "line": "6.0 pts, 1.7 reb, 1.8 ast",
+     "eff": 4.2,
      "has_page": true
     },
     {
@@ -1408,10 +1408,10 @@
      "height": 78,
      "weight": 210,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.7 pts, 1.3 reb, 0.7 ast",
-     "eff": 3.6,
+     "line": "3.4 pts, 1.2 reb, 0.8 ast",
+     "eff": 3.0,
      "has_page": false
     },
     {
@@ -1423,10 +1423,10 @@
      "height": 77,
      "weight": 180,
      "exp": 0,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "1.5 pts, 1.1 reb, 0.2 ast",
-     "eff": 1.7,
+     "line": "1.4 pts, 1.0 reb, 0.2 ast",
+     "eff": 1.6,
      "has_page": true
     },
     {
@@ -1453,9 +1453,9 @@
      "height": 75,
      "weight": 169,
      "exp": 0,
-     "gp": 6,
+     "gp": 7,
      "gs": 0,
-     "line": "0.5 pts, 0.3 reb, 0.0 ast",
+     "line": "0.4 pts, 0.3 reb, 0.0 ast",
      "eff": 0.3,
      "has_page": false
     },
@@ -1479,8 +1479,8 @@
   {
    "team": "YAZ",
    "name": "Yazoo City Catfish",
-   "w": 11,
-   "l": 7,
+   "w": 12,
+   "l": 8,
    "players": [
     {
      "player_id": "p_03157a00",
@@ -1491,10 +1491,10 @@
      "height": 79,
      "weight": 219,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "15.9 pts, 5.9 reb, 3.2 ast",
-     "eff": 16.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "16.1 pts, 5.7 reb, 3.0 ast",
+     "eff": 15.6,
      "has_page": true
     },
     {
@@ -1506,10 +1506,10 @@
      "height": 75,
      "weight": 201,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.8 pts, 1.7 reb, 3.6 ast",
-     "eff": 8.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.9 pts, 1.9 reb, 3.7 ast",
+     "eff": 8.6,
      "has_page": true
     },
     {
@@ -1521,10 +1521,10 @@
      "height": 77,
      "weight": 213,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.6 pts, 4.4 reb, 2.1 ast",
-     "eff": 11.0,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.7 pts, 4.3 reb, 2.0 ast",
+     "eff": 11.2,
      "has_page": true
     },
     {
@@ -1536,10 +1536,10 @@
      "height": 81,
      "weight": 239,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.1 pts, 4.9 reb, 2.3 ast",
-     "eff": 12.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "12.3 pts, 5.0 reb, 2.4 ast",
+     "eff": 12.6,
      "has_page": true
     },
     {
@@ -1551,10 +1551,10 @@
      "height": 81,
      "weight": 229,
      "exp": 3,
-     "gp": 13,
-     "gs": 13,
-     "line": "10.1 pts, 6.4 reb, 0.5 ast",
-     "eff": 12.7,
+     "gp": 15,
+     "gs": 15,
+     "line": "10.0 pts, 6.5 reb, 0.5 ast",
+     "eff": 12.8,
      "has_page": true
     },
     {
@@ -1566,9 +1566,9 @@
      "height": 79,
      "weight": 210,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 2,
-     "line": "5.4 pts, 4.5 reb, 0.3 ast",
+     "line": "5.4 pts, 4.4 reb, 0.3 ast",
      "eff": 7.8,
      "has_page": false
     },
@@ -1581,10 +1581,10 @@
      "height": 81,
      "weight": 244,
      "exp": 1,
-     "gp": 14,
+     "gp": 16,
      "gs": 3,
-     "line": "6.9 pts, 5.4 reb, 0.5 ast",
-     "eff": 9.8,
+     "line": "6.4 pts, 5.0 reb, 0.5 ast",
+     "eff": 8.7,
      "has_page": false
     },
     {
@@ -1596,10 +1596,10 @@
      "height": 73,
      "weight": 178,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.5 pts, 0.8 reb, 3.4 ast",
-     "eff": 5.7,
+     "line": "3.4 pts, 0.8 reb, 3.3 ast",
+     "eff": 5.8,
      "has_page": true
     },
     {
@@ -1611,7 +1611,7 @@
      "height": 75,
      "weight": 204,
      "exp": 2,
-     "gp": 14,
+     "gp": 15,
      "gs": 0,
      "line": "3.1 pts, 1.1 reb, 0.2 ast",
      "eff": 2.6,
@@ -1667,24 +1667,9 @@
   {
    "team": "OPK",
    "name": "Opelika Owls",
-   "w": 7,
-   "l": 11,
+   "w": 8,
+   "l": 12,
    "players": [
-    {
-     "player_id": "p_976f29b5",
-     "name": "Jamell Walker",
-     "pos": "SF",
-     "number": 54,
-     "age": 21,
-     "height": 83,
-     "weight": 251,
-     "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.1 pts, 5.3 reb, 1.2 ast",
-     "eff": 12.2,
-     "has_page": true
-    },
     {
      "player_id": "p_cff51076",
      "name": "Diego Cruz",
@@ -1694,10 +1679,25 @@
      "height": 76,
      "weight": 193,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.0 pts, 1.6 reb, 4.3 ast",
-     "eff": 9.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.7 pts, 1.6 reb, 4.5 ast",
+     "eff": 9.9,
+     "has_page": true
+    },
+    {
+     "player_id": "p_976f29b5",
+     "name": "Jamell Walker",
+     "pos": "SF",
+     "number": 54,
+     "age": 21,
+     "height": 83,
+     "weight": 251,
+     "exp": 3,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.1 pts, 5.3 reb, 1.3 ast",
+     "eff": 12.5,
      "has_page": true
     },
     {
@@ -1709,10 +1709,10 @@
      "height": 83,
      "weight": 231,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.8 pts, 5.6 reb, 2.9 ast",
-     "eff": 11.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.4 pts, 5.3 reb, 2.8 ast",
+     "eff": 10.7,
      "has_page": true
     },
     {
@@ -1724,10 +1724,10 @@
      "height": 83,
      "weight": 227,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.9 pts, 7.1 reb, 0.7 ast",
-     "eff": 10.9,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.4 pts, 7.0 reb, 0.7 ast",
+     "eff": 10.5,
      "has_page": true
     },
     {
@@ -1739,10 +1739,10 @@
      "height": 77,
      "weight": 157,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.4 pts, 3.0 reb, 2.6 ast",
-     "eff": 9.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "10.7 pts, 3.0 reb, 2.5 ast",
+     "eff": 8.2,
      "has_page": true
     },
     {
@@ -1754,10 +1754,10 @@
      "height": 81,
      "weight": 232,
      "exp": 3,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.1 pts, 3.1 reb, 1.0 ast",
-     "eff": 7.5,
+     "line": "6.5 pts, 3.1 reb, 1.0 ast",
+     "eff": 7.9,
      "has_page": true
     },
     {
@@ -1769,9 +1769,9 @@
      "height": 80,
      "weight": 238,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.3 pts, 2.9 reb, 0.4 ast",
+     "line": "3.1 pts, 2.8 reb, 0.5 ast",
      "eff": 3.5,
      "has_page": false
     },
@@ -1784,10 +1784,10 @@
      "height": 71,
      "weight": 177,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.9 pts, 0.6 reb, 3.1 ast",
-     "eff": 5.7,
+     "line": "4.4 pts, 0.8 reb, 3.0 ast",
+     "eff": 6.3,
      "has_page": true
     },
     {
@@ -1799,10 +1799,10 @@
      "height": 84,
      "weight": 249,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "4.4 pts, 3.0 reb, 0.6 ast",
-     "eff": 5.7,
+     "line": "4.8 pts, 3.0 reb, 0.6 ast",
+     "eff": 6.2,
      "has_page": false
     },
     {
@@ -1814,10 +1814,10 @@
      "height": 79,
      "weight": 215,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "2.2 pts, 0.9 reb, 0.1 ast",
-     "eff": 1.9,
+     "line": "2.6 pts, 0.9 reb, 0.1 ast",
+     "eff": 2.1,
      "has_page": true
     },
     {
@@ -1829,10 +1829,10 @@
      "height": 81,
      "weight": 211,
      "exp": 0,
-     "gp": 1,
+     "gp": 2,
      "gs": 0,
-     "line": "0.0 pts, 1.0 reb, 0.0 ast",
-     "eff": -3.0,
+     "line": "0.0 pts, 1.5 reb, 0.5 ast",
+     "eff": 0.0,
      "has_page": true
     },
     {
@@ -1844,10 +1844,10 @@
      "height": 72,
      "weight": 193,
      "exp": 1,
-     "gp": 0,
+     "gp": 1,
      "gs": 0,
-     "line": "no games yet",
-     "eff": null,
+     "line": "0.0 pts, 1.0 reb, 1.0 ast",
+     "eff": 1.0,
      "has_page": false
     }
    ]
@@ -1855,7 +1855,7 @@
   {
    "team": "OKE",
    "name": "Okeechobee Gators",
-   "w": 11,
+   "w": 13,
    "l": 7,
    "players": [
     {
@@ -1867,25 +1867,10 @@
      "height": 72,
      "weight": 195,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.3 pts, 1.5 reb, 3.5 ast",
-     "eff": 8.7,
-     "has_page": true
-    },
-    {
-     "player_id": "p_cc10833d",
-     "name": "Ognjen Savic",
-     "pos": "SF",
-     "number": 50,
-     "age": 21,
-     "height": 78,
-     "weight": 202,
-     "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.4 pts, 5.0 reb, 1.2 ast",
-     "eff": 13.7,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.8 pts, 1.4 reb, 3.5 ast",
+     "eff": 7.9,
      "has_page": true
     },
     {
@@ -1897,25 +1882,25 @@
      "height": 79,
      "weight": 229,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.5 pts, 8.2 reb, 5.1 ast",
-     "eff": 19.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.5 pts, 7.8 reb, 5.2 ast",
+     "eff": 19.1,
      "has_page": true
     },
     {
-     "player_id": "p_eb924bc6",
-     "name": "Bryce Washington",
+     "player_id": "p_cc10833d",
+     "name": "Ognjen Savic",
      "pos": "SF",
-     "number": 2,
-     "age": 19,
-     "height": 79,
-     "weight": 230,
-     "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.7 pts, 5.1 reb, 1.8 ast",
-     "eff": 10.2,
+     "number": 50,
+     "age": 21,
+     "height": 78,
+     "weight": 202,
+     "exp": 3,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.3 pts, 5.3 reb, 1.3 ast",
+     "eff": 14.0,
      "has_page": true
     },
     {
@@ -1927,10 +1912,25 @@
      "height": 77,
      "weight": 194,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.6 pts, 4.6 reb, 2.2 ast",
-     "eff": 10.9,
+     "gp": 20,
+     "gs": 20,
+     "line": "13.2 pts, 4.7 reb, 2.0 ast",
+     "eff": 11.6,
+     "has_page": true
+    },
+    {
+     "player_id": "p_eb924bc6",
+     "name": "Bryce Washington",
+     "pos": "SF",
+     "number": 2,
+     "age": 19,
+     "height": 79,
+     "weight": 230,
+     "exp": 1,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.9 pts, 5.4 reb, 1.9 ast",
+     "eff": 11.1,
      "has_page": true
     },
     {
@@ -1942,10 +1942,10 @@
      "height": 84,
      "weight": 245,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.7 pts, 6.4 reb, 0.4 ast",
-     "eff": 10.4,
+     "line": "6.9 pts, 6.2 reb, 0.4 ast",
+     "eff": 10.3,
      "has_page": true
     },
     {
@@ -1957,10 +1957,10 @@
      "height": 77,
      "weight": 178,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "2.3 pts, 1.3 reb, 0.6 ast",
-     "eff": 2.0,
+     "line": "2.4 pts, 1.4 reb, 0.7 ast",
+     "eff": 2.4,
      "has_page": true
     },
     {
@@ -1972,10 +1972,10 @@
      "height": 82,
      "weight": 200,
      "exp": 1,
-     "gp": 16,
+     "gp": 18,
      "gs": 0,
-     "line": "2.4 pts, 1.3 reb, 0.1 ast",
-     "eff": 2.4,
+     "line": "2.4 pts, 1.3 reb, 0.2 ast",
+     "eff": 2.6,
      "has_page": false
     },
     {
@@ -1987,10 +1987,10 @@
      "height": 82,
      "weight": 259,
      "exp": 0,
-     "gp": 14,
+     "gp": 15,
      "gs": 0,
-     "line": "0.9 pts, 0.5 reb, 0.1 ast",
-     "eff": 1.4,
+     "line": "0.8 pts, 0.5 reb, 0.1 ast",
+     "eff": 1.3,
      "has_page": true
     },
     {
@@ -2028,8 +2028,8 @@
   {
    "team": "WKW",
    "name": "Weeki Wachee Mermaids",
-   "w": 14,
-   "l": 4,
+   "w": 15,
+   "l": 5,
    "players": [
     {
      "player_id": "p_1072997a",
@@ -2040,10 +2040,10 @@
      "height": 76,
      "weight": 165,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "18.3 pts, 4.9 reb, 5.1 ast",
-     "eff": 20.2,
+     "gp": 20,
+     "gs": 20,
+     "line": "18.7 pts, 5.0 reb, 5.1 ast",
+     "eff": 20.9,
      "has_page": true
     },
     {
@@ -2055,25 +2055,10 @@
      "height": 84,
      "weight": 261,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "16.0 pts, 7.0 reb, 0.6 ast",
-     "eff": 17.4,
-     "has_page": true
-    },
-    {
-     "player_id": "p_94cb21c9",
-     "name": "Sertac Kilic",
-     "pos": "SG",
-     "number": 41,
-     "age": 21,
-     "height": 79,
-     "weight": 223,
-     "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.3 pts, 2.1 reb, 2.8 ast",
-     "eff": 7.3,
+     "gp": 20,
+     "gs": 20,
+     "line": "15.9 pts, 7.3 reb, 0.6 ast",
+     "eff": 17.7,
      "has_page": true
     },
     {
@@ -2085,10 +2070,25 @@
      "height": 82,
      "weight": 242,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.0 pts, 6.7 reb, 1.1 ast",
-     "eff": 13.0,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.9 pts, 6.5 reb, 1.1 ast",
+     "eff": 12.5,
+     "has_page": true
+    },
+    {
+     "player_id": "p_94cb21c9",
+     "name": "Sertac Kilic",
+     "pos": "SG",
+     "number": 41,
+     "age": 21,
+     "height": 79,
+     "weight": 223,
+     "exp": 3,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.7 pts, 2.1 reb, 2.8 ast",
+     "eff": 7.6,
      "has_page": true
     },
     {
@@ -2100,9 +2100,9 @@
      "height": 80,
      "weight": 191,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "10.5 pts, 3.8 reb, 1.9 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "10.7 pts, 3.7 reb, 1.8 ast",
      "eff": 11.2,
      "has_page": true
     },
@@ -2115,10 +2115,10 @@
      "height": 71,
      "weight": 162,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "7.2 pts, 1.7 reb, 5.2 ast",
-     "eff": 9.4,
+     "line": "6.8 pts, 1.6 reb, 4.8 ast",
+     "eff": 8.7,
      "has_page": true
     },
     {
@@ -2130,10 +2130,10 @@
      "height": 79,
      "weight": 187,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "5.4 pts, 3.2 reb, 0.5 ast",
-     "eff": 6.9,
+     "line": "5.5 pts, 3.0 reb, 0.6 ast",
+     "eff": 6.6,
      "has_page": false
     },
     {
@@ -2145,10 +2145,10 @@
      "height": 82,
      "weight": 236,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "4.4 pts, 3.9 reb, 0.3 ast",
-     "eff": 7.5,
+     "line": "4.7 pts, 3.9 reb, 0.3 ast",
+     "eff": 7.8,
      "has_page": true
     },
     {
@@ -2217,7 +2217,7 @@
    "team": "WAH",
    "name": "Wahoo Wahoos",
    "w": 11,
-   "l": 7,
+   "l": 9,
    "players": [
     {
      "player_id": "p_7c21c56a",
@@ -2228,10 +2228,10 @@
      "height": 82,
      "weight": 234,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "20.2 pts, 7.5 reb, 0.9 ast",
-     "eff": 19.7,
+     "gp": 20,
+     "gs": 20,
+     "line": "19.4 pts, 7.8 reb, 0.9 ast",
+     "eff": 19.0,
      "has_page": true
     },
     {
@@ -2243,9 +2243,9 @@
      "height": 74,
      "weight": 201,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.4 pts, 1.1 reb, 7.4 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "11.7 pts, 1.1 reb, 7.2 ast",
      "eff": 11.6,
      "has_page": true
     },
@@ -2258,10 +2258,10 @@
      "height": 83,
      "weight": 258,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.9 pts, 6.9 reb, 2.0 ast",
-     "eff": 15.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.2 pts, 7.0 reb, 2.1 ast",
+     "eff": 14.9,
      "has_page": true
     },
     {
@@ -2273,10 +2273,10 @@
      "height": 81,
      "weight": 227,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.7 pts, 5.8 reb, 1.8 ast",
-     "eff": 9.9,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.4 pts, 5.7 reb, 1.9 ast",
+     "eff": 10.6,
      "has_page": true
     },
     {
@@ -2288,10 +2288,10 @@
      "height": 79,
      "weight": 225,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "6.9 pts, 3.3 reb, 0.9 ast",
-     "eff": 6.9,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.3 pts, 3.2 reb, 0.9 ast",
+     "eff": 6.8,
      "has_page": true
     },
     {
@@ -2303,9 +2303,9 @@
      "height": 81,
      "weight": 225,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.3 pts, 3.3 reb, 1.4 ast",
+     "line": "6.5 pts, 3.3 reb, 1.3 ast",
      "eff": 8.7,
      "has_page": true
     },
@@ -2318,10 +2318,10 @@
      "height": 80,
      "weight": 207,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "5.2 pts, 3.4 reb, 0.4 ast",
-     "eff": 5.6,
+     "line": "5.3 pts, 3.4 reb, 0.5 ast",
+     "eff": 6.1,
      "has_page": true
     },
     {
@@ -2333,10 +2333,10 @@
      "height": 75,
      "weight": 183,
      "exp": 1,
-     "gp": 18,
+     "gp": 19,
      "gs": 0,
      "line": "1.4 pts, 0.3 reb, 1.0 ast",
-     "eff": 1.2,
+     "eff": 1.1,
      "has_page": false
     },
     {
@@ -2348,10 +2348,10 @@
      "height": 82,
      "weight": 235,
      "exp": 0,
-     "gp": 14,
+     "gp": 15,
      "gs": 0,
      "line": "0.9 pts, 0.7 reb, 0.1 ast",
-     "eff": 1.2,
+     "eff": 1.1,
      "has_page": true
     },
     {
@@ -2363,10 +2363,10 @@
      "height": 72,
      "weight": 149,
      "exp": 0,
-     "gp": 6,
+     "gp": 7,
      "gs": 0,
-     "line": "0.5 pts, 0.2 reb, 0.2 ast",
-     "eff": 0.2,
+     "line": "0.4 pts, 0.1 reb, 0.1 ast",
+     "eff": 0.0,
      "has_page": true
     },
     {
@@ -2404,7 +2404,7 @@
   {
    "team": "CAN",
    "name": "Cando Cannons",
-   "w": 13,
+   "w": 15,
    "l": 5,
    "players": [
     {
@@ -2416,10 +2416,10 @@
      "height": 77,
      "weight": 224,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.2 pts, 2.7 reb, 5.0 ast",
-     "eff": 12.5,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.9 pts, 2.5 reb, 4.8 ast",
+     "eff": 13.0,
      "has_page": true
     },
     {
@@ -2431,10 +2431,10 @@
      "height": 76,
      "weight": 229,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.1 pts, 3.5 reb, 3.4 ast",
-     "eff": 13.8,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.3 pts, 3.6 reb, 3.5 ast",
+     "eff": 14.1,
      "has_page": true
     },
     {
@@ -2446,10 +2446,10 @@
      "height": 73,
      "weight": 199,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "9.6 pts, 1.4 reb, 6.2 ast",
-     "eff": 11.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "9.8 pts, 1.6 reb, 6.3 ast",
+     "eff": 12.2,
      "has_page": true
     },
     {
@@ -2461,9 +2461,9 @@
      "height": 81,
      "weight": 244,
      "exp": 1,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.3 pts, 6.8 reb, 0.8 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "8.2 pts, 6.9 reb, 0.8 ast",
      "eff": 10.2,
      "has_page": true
     },
@@ -2476,10 +2476,10 @@
      "height": 81,
      "weight": 243,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "8.3 pts, 6.2 reb, 0.7 ast",
-     "eff": 12.8,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.4 pts, 6.3 reb, 0.7 ast",
+     "eff": 12.9,
      "has_page": true
     },
     {
@@ -2491,10 +2491,10 @@
      "height": 81,
      "weight": 222,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "7.6 pts, 2.9 reb, 0.8 ast",
-     "eff": 7.3,
+     "line": "7.7 pts, 2.8 reb, 0.9 ast",
+     "eff": 7.7,
      "has_page": true
     },
     {
@@ -2506,10 +2506,10 @@
      "height": 84,
      "weight": 243,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "9.2 pts, 6.4 reb, 0.3 ast",
-     "eff": 12.4,
+     "line": "9.5 pts, 6.2 reb, 0.3 ast",
+     "eff": 12.7,
      "has_page": true
     },
     {
@@ -2521,10 +2521,10 @@
      "height": 81,
      "weight": 210,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.1 pts, 3.0 reb, 0.3 ast",
-     "eff": 6.8,
+     "line": "6.3 pts, 2.9 reb, 0.3 ast",
+     "eff": 6.7,
      "has_page": true
     },
     {
@@ -2536,10 +2536,10 @@
      "height": 80,
      "weight": 222,
      "exp": 2,
-     "gp": 17,
+     "gp": 19,
      "gs": 0,
-     "line": "2.0 pts, 0.9 reb, 0.3 ast",
-     "eff": 2.2,
+     "line": "2.2 pts, 0.9 reb, 0.3 ast",
+     "eff": 2.3,
      "has_page": false
     },
     {
@@ -2551,10 +2551,10 @@
      "height": 76,
      "weight": 197,
      "exp": 1,
-     "gp": 8,
+     "gp": 9,
      "gs": 0,
-     "line": "1.5 pts, 0.1 reb, 0.0 ast",
-     "eff": 1.5,
+     "line": "1.6 pts, 0.2 reb, 0.0 ast",
+     "eff": 1.6,
      "has_page": false
     }
    ]
@@ -2562,8 +2562,8 @@
   {
    "team": "POC",
    "name": "Pocatello Potatoes",
-   "w": 9,
-   "l": 9,
+   "w": 10,
+   "l": 10,
    "players": [
     {
      "player_id": "p_e831c775",
@@ -2574,10 +2574,10 @@
      "height": 76,
      "weight": 184,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.6 pts, 3.9 reb, 6.2 ast",
-     "eff": 15.4,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.6 pts, 3.9 reb, 6.3 ast",
+     "eff": 15.1,
      "has_page": true
     },
     {
@@ -2589,10 +2589,10 @@
      "height": 77,
      "weight": 214,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "14.9 pts, 3.8 reb, 1.8 ast",
-     "eff": 11.8,
+     "gp": 20,
+     "gs": 20,
+     "line": "14.9 pts, 3.6 reb, 1.8 ast",
+     "eff": 11.4,
      "has_page": true
     },
     {
@@ -2604,10 +2604,10 @@
      "height": 75,
      "weight": 212,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.1 pts, 1.8 reb, 4.4 ast",
-     "eff": 11.6,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.3 pts, 1.9 reb, 4.3 ast",
+     "eff": 11.9,
      "has_page": true
     },
     {
@@ -2619,10 +2619,10 @@
      "height": 82,
      "weight": 225,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.1 pts, 4.8 reb, 1.2 ast",
-     "eff": 8.8,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.0 pts, 4.7 reb, 1.3 ast",
+     "eff": 9.0,
      "has_page": true
     },
     {
@@ -2634,10 +2634,10 @@
      "height": 80,
      "weight": 200,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 3,
-     "line": "8.1 pts, 3.9 reb, 1.0 ast",
-     "eff": 9.1,
+     "line": "8.0 pts, 3.9 reb, 0.9 ast",
+     "eff": 9.2,
      "has_page": true
     },
     {
@@ -2649,10 +2649,10 @@
      "height": 79,
      "weight": 219,
      "exp": 2,
-     "gp": 15,
-     "gs": 15,
-     "line": "8.3 pts, 5.5 reb, 0.5 ast",
-     "eff": 10.3,
+     "gp": 17,
+     "gs": 17,
+     "line": "8.0 pts, 5.6 reb, 0.4 ast",
+     "eff": 9.8,
      "has_page": true
     },
     {
@@ -2664,9 +2664,9 @@
      "height": 81,
      "weight": 228,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.1 pts, 3.8 reb, 0.3 ast",
+     "line": "6.0 pts, 3.9 reb, 0.3 ast",
      "eff": 6.7,
      "has_page": false
     },
@@ -2679,9 +2679,9 @@
      "height": 84,
      "weight": 228,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.5 pts, 3.1 reb, 0.1 ast",
+     "line": "3.9 pts, 3.1 reb, 0.1 ast",
      "eff": 5.2,
      "has_page": false
     },
@@ -2694,10 +2694,10 @@
      "height": 75,
      "weight": 186,
      "exp": 0,
-     "gp": 12,
+     "gp": 13,
      "gs": 0,
-     "line": "0.3 pts, 0.3 reb, 0.1 ast",
-     "eff": -0.1,
+     "line": "0.2 pts, 0.2 reb, 0.1 ast",
+     "eff": -0.2,
      "has_page": true
     },
     {
@@ -2735,8 +2735,8 @@
   {
    "team": "WWA",
    "name": "Walla Walla Onions",
-   "w": 13,
-   "l": 5,
+   "w": 14,
+   "l": 6,
    "players": [
     {
      "player_id": "p_62c75944",
@@ -2747,9 +2747,9 @@
      "height": 80,
      "weight": 221,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "16.7 pts, 8.4 reb, 1.9 ast",
+     "gp": 20,
+     "gs": 20,
+     "line": "16.4 pts, 8.2 reb, 2.0 ast",
      "eff": 20.0,
      "has_page": true
     },
@@ -2762,10 +2762,10 @@
      "height": 82,
      "weight": 231,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "12.1 pts, 7.6 reb, 2.6 ast",
-     "eff": 17.0,
+     "gp": 20,
+     "gs": 20,
+     "line": "11.5 pts, 7.6 reb, 2.6 ast",
+     "eff": 16.3,
      "has_page": true
     },
     {
@@ -2777,10 +2777,10 @@
      "height": 80,
      "weight": 207,
      "exp": 3,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.9 pts, 3.7 reb, 1.7 ast",
-     "eff": 9.3,
+     "gp": 20,
+     "gs": 20,
+     "line": "8.6 pts, 3.6 reb, 1.8 ast",
+     "eff": 10.0,
      "has_page": true
     },
     {
@@ -2792,10 +2792,10 @@
      "height": 73,
      "weight": 162,
      "exp": 0,
-     "gp": 18,
-     "gs": 18,
-     "line": "11.6 pts, 2.4 reb, 1.8 ast",
-     "eff": 10.1,
+     "gp": 20,
+     "gs": 20,
+     "line": "12.1 pts, 2.5 reb, 1.9 ast",
+     "eff": 10.9,
      "has_page": true
     },
     {
@@ -2807,10 +2807,10 @@
      "height": 75,
      "weight": 181,
      "exp": 2,
-     "gp": 18,
-     "gs": 18,
-     "line": "7.3 pts, 2.2 reb, 3.3 ast",
-     "eff": 7.7,
+     "gp": 20,
+     "gs": 20,
+     "line": "7.0 pts, 2.0 reb, 3.4 ast",
+     "eff": 7.0,
      "has_page": true
     },
     {
@@ -2822,10 +2822,10 @@
      "height": 76,
      "weight": 193,
      "exp": 2,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "5.6 pts, 2.1 reb, 1.0 ast",
-     "eff": 4.9,
+     "line": "5.7 pts, 2.2 reb, 1.0 ast",
+     "eff": 5.2,
      "has_page": false
     },
     {
@@ -2837,9 +2837,9 @@
      "height": 73,
      "weight": 159,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "6.6 pts, 1.4 reb, 4.3 ast",
+     "line": "6.5 pts, 1.4 reb, 4.2 ast",
      "eff": 8.5,
      "has_page": true
     },
@@ -2852,10 +2852,10 @@
      "height": 81,
      "weight": 211,
      "exp": 1,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "4.9 pts, 3.6 reb, 0.4 ast",
-     "eff": 5.9,
+     "line": "5.0 pts, 3.5 reb, 0.4 ast",
+     "eff": 6.2,
      "has_page": false
     },
     {
@@ -2867,10 +2867,10 @@
      "height": 79,
      "weight": 227,
      "exp": 0,
-     "gp": 18,
+     "gp": 20,
      "gs": 0,
-     "line": "3.9 pts, 3.1 reb, 0.4 ast",
-     "eff": 5.2,
+     "line": "4.0 pts, 3.0 reb, 0.3 ast",
+     "eff": 5.1,
      "has_page": true
     },
     {
@@ -2882,9 +2882,9 @@
      "height": 79,
      "weight": 223,
      "exp": 3,
-     "gp": 8,
+     "gp": 9,
      "gs": 0,
-     "line": "1.3 pts, 0.6 reb, 0.1 ast",
+     "line": "1.1 pts, 0.7 reb, 0.1 ast",
      "eff": 1.1,
      "has_page": true
     },
@@ -2897,7 +2897,7 @@
      "height": 79,
      "weight": 210,
      "exp": 0,
-     "gp": 2,
+     "gp": 3,
      "gs": 0,
      "line": "0.0 pts, 0.0 reb, 0.0 ast",
      "eff": 0.0,
